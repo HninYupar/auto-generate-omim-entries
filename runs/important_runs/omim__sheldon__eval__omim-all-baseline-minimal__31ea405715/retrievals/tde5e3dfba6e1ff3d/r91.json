@@ -1,0 +1,52 @@
+{
+  "id": "r91",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "SIT1[tiab] AND (case report[pt] OR \"case report\"[tiab] OR \"case reports\"[pt])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "3 PubMed hits for 'SIT1[tiab] AND (case report[pt] OR \"case report\"[tiab] OR \"case reports\"[pt])'; showing 3 (PubMed read it as: \"SIT1\"[Title/Abstract] AND (\"case report\"[Title/Abstract] OR \"case reports\"[Publication Type]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "24821847",
+      "title": "Congenital transmission of multidrug-resistant tuberculosis.",
+      "first_author": "Espiritu N",
+      "year": "2014",
+      "journal": "Am J Trop Med Hyg",
+      "doi": "10.4269/ajtmh.13-0002",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42128181",
+      "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.",
+      "first_author": "Chen P",
+      "year": "2026",
+      "journal": "J Allergy Clin Immunol",
+      "doi": "10.1016/j.jaci.2026.03.030",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25752595",
+      "title": "Nature and nurture: a case of transcending haematological pre-malignancies in a pair of monozygotic twins adding possible clues on the pathogenesis of B-cell proliferations.",
+      "first_author": "Hansen MC",
+      "year": "2015",
+      "journal": "Br J Haematol",
+      "doi": "10.1111/bjh.13305",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Twin Study"
+      ]
+    }
+  ]
+}

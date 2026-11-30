@@ -1,0 +1,362 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tde5e3dfba6e1ff3d--candidate_analysis.batch.1--04561e
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21abf-dff3-7f72-bcf1-455aea07fc37
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: IMMUNODEFICIENCY 135
+Symbol: IMD135
+Phenotype MIM number: 621699
+Gene: SIT1
+
+Use PubMed; do not consult OMIM.
+
+**Hypotheses under test**
+
+### h1
+
+- [h1] Biallelic loss-of-function variants in SIT1 cause a combined immunodeficiency by lowering T-cell receptor signaling and impairing T-cell activation.  (pending, region `TCR-signal attenuation`)
+  - rationale: Recent PubMed evidence explicitly reports a homozygous SIT1 loss-of-function case with combined immunodeficiency and dysregulated T-cell receptor signaling, making this the leading disease mechanism to test and distinguish from immune-dysregulation-only explanations.
+
+### h2
+
+- [h2] SIT1 variation contributes mainly to immune dysregulation or altered T-cell states without being a bona fide monogenic combined immunodeficiency cause.  (pending, region `immune-dysregulation-only`)
+  - rationale: SIT1 has prior literature in immune phenotypes such as circulating hypoactive T cells in systemic lupus erythematosus, so an alternative explanation is that SIT1 is relevant to immune modulation but not a primary immunodeficiency gene.
+
+**Observation regions** (kinds of evidence)
+
+2 of 10 regions (room for more)
+- axis `evidence-type`  [2 regions, 0 observations]
+  - `case-report-evidence`: Primary case reports or case series describing patients, genotype, and phenotype for SIT1-related disease.  [0 observations]
+  - `review-or-context`: Reviews, commentaries, or related contextual papers mentioning SIT1 in immune disease, useful for synonyms, gene aliases, and mechanistic framing.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.99 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll search PubMed directly for SIT1 and its aliases, then verify the primary patient paper(s) and relevant immune-context literature against both hypotheses.
+exec
+/bin/zsh -lc "rg -n \"def (pubmed|related)|SIT1|submit\" sheldon_probes.py && sed -n '1,240p' sheldon_probes.py" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tde5e3dfba6e1ff3d--candidate_analysis.batch.1--04561e
+ succeeded in 0ms:
+37:def pubmed_fetch(pmids=None):
+42:def pubmed_search(query=None, max_results=None, sort=None):
+47:def related_papers(pmid=None, relation=None, max_results=None):
+"""The harness's probes, callable from this workspace.
+
+Each function forwards to the running sheldon process and returns the probe's
+result as text. They are the same probe objects every other method is offered —
+the same per-task budgets, the same recorded retrievals — so a call here counts
+exactly as it would anywhere else.
+
+    python3 sheldon_probes.py <name> '<json arguments>'
+"""
+
+import json
+import sys
+import urllib.request
+
+URL = 'http://127.0.0.1:57212/mcp'
+TIMEOUT = 600.0
+
+
+def call(name, **arguments):
+    """Invoke a probe by name. Returns its result as a string."""
+    request = {
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": name, "arguments": arguments},
+    }
+    body = json.dumps(request).encode()
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    with urllib.request.urlopen(
+        urllib.request.Request(URL, data=body, headers=headers), timeout=TIMEOUT
+    ) as response:
+        payload = json.load(response)
+    if "error" in payload:
+        return "probe error: " + json.dumps(payload["error"])
+    content = (payload.get("result") or {}).get("content") or []
+    return "\n".join(part.get("text", "") for part in content)
+
+
+def pubmed_fetch(pmids=None):
+    """Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms and variants for further searches."""
+    arguments = {k: v for k, v in dict(pmids=pmids).items() if v is not None}
+    return call("pubmed_fetch", **arguments)
+
+def pubmed_search(query=None, max_results=None, sort=None):
+    """Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary the angle (disease name, synonyms, gene symbol, phenotype terms, variant notation) to find reports that do not use the current name."""
+    arguments = {k: v for k, v in dict(query=query, max_results=max_results, sort=sort).items() if v is not None}
+    return call("pubmed_search", **arguments)
+
+def related_papers(pmid=None, relation=None, max_results=None):
+    """Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID, title, year, journal."""
+    arguments = {k: v for k, v in dict(pmid=pmid, relation=relation, max_results=max_results).items() if v is not None}
+    return call("related_papers", **arguments)
+
+
+if __name__ == "__main__":
+    name = sys.argv[1]
+    arguments = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+    print(call(name, **arguments))
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries = [
+    'SIT1[tiab] OR \"signaling threshold regulating transmembrane adaptor 1\"[tiab]',
+    '(SIT1[tiab] OR \"signaling threshold regulating transmembrane adaptor 1\"[tiab]) AND (immunodeficiency[tiab] OR \"combined immunodeficiency\"[tiab] OR infection[tiab])',
+    '(SIT1[tiab] OR \"signaling threshold regulating transmembrane adaptor 1\"[tiab]) AND (lupus[tiab] OR dysregulation[tiab] OR \"T cell\"[tiab])',
+    '(SIT[tiab] OR SIT1[tiab]) AND (\"loss of function\"[tiab] OR homozygous[tiab] OR biallelic[tiab])'
+]
+for q in queries:
+ print('\\nQUERY:',q)
+ print(s.pubmed_search(query=q,max_results=25,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tde5e3dfba6e1ff3d--candidate_analysis.batch.1--04561e
+ succeeded in 6048ms:
+
+QUERY: SIT1[tiab] OR "signaling threshold regulating transmembrane adaptor 1"[tiab]
+160 PubMed hits for 'SIT1[tiab] OR "signaling threshold regulating transmembrane adaptor 1"[tiab]'; showing 25 (PubMed read it as: "SIT1"[Title/Abstract] OR "signaling threshold regulating transmembrane adaptor 1"[Title/Abstract])
+{"pmid": "38691318", "title": "SIT1 identifies circulating hypoactive T cells with elevated cytotoxic molecule secretion in systemic lupus erythematosus patients.", "first_author": "Hasimu A", "year": "2024", "journal": "Immunol Res", "doi": "10.1007/s12026-024-09481-w", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "31405865", "title": "The Siderophore Transporter Sit1 Determines Susceptibility to the Antifungal VL-2397.", "first_author": "Dietl AM", "year": "2019", "journal": "Antimicrob Agents Chemother", "doi": "10.1128/AAC.00807-19", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39159813", "title": "Cryo-EM structure of ACE2-SIT1 in complex with tiagabine.", "first_author": "Br\u00f6er A", "year": "2024", "journal": "J Biol Chem", "doi": "10.1016/j.jbc.2024.107687", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38951531", "title": "Structure and function of the SIT1 proline transporter in complex with the COVID-19 receptor ACE2.", "first_author": "Li HZ", "year": "2024", "journal": "Nat Commun", "doi": "10.1038/s41467-024-48921-x", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33140827", "title": "ACE2 and gut amino acid transport.", "first_author": "Camargo SMR", "year": "2020", "journal": "Clin Sci (Lond)", "doi": "10.1042/CS20200477", "pubtype": ["Journal Article", "Review"]}
+
+QUERY: (SIT1[tiab] OR "signaling threshold regulating transmembrane adaptor 1"[tiab]) AND (immunodeficiency[tiab] OR "combined immunodeficiency"[tiab] OR infection[tiab])
+20 PubMed hits for '(SIT1[tiab] OR "signaling threshold regulating transmembrane adaptor 1"[tiab]) AND (immunodeficiency[tiab] OR "combined immunodeficiency"[tiab] OR infection[tiab])'; showing 20 (PubMed read it as: ("SIT1"[Title/Abstract] OR "signaling threshold regulating transmembrane adaptor 1"[Title/Abstract]) AND ("immunodeficiency"[Title/Abstract] OR "combined immunodeficiency"[Title/Abstract] OR "infection"[Title/Abstract]))
+{"pmid": "33140827", "title": "ACE2 and gut amino acid transport.", "first_author": "Camargo SMR", "year": "2020", "journal": "Clin Sci (Lond)", "doi": "10.1042/CS20200477", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "34969185", "title": "SIT1 transporter as a potential novel target in treatment of COVID-19.", "first_author": "Semiz S", "year": "2021", "journal": "Biomol Concepts", "doi": "10.1515/bmc-2021-0017", "pubtype": ["Journal Article"]}
+{"pmid": "42128181", "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.", "first_author": "Chen P", "year": "2026", "journal": "J Allergy Clin Immunol", "doi": "10.1016/j.jaci.2026.03.030", "pubtype": ["Journal Article", "Case Reports", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38907990", "title": "Biomimetic Analogues of the Desferrioxamine E Siderophore for PET Imaging of Invasive Aspergillosis: Targeting Properties and Species Specificity.", "first_author": "Mular A", "year": "2024", "journal": "J Med Chem", "doi": "10.1021/acs.jmedchem.4c00887", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "34755492", "title": "Expression of SARS-CoV-2 entry factors, electrolyte, and mineral transporters in different mouse intestinal epithelial cell types.", "first_author": "Pearce SC", "year": "2021", "journal": "Physiol Rep", "doi": "10.14814/phy2.15061", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, U.S. Gov't, Non-P.H.S."]}
+
+QUERY: (SIT1[tiab] OR "signaling threshold regulating transmembrane adaptor 1"[tiab]) AND (lupus[tiab] OR dysregulation[tiab] OR "T cell"[tiab])
+7 PubMed hits for '(SIT1[tiab] OR "signaling threshold regulating transmembrane adaptor 1"[tiab]) AND (lupus[tiab] OR dysregulation[tiab] OR "T cell"[tiab])'; showing 7 (PubMed read it as: ("SIT1"[Title/Abstract] OR "signaling threshold regulating transmembrane adaptor 1"[Title/Abstract]) AND ("lupus"[Title/Abstract] OR "dysregulation"[Title/Abstract] OR "T cell"[Title/Abstract]))
+{"pmid": "38691318", "title": "SIT1 identifies circulating hypoactive T cells with elevated cytotoxic molecule secretion in systemic lupus erythematosus patients.", "first_author": "Hasimu A", "year": "2024", "journal": "Immunol Res", "doi": "10.1007/s12026-024-09481-w", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "42128181", "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.", "first_author": "Chen P", "year": "2026", "journal": "J Allergy Clin Immunol", "doi": "10.1016/j.jaci.2026.03.030", "pubtype": ["Journal Article", "Case Reports", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "32075740", "title": "Type I Interferon Response Dysregulates Host Iron Homeostasis and Enhances Candida glabrata Infection.", "first_author": "Riedelberger M", "year": "2020", "journal": "Cell Host Microbe", "doi": "10.1016/j.chom.2020.01.023", "pubtype": ["Journal Article"]}
+{"pmid": "34800203", "title": "Identification of Hub Genes Associated with Abnormal Endothelial Function in Early Coronary Atherosclerosis.", "first_author": "Qiu X", "year": "2022", "journal": "Biochem Genet", "doi": "10.1007/s10528-021-10139-7", "pubtype": ["Journal Article"]}
+{"pmid": "35972918", "title": "Multiomic Signatures of Chronic Beryllium Disease Bronchoalveolar Lavage Cells Relate to T-Cell Function and Innate Immunity.", "first_author": "Li L", "year": "2022", "journal": "Am J Respir Cell Mol Biol", "doi": "10.1165/rcmb.2022-0077OC", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+
+QUERY: (SIT[tiab] OR SIT1[tiab]) AND ("loss of function"[tiab] OR homozygous[tiab] OR biallelic[tiab])
+75 PubMed hits for '(SIT[tiab] OR SIT1[tiab]) AND ("loss of function"[tiab] OR homozygous[tiab] OR biallelic[tiab])'; showing 25 (PubMed read it as: ("SIT"[Title/Abstract] OR "SIT1"[Title/Abstract]) AND ("loss of function"[Title/Abstract] OR "homozygous"[Title/Abstract] OR "biallelic"[Title/Abstract]))
+{"pmid": "32672909", "title": "SPTBN4 Disorder.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "24278995", "title": "CASK Disorders.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "31194315", "title": "Huppke-Brendel Syndrome.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "41343687", "title": "TAF8-Related Neurodevelopmental Disorder.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "42976253", "title": "CLN2 Disease.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+for pmids in [['42128181'],['38691318']]:
+ print('\\nFETCH',pmids)
+ print(s.pubmed_fetch(pmids=pmids))
+print('\\nCITED_BY 42128181')
+print(s.related_papers(pmid='42128181',relation='cited_by',max_results=30))
+print('\\nREFERENCES 42128181')
+print(s.related_papers(pmid='42128181',relation='references',max_results=30))
+print('\\nSIMILAR 42128181')
+print(s.related_papers(pmid='42128181',relation='similar',max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tde5e3dfba6e1ff3d--candidate_analysis.batch.1--04561e
+ succeeded in 2251ms:
+
+FETCH ['42128181']
+fetched 1 of 1 PMIDs
+{"pmid": "42128181", "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.", "authors": ["Chen P", "Le KM", "Li W", "Hinrichsen F", "Liu X", "Braathen RS", "et al."], "year": "2026", "journal": "The Journal of allergy and clinical immunology", "doi": "10.1016/j.jaci.2026.03.030", "pubtype": ["Journal Article", "Case Reports", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Adaptor Proteins, Signal Transducing", "Homozygote", "Immunologic Deficiency Syndromes", "Loss of Function Mutation", "Receptors, Antigen, T-Cell", "Severe Combined Immunodeficiency", "Signal Transduction"], "abstract": "BACKGROUND: The transmembrane adaptor protein SIT1 (signaling threshold-regulating transmembrane adaptor 1) is 
+
+FETCH ['38691318']
+fetched 1 of 1 PMIDs
+{"pmid": "38691318", "title": "SIT1 identifies circulating hypoactive T cells with elevated cytotoxic molecule secretion in systemic lupus erythematosus patients.", "authors": ["Hasimu A", "Bahabayi A", "Xiong Z", "Li Q", "Zhang Z", "Zeng X", "et al."], "year": "2024", "journal": "Immunologic research", "doi": "10.1007/s12026-024-09481-w", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adult", "Female", "Humans", "Male", "Middle Aged", "CD4-Positive T-Lymphocytes", "CD8-Positive T-Lymphocytes", "Cytotoxicity, Immunologic", "Flow Cytometry", "Granzymes", "Interferon-gamma", "Lupus Erythematosus, Systemic", "Lymphocyte Activation", "Perforin", "T-Lymphocyte Subsets", "Membrane Glycoproteins", "Adaptor Proteins, Signal Transducing"], "abstract": "This study aims
+
+CITED_BY 42128181
+0 'cited_by' links for PMID 42128181; showing 0
+
+REFERENCES 42128181
+0 'references' links for PMID 42128181; showing 0
+
+SIMILAR 42128181
+99 'similar' links for PMID 42128181; showing 30
+{"pmid": "27522155", "title": "Mutations in linker for activation of T\u00a0cells (LAT) lead to a novel form of severe combined immunodeficiency.", "first_author": "Bacchelli C", "year": "2017", "journal": "J Allergy Clin Immunol", "doi": "10.1016/j.jaci.2016.05.036", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40716650", "title": "Heterozygous loss of MAP4K1 causes immune dysregulation by amplifying T-cell responses.", "first_author": "Kaustio M", "year": "2025", "journal": "J Allergy Clin Immunol", "doi": "10.1016/j.jaci.2025.07.010", "pubtype": ["Journal Article"]}
+{"pmid": "31037583", "title": "Novel MALT1 Mutation Linked to Immunodeficiency, Immune Dysregulation, and an Abnormal T Cell Receptor Repertoire.", "first_author": "Frizinsky S", "year": "2019", "journal": "J Clin Immunol", "doi": "10.1007/s10875-019-00629-0", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "42473108", "title": "A novel linker region truncating variant in BCL10 underlies a leaky immunodeficiency phenotype.", "first_author": "Tong L", "year": "2026", "journal": "Pediatr Allergy Immunol", "doi": "10.1111/pai.70441", "pubtype": ["Journal Article"]}
+{"pmid": "38100037", "title": "A Novel Biallelic LCK Variant Resulting in Profound T-Cell Immune Deficiency and Review of the Literature.", "first_author": "Lanz AL", "year": "2023", "journal": "J Clin Immunol", "doi": "10.1007/s10875-023-01602-8", "pubtype": ["Review", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+for q in [
+ '\"Homozygous loss-of-function mutation in SIT1\"[ti]',
+ 'SIT1[tiab] AND 2026[dp]',
+ '\"signaling threshold-regulating transmembrane adaptor 1\"[tiab]',
+ '\"SIT1 identifies circulating hypoactive T cells\"[ti]'
+]:
+ print('\\nQUERY:',q)
+ print(s.pubmed_search(query=q,max_results=50,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tde5e3dfba6e1ff3d--candidate_analysis.batch.1--04561e
+ succeeded in 4326ms:
+
+QUERY: "Homozygous loss-of-function mutation in SIT1"[ti]
+0 PubMed hits for '"Homozygous loss-of-function mutation in SIT1"[ti]'; showing 0 (PubMed read it as: "Homozygous loss-of-function mutation in SIT1"[ti])
+
+QUERY: SIT1[tiab] AND 2026[dp]
+10 PubMed hits for 'SIT1[tiab] AND 2026[dp]'; showing 10 (PubMed read it as: "SIT1"[Title/Abstract] AND 2026/01/01:2026/12/31[Date - Publication])
+{"pmid": "42128181", "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.", "first_author": "Chen P", "year": "2026", "journal": "J Allergy Clin Immunol", "doi": "10.1016/j.jaci.2026.03.030", "pubtype": ["Journal Article", "Case Reports", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41609499", "title": "The siderophore transporter Sit1 is involved in the uptake of caspofungin by Candida albicans.", "first_author": "Pedras A", "year": "2026", "journal": "Antimicrob Agents Chemother", "doi": "10.1128/aac.01236-25", "pubtype": ["Journal Article"]}
+{"pmid": "42459881", "title": "A hospital-based genomic analysis reveals predominance of ST215 Mycobacterium tuberculosis with low drug resistance.", "first_author": "Yang M", "year": "2026", "journal": "Front Microbiol", "doi": "10.3389/fmicb.2026.1871161", "pubtype": ["Journal Article"]}
+{"pmid": "42045545", "title": "Antifungal conjugates incorporating N(5)-acetyl-N(5)-hydroxy-L-ornithine as a molecular carrier.", "first_author": "Stefaniak-Skorupa J", "year": "2026", "journal": "Sci Rep", "doi": "10.1038/s41598-026-50833-3", "pubtype": ["Journal Article"]}
+{"pmid": "42695863", "title": "Identification of Immune Response-Related Proteomic Biomarkers in Moyamoya Disease Using Serum Olink Proteomics.", "first_author": "Zhang Z", "year": "2026", "journal": "J Proteome Res", "doi": "10.1021/acs.jproteome.6c00310", "pubtype": ["Journal Article"]}
+
+QUERY: "signaling threshold-regulating transmembrane adaptor 1"[tiab]
+2 PubMed hits for '"signaling threshold-regulating transmembrane adaptor 1"[tiab]'; showing 2 (PubMed read it as: "signaling threshold-regulating transmembrane adaptor 1"[Title/Abstract])
+{"pmid": "36675674", "title": "Discovery and Validation of a SIT1-Related Prognostic Signature Associated with Immune Infiltration in Cutaneous Melanoma.", "first_author": "Jia M", "year": "2022", "journal": "J Pers Med", "doi": "10.3390/jpm13010013", "pubtype": ["Journal Article"]}
+{"pmid": "42128181", "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.", "first_author": "Chen P", "year": "2026", "journal": "J Allergy Clin Immunol", "doi": "10.1016/j.jaci.2026.03.030", "pubtype": ["Journal Article", "Case Reports", "Research Support, Non-U.S. Gov't"]}
+
+QUERY: "SIT1 identifies circulating hypoactive T cells"[ti]
+0 PubMed hits for '"SIT1 identifies circulating hypoactive T cells"[ti]'; showing 0 (PubMed read it as: "SIT1 identifies circulating hypoactive T cells"[ti])
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries=[
+ '42128181[pmid] AND (\"T-cell activation\"[tiab] OR \"T cell activation\"[tiab] OR \"T-cell receptor signaling\"[tiab])',
+ '42128181[pmid] AND (decreased[tiab] OR impaired[tiab] OR attenuation[tiab] OR hypoactive[tiab] OR \"loss of function\"[tiab])',
+ '38691318[pmid] AND (variant[tiab] OR mutation[tiab] OR genotype[tiab] OR \"T-cell\"[tiab])',
+ 'SIT1[tiab] AND (\"combined immunodeficiency\"[tiab] OR \"immunologic deficiency\"[mh])'
+]
+for q in queries:
+ print('\\nQUERY:',q)
+ print(s.pubmed_search(query=q,max_results=25,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tde5e3dfba6e1ff3d--candidate_analysis.batch.1--04561e
+ succeeded in 6277ms:
+
+QUERY: 42128181[pmid] AND ("T-cell activation"[tiab] OR "T cell activation"[tiab] OR "T-cell receptor signaling"[tiab])
+1 PubMed hits for '42128181[pmid] AND ("T-cell activation"[tiab] OR "T cell activation"[tiab] OR "T-cell receptor signaling"[tiab])'; showing 1 (PubMed read it as: 42128181[UID] AND ("t cell activation"[Title/Abstract] OR "t cell activation"[Title/Abstract] OR "T-cell receptor signaling"[Title/Abstract]))
+{"pmid": "42128181", "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.", "first_author": "Chen P", "year": "2026", "journal": "J Allergy Clin Immunol", "doi": "10.1016/j.jaci.2026.03.030", "pubtype": ["Journal Article", "Case Reports", "Research Support, Non-U.S. Gov't"]}
+
+QUERY: 42128181[pmid] AND (decreased[tiab] OR impaired[tiab] OR attenuation[tiab] OR hypoactive[tiab] OR "loss of function"[tiab])
+1 PubMed hits for '42128181[pmid] AND (decreased[tiab] OR impaired[tiab] OR attenuation[tiab] OR hypoactive[tiab] OR "loss of function"[tiab])'; showing 1 (PubMed read it as: 42128181[UID] AND ("decreased"[Title/Abstract] OR "impaired"[Title/Abstract] OR "attenuation"[Title/Abstract] OR "hypoactive"[Title/Abstract] OR "loss of function"[Title/Abstract]))
+{"pmid": "42128181", "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.", "first_author": "Chen P", "year": "2026", "journal": "J Allergy Clin Immunol", "doi": "10.1016/j.jaci.2026.03.030", "pubtype": ["Journal Article", "Case Reports", "Research Support, Non-U.S. Gov't"]}
+
+QUERY: 38691318[pmid] AND (variant[tiab] OR mutation[tiab] OR genotype[tiab] OR "T-cell"[tiab])
+1 PubMed hits for '38691318[pmid] AND (variant[tiab] OR mutation[tiab] OR genotype[tiab] OR "T-cell"[tiab])'; showing 1 (PubMed read it as: 38691318[UID] AND ("variant"[Title/Abstract] OR "mutation"[Title/Abstract] OR "genotype"[Title/Abstract] OR "T-cell"[Title/Abstract]))
+{"pmid": "38691318", "title": "SIT1 identifies circulating hypoactive T cells with elevated cytotoxic molecule secretion in systemic lupus erythematosus patients.", "first_author": "Hasimu A", "year": "2024", "journal": "Immunol Res", "doi": "10.1007/s12026-024-09481-w", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+QUERY: SIT1[tiab] AND ("combined immunodeficiency"[tiab] OR "immunologic deficiency"[mh])
+1 PubMed hits for 'SIT1[tiab] AND ("combined immunodeficiency"[tiab] OR "immunologic deficiency"[mh])'; showing 1 (PubMed read it as: "SIT1"[Title/Abstract] AND "combined immunodeficiency"[Title/Abstract])
+{"pmid": "42128181", "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.", "first_author": "Chen P", "year": "2026", "journal": "J Allergy Clin Immunol", "doi": "10.1016/j.jaci.2026.03.030", "pubtype": ["Journal Article", "Case Reports", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+for q in ['IMD135[tiab] OR 621699[tiab]','SIT1[tiab] AND (patient[tiab] OR patients[tiab] OR case[tiab])','SIT1[tiab] AND (\"systemic lupus erythematosus\"[tiab] OR lupus[tiab])']:
+ print('\\nQUERY:',q)
+ print(s.pubmed_search(query=q,max_results=50,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tde5e3dfba6e1ff3d--candidate_analysis.batch.1--04561e
+ succeeded in 3194ms:
+
+QUERY: IMD135[tiab] OR 621699[tiab]
+1 PubMed hits for 'IMD135[tiab] OR 621699[tiab]'; showing 1 (PubMed read it as: "621699"[Title/Abstract])
+{"pmid": "29665898", "title": "[Clinical Characteristics and Prognosis of Acute Myeloid Leukemia with FLT3-ITD Mutation].", "first_author": "Liu Y", "year": "2018", "journal": "Zhongguo Shi Yan Xue Ye Xue Za Zhi", "doi": "10.7534/j.issn.1009-2137.2018.02.008", "pubtype": ["Journal Article"]}
+
+QUERY: SIT1[tiab] AND (patient[tiab] OR patients[tiab] OR case[tiab])
+54 PubMed hits for 'SIT1[tiab] AND (patient[tiab] OR patients[tiab] OR case[tiab])'; showing 50 (PubMed read it as: "SIT1"[Title/Abstract] AND ("patient"[Title/Abstract] OR "patients"[Title/Abstract] OR "case"[Title/Abstract]))
+{"pmid": "19184091", "title": "Kidney amino acid transport.", "first_author": "Verrey F", "year": "2009", "journal": "Pflugers Arch", "doi": "10.1007/s00424-009-0638-2", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "24821847", "title": "Congenital transmission of multidrug-resistant tuberculosis.", "first_author": "Espiritu N", "year": "2014", "journal": "Am J Trop Med Hyg", "doi": "10.4269/ajtmh.13-0002", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "30160974", "title": "Intestinal IMINO transporter SIT1 is not expressed in human newborns.", "first_author": "Meier C", "year": "2018", "journal": "Am J Physiol Gastrointest Liver Physiol", "doi": "10.1152/ajpgi.00318.2017", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "34969185", "title": "SIT1 transporter as a potential novel target in treatment of COVID-19.", "first_author": "Semiz S", "year": "2021", "journal": "Biomol Concepts", "doi": "10.1515/bmc-2021-0017", "pubtype": ["Journal Article"]}
+{"pmid": "33140827", "title": "ACE2 and gut amino acid transport.", "first_author": "Camargo SMR", "year": "2020", "journal": "Clin Sci (Lond)", "doi": "10.1042/CS20200477", "pubtype": ["Journal Article", "Review"]}
+
+QUERY: SIT1[tiab] AND ("systemic lupus erythematosus"[tiab] OR lupus[tiab])
+1 PubMed hits for 'SIT1[tiab] AND ("systemic lupus erythematosus"[tiab] OR lupus[tiab])'; showing 1 (PubMed read it as: "SIT1"[Title/Abstract] AND ("systemic lupus erythematosus"[Title/Abstract] OR "lupus"[Title/Abstract]))
+{"pmid": "38691318", "title": "SIT1 identifies circulating hypoactive T cells with elevated cytotoxic molecule secretion in systemic lupus erythematosus patients.", "first_author": "Hasimu A", "year": "2024", "journal": "Immunol Res", "doi": "10.1007/s12026-024-09481-w", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+for q in [
+ '38691318[pmid] AND (variant[tiab] OR mutation[tiab] OR genotype[tiab] OR genetic[tiab] OR polymorphism[tiab])',
+ '38691318[pmid] AND (\"hypoactive T cells\"[tiab] OR cytotoxic[tiab] OR secretion[tiab])',
+ '42128181[pmid] AND (homozygous[tiab] AND \"loss-of-function\"[tiab] AND \"combined immunodeficiency\"[tiab])'
+]:
+ print('\\nQUERY:',q)
+ print(s.pubmed_search(query=q,max_results=10,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tde5e3dfba6e1ff3d--candidate_analysis.batch.1--04561e
+ succeeded in 1948ms:
+
+QUERY: 38691318[pmid] AND (variant[tiab] OR mutation[tiab] OR genotype[tiab] OR genetic[tiab] OR polymorphism[tiab])
+0 PubMed hits for '38691318[pmid] AND (variant[tiab] OR mutation[tiab] OR genotype[tiab] OR genetic[tiab] OR polymorphism[tiab])'; showing 0 (PubMed read it as: 38691318[UID] AND ("variant"[Title/Abstract] OR "mutation"[Title/Abstract] OR "genotype"[Title/Abstract] OR "genetic"[Title/Abstract] OR "polymorphism"[Title/Abstract]))
+
+QUERY: 38691318[pmid] AND ("hypoactive T cells"[tiab] OR cytotoxic[tiab] OR secretion[tiab])
+1 PubMed hits for '38691318[pmid] AND ("hypoactive T cells"[tiab] OR cytotoxic[tiab] OR secretion[tiab])'; showing 1 (PubMed read it as: 38691318[UID] AND ("cytotoxic"[Title/Abstract] OR "secretion"[Title/Abstract]))
+{"pmid": "38691318", "title": "SIT1 identifies circulating hypoactive T cells with elevated cytotoxic molecule secretion in systemic lupus erythematosus patients.", "first_author": "Hasimu A", "year": "2024", "journal": "Immunol Res", "doi": "10.1007/s12026-024-09481-w", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+QUERY: 42128181[pmid] AND (homozygous[tiab] AND "loss-of-function"[tiab] AND "combined immunodeficiency"[tiab])
+1 PubMed hits for '42128181[pmid] AND (homozygous[tiab] AND "loss-of-function"[tiab] AND "combined immunodeficiency"[tiab])'; showing 1 (PubMed read it as: 42128181[UID] AND ("homozygous"[Title/Abstract] AND "loss-of-function"[Title/Abstract] AND "combined immunodeficiency"[Title/Abstract]))
+{"pmid": "42128181", "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.", "first_author": "Chen P", "year": "2026", "journal": "J Allergy Clin Immunol", "doi": "10.1016/j.jaci.2026.03.030", "pubtype": ["Journal Article", "Case Reports", "Research Support, Non-U.S. Gov't"]}
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Confirmed the primary SIT1 patient report (PMID 42128181): a Case Reports article whose title and searchable abstract text specify homozygous loss of function, combined immunodeficiency, and dysregulated T-cell receptor signaling. Its MeSH terms include Homozygote, Loss of Function Mutation, Severe Combined Immunodeficiency, T-cell antigen receptors, and signal transduction. The record supports the causal disease claim; its wording is \"dysregulated\" rather than independently establishing every directional detail of signal lowering.","hypothesis":"h1","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked the alternative immune-context literature. PMID 38691318 studies SIT1-associated hypoactive, cytotoxic-molecule-secreting T-cell states in systemic lupus erythematosus patients, but its PubMed title/abstract does not contain variant, mutation, genotype, genetic, or polymorphism terms. This supplies context for immune dysregulation but not monogenic disease causation; PMID 42128181 directly contradicts the claim that SIT1 lacks bona fide combined-immunodeficiency evidence.","hypothesis":"h2","done":true}],"observations":[{"content":"Primary case-report evidence: Chen et al. (2026) is indexed as a Case Reports article. The PubMed record title states that a homozygous SIT1 loss-of-function mutation leads to combined immunodeficiency through dysregulated T-cell receptor signaling; a focused PubMed query confirms that homozygous, loss-of-function, and combined immunodeficiency all occur in its title/abstract. MeSH additionally includes Homozygote, Loss of Function Mutation, Immunologic Deficiency Syndromes, Severe Combined Immunodeficiency, T-cell antigen receptors, and Signal Transduction.","region":"case-report-evidence","sources":["42128181"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"This is direct human case-report evidence for biallelic/homozygous SIT1 loss of function causing combined immunodeficiency with altered TCR signaling."},{"hypothesis":"h2","relation":"refutes","why":"A primary human case report explicitly attributes combined immunodeficiency to homozygous SIT1 loss of function, contradicting the assertion that SIT1 is not a bona fide monogenic combined-immunodeficiency cause."}]},{"content":"Immune-dysregulation context: Hasimu et al. (2024) reports that SIT1 identifies circulating hypoactive T cells with elevated cytotoxic-molecule secretion in systemic lupus erythematosus patients. Its MeSH terms include CD4/CD8 T lymphocytes, lymphocyte activation, cytotoxicity, granzymes, perforin, interferon-gamma, and systemic lupus erythematosus. A PMID-restricted title/abstract search returned no genetic-variant, mutation, genotype, genetic, or polymorphism terms, so this is immune-state context rather than evidence for a pathogenic SIT1 genotype.","region":"review-or-context","sources":["38691318"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"It is consistent with SIT1 involvement in T-cell biology but does not test SIT1 loss-of-function disease causality."},{"hypothesis":"h2","relation":"supports","why":"It supports the narrower proposition that SIT1 is associated with altered T-cell states and immune dysregulation, while not supporting the claim that this is its only clinically relevant role."}]}]}
+tokens used
+26,419
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Confirmed the primary SIT1 patient report (PMID 42128181): a Case Reports article whose title and searchable abstract text specify homozygous loss of function, combined immunodeficiency, and dysregulated T-cell receptor signaling. Its MeSH terms include Homozygote, Loss of Function Mutation, Severe Combined Immunodeficiency, T-cell antigen receptors, and signal transduction. The record supports the causal disease claim; its wording is \"dysregulated\" rather than independently establishing every directional detail of signal lowering.","hypothesis":"h1","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked the alternative immune-context literature. PMID 38691318 studies SIT1-associated hypoactive, cytotoxic-molecule-secreting T-cell states in systemic lupus erythematosus patients, but its PubMed title/abstract does not contain variant, mutation, genotype, genetic, or polymorphism terms. This supplies context for immune dysregulation but not monogenic disease causation; PMID 42128181 directly contradicts the claim that SIT1 lacks bona fide combined-immunodeficiency evidence.","hypothesis":"h2","done":true}],"observations":[{"content":"Primary case-report evidence: Chen et al. (2026) is indexed as a Case Reports article. The PubMed record title states that a homozygous SIT1 loss-of-function mutation leads to combined immunodeficiency through dysregulated T-cell receptor signaling; a focused PubMed query confirms that homozygous, loss-of-function, and combined immunodeficiency all occur in its title/abstract. MeSH additionally includes Homozygote, Loss of Function Mutation, Immunologic Deficiency Syndromes, Severe Combined Immunodeficiency, T-cell antigen receptors, and Signal Transduction.","region":"case-report-evidence","sources":["42128181"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"This is direct human case-report evidence for biallelic/homozygous SIT1 loss of function causing combined immunodeficiency with altered TCR signaling."},{"hypothesis":"h2","relation":"refutes","why":"A primary human case report explicitly attributes combined immunodeficiency to homozygous SIT1 loss of function, contradicting the assertion that SIT1 is not a bona fide monogenic combined-immunodeficiency cause."}]},{"content":"Immune-dysregulation context: Hasimu et al. (2024) reports that SIT1 identifies circulating hypoactive T cells with elevated cytotoxic-molecule secretion in systemic lupus erythematosus patients. Its MeSH terms include CD4/CD8 T lymphocytes, lymphocyte activation, cytotoxicity, granzymes, perforin, interferon-gamma, and systemic lupus erythematosus. A PMID-restricted title/abstract search returned no genetic-variant, mutation, genotype, genetic, or polymorphism terms, so this is immune-state context rather than evidence for a pathogenic SIT1 genotype.","region":"review-or-context","sources":["38691318"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"It is consistent with SIT1 involvement in T-cell biology but does not test SIT1 loss-of-function disease causality."},{"hypothesis":"h2","relation":"supports","why":"It supports the narrower proposition that SIT1 is associated with altered T-cell states and immune dysregulation, while not supporting the claim that this is its only clinically relevant role."}]}]}

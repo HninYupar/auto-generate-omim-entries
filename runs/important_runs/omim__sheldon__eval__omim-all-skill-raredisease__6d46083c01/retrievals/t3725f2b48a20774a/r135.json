@@ -1,0 +1,59 @@
+{
+  "id": "r135",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "CACNA1A[tiab] AND \"developmental and epileptic encephalopathy\"[tiab] AND (biallelic[tiab] OR \"de novo\"[tiab])",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "4 PubMed hits for 'CACNA1A[tiab] AND \"developmental and epileptic encephalopathy\"[tiab] AND (biallelic[tiab] OR \"de novo\"[tiab])'; showing 4 (PubMed read it as: \"CACNA1A\"[Title/Abstract] AND \"developmental and epileptic encephalopathy\"[Title/Abstract] AND (\"biallelic\"[Title/Abstract] OR \"de novo\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35041321",
+      "title": "[Diversity of CACNA1A-related disorders].",
+      "first_author": "Rudenskaya GE",
+      "year": "2021",
+      "journal": "Zh Nevrol Psikhiatr Im S S Korsakova",
+      "doi": "10.17116/jnevro2021121121106",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41751517",
+      "title": "Molecular Profiling of Polish Pediatric Patients with Epilepsy: A Single-Center Diagnostic Experience Using Next-Generation Sequencing.",
+      "first_author": "Cha\u0142upczy\u0144ska B",
+      "year": "2026",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes17020133",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35497372",
+      "title": "Two Children with Early-Onset Strokes and Intractable Epilepsy, Both with CACNA1A Mutations.",
+      "first_author": "Bolte KN",
+      "year": "2022",
+      "journal": "Child Neurol Open",
+      "doi": "10.1177/2329048X221094977",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "33425808",
+      "title": "CACNA1A Gene Variants in Eight Chinese Patients With a Wide Range of Phenotypes.",
+      "first_author": "Zhang L",
+      "year": "2020",
+      "journal": "Front Pediatr",
+      "doi": "10.3389/fped.2020.577544",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

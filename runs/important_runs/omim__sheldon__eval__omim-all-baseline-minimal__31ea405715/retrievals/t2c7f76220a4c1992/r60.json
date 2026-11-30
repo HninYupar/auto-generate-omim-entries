@@ -1,0 +1,24 @@
+{
+  "id": "r60",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "\"MAGIS syndrome\" AND (\"1900/01/01\"[dp] : \"2023/12/31\"[dp])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "1 PubMed hits for '\"MAGIS syndrome\" AND (\"1900/01/01\"[dp] : \"2023/12/31\"[dp])'; showing 1 (PubMed read it as: \"MAGIS syndrome\"[All Fields] AND 1900/01/01:2023/12/31[Date - Publication])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "5986781",
+      "title": "[Dubois-Poulsen and Magis syndrome].",
+      "first_author": "Nano H",
+      "year": "1966",
+      "journal": "Arch Oftalmol B Aires",
+      "doi": "",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

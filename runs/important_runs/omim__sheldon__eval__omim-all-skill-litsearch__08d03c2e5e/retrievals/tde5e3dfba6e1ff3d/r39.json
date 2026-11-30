@@ -1,0 +1,156 @@
+{
+  "id": "r39",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "42128181",
+      "31299365",
+      "38691318",
+      "40716650"
+    ]
+  },
+  "summary": "fetched 4 of 4 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42128181",
+      "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.",
+      "authors": [
+        "Chen P",
+        "Le KM",
+        "Li W",
+        "Hinrichsen F",
+        "Liu X",
+        "Braathen RS",
+        "et al."
+      ],
+      "year": "2026",
+      "journal": "The Journal of allergy and clinical immunology",
+      "doi": "10.1016/j.jaci.2026.03.030",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Humans",
+        "Adaptor Proteins, Signal Transducing",
+        "Homozygote",
+        "Immunologic Deficiency Syndromes",
+        "Loss of Function Mutation",
+        "Receptors, Antigen, T-Cell",
+        "Severe Combined Immunodeficiency",
+        "Signal Transduction"
+      ],
+      "abstract": "BACKGROUND: The transmembrane adaptor protein SIT1 (signaling threshold-regulating transmembrane adaptor 1) is a negative regulator of T-cell receptor (TCR) signaling, but its role in human immunity remains poorly characterized.\nOBJECTIVE: We sought to investigate the molecular consequences of a biallelic loss-of-function SIT1 variant in a patient with combined immune deficiency and recurrent lymphoma.\nMETHODS: Exome sequencing identified the putative disease-causing variant. Immunophenotyping and functional assays were performed on patient-derived lymphocytes and CRISPR-Cas9-mediated SIT1 knockout (KO) T cells from healthy donors. Transcriptomics, proteomics, and super-resolution imaging were used to characterize SIT1 deficiency.\nRESULTS: The c.236+2T>G variant caused exon 2 skipping and complete SIT1 loss. Patient/KO T cells revealed skewed T-cell subsets, increased activation and proliferation, and impaired CD8+ cytotoxicity. Transcriptomic analysis demonstrated that SIT1 KO upregulated cytokine signaling, metabolic reprogramming, and cell cycle hallmarks. Proteomic analysis confirmed SIT1's association with Src and receptor tyrosine kinases and suggested a novel role for SIT1 in intracellular vesicle trafficking. Imaging revealed SIT1 localized to plasma membrane and TCR microclusters, colocalizing with endolysosomal compartments and linker for activation of T cells. Patient T cells exhibited impaired immune synapse maturation and vesicle accumulation on TCR stimulation. Population data link this rare SIT1 variant to lymphoid malignancy and reduced risk of autoimmunity.\nCONCLUSIONS: We report the first patient with biallelic loss-of-function SIT1 variant, establishing SIT1 as a critical regulator of T-cell activation, proliferation, and synapse organization, implicating SIT1 deficiency as a novel cause of combined immunodeficiency, predisposing to lymphoid malignancy."
+    },
+    {
+      "pmid": "31299365",
+      "title": "Insight into genetic diversity of Mycobacterium tuberculosis in Kandy, Sri Lanka reveals predominance of the Euro-American lineage.",
+      "authors": [
+        "Mendis C",
+        "Thevanesam V",
+        "Kumara A",
+        "Wickramasinghe S",
+        "Madegedara D",
+        "Gamage C",
+        "et al."
+      ],
+      "year": "2019",
+      "journal": "International journal of infectious diseases : IJID : official publication of the International Society for Infectious Diseases",
+      "doi": "10.1016/j.ijid.2019.07.001",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Anti-Bacterial Agents",
+        "Bacterial Typing Techniques",
+        "Drug Resistance, Bacterial",
+        "Genetic Variation",
+        "Humans",
+        "Isoniazid",
+        "Middle Aged",
+        "Minisatellite Repeats",
+        "Molecular Epidemiology",
+        "Mycobacterium tuberculosis",
+        "Phylogeny",
+        "Sri Lanka",
+        "Tuberculosis, Pulmonary"
+      ],
+      "abstract": "OBJECTIVE: Sri Lanka is a country where the molecular epidemiology of Mycobacterium tuberculosis (MTB) is poorly explored. Therefore, this study was performed to identify circulating lineages/sub-lineages of MTB and their transmission patterns.\nMETHODS: DNA was extracted from 89 isolates of MTB collected during 2012 and 2013 from new pulmonary tuberculosis patients in Kandy, Sri Lanka and analyzed by spoligotyping, large sequence polymorphism (LSP), mycobacterial interspersed repetitive unit-variable number tandem repeat (MIRU-VNTR) typing, and drug resistance-associated gene sequencing.\nRESULTS: The predominant lineage was lineage 4 (Euro-American, 45.9%), followed by lineage 1 (Indo-Oceanic, 29.4%), lineage 2 (East-Asian, 23.5%), and lineage 3 (Central-Asian, 1.2%). Among 26 spoligotype patterns, eight were undesignated or new types and seven of these belonged to lineage 4. Undesignated lineage 4/SIT124 (n=2/8) and SIT3234 (n=8/8) clustered together based on 24-locus MIRU-VNTR typing. The dominant sub-lineage was Beijing/SIT1 (n=19), with the isoniazid resistance katG G944C mutation (Ser315Thr) detected in two of them.\nCONCLUSIONS: The population structure of MTB in Kandy, Sri Lanka was different from that in the South Asian region. The clonal expansion of locally evolved lineage 4/SIT3234 and detection of the pre-multidrug resistant Beijing isolates from new tuberculosis patients is alarming and will require continuous monitoring."
+    },
+    {
+      "pmid": "38691318",
+      "title": "SIT1 identifies circulating hypoactive T cells with elevated cytotoxic molecule secretion in systemic lupus erythematosus patients.",
+      "authors": [
+        "Hasimu A",
+        "Bahabayi A",
+        "Xiong Z",
+        "Li Q",
+        "Zhang Z",
+        "Zeng X",
+        "et al."
+      ],
+      "year": "2024",
+      "journal": "Immunologic research",
+      "doi": "10.1007/s12026-024-09481-w",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adult",
+        "Female",
+        "Humans",
+        "Male",
+        "Middle Aged",
+        "CD4-Positive T-Lymphocytes",
+        "CD8-Positive T-Lymphocytes",
+        "Cytotoxicity, Immunologic",
+        "Flow Cytometry",
+        "Granzymes",
+        "Interferon-gamma",
+        "Lupus Erythematosus, Systemic",
+        "Lymphocyte Activation",
+        "Perforin",
+        "T-Lymphocyte Subsets",
+        "Membrane Glycoproteins",
+        "Adaptor Proteins, Signal Transducing"
+      ],
+      "abstract": "This study aims to elucidate the expression and functionality of SIT1 in circulating CD8/CD4\u2009+\u2009T cells in humans and to delineate its significance in systemic lupus erythematosus (SLE) patients. We employed multiparametric flow cytometry to investigate the expression of SIT1 in circulating CD8/CD4\u2009+\u2009T cells and their respective subsets, comparing healthy controls (HCs) with SLE patients. Furthermore, we assessed the levels of granzyme B, perforin, IL-17, and IFN-\u03b3 in SIT1-related CD8/CD4\u2009+\u2009T cells from both HCs and SLE patients, both before and after PMA stimulation. Clinically, we conducted receiver operating characteristic curve analysis and correlation analysis to evaluate the clinical relevance of SIT1-related CD8/CD4\u2009+\u2009T cells in SLE patients. SIT1 exhibited higher expression in CD4\u2009+\u2009T cells, with SIT1\u2009-\u2009T cells demonstrating elevated levels of granzyme B, perforin, and IFN-\u03b3 compared to SIT1\u2009+\u2009T cells. PMA-stimulated T cells exhibited reduced SIT1 expression compared to unstimulated T cells. SLE patients displayed increased SIT1\u2009+\u2009proportions in CD8\u2009+\u2009T cells and decreased SIT1\u2009+\u2009CD4 + T cell numbers. Additionally, SIT1\u2009+\u2009cells in SLE patients exhibited significantly higher levels of granzyme B and perforin compared to HCs. SIT1\u2009+\u2009cells demonstrated significant associations with clinical indicators in SLE patients, with indicators related to SIT1 proving valuable in the diagnosis of SLE patients. SIT1 is inversely correlated with T cell activation. In SLE patients, SIT1 expression is altered in T cells concomitant with an augmented secretion of cytotoxic molecules. This upregulation may contribute to the pathogenesis of SLE and enhance its diagnostic potential."
+    },
+    {
+      "pmid": "40716650",
+      "title": "Heterozygous loss of MAP4K1 causes immune dysregulation by amplifying T-cell responses.",
+      "authors": [
+        "Kaustio M",
+        "Szymanska M",
+        "Li W",
+        "Braathen R",
+        "Campbell TM",
+        "Haugen FL",
+        "et al."
+      ],
+      "year": "2025",
+      "journal": "The Journal of allergy and clinical immunology",
+      "doi": "10.1016/j.jaci.2025.07.010",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Humans",
+        "T-Lymphocytes",
+        "Male",
+        "Female",
+        "Protein Serine-Threonine Kinases",
+        "Heterozygote",
+        "Adaptor Proteins, Signal Transducing",
+        "Child",
+        "Child, Preschool",
+        "Intracellular Signaling Peptides and Proteins",
+        "Phosphoproteins"
+      ],
+      "abstract": "BACKGROUND: MAP4K1 encodes hematopoietic progenitor kinase 1 (HPK1), a serine/threonine kinase that negatively regulates T-cell receptor signaling via phosphorylation of the adaptor proteins SLP-76 (Src homology 2 domain-containing leukocyte protein of 76 kDa) and Gads. While common MAP4K1 variants have been implicated in polygenic immune-mediated diseases, the impact of rare germline variants on human immunity remains undefined.\nOBJECTIVE: We investigated the immunologic and functional consequences of HPK1 deficiency in individuals with suspected inborn errors of immunity.\nMETHODS: We performed genomic linkage analysis and exome sequencing to identify disease-associated variants in patients with inborn errors of immunity. Immunophenotyping, RNA sequencing, and functional assays were conducted on patient-derived lymphocytes, complemented by CRISPR-Cas9-mediated MAP4K1 disruption and correction in primary T cells.\nRESULTS: Heterozygous MAP4K1 loss-of-function variants were identified in two kindreds presenting with diverse immune dysregulatory symptoms, including recurrent fevers, inflammatory arthritis, Epstein-Barr virus-related complications, and nephritis. These variants led to reduced HPK1 protein levels and SLP-76Ser376 phosphorylation. While lymphocyte development was largely preserved, T cells from HPK1-deficient individuals displayed hyperresponsiveness to T-cell receptor stimulation, characterized by elevated secretion of proinflammatory cytokines, particularly IFN-\u03b3 and TNF. CRISPR-Cas9-mediated knockout recapitulated, and variant correction partially reversed this phenotype. Transcriptomic profiling of stimulated CD4+ T cells further revealed upregulation of immune signaling pathways-including NF-\u03baB, JAK/STAT, and AP-1-as well as increased expression of multiple T-cell cytokines, consistent with enhanced T-cell receptor signaling and T-cell responses in HPK1-deficient individuals.\nCONCLUSION: HPK1 deficiency, caused by heterozygous loss of MAP4K1, is a novel monogenic cause of immune dysregulation. Increased T-cell activation and proinflammatory cytokine production are implicated in disease pathogenesis."
+    }
+  ]
+}

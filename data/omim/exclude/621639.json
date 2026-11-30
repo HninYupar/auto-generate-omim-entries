@@ -1,0 +1,26 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "MOVEMENT DISORDER, CONGENITAL NONPROGRESSIVE, WITH ATAXIA AND EYE MOVEMENT ABNORMALITIES",
+        "symbol": "CONMAE",
+        "phenotype_mim_number": "621639",
+        "gene": "ESRRG"
+      },
+      "output": [
+        {
+          "pmid": "41265451",
+          "title": "Genetic variants in ESRRG are associated with a dominant non-progressive congenital movement disorder with ataxia."
+        },
+        {
+          "pmid": "35982091",
+          "title": "Estrogen-related receptor gamma regulates mitochondrial and synaptic genes and modulates vulnerability to synucleinopathy."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621639"
+  }
+}

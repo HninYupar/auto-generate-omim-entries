@@ -1,0 +1,37 @@
+{
+  "id": "r73",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "CACNA1A[tiab] AND hyperekplexia[tiab]",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for 'CACNA1A[tiab] AND hyperekplexia[tiab]'; showing 2 (PubMed read it as: \"CACNA1A\"[Title/Abstract] AND \"hyperekplexia\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "28927557",
+      "title": "CACNA1A-related early-onset encephalopathy with myoclonic epilepsy: A case report.",
+      "first_author": "Hayashida T",
+      "year": "2018",
+      "journal": "Brain Dev",
+      "doi": "10.1016/j.braindev.2017.08.006",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24664531",
+      "title": "Exome analysis of connective tissue dysplasia: death and rebirth of clinical genetics?",
+      "first_author": "Wilson GN",
+      "year": "2014",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.36463",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    }
+  ]
+}

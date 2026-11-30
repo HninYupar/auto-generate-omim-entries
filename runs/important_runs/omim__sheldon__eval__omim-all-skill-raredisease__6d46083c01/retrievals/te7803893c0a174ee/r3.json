@@ -1,0 +1,129 @@
+{
+  "id": "r3",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TACC3[gene] AND (variant OR mutation OR homozygous OR compound heterozygous OR biallelic OR de novo)",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "182 PubMed hits for 'TACC3[gene] AND (variant OR mutation OR homozygous OR compound heterozygous OR biallelic OR de novo)'; showing 10 (PubMed read it as: \"TACC3\"[All Fields] AND (\"variant\"[All Fields] OR \"variant s\"[All Fields] OR \"variants\"[All Fields] OR (\"mutate\"[All Fields] OR \"mutated\"[All Fields] OR \"mutates\"[All Fields] OR \"mutating\"[All Fields] OR \"mutation\"[MeSH Terms] OR \"mutation\"[All Fields] OR \"mutations\"[All Fields] OR \"mutation s\"[All Fields] OR \"mutational\"[All Fields] OR \"mutator\"[All Fields] OR \"mutators\"[All Fields]) OR (\"homozygote\"[MeSH Terms] OR \"homozygote\"[All Fields] OR \"homozygous\"[All Fields] OR \"homozygously\"[All Fields]) OR ((\"compound\"[All Fields] OR \"compound s\"[All Fields] OR \"compounds\"[All Fields]) AND (\"heterozygote\"[MeSH Terms] OR \"heterozygote\"[All Fields] OR \"heterozygous\"[All Fields] OR \"heterozygously\"[All Fields])) OR (\"bialleleic\"[All Fields] OR \"biallelic\"[All Fields] OR \"biallelically\"[All Fields]) OR \"de novo\"[All Fields]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "31290679",
+      "title": "Comparative proteogenomic characterization of glioblastoma.",
+      "first_author": "Asif S",
+      "year": "2019",
+      "journal": "CNS Oncol",
+      "doi": "10.2217/cns-2019-0003",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24476821",
+      "title": "Comprehensive molecular characterization of urothelial bladder carcinoma.",
+      "first_author": "Cancer Genome Atlas Research Network",
+      "year": "2014",
+      "journal": "Nature",
+      "doi": "10.1038/nature12965",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "38480537",
+      "title": "Cellular senescence gene TACC3 associated with colorectal cancer risk via genetic and DNA methylated alteration.",
+      "first_author": "Shen H",
+      "year": "2024",
+      "journal": "Arch Toxicol",
+      "doi": "10.1007/s00204-024-03702-9",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "25155963",
+      "title": "Bespoke treatment: drivers beware!",
+      "first_author": "Pattison S",
+      "year": "2014",
+      "journal": "Asia Pac J Clin Oncol",
+      "doi": "10.1111/ajco.12265",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "38255255",
+      "title": "Clinicopathological and Molecular Characteristics of IDH-Wildtype Glioblastoma with FGFR3::TACC3 Fusion.",
+      "first_author": "Bae H",
+      "year": "2024",
+      "journal": "Biomedicines",
+      "doi": "10.3390/biomedicines12010150",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "23696246",
+      "title": "FGF receptors: cancer biology and therapeutics.",
+      "first_author": "Katoh M",
+      "year": "2014",
+      "journal": "Med Res Rev",
+      "doi": "10.1002/med.21288",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "39620078",
+      "title": "Constrained TACC3 peptidomimetics for a non-canonical protein-protein interface elucidate allosteric communication in Aurora-A kinase.",
+      "first_author": "Gimenez D",
+      "year": "2024",
+      "journal": "Chem Sci",
+      "doi": "10.1039/d4sc06100d",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41986521",
+      "title": "Clinicopathologic features of KRAS G12C-mutated non-small cell lung carcinomas:insights from 279 retrospective cases.",
+      "first_author": "Bradov\u00e1 M",
+      "year": "2026",
+      "journal": "Virchows Arch",
+      "doi": "10.1007/s00428-026-04526-x",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35436952",
+      "title": "Imaging diagnosis and treatment selection for brain tumors in the era of molecular therapeutics.",
+      "first_author": "Vagvala S",
+      "year": "2022",
+      "journal": "Cancer Imaging",
+      "doi": "10.1186/s40644-022-00455-5",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "32493317",
+      "title": "The molecular pathogenesis of Trichilemmal carcinoma.",
+      "first_author": "Ha JH",
+      "year": "2020",
+      "journal": "BMC Cancer",
+      "doi": "10.1186/s12885-020-07009-7",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    }
+  ]
+}

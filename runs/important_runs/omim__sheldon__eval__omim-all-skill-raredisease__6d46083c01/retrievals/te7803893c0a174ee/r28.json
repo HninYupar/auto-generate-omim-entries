@@ -1,0 +1,25 @@
+{
+  "id": "r28",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TACC3[tiab] AND (\"whole exome sequencing\"[tiab] OR \"whole-exome sequencing\"[tiab] OR \"exome sequencing\"[tiab] OR \"gene panel\"[tiab] OR \"Sanger sequencing\"[tiab]) AND (oocyte[tiab] OR embryo[tiab] OR infertility[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "1 PubMed hits for 'TACC3[tiab] AND (\"whole exome sequencing\"[tiab] OR \"whole-exome sequencing\"[tiab] OR \"exome sequencing\"[tiab] OR \"gene panel\"[tiab] OR \"Sanger sequencing\"[tiab]) AND (oocyte[tiab] OR embryo[tiab] OR infertility[tiab])'; showing 1 (PubMed read it as: \"TACC3\"[Title/Abstract] AND (\"whole-exome sequencing\"[Title/Abstract] OR \"whole-exome sequencing\"[Title/Abstract] OR \"exome sequencing\"[Title/Abstract] OR \"gene panel\"[Title/Abstract] OR \"Sanger sequencing\"[Title/Abstract]) AND (\"oocyte\"[Title/Abstract] OR \"embryo\"[Title/Abstract] OR \"infertility\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40796344",
+      "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.",
+      "first_author": "Hu H",
+      "year": "2025",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deaf158",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

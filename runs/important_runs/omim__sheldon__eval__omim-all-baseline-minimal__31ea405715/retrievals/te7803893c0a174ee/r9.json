@@ -1,0 +1,170 @@
+{
+  "id": "r9",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TACC3[gene] AND (spindle OR oocyte OR infertility) AND (human[tiab] OR patient[tiab]) AND (family[tiab] OR case[tiab] OR variant[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "13 PubMed hits for 'TACC3[gene] AND (spindle OR oocyte OR infertility) AND (human[tiab] OR patient[tiab]) AND (family[tiab] OR case[tiab] OR variant[tiab])'; showing 13 (PubMed read it as: \"TACC3\"[All Fields] AND (\"spindle\"[All Fields] OR \"spindle s\"[All Fields] OR \"spindled\"[All Fields] OR \"spindles\"[All Fields] OR \"spindling\"[All Fields] OR (\"oocyte s\"[All Fields] OR \"oocytes\"[MeSH Terms] OR \"oocytes\"[All Fields] OR \"oocyte\"[All Fields] OR \"oocytic\"[All Fields]) OR (\"infertiles\"[All Fields] OR \"infertilities\"[All Fields] OR \"infertility\"[MeSH Terms] OR \"infertility\"[All Fields] OR \"infertile\"[All Fields])) AND (\"human\"[Title/Abstract] OR \"patient\"[Title/Abstract]) AND (\"family\"[Title/Abstract] OR \"case\"[Title/Abstract] OR \"variant\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "36864125",
+      "title": "Targeting TACC3 represents a novel vulnerability in highly aggressive breast cancers with centrosome amplification.",
+      "first_author": "Saatci O",
+      "year": "2023",
+      "journal": "Cell Death Differ",
+      "doi": "10.1038/s41418-023-01140-1",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40796344",
+      "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.",
+      "first_author": "Hu H",
+      "year": "2025",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deaf158",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31823729",
+      "title": "Aurora A site specific TACC3 phosphorylation regulates astral microtubule assembly by stabilizing \u03b3-tubulin ring complex.",
+      "first_author": "Rajeev R",
+      "year": "2019",
+      "journal": "BMC Mol Cell Biol",
+      "doi": "10.1186/s12860-019-0242-z",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "12389629",
+      "title": "AINT/ERIC/TACC: an expanding family of proteins with C-terminal coiled coil domains.",
+      "first_author": "Lappin TR",
+      "year": "2002",
+      "journal": "Leuk Lymphoma",
+      "doi": "10.1080/1042819022386644",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "12569123",
+      "title": "The ch-TOG/XMAP215 protein is essential for spindle pole organization in human somatic cells.",
+      "first_author": "Gergely F",
+      "year": "2003",
+      "journal": "Genes Dev",
+      "doi": "10.1101/gad.245603",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23348690",
+      "title": "TACC3 promotes epithelial-mesenchymal transition (EMT) through the activation of PI3K/Akt and ERK signaling pathways.",
+      "first_author": "Ha GH",
+      "year": "2013",
+      "journal": "Cancer Lett",
+      "doi": "10.1016/j.canlet.2013.01.013",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "25246530",
+      "title": "TACC3 protein regulates microtubule nucleation by affecting \u03b3-tubulin ring complexes.",
+      "first_author": "Singh P",
+      "year": "2014",
+      "journal": "J Biol Chem",
+      "doi": "10.1074/jbc.M114.575100",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "15207008",
+      "title": "Structure-function evolution of the transforming acidic coiled coil genes revealed by analysis of phylogenetically diverse organisms.",
+      "first_author": "Still IH",
+      "year": "2004",
+      "journal": "BMC Evol Biol",
+      "doi": "10.1186/1471-2148-4-16",
+      "pubtype": [
+        "Comparative Study",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "23624299",
+      "title": "Transforming acidic coiled-coil proteins (TACCs) in human cancer.",
+      "first_author": "Ha GH",
+      "year": "2013",
+      "journal": "Cancer Lett",
+      "doi": "10.1016/j.canlet.2013.04.022",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "24077290",
+      "title": "A small compound targeting TACC3 revealed its different spatiotemporal contributions for spindle assembly in cancer cells.",
+      "first_author": "Yao R",
+      "year": "2014",
+      "journal": "Oncogene",
+      "doi": "10.1038/onc.2013.382",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "14603251",
+      "title": "TACC1-chTOG-Aurora A protein complex in breast cancer.",
+      "first_author": "Conte N",
+      "year": "2003",
+      "journal": "Oncogene",
+      "doi": "10.1038/sj.onc.1206972",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17914111",
+      "title": "Transforming acidic coiled-coil 3 and Aurora-A interact in human thyrocytes and their expression is deregulated in thyroid cancer tissues.",
+      "first_author": "Ulisse S",
+      "year": "2007",
+      "journal": "Endocr Relat Cancer",
+      "doi": "10.1677/ERC-07-0053",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39834092",
+      "title": "Pathogenic variants of TUBB8 cause oocyte spindle defects by disrupting with EB1/CAKP5 interactions and potential treatment targeting microtubule acetylation through HDAC6 inhibition.",
+      "first_author": "Luo H",
+      "year": "2025",
+      "journal": "Clin Transl Med",
+      "doi": "10.1002/ctm2.70193",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

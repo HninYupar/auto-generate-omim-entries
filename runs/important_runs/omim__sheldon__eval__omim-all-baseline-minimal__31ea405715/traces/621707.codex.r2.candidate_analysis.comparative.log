@@ -1,0 +1,175 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t2c7f76220a4c1992--candidate_analysis.batch.1--eb0336
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21acc-9b28-73f3-b1c3-7368bcad1568
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: MAGIS SYNDROME
+Symbol: MAGIS
+Phenotype MIM number: 621707
+Gene: GNAI2
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Observation regions**
+
+2 of 10 regions (room for more)
+- axis `literature source`  [2 regions, 12 observations]
+  - `case_reports`: Primary clinical reports describing patients/families with MAGIS syndrome or GNAI2-related phenotypes.  [8 observations]
+  - `mechanistic_or_genetic_discovery`: Papers that establish the genetic cause or functional consequences of GNAI2 variants, including first discovery and follow-up mechanistic studies.  [4 observations]
+
+**Hypotheses**
+
+- [h4] MAGIS syndrome literature will center on a newly recognized GNAI2-related disorder first characterized in 2024–2025, rather than an older phenotype-only syndrome later mapped to GNAI2.  (tested, region `noncoding_or_other_gene`)
+  - rationale: The chronology and search results so far favor a de novo recognition pattern; this competes with the alternative that an earlier patient syndrome existed under another name.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: Checked the 2024 discovery paper (PMID:39298586), the 2025 MAGIS characterization (PMID:40926810), exact-name and phenotype searches, and older GNAI2/MAGIS-name literature. The evidence supports MAGIS as a newly characterized GNAI2 disorder; older GNAI2-associated PVNH literature is a distinct, earlier phenotype rather than evidence of an older MAGIS syndrome subsequently mapped to GNAI2.
+- [h6] Published MAGIS literature will describe heterozygous germline activating GNAI2 variants as the molecular cause, without a reported noncoding or non-GNAI2 explanation among identified MAGIS patients.  (tested, region `noncoding_or_other_gene`)
+  - rationale: The MAGIS characterization explicitly attributes the new IEI to heterozygous germline activating GNAI2 mutations (PMID:40926810), while two targeted PubMed searches for MAGIS/GNAI2 phenotype terms plus noncoding, regulatory, intronic, CNV, deletion, or other-gene terms returned zero hits.
+  - refines h5
+  - local test notes: Tested targeted alternative-mechanism searches and reviewed the directly retrieved MAGIS/GNAI2 papers. No report supporting a noncoding or non-GNAI2 MAGIS cause was found; the retrieved clinical and mechanistic literature instead centers activating GNAI2 variants.
+
+**Observations so far**
+
+- [o1] The MAGIS-focused 2025 paper defines MAGIS as midline brain malformations, anterior pituitary dysfunction, growth retardation, immunodysregulation/immunodeficiency, and skeletal defects, and explicitly attributes it to heterozygous germline activating mutations in GNAI2. Its references include the 2024 Science paper as the recent characterization.  [region `mechanistic_or_genetic_discovery`, sources PMID:40926810, PMID:39298586]
+  - supports h1: Directly supports the heterozygous germline activating GNAI2 causal claim and connects it to the primary 2024 discovery paper.
+  - neutral h2: It establishes that MAGIS terminology was in use by 2025, but does not identify a pre-existing phenotype-only syndrome report.
+- [o2] The 2024 Science primary paper is titled “Germline mutations in a G protein identify signaling cross-talk in T cells” and is indexed for Humans, Germ-Line Mutation, GTP-Binding Protein alpha Subunit Gi2, Immunity, and T-Lymphocytes. This is the primary GNAI2 germline-discovery publication rather than a review.  [region `case_reports`, sources PMID:39298586]
+  - supports h1: Its title and indexing independently support a human germline Gαi2/GNAI2 discovery report underlying MAGIS.
+  - neutral h2: Its non-MAGIS title alone does not demonstrate an earlier phenotypic syndrome whose cause was mapped only later.
+- [o3] Broad phenotype/gene searches found only the 2025 MAGIS paper and the 2026 endocrine follow-up for the characteristic MAGIS phenotype. Exact MAGIS-component-phenotype searching excluding MAGIS returned unrelated pituitary papers; author-linked GNAI2 searching identified the 2024 discovery and 2025 MAGIS publications, not an earlier clinical syndrome report. The 2024 paper's citation graph likewise did not reveal an older MAGIS-like patient report.  [region `case_reports`, sources PMID:40926810, PMID:42920069, PMID:39298586]
+  - neutral h1: This search addresses chronology, not whether the established germline activating mechanism is correct.
+  - refutes h2: After targeted phenotype, gene, author, date, and citation searches, no earlier/alternative syndrome patient paper preceding the GNAI2 mapping was identified.
+- [o4] The 2026 paper is publication-typed as a Review but its abstract states “CASE DESCRIPTION” and reports a 9.5-year-old male; it is later follow-up clinical evidence, not the original genetic-cause case series.  [region `case_reports`, sources PMID:42920069]
+  - supports h1: It provides later clinical corroboration that germline activating GNAI2 variants are associated with MAGIS.
+  - refutes h2: It is later MAGIS-labeled follow-up, not evidence for an earlier phenotype-only description.
+- [o5] Compared the chronology of the directly relevant PubMed records: the 2024 Science paper is the primary human germline-Gαi2 discovery report, while the 2025 MAGIS paper describes MAGIS as the newly characterized disorder and cites the 2024 paper. Thus, the genetic discovery is contemporaneous with the first identifiable disease characterization, rather than a later mapping of a previously reported phenotype-only syndrome.  [region `mechanistic_or_genetic_discovery`, sources PMID:39298586, PMID:40926810]
+  - supports h1: The primary discovery and MAGIS characterization form a coherent causal GNAI2 literature.
+  - refutes h2: The observed sequence is discovery/characterization first, not an older syndrome report followed later by GNAI2 mapping.
+- [o6] Checked the clinical follow-up against the chronology prediction: the 2026 endocrine paper is MAGIS-labeled, calls GNAI2 variants activating, and contains a case description, but it is publication-typed as a Review. It adds follow-up clinical evidence after the discovery rather than uncovering an earlier alternative syndrome name.  [region `case_reports`, sources PMID:42920069]
+  - supports h1: It independently corroborates the MAGIS–activating-GNAI2 association in a patient context.
+  - refutes h2: Its later, explicitly MAGIS-labeled case cannot satisfy the predicted pre-MAGIS patient-report sequence.
+- [o7] Compared the targeted search results for the two predictions: phenotype-plus-GNAI2/MAGIS searches recovered the 2024 discovery, 2025 MAGIS characterization, and 2026 follow-up; exact component-phenotype searches excluding MAGIS recovered unrelated pituitary literature, and the 2024 paper's reference/citation checks yielded no earlier MAGIS-like patient report. This favors a newly recognized GNAI2 disorder over an older renamed syndrome.  [region `case_reports`, sources PMID:39298586, PMID:40926810, PMID:42920069]
+  - supports h1: The relevant literature consistently converges on the germline activating GNAI2/MAGIS association.
+  - refutes h2: The searches designed to find its required earlier clinical paper did not identify one.
+- [o8] The 2024 Science paper is titled “Germline mutations in a G protein identify signaling cross-talk in T cells”; its PubMed record indexes humans, germ-line mutation, and GTP-binding protein alpha subunit Gi2/GNAI2. It is the earliest directly retrieved paper establishing the relevant germline GNAI2 mechanism.  [region `mechanistic_or_genetic_discovery`, sources PMID:39298586]
+  - supports h4: A 2024 germline-GNAI2 discovery paper fits a newly recognized disorder chronology.
+  - supports h5: It supports the dominant germline GNAI2 mechanism, but does not itself assess whether an alternate explanation exists in another patient.
+- [o9] The 2025 MAGIS paper states that the authors “recently characterized a new IEI named MAGIS” and that it is caused by heterozygous germline activating mutations in GNAI2; it expands MAGIS as midline brain malformations, anterior pituitary dysfunction, growth retardation, immunodysregulation/immunodeficiency, and skeletal defects.  [region `mechanistic_or_genetic_discovery`, sources PMID:40926810]
+  - supports h4: It explicitly calls MAGIS newly characterized and assigns its cause to GNAI2.
+  - refutes h5: The disease-defining report presents activating germline GNAI2 mutations as the cause and supplies no alternate noncoding or non-GNAI2 cause.
+- [o10] The 2026 clinical report/review describes a 9.5-year-old patient and states that germline activating GNAI2 variants were recently associated with MAGIS, providing follow-up clinical evidence for the same mechanism.  [region `case_reports`, sources PMID:42920069]
+  - supports h4: The follow-up labels the GNAI2 association recent, consistent with a 2024–2025 recognition pattern.
+  - refutes h5: Its reported patient is framed as having the established activating-GNAI2 form, not an alternate molecular explanation.
+- [o11] Targeted PubMed searches combining MAGIS or the distinctive GNAI2 midline/anterior-pituitary phenotype with noncoding, non-GNAI2, intronic, enhancer, regulatory, CNV, deletion, locus, or other-gene terms each returned zero hits. A search for MAGIS/GNAI2 immunodysregulation excluding GNAI2 returned only the unrelated 1966 title match.  [region `case_reports`, sources PubMed search: (MAGIS syndrome OR GNAI2 AND midline malformations) AND noncoding/regulatory terms, PubMed search: (MAGIS syndrome OR GNAI2 AND anterior pituitary) AND noncoding/CNV/deletion terms, PubMed search: MAGIS/GNAI2 immunodysregulation NOT GNAI2]
+  - neutral h4: These searches address alternate molecular explanations rather than the discovery chronology.
+  - refutes h5: No PubMed-indexed MAGIS report was retrieved that supports the proposed noncoding or other-gene explanation.
+- [o12] An older 1966 paper shares the phrase “Magis syndrome,” but is an ophthalmology-journal article indexed for eye manifestations and brain disease/injury/neoplasm terms, with no GNAI2 or genetic information. Separately, a 2017 paper discusses possible GNAI2 involvement in periventricular nodular heterotopia and intellectual disability, and a 2024 report calls GNAI2 a rare cause of that phenotype. These establish historical name/GNAI2-phenotype confounders, not an older MAGIS syndrome mapped later to GNAI2.  [region `case_reports`, sources PMID:5986781, PMID:27787898, PMID:39249692]
+  - supports h4: The potentially competing older records lack a MAGIS-to-GNAI2 mapping; the older GNAI2 phenotype is explicitly PVNH rather than MAGIS.
+  - neutral h5: They do not provide a noncoding or non-GNAI2 molecular explanation for MAGIS.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.61 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m adding one discriminating chronology check: pre-2024 GNAI2 patient literature versus the MAGIS-defining phenotype, alongside the already negative alternate-mechanism searches.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+qs=[
+ '(GNAI2[tiab] AND (patient OR germline OR mutation OR variant)) AND (\"1900/01/01\"[dp] : \"2023/12/31\"[dp])',
+ '(GNAI2[tiab] AND (\"midline malformations\" OR \"anterior pituitary\" OR immunodysregulation OR \"skeletal defects\")) AND (\"1900/01/01\"[dp] : \"2023/12/31\"[dp])',
+ '\"MAGIS syndrome\" AND (\"1900/01/01\"[dp] : \"2023/12/31\"[dp])'
+]
+for q in qs:
+ print('\\nQUERY:',q)
+ print(s.pubmed_search(query=q,max_results=100,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t2c7f76220a4c1992--candidate_analysis.batch.1--eb0336
+ succeeded in 2246ms:
+
+QUERY: (GNAI2[tiab] AND (patient OR germline OR mutation OR variant)) AND ("1900/01/01"[dp] : "2023/12/31"[dp])
+55 PubMed hits for '(GNAI2[tiab] AND (patient OR germline OR mutation OR variant)) AND ("1900/01/01"[dp] : "2023/12/31"[dp])'; showing 55 (PubMed read it as: "GNAI2"[Title/Abstract] AND ("patient s"[All Fields] OR "patients"[MeSH Terms] OR "patients"[All Fields] OR "patient"[All Fields] OR "patients s"[All Fields] OR ("germline"[All Fields] OR "germlines"[All Fields]) OR ("mutate"[All Fields] OR "mutated"[All Fields] OR "mutates"[All Fields] OR "mutating"[All Fields] OR "mutation"[MeSH Terms] OR "mutation"[All Fields] OR "mutations"[All Fields] OR "mutation s"[All Fields] OR "mutational"[All Fields] OR "mutator"[All Fields] OR "mutators"[All Fields]) OR ("variant"[All Fields] OR "variant s"[All Fields] OR "variants"[All Fields])) AND 1900/01/01:2023/12/31[Date - Publication])
+{"pmid": "34294713", "title": "S-nitrosylation-mediated coupling of G-protein alpha-2 with CXCR5 induces Hippo/YAP-dependent diabetes-accelerated atherosclerosis.", "first_author": "Chao ML", "year": "2021", "journal": "Nat Commun", "doi": "10.1038/s41467-021-24736-y", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36868481", "title": "Liquid biopsy-based protein biomarkers for risk prediction, early diagnosis, and prognostication of cholangiocarcinoma.", "first_author": "Lapitz A", "year": "2023", "journal": "J Hepatol", "doi": "10.1016/j.jhep.2023.02.027", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36201743", "title": "Genetic subgroups inform on pathobiology in adult and pediatric Burkitt lymphoma.", "first_author": "Thomas N", "year": "2023", "journal": "Blood", "doi": "10.1182/blood.2022016534", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"]}
+{"pmid": "31705548", "title": "GNAI2 variants predict nonsteroidal anti-inflammatory drug hypersensitivity in a genome-wide study.", "first_author": "Blanca M", "year": "2020", "journal": "Allergy", "doi": "10.1111/all.14100", "pubtype": ["Letter", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "24423449", "title": "Suppression of GNAI2 message in ovarian cancer.", "first_author": "Raymond JR Jr", "year": "2014", "journal": "J Ovarian Res", "doi": "10.1186/1757-2215-7-6", "pubtype": ["Journal Article", "Meta-Analysis", "Research Support, Non-U.S. Gov't"]}
+
+QUERY: (GNAI2[tiab] AND ("midline malformations" OR "anterior pituitary" OR immunodysregulation OR "skeletal defects")) AND ("1900/01/01"[dp] : "2023/12/31"[dp])
+1 PubMed hits for '(GNAI2[tiab] AND ("midline malformations" OR "anterior pituitary" OR immunodysregulation OR "skeletal defects")) AND ("1900/01/01"[dp] : "2023/12/31"[dp])'; showing 1 (PubMed read it as: "GNAI2"[Title/Abstract] AND ("midline malformations"[All Fields] OR "anterior pituitary"[All Fields] OR "immunodysregulation"[All Fields] OR "skeletal defects"[All Fields]) AND 1900/01/01:2023/12/31[Date - Publication])
+{"pmid": "25291362", "title": "Mutation analysis of inhibitory guanine nucleotide binding protein alpha (GNAI) loci in young and familial pituitary adenomas.", "first_author": "Demir H", "year": "2014", "journal": "PLoS One", "doi": "10.1371/journal.pone.0109897", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+QUERY: "MAGIS syndrome" AND ("1900/01/01"[dp] : "2023/12/31"[dp])
+1 PubMed hits for '"MAGIS syndrome" AND ("1900/01/01"[dp] : "2023/12/31"[dp])'; showing 1 (PubMed read it as: "MAGIS syndrome"[All Fields] AND 1900/01/01:2023/12/31[Date - Publication])
+{"pmid": "5986781", "title": "[Dubois-Poulsen and Magis syndrome].", "first_author": "Nano H", "year": "1966", "journal": "Arch Oftalmol B Aires", "doi": "", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['25291362']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t2c7f76220a4c1992--candidate_analysis.batch.1--eb0336
+ succeeded in 258ms:
+fetched 1 of 1 PMIDs
+{"pmid": "25291362", "title": "Mutation analysis of inhibitory guanine nucleotide binding protein alpha (GNAI) loci in young and familial pituitary adenomas.", "authors": ["Demir H", "Donner I", "Kivipelto L", "Kuismin O", "Schalin-J\u00e4ntti C", "De Menis E", "et al."], "year": "2014", "journal": "PloS one", "doi": "10.1371/journal.pone.0109897", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adrenocorticotropic Hormone", "Adult", "Female", "GTP-Binding Protein alpha Subunit, Gi2", "GTP-Binding Protein alpha Subunits, Gi-Go", "Gene Expression", "Genetic Loci", "Genetic Predisposition to Disease", "Germ-Line Mutation", "Growth Hormone", "Growth Hormone-Secreting Pituitary Adenoma", "Humans", "Intracellular Signaling Peptides and Proteins", "Mal
+
+codex
+{"observations":[{"content":"I ran a pre-2024 PubMed chronology search for GNAI2 plus MAGIS-defining components (midline malformations, anterior pituitary, immunodysregulation, or skeletal defects). It returned one paper only: a 2014 study of GNAI loci in young/familial pituitary adenomas. Fetching it confirmed an adenoma-focused study, not a MAGIS patient report. Thus the sole apparent pre-2024 phenotype-component match is a nonsyndromic false-positive retrieval.","region":"case_reports","sources":["PubMed search: (GNAI2[tiab] AND MAGIS-component terms) AND 1900:2023[dp]","PMID:25291362"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"The targeted pre-discovery check did not identify an older MAGIS-like patient syndrome awaiting GNAI2 mapping."},{"hypothesis":"h6","relation":"neutral","why":"This chronology control does not test a noncoding or other-gene explanation for MAGIS."}]},{"content":"I ran an exact-name pre-2024 PubMed search. Its only result was the 1966 ophthalmology paper “Dubois-Poulsen and Magis syndrome” (PMID:5986781), previously fetched with eye-manifestation and nonspecific brain-condition indexing and no molecular/GNAI2 information. In contrast, the MAGIS-specific 2025 paper explicitly calls the GNAI2 disorder newly characterized.","region":"case_reports","sources":["PubMed search: \"MAGIS syndrome\" AND 1900:2023[dp]","PMID:5986781","PMID:40926810"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"The only older exact-name hit is not a documented GNAI2/MAGIS precursor, whereas the disease-defining report dates the new characterization to 2024–2025."},{"hypothesis":"h6","relation":"neutral","why":"The historical name collision contains no molecular explanation to compare with activating GNAI2."}]},{"content":"I compared the molecular-alternative prediction against the targeted PubMed searches already run: MAGIS or GNAI2-plus-midline/anterior-pituitary phenotype combined with noncoding, intronic, enhancer, regulatory, CNV, deletion, locus, or other-gene terms returned zero hits. The disease-defining MAGIS paper instead attributes MAGIS to heterozygous germline activating GNAI2 mutations, and the 2026 patient follow-up uses the same mechanism.","region":"mechanistic_or_genetic_discovery","sources":["PubMed search: MAGIS/GNAI2 phenotype plus noncoding/regulatory terms","PubMed search: MAGIS/GNAI2 phenotype plus non-GNAI2/CNV/deletion terms","PMID:40926810","PMID:42920069"],"verdicts":[{"hypothesis":"h4","relation":"neutral","why":"This check distinguishes molecular mechanisms, not whether MAGIS was newly recognized versus renamed."},{"hypothesis":"h6","relation":"supports","why":"The focused searches found no alternate molecular report, while both retrieved MAGIS sources describe activating germline GNAI2."}]}],"summary":"The differentiating chronology check found no pre-2024 MAGIS-like GNAI2 patient syndrome; its one phenotype-term hit was a pituitary-adenoma study. The independent alternative-mechanism check remained negative, while direct MAGIS papers consistently identify heterozygous germline activating GNAI2 variants. The hypotheses are compatible and each is supported by its relevant evidence."}
+tokens used
+43,359
+{"observations":[{"content":"I ran a pre-2024 PubMed chronology search for GNAI2 plus MAGIS-defining components (midline malformations, anterior pituitary, immunodysregulation, or skeletal defects). It returned one paper only: a 2014 study of GNAI loci in young/familial pituitary adenomas. Fetching it confirmed an adenoma-focused study, not a MAGIS patient report. Thus the sole apparent pre-2024 phenotype-component match is a nonsyndromic false-positive retrieval.","region":"case_reports","sources":["PubMed search: (GNAI2[tiab] AND MAGIS-component terms) AND 1900:2023[dp]","PMID:25291362"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"The targeted pre-discovery check did not identify an older MAGIS-like patient syndrome awaiting GNAI2 mapping."},{"hypothesis":"h6","relation":"neutral","why":"This chronology control does not test a noncoding or other-gene explanation for MAGIS."}]},{"content":"I ran an exact-name pre-2024 PubMed search. Its only result was the 1966 ophthalmology paper “Dubois-Poulsen and Magis syndrome” (PMID:5986781), previously fetched with eye-manifestation and nonspecific brain-condition indexing and no molecular/GNAI2 information. In contrast, the MAGIS-specific 2025 paper explicitly calls the GNAI2 disorder newly characterized.","region":"case_reports","sources":["PubMed search: \"MAGIS syndrome\" AND 1900:2023[dp]","PMID:5986781","PMID:40926810"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"The only older exact-name hit is not a documented GNAI2/MAGIS precursor, whereas the disease-defining report dates the new characterization to 2024–2025."},{"hypothesis":"h6","relation":"neutral","why":"The historical name collision contains no molecular explanation to compare with activating GNAI2."}]},{"content":"I compared the molecular-alternative prediction against the targeted PubMed searches already run: MAGIS or GNAI2-plus-midline/anterior-pituitary phenotype combined with noncoding, intronic, enhancer, regulatory, CNV, deletion, locus, or other-gene terms returned zero hits. The disease-defining MAGIS paper instead attributes MAGIS to heterozygous germline activating GNAI2 mutations, and the 2026 patient follow-up uses the same mechanism.","region":"mechanistic_or_genetic_discovery","sources":["PubMed search: MAGIS/GNAI2 phenotype plus noncoding/regulatory terms","PubMed search: MAGIS/GNAI2 phenotype plus non-GNAI2/CNV/deletion terms","PMID:40926810","PMID:42920069"],"verdicts":[{"hypothesis":"h4","relation":"neutral","why":"This check distinguishes molecular mechanisms, not whether MAGIS was newly recognized versus renamed."},{"hypothesis":"h6","relation":"supports","why":"The focused searches found no alternate molecular report, while both retrieved MAGIS sources describe activating germline GNAI2."}]}],"summary":"The differentiating chronology check found no pre-2024 MAGIS-like GNAI2 patient syndrome; its one phenotype-term hit was a pituitary-adenoma study. The independent alternative-mechanism check remained negative, while direct MAGIS papers consistently identify heterozygous germline activating GNAI2 variants. The hypotheses are compatible and each is supported by its relevant evidence."}

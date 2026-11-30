@@ -1,0 +1,86 @@
+{
+  "id": "r46",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(BORCS5[tiab] OR BORC5[tiab] OR \"C17orf59\"[tiab] OR KXD1[tiab]) AND (\"loss of function\"[tiab] OR knockout[tiab] OR knockdown[tiab] OR deficient[tiab])",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "6 PubMed hits for '(BORCS5[tiab] OR BORC5[tiab] OR \"C17orf59\"[tiab] OR KXD1[tiab]) AND (\"loss of function\"[tiab] OR knockout[tiab] OR knockdown[tiab] OR deficient[tiab])'; showing 6 (PubMed read it as: (\"BORCS5\"[Title/Abstract] OR \"BORC5\"[Title/Abstract] OR \"C17orf59\"[Title/Abstract] OR \"KXD1\"[Title/Abstract]) AND (\"loss of function\"[Title/Abstract] OR \"knockout\"[Title/Abstract] OR \"knockdown\"[Title/Abstract] OR \"deficient\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35488273",
+      "title": "Integrated analysis of single-cell and bulk RNA sequencing data reveals a pan-cancer stemness signature predicting immunotherapy response.",
+      "first_author": "Zhang Z",
+      "year": "2022",
+      "journal": "Genome Med",
+      "doi": "10.1186/s13073-022-01050-w",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35318087",
+      "title": "Genome-wide CRISPR/Cas9 screen identifies host factors important for porcine reproductive and respiratory syndrome virus replication.",
+      "first_author": "Jiang J",
+      "year": "2022",
+      "journal": "Virus Res",
+      "doi": "10.1016/j.virusres.2022.198738",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40385417",
+      "title": "Pathogenic variants in BORCS5 Cause a Spectrum of Neurodevelopmental and Neurodegenerative Disorders with Lysosomal Dysfunction.",
+      "first_author": "Mencacci NE",
+      "year": "2025",
+      "journal": "medRxiv",
+      "doi": "10.1101/2025.04.30.25326597",
+      "pubtype": [
+        "Journal Article",
+        "Preprint"
+      ]
+    },
+    {
+      "pmid": "42024179",
+      "title": "The KXD1-TSPAN14 axis controls megakaryopoiesis and platelet production via Notch signaling.",
+      "first_author": "Yuan Y",
+      "year": "2026",
+      "journal": "Sci China Life Sci",
+      "doi": "10.1007/s11427-025-3256-7",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42827379",
+      "title": "A Novel BORCS5 Loss-Of-Function Variant in a Patient With a Rare Neurodevelopmental Disorder.",
+      "first_author": "Mahmood A",
+      "year": "2026",
+      "journal": "Int J Dev Neurosci",
+      "doi": "10.1002/jdn.70182",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    },
+    {
+      "pmid": "22554196",
+      "title": "The BLOS1-interacting protein KXD1 is involved in the biogenesis of lysosome-related organelles.",
+      "first_author": "Yang Q",
+      "year": "2012",
+      "journal": "Traffic",
+      "doi": "10.1111/j.1600-0854.2012.01375.x",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

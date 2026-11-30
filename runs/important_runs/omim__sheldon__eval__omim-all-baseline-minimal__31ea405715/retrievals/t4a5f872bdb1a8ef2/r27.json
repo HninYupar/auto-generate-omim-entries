@@ -1,0 +1,74 @@
+{
+  "id": "r27",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(arthrogryposis[tiab] OR \"arthrogryposis multiplex congenita\"[tiab]) AND (proteasome[tiab] OR \"PI31\"[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "5 PubMed hits for '(arthrogryposis[tiab] OR \"arthrogryposis multiplex congenita\"[tiab]) AND (proteasome[tiab] OR \"PI31\"[tiab])'; showing 5 (PubMed read it as: (\"arthrogryposis\"[Title/Abstract] OR \"arthrogryposis multiplex congenita\"[Title/Abstract]) AND (\"proteasome\"[Title/Abstract] OR \"PI31\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33513289",
+      "title": "A novel Xp11.22-22.33 deletion suggesting a possible mechanism of congenital cervical spinal muscular atrophy.",
+      "first_author": "Liu J",
+      "year": "2021",
+      "journal": "Mol Genet Genomic Med",
+      "doi": "10.1002/mgg3.1606",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35066879",
+      "title": "Functional loss of ubiquitin-specific protease 14 may lead to a novel distal arthrogryposis phenotype.",
+      "first_author": "Turgut GT",
+      "year": "2022",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.14117",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "18179898",
+      "title": "Rare missense and synonymous variants in UBE1 are associated with X-linked infantile spinal muscular atrophy.",
+      "first_author": "Ramser J",
+      "year": "2008",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2007.09.009",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34766372",
+      "title": "The distal arthrogryposis-linked p.R63C variant promotes the stability and nuclear accumulation of TNNT3.",
+      "first_author": "Lu J",
+      "year": "2021",
+      "journal": "J Clin Lab Anal",
+      "doi": "10.1002/jcla.24089",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26544689",
+      "title": "Developmental MYH3 Myopathy Associated with Expression of Mutant Protein and Reduced Expression Levels of Embryonic MyHC.",
+      "first_author": "Pokrzywa M",
+      "year": "2015",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0142094",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

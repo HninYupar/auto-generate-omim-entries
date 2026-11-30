@@ -1,0 +1,120 @@
+{
+  "id": "r63",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "42128181",
+      "38691318",
+      "30160974"
+    ]
+  },
+  "summary": "fetched 3 of 3 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42128181",
+      "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.",
+      "authors": [
+        "Chen P",
+        "Le KM",
+        "Li W",
+        "Hinrichsen F",
+        "Liu X",
+        "Braathen RS",
+        "et al."
+      ],
+      "year": "2026",
+      "journal": "The Journal of allergy and clinical immunology",
+      "doi": "10.1016/j.jaci.2026.03.030",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Humans",
+        "Adaptor Proteins, Signal Transducing",
+        "Homozygote",
+        "Immunologic Deficiency Syndromes",
+        "Loss of Function Mutation",
+        "Receptors, Antigen, T-Cell",
+        "Severe Combined Immunodeficiency",
+        "Signal Transduction"
+      ],
+      "abstract": "BACKGROUND: The transmembrane adaptor protein SIT1 (signaling threshold-regulating transmembrane adaptor 1) is a negative regulator of T-cell receptor (TCR) signaling, but its role in human immunity remains poorly characterized.\nOBJECTIVE: We sought to investigate the molecular consequences of a biallelic loss-of-function SIT1 variant in a patient with combined immune deficiency and recurrent lymphoma.\nMETHODS: Exome sequencing identified the putative disease-causing variant. Immunophenotyping and functional assays were performed on patient-derived lymphocytes and CRISPR-Cas9-mediated SIT1 knockout (KO) T cells from healthy donors. Transcriptomics, proteomics, and super-resolution imaging were used to characterize SIT1 deficiency.\nRESULTS: The c.236+2T>G variant caused exon 2 skipping and complete SIT1 loss. Patient/KO T cells revealed skewed T-cell subsets, increased activation and proliferation, and impaired CD8+ cytotoxicity. Transcriptomic analysis demonstrated that SIT1 KO upregulated cytokine signaling, metabolic reprogramming, and cell cycle hallmarks. Proteomic analysis confirmed SIT1's association with Src and receptor tyrosine kinases and suggested a novel role for SIT1 in intracellular vesicle trafficking. Imaging revealed SIT1 localized to plasma membrane and TCR microclusters, colocalizing with endolysosomal compartments and linker for activation of T cells. Patient T cells exhibited impaired immune synapse maturation and vesicle accumulation on TCR stimulation. Population data link this rare SIT1 variant to lymphoid malignancy and reduced risk of autoimmunity.\nCONCLUSIONS: We report the first patient with biallelic loss-of-function SIT1 variant, establishing SIT1 as a critical regulator of T-cell activation, proliferation, and synapse organization, implicating SIT1 deficiency as a novel cause of combined immunodeficiency, predisposing to lymphoid malignancy."
+    },
+    {
+      "pmid": "38691318",
+      "title": "SIT1 identifies circulating hypoactive T cells with elevated cytotoxic molecule secretion in systemic lupus erythematosus patients.",
+      "authors": [
+        "Hasimu A",
+        "Bahabayi A",
+        "Xiong Z",
+        "Li Q",
+        "Zhang Z",
+        "Zeng X",
+        "et al."
+      ],
+      "year": "2024",
+      "journal": "Immunologic research",
+      "doi": "10.1007/s12026-024-09481-w",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adult",
+        "Female",
+        "Humans",
+        "Male",
+        "Middle Aged",
+        "CD4-Positive T-Lymphocytes",
+        "CD8-Positive T-Lymphocytes",
+        "Cytotoxicity, Immunologic",
+        "Flow Cytometry",
+        "Granzymes",
+        "Interferon-gamma",
+        "Lupus Erythematosus, Systemic",
+        "Lymphocyte Activation",
+        "Perforin",
+        "T-Lymphocyte Subsets",
+        "Membrane Glycoproteins",
+        "Adaptor Proteins, Signal Transducing"
+      ],
+      "abstract": "This study aims to elucidate the expression and functionality of SIT1 in circulating CD8/CD4\u2009+\u2009T cells in humans and to delineate its significance in systemic lupus erythematosus (SLE) patients. We employed multiparametric flow cytometry to investigate the expression of SIT1 in circulating CD8/CD4\u2009+\u2009T cells and their respective subsets, comparing healthy controls (HCs) with SLE patients. Furthermore, we assessed the levels of granzyme B, perforin, IL-17, and IFN-\u03b3 in SIT1-related CD8/CD4\u2009+\u2009T cells from both HCs and SLE patients, both before and after PMA stimulation. Clinically, we conducted receiver operating characteristic curve analysis and correlation analysis to evaluate the clinical relevance of SIT1-related CD8/CD4\u2009+\u2009T cells in SLE patients. SIT1 exhibited higher expression in CD4\u2009+\u2009T cells, with SIT1\u2009-\u2009T cells demonstrating elevated levels of granzyme B, perforin, and IFN-\u03b3 compared to SIT1\u2009+\u2009T cells. PMA-stimulated T cells exhibited reduced SIT1 expression compared to unstimulated T cells. SLE patients displayed increased SIT1\u2009+\u2009proportions in CD8\u2009+\u2009T cells and decreased SIT1\u2009+\u2009CD4 + T cell numbers. Additionally, SIT1\u2009+\u2009cells in SLE patients exhibited significantly higher levels of granzyme B and perforin compared to HCs. SIT1\u2009+\u2009cells demonstrated significant associations with clinical indicators in SLE patients, with indicators related to SIT1 proving valuable in the diagnosis of SLE patients. SIT1 is inversely correlated with T cell activation. In SLE patients, SIT1 expression is altered in T cells concomitant with an augmented secretion of cytotoxic molecules. This upregulation may contribute to the pathogenesis of SLE and enhance its diagnostic potential."
+    },
+    {
+      "pmid": "30160974",
+      "title": "Intestinal IMINO transporter SIT1 is not expressed in human newborns.",
+      "authors": [
+        "Meier C",
+        "Camargo SM",
+        "Hunziker S",
+        "Moehrlen U",
+        "Gros SJ",
+        "Bode P",
+        "et al."
+      ],
+      "year": "2018",
+      "journal": "American journal of physiology. Gastrointestinal and liver physiology",
+      "doi": "10.1152/ajpgi.00318.2017",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adult",
+        "Aged",
+        "Female",
+        "Gene Expression Regulation, Developmental",
+        "Humans",
+        "Infant, Newborn",
+        "Intestine, Small",
+        "Male",
+        "Membrane Transport Proteins",
+        "Middle Aged"
+      ],
+      "abstract": "The expression of amino acid transporters in small intestine epithelia of human newborns has not been studied yet. It is further not known whether the maturation of imino acid (proline) transport is delayed as in the kidney proximal tubule. The possibility to obtain small intestinal tissue from patients undergoing surgery for jejunal or ileal atresia during their first days after birth was used to address these questions. As control, adult terminal ileum tissue was sampled during routine endoscopies. Gene expression of luminal imino and amino acid transporter SIT1 (SLC6A20) was approximately threefold lower in newborns versus adults. mRNA levels of all other luminal and basolateral amino acid transporters and accessory proteins tested were similar in newborn mucosa compared with adults. At the protein level, the major luminal neutral amino acid transporter B0AT1 (SLC6A19) and its accessory protein angiotensin-converting enzyme 2 were shown by immunofluorescence to be expressed similarly in newborns and in adults. SIT1 protein was not detectable in the small intestine of human newborns, in contrast to adults. The morphology of newborn intestinal mucosa proximal and distal to the obstruction was generally normal, but a decreased proliferation rate was visualized distally of the atresia by lower levels of the mitosis marker Ki-67. The mRNA level of the 13 tested amino acid transporters and accessory proteins was nonetheless similar, suggesting that the intestinal obstruction and interruption of amniotic fluid passage through the small intestinal lumen did not affect amino acid transporter expression. NEW & NOTEWORTHY System IMINO transporter SIT1 is not expressed in the small intestine of human newborns. This new finding resembles the situation in the proximal kidney tubule leading to iminoglycinuria. Lack of amniotic fluid passage in small intestinal atresia does not affect amino acid transporter expression distal to intestinal occlusion."
+    }
+  ]
+}

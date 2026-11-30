@@ -1,0 +1,56 @@
+{
+  "id": "r16",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "33009551"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33009551",
+      "title": "Genome-Wide Association Analysis of Neonatal White Matter Microstructure.",
+      "authors": [
+        "Zhang J",
+        "Xia K",
+        "Ahn M",
+        "Jha SC",
+        "Blanchett R",
+        "Crowley JJ",
+        "et al."
+      ],
+      "year": "2021",
+      "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+      "doi": "10.1093/cercor/bhaa266",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ],
+      "mesh": [
+        "Axons",
+        "Chromosomes, Human, Pair 20",
+        "Diffusion Magnetic Resonance Imaging",
+        "Diffusion Tensor Imaging",
+        "Female",
+        "Genome-Wide Association Study",
+        "Humans",
+        "Image Processing, Computer-Assisted",
+        "Infant",
+        "Infant, Newborn",
+        "Male",
+        "Myelin Sheath",
+        "Nerve Fibers",
+        "Phenotype",
+        "Polymorphism, Single Nucleotide",
+        "Proteasome Endopeptidase Complex",
+        "Regression Analysis",
+        "White Matter"
+      ],
+      "abstract": "A better understanding of genetic influences on early white matter development could significantly advance our understanding of neurological and psychiatric conditions characterized by altered integrity of axonal pathways. We conducted a genome-wide association study (GWAS) of diffusion tensor imaging (DTI) phenotypes in 471 neonates. We used a hierarchical functional principal regression model (HFPRM) to perform joint analysis of 44 fiber bundles. HFPRM revealed a latent measure of white matter microstructure that explained approximately 50% of variation in our tractography-based measures and accounted for a large proportion of heritable variation in each individual bundle. An intronic SNP in PSMF1 on chromosome 20 exceeded the conventional GWAS threshold of 5 x 10-8 (p\u2009=\u20094.61 x 10-8). Additional loci nearing genome-wide significance were located near genes with known roles in axon growth and guidance, fasciculation, and myelination."
+    }
+  ]
+}

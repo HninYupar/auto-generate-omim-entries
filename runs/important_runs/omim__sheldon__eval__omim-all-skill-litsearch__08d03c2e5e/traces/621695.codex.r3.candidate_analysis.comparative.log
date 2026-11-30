@@ -1,0 +1,258 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t4a5f872bdb1a8ef2--candidate_analysis.batch.1--0e843d
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21ba4-0346-78b0-9de0-f5ae1fae439d
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: ARTHROGRYPOSIS MULTIPLEX CONGENITA 8, NEUROGENIC TYPE
+Symbol: AMC8
+Phenotype MIM number: 621695
+Gene: PSMF1
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: literature-search
+
+Use whichever part fits the stage you are in: plan searches when exploring, run them when testing, judge coverage when comparing and deciding.
+
+**Build queries from concepts.** Split the topic into its two or three core concepts (for example: the condition, the cause, the population). For each concept list every way it is written: current and former names, abbreviations, spelling variants, broader and narrower terms, and the database's controlled vocabulary. Join synonyms within a concept with OR and join concepts with AND. Use field tags to control precision: title/abstract for free text, subject headings for indexed concepts, and fields such as gene or author where the database has them.
+
+**Adjust by result count.** A query that returns nothing or a handful is too narrow: drop a concept, widen a term, or remove a field tag. A query that returns hundreds is too broad: add a concept or restrict to title/abstract. Do not conclude that literature is absent from one failed query; reformulate at least twice from a different angle.
+
+**Chase citations from every key paper.** Once a paper is clearly on topic, use it as a seed: look at papers related to it, papers that cite it, and papers it cites. Relevant work often uses different vocabulary from the query that found the seed, and this is how it is found. Repeat from each new key paper.
+
+**Search more than one way.** Combine at least: the topic's names; its defining features described in plain words; and citation chasing. Sort by date at least once so recent papers are not buried under older, highly ranked ones.
+
+**Stop at saturation, not at the first good result.** Keep a running list of the relevant papers found. Stop when two or three new searches from different angles add nothing to the list.
+
+**Observation regions**
+
+7 of 10 regions (room for more)
+- axis `evidence type`  [3 regions, 11 observations]
+  - `primary_case_report`: Original patient reports or family studies establishing the gene-disease relationship, including segregation and variant interpretation.  [7 observations]
+  - `followup_or_review`: Later papers that cite, summarize, or extend the original gene-disease report, including reviews, letters, and related articles.  [3 observations]
+  - `title_and_indexing_evidence`: PubMed titles, MeSH/indexing, and publication types that reveal how the record is labeled and whether it is a primary patient study or a follow-up review.  [1 observations]
+- axis `search route`  [2 regions, 6 observations]
+  - `phenotype_and_synonym_queries`: PubMed searches combining gene, disease name, phenotype terms, synonym spellings, and variant names to locate patient reports under alternative wording.  [5 observations]
+  - `updated_query_variants`: PubMed searches using gene-plus-phenotype, gene-plus-disease-number, author searches, and synonym-expanded queries to locate patient reports under alternative wording.  [1 observations]
+- axis `citation network`  [2 regions, 3 observations]
+  - `seed_and_followup_chains`: Citation chasing from the primary paper and its follow-up literature to identify related patient reports, reviews, and later citations.  [2 observations]
+  - `seed_followup_and_similar_papers`: Cited-by, references, and similar-paper chains starting from the primary PSMF1 paper and preprint to find follow-up, review, or hidden patient reports.  [1 observations]
+
+**Hypotheses**
+
+- [h3] Published PSMF1 literature supports a biallelic PSMF1 disease spectrum anchored by Magrinelli et al.'s 2026 primary report (with an earlier preprint), but PubMed does not establish that this spectrum is published under the name AMC8 or that neurodevelopmental/congenital-contracture phenotypes are its defining reported presentation.  (tested, region `loss_of_function`)
+  - rationale: The primary paper and its preprint are retrieved by biallelic-PSMF1 searches and explicitly span parkinsonism to perinatal lethality, while direct AMC8 and contracture searches return no PSMF1 patient literature.
+  - refines h1
+  - evidence: 6 supporting, 0 refuting
+  - local test notes: Checked disease-name, gene, biallelic, phenotype, synonym, author, and citation-network routes. PMID 41986367 is the published primary patient/genetic study; PMID 39148840 is its earlier preprint. Later PubMed items include a review (PMID 41253044) and a cohort letter (PMID 42649079), rather than multiple independent congenital-case series.
+- [h4] The available PubMed literature does not currently substantiate published PSMF1 patient reports with arthrogryposis, congenital contractures, or fetal akinesia; the documented severe end of the published spectrum is perinatal lethality.  (tested, region `unusual_musculoskeletal_phenotype`)
+  - rationale: Multiple independent PSMF1-plus-contracture/arthrogryposis/fetal-akinesia searches returned zero hits. The only phenotype-linked PSMF1 records retrieved were the primary paper and preprint, indexed for perinatal lethality rather than contractures.
+  - refines h2
+  - evidence: 6 supporting, 0 refuting
+  - local test notes: Tested arthrogryposis, AMC8, congenital contracture(s), fetal akinesia deformation sequence, multiple pterygium, prenatal/fetal/neonatal, PI31, and proteasome-inhibitor terminology. No PubMed result documented the proposed musculoskeletal phenotype.
+- [h10] PubMed currently supports only one primary PSMF1 human genetic study, plus its earlier preprint, as the core disease evidence; no separate independent PSMF1 patient case series has been published.  (tested, region `preprint_plus_journal_primary_study`)
+  - rationale: Searches across gene, phenotype, author, and citation-network routes keep returning the same preprint/journal pair, while follow-up items are reviews or mechanistic Parkinsonism papers. If a separate case series exists, a distinct PubMed record should appear under an alternate name or citation chain.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: Confirmed the single published primary human PSMF1 study (PMID 41986367, Nature Communications, 2026) and its earlier medRxiv preprint (PMID 39148840). Gene/phenotype, PI31-synonym, author, and citation-chain routes found no independent PSMF1 patient series.
+- [h11] The published causal PSMF1 record is indexed under perinatal lethality and related prenatal/fetal descriptors, not under AMC8, arthrogryposis multiplex congenita, or congenital contracture terminology.  (tested, region `perinatal_lethality_labels_causal_record`)
+  - rationale: Direct PubMed searches for arthrogryposis, contracture, and AMC8 did not retrieve a PSMF1 patient report, whereas perinatal/prenatal/fetal/neonatal queries did. A true AMC8-labeled paper would likely surface through one of those disease or phenotype routes.
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: Confirmed that the causal journal record is titled with “perinatal lethality,” while its PubMed indexing includes Humans, Pedigree, Phenotype, and Parkinson disease but not arthrogryposis or congenital-contracture terms. Direct AMC8/arthrogryposis-plus-PSMF1 searches returned no PSMF1 record.
+
+**Observations so far**
+
+- [o1] Magrinelli et al.'s published Nature Communications article is a human genetic primary study titled “Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.” Its PubMed record has Humans and Pedigree MeSH terms. An independently formulated biallelic/homozygous/recessive PSMF1 search retrieves this paper and the corresponding earlier medRxiv preprint, supporting a recessive/biallelic PSMF1 disease relationship and a perinatal-lethality severe end.  [region `primary_case_report`, sources PMID:41986367, PMID:39148840, pubmed_search:genotype_terms, pubmed_fetch:41986367]
+  - supports h1: This is direct published primary genetic literature for PSMF1, and its title/indexing support the parkinsonism-to-perinatal-lethality spectrum and biallelic framing.
+  - refutes h2: The primary record is retrieved for perinatal lethality but not for arthrogryposis, contractures, or fetal akinesia; it supplies no PubMed-level evidence of the claimed musculoskeletal patient phenotype.
+- [o2] The preprint and journal paper have the same first author and near-identical PSMF1 spectrum titles, consistent with one primary study progressing to publication rather than two independent case reports. Citation chasing from the published paper finds a Parkinson review and a German Parkinson cohort letter among PSMF1 follow-up literature; the cited-by set otherwise contains broad mechanistic/review papers, not independent AMC8/congenital-contracture patient series.  [region `followup_or_review`, sources PMID:39148840, PMID:41986367, PMID:41253044, PMID:42649079, related_papers:41986367:cited_by, related_papers:41986367:similar, pubmed_fetch:41253044,42649079]
+  - supports h1: The network is centered on the one Magrinelli primary study, with limited follow-up/review literature, matching the proposed literature structure.
+  - neutral h2: These follow-up items concern Parkinsonism/PSMF1 but do not add evidence for or against a congenital-contracture case beyond the dedicated negative phenotype searches.
+- [o3] Direct disease and phenotype searches did not retrieve PSMF1 patient reports: PSMF1 combined with arthrogryposis, congenital contracture(s), fetal akinesia, neuromuscular disease, or multiple pterygium returned zero results. A broader independent synonym search retrieved only the Magrinelli journal article and preprint because of “perinatal lethality.” The nominal AMC8 search was non-specific (481 hits because PubMed parsed AMC8 broadly) and did not identify a PSMF1 paper.  [region `primary_case_report`, sources pubmed_search:phenotype, pubmed_search:generic_disease, pubmed_search:contracture_broad, pubmed_search:contracture_independent, pubmed_search:disease]
+  - refutes h1: It prevents equating the PSMF1 spectrum with AMC8 from PubMed evidence alone; no direct AMC8-labelled PSMF1 record was found.
+  - refutes h2: Repeated terminology variants fail to reveal a published PSMF1 arthrogryposis/congenital-contracture/fetal-akinesia report, while perinatal lethality alone is indexed.
+- [o4] I checked the phenotype terms within the PSMF1 literature directly: a query combining PSMF1 with arthrogryposis, contracture(s), akinesia, or perinatal lethality returned exactly the 2026 Magrinelli article and its 2025 preprint. Their titles identify perinatal lethality; no additional PSMF1 publication was retrieved for arthrogryposis, contractures, or fetal akinesia.  [region `primary_case_report`, sources pubmed_search:phenotype_terms_within_known_psmf1_paper_title_variants, PMID:41986367, PMID:39148840]
+  - supports h3: This separates the documented PSMF1 spectrum from an AMC8/congenital-contracture label: the indexed severe phenotype is perinatal lethality.
+  - supports h4: The only phenotype-linked PSMF1 records are the primary report/preprint and are retrieved through perinatal lethality, not a musculoskeletal phenotype.
+- [o5] I citation-chased the purported PSMF1 follow-up items. The German PSMF1 cohort letter's similar-paper set is dominated by Parkinson genetics and includes the Magrinelli preprint/article; its PubMed references set is empty. The autosomal-recessive early-onset Parkinson review's similar-paper set is likewise Parkinson-genetics literature, with no congenital-contracture or fetal-akinesia patient paper identified.  [region `followup_or_review`, sources PMID:42649079, PMID:41253044, related_papers:42649079:similar, related_papers:42649079:references, related_papers:41253044:similar, related_papers:41253044:references]
+  - supports h3: The follow-up network is Parkinsonism-focused and points back to the single Magrinelli primary study, rather than establishing AMC8 terminology.
+  - supports h4: Following both candidate follow-ups did not uncover a PSMF1 congenital-contracture, arthrogryposis, or fetal-akinesia case report.
+- [o6] A broad PSMF1 PubMed search returned the Magrinelli medRxiv preprint (PMID 39148840). A phenotype-restricted PSMF1 search returned exactly that preprint and the subsequently published Nature Communications paper (PMID 41986367), whose title describes a PSMF1-associated spectrum from parkinsonism to perinatal lethality.  [region `primary_case_report`, sources Q1, Q3, F1, PMID:39148840, PMID:41986367]
+  - supports h5: The two records are clearly an initial preprint and a later primary journal publication of the same titled gene-disease study, rather than distinct patient reports.
+  - supports h6: The primary-study wording uses perinatal lethality rather than AMC8.
+- [o7] Fetched records confirm PMID 41986367 is a 2026 Nature Communications human study indexed with Humans, Pedigree, Phenotype, and Parkinsonian Disorders; PMID 39148840 is a 2025 medRxiv Preprint with the near-identical study title. Thus the relevant published paper and preprint represent the identified PSMF1 patient/genetic-cause evidence.  [region `primary_case_report`, sources F1, PMID:41986367, PMID:39148840]
+  - supports h5: This directly establishes the claimed one-primary-paper plus one-preprint structure.
+  - supports h6: The published record's title and indexing foreground perinatal lethality/parkinsonism, not AMC8.
+- [o8] Direct terminology searches produced zero PSMF1+arthrogryposis hits and zero PSMF1+congenital-contracture/fetal-akinesia-deformation-sequence hits. In contrast, PSMF1 combined with perinatal/prenatal/fetal/neonatal terms returned four hits, of which the disease-relevant results were PMID 41986367 and PMID 39148840.  [region `phenotype_and_synonym_queries`, sources Q5, Q6, Q7]
+  - supports h5: Alternative congenital phenotype wording did not uncover a second PSMF1 patient paper.
+  - supports h6: The retrieval route that finds the causal study is perinatal/fetal wording, while AMC/contracture wording does not find it.
+- [o9] The AMC8/phenotype-number search did not identify a PSMF1 disease paper: its 14 hits were unrelated hyperthermia papers driven by ambiguous AMC8/number text. A broader neurogenic-arthrogryposis/proteasome search also returned zero hits.  [region `phenotype_and_synonym_queries`, sources Q2, Q9]
+  - supports h5: No separate AMC8-labelled primary-report seed emerged.
+  - supports h6: It refutes the possibility that the causal literature is readily indexed under the explicit AMC8 label or neurogenic arthrogryposis phrasing.
+- [o10] Citation chasing from the published primary paper found eight citing records, including a rare-proteasomopathy review (PMID 42370079), Parkinsonism/PI31 mechanistic work, and unrelated citations; chasing the preprint found one FBXO7-related Parkinsonism review/case report (PMID 42510804). Fetching these confirmed secondary or FBXO7-focused material, not independent PSMF1 congenital cases. Similar-paper results likewise centered on Parkinsonism/proteasome biology and returned the preprint as the primary paper's closest match.  [region `seed_and_followup_chains`, sources 41986367:cited_by, 41986367:similar, 39148840:cited_by, 39148840:similar, F2, PMID:42370079, PMID:42510804, PMID:40956890, PMID:38466799]
+  - supports h5: The citation network contains follow-up/review and Parkinsonism-focused work rather than an independent AMC8 case series.
+  - neutral h6: This establishes follow-up structure but does not independently test congenital indexing terminology.
+- [o11] An author-and-concept search for Magrinelli with PSMF1/PI31/perinatal returned only PMID 39148840 and PMID 41986367.  [region `followup_or_review`, sources Q10]
+  - supports h5: It supplies an additional independent search route yielding only the preprint/publication pair.
+  - neutral h6: It does not compare AMC8 versus perinatal indexing terms.
+- [o12] I compared the direct phenotype routes: PSMF1+arthrogryposis and PSMF1+congenital-contracture/fetal-akinesia-deformation-sequence each returned zero PubMed records, while PSMF1+perinatal/prenatal/fetal/neonatal returned the Magrinelli publication and preprint among four results. Thus the positive phenotype retrieval is perinatal, not musculoskeletal.  [region `phenotype_and_synonym_queries`, sources Q5, Q6, Q7, PMID:41986367, PMID:39148840]
+  - supports h3: This supports the distinction between the documented perinatal-lethality spectrum and an AMC8/contracture label.
+  - supports h4: The dedicated musculoskeletal and fetal-akinesia queries found no PSMF1 patient report.
+  - supports h5: These alternate phenotype routes did not add an independent primary PSMF1 patient paper.
+  - supports h6: Perinatal/fetal wording retrieves the causal-study records whereas arthrogryposis/contracture wording does not.
+- [o13] I compared explicit disease-name retrieval with gene/phenotype retrieval. The AMC8/621695 query returned unrelated hyperthermia papers caused by ambiguous text, and neurogenic-arthrogryposis/proteasome returned zero records; neither produced a PSMF1 patient paper. In contrast, the primary paper is explicitly titled with 'parkinsonism to perinatal lethality.'  [region `phenotype_and_synonym_queries`, sources Q2, Q9, PMID:41986367]
+  - supports h3: PubMed does not establish that the published PSMF1 spectrum is named AMC8.
+  - supports h4: No explicit disease-name route substantiated an arthrogryposis or congenital-contracture PSMF1 report.
+  - supports h5: The AMC8 route yielded no additional primary-report seed.
+  - supports h6: The result directly favors perinatal-lethality wording over the AMC8 label in PubMed.
+- [o14] I checked whether the two PSMF1 disease records are independent evidence. PMID 39148840 is a medRxiv preprint and PMID 41986367 is a later Nature Communications article with the same first author and near-identical PSMF1-spectrum title. The fetched published record is indexed with Humans, Pedigree, Phenotype, and Parkinsonian Disorders, and its title identifies perinatal lethality.  [region `primary_case_report`, sources F1, PMID:39148840, PMID:41986367]
+  - supports h3: This is consistent with one primary biallelic-PSMF1 spectrum report progressing from preprint to publication, without AMC8 naming in the record.
+  - supports h4: The confirmed record documents perinatal lethality, not arthrogryposis, contractures, or fetal akinesia.
+  - supports h5: It distinguishes one journal primary study plus its preprint from two independent patient studies.
+  - supports h6: The published record foregrounds perinatal lethality/parkinsonism rather than AMC8.
+- [o15] I compared citation-network outcomes with the prediction of multiple congenital case reports. Cited-by and similar-paper searches from the publication/preprint yielded reviews, PI31/proteasome mechanistic papers, and Parkinsonism/FBXO7 material; fetched examples PMID 42370079 and PMID 42510804 were a proteasomopathy review and FBXO7 Parkinsonism review/case report, respectively. No independent PSMF1 congenital-case paper was identified.  [region `seed_and_followup_chains`, sources 41986367:cited_by, 41986367:similar, 39148840:cited_by, 39148840:similar, F2, PMID:42370079, PMID:42510804]
+  - supports h3: The follow-up network is Parkinsonism/proteasome focused and does not establish AMC8 terminology or a defining congenital-contracture phenotype.
+  - supports h4: Citation chasing did not uncover a PSMF1 arthrogryposis, contracture, or fetal-akinesia patient report.
+  - supports h5: The network supports a single-primary-study structure with largely secondary or Parkinsonism-focused follow-up.
+  - neutral h6: This compares literature structure, not the relative indexing performance of AMC8 versus perinatal terminology.
+- [o16] The primary published record is PMID 41986367, Magrinelli et al., Nature Communications (2026), “Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.” PubMed fetch identifies it as a human, pedigree-indexed journal article; PMID 39148840 is the earlier medRxiv preprint with the same lead author, causal-gene title, and substantially the same phenotype framing.  [region `primary_case_report`, sources 41986367, 39148840]
+  - supports h10: The journal article and preprint form one primary-study lineage rather than two independent patient reports.
+  - supports h11: Both primary-record titles use perinatal lethality, not AMC8 or arthrogryposis terminology.
+- [o17] The published record’s PubMed MeSH terms include Humans, Pedigree, Phenotype, Parkinsonian Disorders, and Parkinson Disease, but do not include Arthrogryposis, congenital contractures, or an AMC8 disease label. Its title explicitly carries “perinatal lethality.”  [region `title_and_indexing_evidence`, sources 41986367]
+  - neutral h10: Indexing establishes the record’s nature but does not independently count additional primary studies.
+  - supports h11: The title and indexing support perinatal/parkinsonism framing rather than AMC8/contracture indexing.
+- [o18] Two phenotype routes—PSMF1 plus arthrogryposis/congenital-contracture/AMC8/621695 terms, and PSMF1 plus multiple-congenital-contractures terms—returned zero PubMed hits. In contrast, the PSMF1-plus-perinatal/prenatal/fetal/neonatal/lethality route returned four hits, including the preprint and the Nature Communications primary study; the other two were unrelated neonatal-GWAS and 20p13-duplication papers.  [region `phenotype_and_synonym_queries`, sources 39148840, 41986367, 33009551, 38738460]
+  - supports h10: Phenotype-expanded searches did not uncover a separate PSMF1 patient study.
+  - supports h11: Only the perinatal-label route retrieved the causal PSMF1 records, whereas AMC8/contracture routes did not.
+- [o19] Author and synonym-expanded checks found only PMID 41986367 and PMID 39148840 for Magrinelli plus PSMF1. PI31/proteasome-regulator searches otherwise surfaced mechanistic animal/cellular papers, including PMID 40956890, or studies of other genes such as FBXO7 (PMID 42510804), not another PSMF1 patient series.  [region `updated_query_variants`, sources 41986367, 39148840, 40956890, 42510804]
+  - supports h10: Independent author and PI31 synonym routes converge on the same preprint/journal pair and distinguish follow-up mechanistic or other-gene work.
+  - neutral h11: These routes assess completeness of the PSMF1 study set more than the causal record’s disease-label indexing.
+- [o20] Citation chasing from the preprint and journal record linked the two versions as similar papers. The preprint had one citing paper, an FBXO7 case report/review (PMID 42510804); the journal’s cited-by list included reviews and mechanistic work, including a proteasomopathy review (PMID 42370079), but no PSMF1 patient report or independent PSMF1 case series.  [region `seed_followup_and_similar_papers`, sources 39148840, 41986367, 42510804, 42370079]
+  - supports h10: Cited-by, similar-paper, and reference routes did not reveal an independent PSMF1 human genetic series.
+  - neutral h11: The citation network bears on completeness but does not directly test AMC8 versus perinatal indexing.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.44 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m checking the remaining distinction directly: whether PubMed itself supports the biallelic framing, versus only the broad perinatal label, and whether an AMC8/contracture query can be made precise enough to avoid the ambiguous “AMC8” noise.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+queries=[
+'(PSMF1[tiab] OR PI31[tiab]) AND (biallelic[tiab] OR homozygous[tiab] OR recessive[tiab] OR \"compound heterozygous\"[tiab])',
+'(PSMF1[tiab] OR PI31[tiab]) AND (\"fetal akinesia\"[tiab] OR \"fetal akinesia deformation sequence\"[tiab] OR pteryg*[tiab] OR arthrogryposis[tiab] OR \"congenital contractures\"[tiab])',
+'(\"arthrogryposis multiplex congenita 8\"[tiab] OR (AMC8[tiab] AND PSMF1[tiab]) OR (621695[all fields] AND PSMF1[tiab]))',
+'(PSMF1[tiab] OR PI31[tiab]) AND (perinatal[tiab] OR lethality[tiab])'
+]
+for q in queries:
+ print('\\nQUERY',q)
+ print(s.pubmed_search(query=q,max_results=50,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t4a5f872bdb1a8ef2--candidate_analysis.batch.1--0e843d
+ succeeded in 6404ms:
+
+QUERY (PSMF1[tiab] OR PI31[tiab]) AND (biallelic[tiab] OR homozygous[tiab] OR recessive[tiab] OR "compound heterozygous"[tiab])
+5 PubMed hits for '(PSMF1[tiab] OR PI31[tiab]) AND (biallelic[tiab] OR homozygous[tiab] OR recessive[tiab] OR "compound heterozygous"[tiab])'; showing 5 (PubMed read it as: ("PSMF1"[Title/Abstract] OR "PI31"[Title/Abstract]) AND ("biallelic"[Title/Abstract] OR "homozygous"[Title/Abstract] OR "recessive"[Title/Abstract] OR "compound heterozygous"[Title/Abstract]))
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "38466799", "title": "Study of an FBXO7 patient mutation reveals Fbxo7 and PI31 co-regulate proteasomes and mitochondria.", "first_author": "Al Rawi S", "year": "2024", "journal": "FEBS J", "doi": "10.1111/febs.17114", "pubtype": ["Journal Article"]}
+{"pmid": "41253044", "title": "The genetics of autosomal recessive early-onset Parkinson's disease.", "first_author": "Cogan G", "year": "2025", "journal": "Curr Opin Neurobiol", "doi": "10.1016/j.conb.2025.103141", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "first_author": "Magrinelli F", "year": "2026", "journal": "Nat Commun", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"]}
+{"pmid": "42649079", "title": "PSMF1 Variants in a German Parkinson's Disease Cohort.", "first_author": "Gabbert C", "year": "2026", "journal": "Mov Disord", "doi": "10.1002/mds.70473", "pubtype": ["Letter"]}
+
+QUERY (PSMF1[tiab] OR PI31[tiab]) AND ("fetal akinesia"[tiab] OR "fetal akinesia deformation sequence"[tiab] OR pteryg*[tiab] OR arthrogryposis[tiab] OR "congenital contractures"[tiab])
+0 PubMed hits for '(PSMF1[tiab] OR PI31[tiab]) AND ("fetal akinesia"[tiab] OR "fetal akinesia deformation sequence"[tiab] OR pteryg*[tiab] OR arthrogryposis[tiab] OR "congenital contractures"[tiab])'; showing 0 (PubMed read it as: ("PSMF1"[Title/Abstract] OR "PI31"[Title/Abstract]) AND ("fetal akinesia"[Title/Abstract] OR "fetal akinesia deformation sequence"[Title/Abstract] OR "pteryg*"[Title/Abstract] OR "arthrogryposis"[Title/Abstract] OR "congenital contractures"[Title/Abstract]))
+
+QUERY ("arthrogryposis multiplex congenita 8"[tiab] OR (AMC8[tiab] AND PSMF1[tiab]) OR (621695[all fields] AND PSMF1[tiab]))
+0 PubMed hits for '("arthrogryposis multiplex congenita 8"[tiab] OR (AMC8[tiab] AND PSMF1[tiab]) OR (621695[all fields] AND PSMF1[tiab]))'; showing 0 (PubMed read it as: ("AMC8"[Title/Abstract] AND "PSMF1"[Title/Abstract]) OR ("621695"[All Fields] AND "PSMF1"[Title/Abstract]))
+
+QUERY (PSMF1[tiab] OR PI31[tiab]) AND (perinatal[tiab] OR lethality[tiab])
+4 PubMed hits for '(PSMF1[tiab] OR PI31[tiab]) AND (perinatal[tiab] OR lethality[tiab])'; showing 4 (PubMed read it as: ("PSMF1"[Title/Abstract] OR "PI31"[Title/Abstract]) AND ("perinatal"[Title/Abstract] OR "lethality"[Title/Abstract]))
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "21529711", "title": "A conserved F box regulatory complex controls proteasome activity in Drosophila.", "first_author": "Bader M", "year": "2011", "journal": "Cell", "doi": "10.1016/j.cell.2011.03.021", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "25332237", "title": "N-terminal \u03b17 deletion of the proteasome 20S core particle substitutes for yeast PI31 function.", "first_author": "Yashiroda H", "year": "2015", "journal": "Mol Cell Biol", "doi": "10.1128/MCB.00582-14", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "first_author": "Magrinelli F", "year": "2026", "journal": "Nat Commun", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['42649079','41253044']))
+print(s.related_papers(pmid='42649079',relation='references',max_results=20))
+print(s.related_papers(pmid='42649079',relation='similar',max_results=20))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t4a5f872bdb1a8ef2--candidate_analysis.batch.1--0e843d
+ succeeded in 2114ms:
+fetched 2 of 2 PMIDs
+{"pmid": "42649079", "title": "PSMF1 Variants in a German Parkinson's Disease Cohort.", "authors": ["Gabbert C", "Much C", "Wengh\u00f6fer A", "Fienemann A", "Schaake S", "L\u00fcth T", "et al."], "year": "2026", "journal": "Movement disorders : official journal of the Movement Disorder Society", "doi": "10.1002/mds.70473", "pubtype": ["Letter"], "mesh": [], "abstract": ""}
+{"pmid": "41253044", "title": "The genetics of autosomal recessive early-onset Parkinson's disease.", "authors": ["Cogan G", "Lesage S", "Brice A"], "year": "2025", "journal": "Current opinion in neurobiology", "doi": "10.1016/j.conb.2025.103141", "pubtype": ["Journal Article", "Review"], "mesh": ["Humans", "Parkinson Disease", "Mutation", "Age of Onset", "Genes, Recessive", "Ubiquitin-Protein Ligases"], "abstract": "Early-onset Parkinson's disease (EOPD) is usually defined as Parkinson's disease (PD) occurring before the age of 40-50 years. Unlike late-onset PD, EOPD is often due to pathogenic mutations in autosomal recessive genes. Two phenotypes can be distinguished: typical EOPD, which progresses slowly (PRKN, PINK1 and DJ-1), and atypical PD, often associated with additional symptoms 
+0 'references' links for PMID 42649079; showing 0
+99 'similar' links for PMID 42649079; showing 20
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "35640906", "title": "Heterozygous PRKN mutations are common but do not increase the risk of Parkinson's disease.", "first_author": "Zhu W", "year": "2022", "journal": "Brain", "doi": "10.1093/brain/awab456", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, N.I.H., Intramural"]}
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "first_author": "Magrinelli F", "year": "2026", "journal": "Nat Commun", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"]}
+{"pmid": "32613234", "title": "The role of genetics in Parkinson's disease: a large cohort study in Chinese mainland population.", "first_author": "Zhao Y", "year": "2020", "journal": "Brain", "doi": "10.1093/brain/awaa167", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38853950", "title": "Are rare heterozygous SYNJ1 variants associated with Parkinson's disease?", "first_author": "Senkevich K", "year": "2024", "journal": "medRxiv", "doi": "10.1101/2024.05.29.24307986", "pubtype": ["Journal Article", "Preprint"]}
+
+codex
+{"observations":[{"content":"A biallelic/recessive/homozygous PSMF1-or-PI31 PubMed query retrieved the Magrinelli preprint (PMID 39148840) and published primary paper (PMID 41986367), plus a Parkinson review (PMID 41253044) and a later PSMF1 German Parkinson cohort letter (PMID 42649079). Fetching 42649079 confirms it is a Letter with no abstract or MeSH terms, so PubMed metadata alone does not establish it as an independent causal patient case series.","region":"primary_case_report","sources":["pubmed_search:PSMF1_PI31_biallelic_homozygous_recessive","39148840","41986367","41253044","42649079"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The causal primary paper is retrieved by explicit recessive/biallelic terminology, consistent with the stated biallelic PSMF1 spectrum."},{"hypothesis":"h4","relation":"neutral","why":"This route tests inheritance and Parkinson literature, not congenital musculoskeletal phenotypes."},{"hypothesis":"h10","relation":"neutral","why":"The cohort letter is distinct follow-up literature, but its PubMed record lacks enough patient/variant detail to classify it as an independent case series."},{"hypothesis":"h11","relation":"neutral","why":"The query does not compare perinatal and AMC8/contracture indexing."}]},{"content":"A precise disease-label query requiring PSMF1 with AMC8 or 621695, and a separate PSMF1-or-PI31 query containing arthrogryposis, congenital contractures, fetal akinesia, fetal-akinesia deformation sequence, or pterygia, each returned zero records. In contrast, the PSMF1-or-PI31 perinatal/lethality query returned the Magrinelli preprint and journal article; its other two hits were non-human PI31 biology papers.","region":"phenotype_and_synonym_queries","sources":["pubmed_search:PSMF1_AMC8_621695","pubmed_search:PSMF1_PI31_arthrogryposis_contracture_fetal_akinesia_pterygia","pubmed_search:PSMF1_PI31_perinatal_lethality","39148840","41986367","21529711","25332237"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"This directly supports the distinction between an evidenced PSMF1 spectrum and an unsupported PubMed AMC8 disease name."},{"hypothesis":"h4","relation":"supports","why":"The expanded congenital-musculoskeletal terminology panel found no PSMF1 patient publication."},{"hypothesis":"h10","relation":"supports","why":"The alternative congenital phenotype routes added no separate PSMF1 primary-study record."},{"hypothesis":"h11","relation":"supports","why":"Perinatal/lethality wording retrieves both causal-study versions, whereas precise AMC8/621695 and contracture wording retrieves none."}]},{"content":"For the potentially competing German cohort letter, PubMed similar-paper retrieval returned both Magrinelli records among a Parkinson-genetics set, while its PubMed references set was empty. This places it in follow-up Parkinson cohort literature but does not supply a separate congenital/AMC8 patient-report chain.","region":"seed_followup_and_similar_papers","sources":["42649079","related_papers:42649079:similar","related_papers:42649079:references","39148840","41986367"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The follow-up network remains Parkinson-focused and points back to the Magrinelli PSMF1 study rather than AMC8-labelled literature."},{"hypothesis":"h4","relation":"supports","why":"No congenital-contracture, arthrogryposis, or fetal-akinesia report emerged from the cohort-letter network."},{"hypothesis":"h10","relation":"neutral","why":"The network supports follow-up status, but empty references and absent abstract prevent a definitive count of the letter's patients or independence."},{"hypothesis":"h11","relation":"neutral","why":"This citation check does not directly test PubMed phenotype indexing."}]}],"summary":"The differentiating checks favor the perinatal-lethality/PSMF1-spectrum framing over AMC8 or congenital-contracture labeling. They also preserve the one-primary-study conclusion, while treating the later German cohort letter cautiously as follow-up rather than claiming it proves or disproves an independent case series."}
+tokens used
+43,369
+{"observations":[{"content":"A biallelic/recessive/homozygous PSMF1-or-PI31 PubMed query retrieved the Magrinelli preprint (PMID 39148840) and published primary paper (PMID 41986367), plus a Parkinson review (PMID 41253044) and a later PSMF1 German Parkinson cohort letter (PMID 42649079). Fetching 42649079 confirms it is a Letter with no abstract or MeSH terms, so PubMed metadata alone does not establish it as an independent causal patient case series.","region":"primary_case_report","sources":["pubmed_search:PSMF1_PI31_biallelic_homozygous_recessive","39148840","41986367","41253044","42649079"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The causal primary paper is retrieved by explicit recessive/biallelic terminology, consistent with the stated biallelic PSMF1 spectrum."},{"hypothesis":"h4","relation":"neutral","why":"This route tests inheritance and Parkinson literature, not congenital musculoskeletal phenotypes."},{"hypothesis":"h10","relation":"neutral","why":"The cohort letter is distinct follow-up literature, but its PubMed record lacks enough patient/variant detail to classify it as an independent case series."},{"hypothesis":"h11","relation":"neutral","why":"The query does not compare perinatal and AMC8/contracture indexing."}]},{"content":"A precise disease-label query requiring PSMF1 with AMC8 or 621695, and a separate PSMF1-or-PI31 query containing arthrogryposis, congenital contractures, fetal akinesia, fetal-akinesia deformation sequence, or pterygia, each returned zero records. In contrast, the PSMF1-or-PI31 perinatal/lethality query returned the Magrinelli preprint and journal article; its other two hits were non-human PI31 biology papers.","region":"phenotype_and_synonym_queries","sources":["pubmed_search:PSMF1_AMC8_621695","pubmed_search:PSMF1_PI31_arthrogryposis_contracture_fetal_akinesia_pterygia","pubmed_search:PSMF1_PI31_perinatal_lethality","39148840","41986367","21529711","25332237"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"This directly supports the distinction between an evidenced PSMF1 spectrum and an unsupported PubMed AMC8 disease name."},{"hypothesis":"h4","relation":"supports","why":"The expanded congenital-musculoskeletal terminology panel found no PSMF1 patient publication."},{"hypothesis":"h10","relation":"supports","why":"The alternative congenital phenotype routes added no separate PSMF1 primary-study record."},{"hypothesis":"h11","relation":"supports","why":"Perinatal/lethality wording retrieves both causal-study versions, whereas precise AMC8/621695 and contracture wording retrieves none."}]},{"content":"For the potentially competing German cohort letter, PubMed similar-paper retrieval returned both Magrinelli records among a Parkinson-genetics set, while its PubMed references set was empty. This places it in follow-up Parkinson cohort literature but does not supply a separate congenital/AMC8 patient-report chain.","region":"seed_followup_and_similar_papers","sources":["42649079","related_papers:42649079:similar","related_papers:42649079:references","39148840","41986367"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The follow-up network remains Parkinson-focused and points back to the Magrinelli PSMF1 study rather than AMC8-labelled literature."},{"hypothesis":"h4","relation":"supports","why":"No congenital-contracture, arthrogryposis, or fetal-akinesia report emerged from the cohort-letter network."},{"hypothesis":"h10","relation":"neutral","why":"The network supports follow-up status, but empty references and absent abstract prevent a definitive count of the letter's patients or independence."},{"hypothesis":"h11","relation":"neutral","why":"This citation check does not directly test PubMed phenotype indexing."}]}],"summary":"The differentiating checks favor the perinatal-lethality/PSMF1-spectrum framing over AMC8 or congenital-contracture labeling. They also preserve the one-primary-study conclusion, while treating the later German cohort letter cautiously as follow-up rather than claiming it proves or disproves an independent case series."}

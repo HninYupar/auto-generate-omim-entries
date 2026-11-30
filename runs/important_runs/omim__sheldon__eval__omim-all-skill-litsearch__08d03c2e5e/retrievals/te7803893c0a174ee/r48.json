@@ -1,0 +1,435 @@
+{
+  "id": "r48",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"Oocyte Maturation Arrest\"[tiab] OR \"Oocyte Meiotic Arrest\"[tiab]) AND (TUBB8[tiab] OR DLGAP5[tiab] OR TACC3[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "36 PubMed hits for '(\"Oocyte Maturation Arrest\"[tiab] OR \"Oocyte Meiotic Arrest\"[tiab]) AND (TUBB8[tiab] OR DLGAP5[tiab] OR TACC3[tiab])'; showing 36 (PubMed read it as: (\"Oocyte Maturation Arrest\"[Title/Abstract] OR \"Oocyte Meiotic Arrest\"[Title/Abstract]) AND (\"TUBB8\"[Title/Abstract] OR \"DLGAP5\"[Title/Abstract] OR \"TACC3\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "26789871",
+      "title": "Mutations in TUBB8 and Human Oocyte Meiotic Arrest.",
+      "first_author": "Feng R",
+      "year": "2016",
+      "journal": "N Engl J Med",
+      "doi": "10.1056/NEJMoa1510791",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36395215",
+      "title": "The mechanism of acentrosomal spindle assembly in human oocytes.",
+      "first_author": "Wu T",
+      "year": "2022",
+      "journal": "Science",
+      "doi": "10.1126/science.abq7361",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40639803",
+      "title": "Pathogenic variants in DLGAP5 cause female infertility characterized by oocyte maturation arrest and embryonic arrest.",
+      "first_author": "Qu R",
+      "year": "2025",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deaf139",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "32063091",
+      "title": "Oocyte maturation arrest produced by TUBB8 mutations: impact of genetic disorders in infertility treatment.",
+      "first_author": "Lanuza-L\u00f3pez MC",
+      "year": "2020",
+      "journal": "Gynecol Endocrinol",
+      "doi": "10.1080/09513590.2020.1725968",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36335766",
+      "title": "Novel mutations in TUBB8 and ZP3 cause human oocyte maturation arrest and female infertility.",
+      "first_author": "Li W",
+      "year": "2022",
+      "journal": "Eur J Obstet Gynecol Reprod Biol",
+      "doi": "10.1016/j.ejogrb.2022.10.017",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39030352",
+      "title": "Predicting Infertility: How Genetic Variants in Oocyte Spindle Genes Affect Egg Quality.",
+      "first_author": "Biswas L",
+      "year": "2024",
+      "journal": "Adv Anat Embryol Cell Biol",
+      "doi": "10.1007/978-3-031-55163-5_1",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "35354490",
+      "title": "Mutation analysis of the TUBB8 gene in primary infertile women with oocyte maturation arrest.",
+      "first_author": "Yao Z",
+      "year": "2022",
+      "journal": "J Ovarian Res",
+      "doi": "10.1186/s13048-022-00971-9",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37904145",
+      "title": "Phenotypic variability in two female siblings with oocyte maturation arrest due to a TUBB8 variant.",
+      "first_author": "Dou Q",
+      "year": "2023",
+      "journal": "BMC Med Genomics",
+      "doi": "10.1186/s12920-023-01712-7",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37597348",
+      "title": "Evaluation of TUBB8 gene alterations in infertile women with oocyte maturation and cleavage arrest referred to Royan Institute.",
+      "first_author": "Boroujeni PB",
+      "year": "2023",
+      "journal": "Reprod Biomed Online",
+      "doi": "10.1016/j.rbmo.2023.04.017",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "27989988",
+      "title": "Novel mutations and structural deletions in TUBB8: expanding mutational and phenotypic spectrum of patients with arrest in oocyte maturation, fertilization or early embryonic development.",
+      "first_author": "Chen B",
+      "year": "2017",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/dew322",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34160777",
+      "title": "TUBB8 Mutations Cause Female Infertility with Large Polar Body Oocyte and Fertilization Failure.",
+      "first_author": "Liu Z",
+      "year": "2021",
+      "journal": "Reprod Sci",
+      "doi": "10.1007/s43032-021-00633-z",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41762928",
+      "title": "TUBB8 variants in infertile Japanese women, including a novel homozygous nonsense variant causing zygote multinucleation.",
+      "first_author": "Sako Y",
+      "year": "2026",
+      "journal": "Reprod Biomed Online",
+      "doi": "10.1016/j.rbmo.2025.105372",
+      "pubtype": [
+        "Journal Article",
+        "Multicenter Study"
+      ]
+    },
+    {
+      "pmid": "30297906",
+      "title": "The comprehensive mutational and phenotypic spectrum of TUBB8 in female infertility.",
+      "first_author": "Chen B",
+      "year": "2019",
+      "journal": "Eur J Hum Genet",
+      "doi": "10.1038/s41431-018-0283-3",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40650169",
+      "title": "Molecular Guardians of Oocyte Maturation: A Systematic Review on TUBB8, KIF11, and CKAP5 in IVF Outcomes.",
+      "first_author": "Voros C",
+      "year": "2025",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms26136390",
+      "pubtype": [
+        "Journal Article",
+        "Systematic Review"
+      ]
+    },
+    {
+      "pmid": "28652098",
+      "title": "Mutation analysis of the TUBB8 gene in nine infertile women with oocyte maturation arrest.",
+      "first_author": "Huang L",
+      "year": "2017",
+      "journal": "Reprod Biomed Online",
+      "doi": "10.1016/j.rbmo.2017.05.017",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "38007525",
+      "title": "Novel variants in TUBB8 gene cause multiple phenotypic abnormalities in human oocytes and early embryos.",
+      "first_author": "Hu T",
+      "year": "2023",
+      "journal": "J Ovarian Res",
+      "doi": "10.1186/s13048-023-01274-3",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39834092",
+      "title": "Pathogenic variants of TUBB8 cause oocyte spindle defects by disrupting with EB1/CAKP5 interactions and potential treatment targeting microtubule acetylation through HDAC6 inhibition.",
+      "first_author": "Luo H",
+      "year": "2025",
+      "journal": "Clin Transl Med",
+      "doi": "10.1002/ctm2.70193",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36197634",
+      "title": "Identification of TUBB8 Variants in 5 Primary Infertile Women with Multiple Phenotypes in Oocytes and Early Embryos.",
+      "first_author": "Yu W",
+      "year": "2023",
+      "journal": "Reprod Sci",
+      "doi": "10.1007/s43032-022-01079-7",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40399709",
+      "title": "Identification of novel variants and expansion of the phenotypic spectrum in PATL2, WEE2, and TUBB8 associated with human early embryonic arrest.",
+      "first_author": "Zhao H",
+      "year": "2025",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-025-03501-w",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "29877102",
+      "title": "Human oocyte maturation arrest caused by a novel missense mutation in TUBB8.",
+      "first_author": "Xiang J",
+      "year": "2018",
+      "journal": "J Int Med Res",
+      "doi": "10.1177/0300060518778638",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "29671363",
+      "title": "Mutation analysis of the TUBB8 gene in primary infertile women with arrest in oocyte maturation.",
+      "first_author": "Wang AC",
+      "year": "2018",
+      "journal": "Gynecol Endocrinol",
+      "doi": "10.1080/09513590.2018.1464138",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32524331",
+      "title": "Identification novel mutations in TUBB8 in female infertility and a novel phenotype of large polar body in oocytes with TUBB8 mutations.",
+      "first_author": "Zhao L",
+      "year": "2020",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-020-01830-6",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "27273344",
+      "title": "Mutations in TUBB8 cause a multiplicity of phenotypes in human oocytes and early embryos.",
+      "first_author": "Feng R",
+      "year": "2016",
+      "journal": "J Med Genet",
+      "doi": "10.1136/jmedgenet-2016-103891",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "42760497",
+      "title": "Novel and recurrent TUBB8 variants cause irreversible meiotic spindle defects and refractory ART failure in Chinese women with oocyte maturation arrest.",
+      "first_author": "Zhuang XJ",
+      "year": "2026",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-026-04025-7",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39209701",
+      "title": "Biallelic variants in \u03b1-tubulin isotypes cause female infertility characterised as recurrent preimplantation embryo arrest.",
+      "first_author": "Hu H",
+      "year": "2024",
+      "journal": "J Med Genet",
+      "doi": "10.1136/jmg-2024-110163",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35140748",
+      "title": "Gene Spectrum and Clinical Traits of Nine Patients With Oocyte Maturation Arrest.",
+      "first_author": "Huo M",
+      "year": "2022",
+      "journal": "Front Genet",
+      "doi": "10.3389/fgene.2022.772143",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42409946",
+      "title": "Gene panel analysis for oocyte/zygote/embryo maturation arrest in female infertility: a multicenter study in Japan.",
+      "first_author": "Sako Y",
+      "year": "2026",
+      "journal": "Sci Rep",
+      "doi": "10.1038/s41598-026-60724-2",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36440233",
+      "title": "Oocyte phenotype, genetic diagnosis, and clinical outcome in case of patients with oocyte maturation arrest.",
+      "first_author": "Zhu L",
+      "year": "2022",
+      "journal": "Front Endocrinol (Lausanne)",
+      "doi": "10.3389/fendo.2022.1016563",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37340965",
+      "title": "Novel mutations in TRIP13 lead to female infertility with oocyte maturation arrest.",
+      "first_author": "Lv XJ",
+      "year": "2023",
+      "journal": "Yi Chuan",
+      "doi": "10.16288/j.yczz.23-022",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "33895934",
+      "title": "Genetic factors as potential molecular markers of human oocyte and embryo quality.",
+      "first_author": "Sang Q",
+      "year": "2021",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-021-02196-z",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "33009822",
+      "title": "Mutation analysis of tubulin beta 8 class VIII in infertile females with oocyte or embryonic defects.",
+      "first_author": "Yang P",
+      "year": "2021",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.13855",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "32473092",
+      "title": "Bi-allelic Missense Pathogenic Variants in TRIP13 Cause Female Infertility Characterized by Oocyte Maturation Arrest.",
+      "first_author": "Zhang Z",
+      "year": "2020",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2020.05.001",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28965849",
+      "title": "Biallelic Mutations in PATL2 Cause Female Infertility Characterized by Oocyte Maturation Arrest.",
+      "first_author": "Chen B",
+      "year": "2017",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2017.08.018",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39069733",
+      "title": "Testing the role of unstimulated in vitro maturation for potential development of immature oocytes in women with oocyte maturation abnormalities.",
+      "first_author": "Kalyoncu \u015e",
+      "year": "2024",
+      "journal": "J Turk Ger Gynecol Assoc",
+      "doi": "10.4274/jtgga.galenos.2024.2023-10-9",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41932285",
+      "title": "Lessons learned from the exome sequencing of nine cases of infertility and the way forward.",
+      "first_author": "Broojeni JV",
+      "year": "2026",
+      "journal": "Reprod Biomed Online",
+      "doi": "10.1016/j.rbmo.2025.105359",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42840748",
+      "title": "A novel homozygous DLGAP5 splice-site variant in a woman with oocyte maturation arrest and recurrent IVF failure: a case report.",
+      "first_author": "Jacob P",
+      "year": "2026",
+      "journal": "Front Genet",
+      "doi": "10.3389/fgene.2026.1963011",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    }
+  ]
+}

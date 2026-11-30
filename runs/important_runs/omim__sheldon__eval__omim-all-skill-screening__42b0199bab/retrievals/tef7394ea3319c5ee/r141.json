@@ -1,0 +1,25 @@
+{
+  "id": "r141",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "42827379[pmid] AND \"neurodegeneration\"[tiab]",
+    "max_results": 2,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '42827379[pmid] AND \"neurodegeneration\"[tiab]'; showing 1 (PubMed read it as: 42827379[UID] AND \"neurodegeneration\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42827379",
+      "title": "A Novel BORCS5 Loss-Of-Function Variant in a Patient With a Rare Neurodevelopmental Disorder.",
+      "first_author": "Mahmood A",
+      "year": "2026",
+      "journal": "Int J Dev Neurosci",
+      "doi": "10.1002/jdn.70182",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    }
+  ]
+}

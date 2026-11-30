@@ -1,0 +1,984 @@
+{
+  "id": "r30",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"oocyte maturation arrest\"[tiab] OR \"zygote maturation arrest\"[tiab] OR \"embryo maturation arrest\"[tiab] OR \"early embryonic arrest\"[tiab]) AND (\"whole exome sequencing\"[tiab] OR \"exome sequencing\"[tiab] OR biallelic[tiab] OR \"pathogenic variant\"[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "84 PubMed hits for '(\"oocyte maturation arrest\"[tiab] OR \"zygote maturation arrest\"[tiab] OR \"embryo maturation arrest\"[tiab] OR \"early embryonic arrest\"[tiab]) AND (\"whole exome sequencing\"[tiab] OR \"exome sequencing\"[tiab] OR biallelic[tiab] OR \"pathogenic variant\"[tiab])'; showing 84 (PubMed read it as: (\"oocyte maturation arrest\"[Title/Abstract] OR \"embryo maturation arrest\"[Title/Abstract] OR \"early embryonic arrest\"[Title/Abstract]) AND (\"whole exome sequencing\"[Title/Abstract] OR \"exome sequencing\"[Title/Abstract] OR \"biallelic\"[Title/Abstract] OR \"pathogenic variant\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37758324",
+      "title": "Genetic mechanisms of fertilization failure and early embryonic arrest: a comprehensive review.",
+      "first_author": "Wei Y",
+      "year": "2024",
+      "journal": "Hum Reprod Update",
+      "doi": "10.1093/humupd/dmad026",
+      "pubtype": [
+        "Review",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41005306",
+      "title": "Genetic landscape of human oocyte/embryo defects.",
+      "first_author": "Chen B",
+      "year": "2026",
+      "journal": "Cell Genom",
+      "doi": "10.1016/j.xgen.2025.101012",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39471219",
+      "title": "COX15 deficiency causes oocyte ferroptosis.",
+      "first_author": "Zhang Z",
+      "year": "2024",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.2406174121",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39741299",
+      "title": "PATL2 mutations affect human oocyte maternal mRNA homeostasis and protein interactions in cell cycle regulation.",
+      "first_author": "Zhang YL",
+      "year": "2024",
+      "journal": "Cell Biosci",
+      "doi": "10.1186/s13578-024-01341-2",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37052235",
+      "title": "Bi-allelic pathogenic variants in PABPC1L cause oocyte maturation arrest and female infertility.",
+      "first_author": "Wang W",
+      "year": "2023",
+      "journal": "EMBO Mol Med",
+      "doi": "10.15252/emmm.202217177",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39887367",
+      "title": "Identification of Novel SCMC Gene Variants Associated With Early Embryonic Arrest.",
+      "first_author": "Zhang C",
+      "year": "2025",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.14696",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34987164",
+      "title": "Novel biallelic mutations in PADI6 in patients with early embryonic arrest.",
+      "first_author": "Dong J",
+      "year": "2022",
+      "journal": "J Hum Genet",
+      "doi": "10.1038/s10038-021-00998-8",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40639803",
+      "title": "Pathogenic variants in DLGAP5 cause female infertility characterized by oocyte maturation arrest and embryonic arrest.",
+      "first_author": "Qu R",
+      "year": "2025",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deaf139",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38536595",
+      "title": "Identification novel mutations and phenotypic spectrum expanding in PATL2 in infertile women with IVF/ICSI failure.",
+      "first_author": "Ye Z",
+      "year": "2024",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-024-03071-3",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40457372",
+      "title": "A novel mutation in ZP3 causes human ovulatory dysfunction and oocyte maturation arrest.",
+      "first_author": "Liu Y",
+      "year": "2025",
+      "journal": "J Ovarian Res",
+      "doi": "10.1186/s13048-025-01706-2",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    },
+    {
+      "pmid": "33898437",
+      "title": "Identification of Novel Mutations in CDC20: Expanding the Mutational Spectrum for Female Infertility.",
+      "first_author": "Zhao L",
+      "year": "2021",
+      "journal": "Front Cell Dev Biol",
+      "doi": "10.3389/fcell.2021.647130",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40225929",
+      "title": "Biallelic Recessive Mutations in TLE6 and NLRP5 Cause Female Infertility Characterized by Human Early Embryonic Arrest.",
+      "first_author": "Li R",
+      "year": "2024",
+      "journal": "Hum Mutat",
+      "doi": "10.1155/2024/9278518",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "42409946",
+      "title": "Gene panel analysis for oocyte/zygote/embryo maturation arrest in female infertility: a multicenter study in Japan.",
+      "first_author": "Sako Y",
+      "year": "2026",
+      "journal": "Sci Rep",
+      "doi": "10.1038/s41598-026-60724-2",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39953708",
+      "title": "Defects in mRNA splicing and implications for infertility: a comprehensive review and in silico analysis.",
+      "first_author": "Li K",
+      "year": "2025",
+      "journal": "Hum Reprod Update",
+      "doi": "10.1093/humupd/dmae037",
+      "pubtype": [
+        "Journal Article",
+        "Review",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "32063091",
+      "title": "Oocyte maturation arrest produced by TUBB8 mutations: impact of genetic disorders in infertility treatment.",
+      "first_author": "Lanuza-L\u00f3pez MC",
+      "year": "2020",
+      "journal": "Gynecol Endocrinol",
+      "doi": "10.1080/09513590.2020.1725968",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39862142",
+      "title": "Biallelic mutations in CDC20 cause female infertility due to oocyte maturation abnormality.",
+      "first_author": "Jiao G",
+      "year": "2025",
+      "journal": "Gynecol Endocrinol",
+      "doi": "10.1080/09513590.2025.2451672",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    },
+    {
+      "pmid": "35140748",
+      "title": "Gene Spectrum and Clinical Traits of Nine Patients With Oocyte Maturation Arrest.",
+      "first_author": "Huo M",
+      "year": "2022",
+      "journal": "Front Genet",
+      "doi": "10.3389/fgene.2022.772143",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35810437",
+      "title": "[Oocyte maturation arrest due to compound heterozygous variants of the PATL2 gene in a case].",
+      "first_author": "Lei Q",
+      "year": "2022",
+      "journal": "Zhonghua Yi Xue Yi Chuan Xue Za Zhi",
+      "doi": "10.3760/cma.j.cn511374-20210316-00234",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37211617",
+      "title": "A novel homozygous variant in ZFP36L2 cause female infertility due to oocyte maturation defect.",
+      "first_author": "Zhou Z",
+      "year": "2023",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.14362",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35670744",
+      "title": "Biallelic variants in MOS cause large polar body in oocyte and human female infertility.",
+      "first_author": "Zhang YL",
+      "year": "2022",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deac120",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28965844",
+      "title": "Female Infertility Caused by Mutations in the Oocyte-Specific Translational Repressor PATL2.",
+      "first_author": "Maddirevula S",
+      "year": "2017",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2017.08.009",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36029299",
+      "title": "Heterozygous loss-of-function variants in LHX8 cause female infertility characterized by oocyte maturation arrest.",
+      "first_author": "Zhao L",
+      "year": "2022",
+      "journal": "Genet Med",
+      "doi": "10.1016/j.gim.2022.07.027",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37723834",
+      "title": "Identification of nonfunctional PABPC1L causing oocyte maturation abnormalities and early embryonic arrest in female primary infertility.",
+      "first_author": "Wang X",
+      "year": "2023",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.14425",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35946397",
+      "title": "Mutations in OOEP and NLRP5 identified in infertile patients with early embryonic arrest.",
+      "first_author": "Tong X",
+      "year": "2022",
+      "journal": "Hum Mutat",
+      "doi": "10.1002/humu.24448",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40399709",
+      "title": "Identification of novel variants and expansion of the phenotypic spectrum in PATL2, WEE2, and TUBB8 associated with human early embryonic arrest.",
+      "first_author": "Zhao H",
+      "year": "2025",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-025-03501-w",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37340965",
+      "title": "Novel mutations in TRIP13 lead to female infertility with oocyte maturation arrest.",
+      "first_author": "Lv XJ",
+      "year": "2023",
+      "journal": "Yi Chuan",
+      "doi": "10.16288/j.yczz.23-022",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37334967",
+      "title": "Biallelic variants in MAD2L1BP (p31(comet)) cause female infertility characterized by oocyte maturation arrest.",
+      "first_author": "Huang L",
+      "year": "2023",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.85649",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41315153",
+      "title": "Novel variants in MEI1 cause female infertility characterized by early embryonic arrest and implantation failure.",
+      "first_author": "Chen B",
+      "year": "2026",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-025-03748-3",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "34779126",
+      "title": "Biallelic mutations in MOS cause female infertility characterized by human early embryonic arrest and fragmentation.",
+      "first_author": "Zhang YL",
+      "year": "2021",
+      "journal": "EMBO Mol Med",
+      "doi": "10.15252/emmm.202114887",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39348320",
+      "title": "A heterozygous SPRY4 variant identified in female infertility characterized by reduced oocyte potential and early embryonic arrest.",
+      "first_author": "Xia L",
+      "year": "2024",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deae231",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36440233",
+      "title": "Oocyte phenotype, genetic diagnosis, and clinical outcome in case of patients with oocyte maturation arrest.",
+      "first_author": "Zhu L",
+      "year": "2022",
+      "journal": "Front Endocrinol (Lausanne)",
+      "doi": "10.3389/fendo.2022.1016563",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37261077",
+      "title": "Novel mutations in PLCZ1 lead to early embryonic arrest as a male factor.",
+      "first_author": "Lin Y",
+      "year": "2023",
+      "journal": "Front Cell Dev Biol",
+      "doi": "10.3389/fcell.2023.1193248",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35433708",
+      "title": "Novel Homozygous PADI6 Variants in Infertile Females with Early Embryonic Arrest.",
+      "first_author": "Xu Y",
+      "year": "2022",
+      "journal": "Front Cell Dev Biol",
+      "doi": "10.3389/fcell.2022.819667",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36335766",
+      "title": "Novel mutations in TUBB8 and ZP3 cause human oocyte maturation arrest and female infertility.",
+      "first_author": "Li W",
+      "year": "2022",
+      "journal": "Eur J Obstet Gynecol Reprod Biol",
+      "doi": "10.1016/j.ejogrb.2022.10.017",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36197634",
+      "title": "Identification of TUBB8 Variants in 5 Primary Infertile Women with Multiple Phenotypes in Oocytes and Early Embryos.",
+      "first_author": "Yu W",
+      "year": "2023",
+      "journal": "Reprod Sci",
+      "doi": "10.1007/s43032-022-01079-7",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39585517",
+      "title": "A novel homozygous mutation in the NLRP2 gene causes early embryonic arrest.",
+      "first_author": "Chai M",
+      "year": "2024",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-024-03279-3",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    },
+    {
+      "pmid": "34052850",
+      "title": "FBXO43 variants in patients with female infertility characterized by early embryonic arrest.",
+      "first_author": "Wang W",
+      "year": "2021",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deab131",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34997960",
+      "title": "Bi-allelic mutations in MOS cause female infertility characterized by preimplantation embryonic arrest.",
+      "first_author": "Zeng Y",
+      "year": "2022",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deab281",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41997520",
+      "title": "Biallelic mutations in ANAPC13 cause female infertility characterized by oocyte maturation arrest both in humans and mice.",
+      "first_author": "Wang Y",
+      "year": "2026",
+      "journal": "Am J Obstet Gynecol",
+      "doi": "10.1016/j.ajog.2026.04.017",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "29693651",
+      "title": "Biallelic PADI6 variants linking infertility, miscarriages, and hydatidiform moles.",
+      "first_author": "Qian J",
+      "year": "2018",
+      "journal": "Eur J Hum Genet",
+      "doi": "10.1038/s41431-018-0141-3",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39228180",
+      "title": "True empty follicle syndrome is a subtype of oocyte maturation abnormalities.",
+      "first_author": "Hat\u0131rnaz \u015e",
+      "year": "2024",
+      "journal": "Turk J Obstet Gynecol",
+      "doi": "10.4274/tjod.galenos.2024.84031",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41420714",
+      "title": "ZAR1 pathogenic variants disrupt maternal mRNA storage and cause oocyte maturation defects in humans.",
+      "first_author": "Liao XQ",
+      "year": "2025",
+      "journal": "Cell Mol Life Sci",
+      "doi": "10.1007/s00018-025-06000-4",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41762928",
+      "title": "TUBB8 variants in infertile Japanese women, including a novel homozygous nonsense variant causing zygote multinucleation.",
+      "first_author": "Sako Y",
+      "year": "2026",
+      "journal": "Reprod Biomed Online",
+      "doi": "10.1016/j.rbmo.2025.105372",
+      "pubtype": [
+        "Journal Article",
+        "Multicenter Study"
+      ]
+    },
+    {
+      "pmid": "33893736",
+      "title": "A homozygous variant in TBPL2 was identified in women with oocyte maturation defects and infertility.",
+      "first_author": "Yang P",
+      "year": "2021",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deab094",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "30877238",
+      "title": "Mutations in NLRP2 and NLRP5 cause female infertility characterised by early embryonic arrest.",
+      "first_author": "Mu J",
+      "year": "2019",
+      "journal": "J Med Genet",
+      "doi": "10.1136/jmedgenet-2018-105936",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28965849",
+      "title": "Biallelic Mutations in PATL2 Cause Female Infertility Characterized by Oocyte Maturation Arrest.",
+      "first_author": "Chen B",
+      "year": "2017",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2017.08.018",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "38734318",
+      "title": "Loss of function variant in CIP2A associated with female infertility with early embryonic arrest and fragmentation.",
+      "first_author": "Liu Z",
+      "year": "2024",
+      "journal": "Biochim Biophys Acta Mol Basis Dis",
+      "doi": "10.1016/j.bbadis.2024.167228",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35091966",
+      "title": "Novel mutations in NLRP5 and PATL2 cause female infertility characterized by primarily oocyte maturation abnormality and consequent early embryonic arrest.",
+      "first_author": "Huang L",
+      "year": "2022",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-022-02412-4",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32473092",
+      "title": "Bi-allelic Missense Pathogenic Variants in TRIP13 Cause Female Infertility Characterized by Oocyte Maturation Arrest.",
+      "first_author": "Zhang Z",
+      "year": "2020",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2020.05.001",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37597348",
+      "title": "Evaluation of TUBB8 gene alterations in infertile women with oocyte maturation and cleavage arrest referred to Royan Institute.",
+      "first_author": "Boroujeni PB",
+      "year": "2023",
+      "journal": "Reprod Biomed Online",
+      "doi": "10.1016/j.rbmo.2023.04.017",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40830544",
+      "title": "A novel PADI6 splice-site variant induces non-canonical GC-AG splicing and embryonic arrest in humans.",
+      "first_author": "Hu H",
+      "year": "2025",
+      "journal": "Funct Integr Genomics",
+      "doi": "10.1007/s10142-025-01689-9",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42411761",
+      "title": "PRRC2A deficiency disrupts m6A-dependent RNA processing and meiosis in human spermatogenesis.",
+      "first_author": "Yu H",
+      "year": "2026",
+      "journal": "Mol Hum Reprod",
+      "doi": "10.1093/molehr/gaag042",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    },
+    {
+      "pmid": "32048119",
+      "title": "Novel homozygous mutations in PATL2 lead to female infertility with oocyte maturation arrest.",
+      "first_author": "Liu Z",
+      "year": "2020",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-020-01698-6",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42463968",
+      "title": "Novel mutations in NLRP2 and NLRP7 cause early embryonic arrest and female infertility.",
+      "first_author": "Liu R",
+      "year": "2026",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-026-03959-2",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42120494",
+      "title": "CCDC174 deficiency impaired human fertility by affecting the alternative splicing of maternal mRNAs.",
+      "first_author": "Wang W",
+      "year": "2026",
+      "journal": "EMBO Mol Med",
+      "doi": "10.1038/s44321-026-00448-y",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "33966269",
+      "title": "A homozygous missense mutation in TBPL2 is associated with oocyte maturation arrest and degeneration.",
+      "first_author": "Wang Y",
+      "year": "2021",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.13993",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39069733",
+      "title": "Testing the role of unstimulated in vitro maturation for potential development of immature oocytes in women with oocyte maturation abnormalities.",
+      "first_author": "Kalyoncu \u015e",
+      "year": "2024",
+      "journal": "J Turk Ger Gynecol Assoc",
+      "doi": "10.4274/jtgga.galenos.2024.2023-10-9",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39297991",
+      "title": "Identification of a novel splicing variant of thyroid hormone receptor interaction protein 13 (TRIP13) in female infertility characterized by oocyte maturation arrest.",
+      "first_author": "Chen J",
+      "year": "2024",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-024-03219-1",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "33683667",
+      "title": "Novel Mutations in CDC20 Are Associated with Female Infertility Due to Oocyte Maturation Abnormality and Early Embryonic Arrest.",
+      "first_author": "Huang L",
+      "year": "2021",
+      "journal": "Reprod Sci",
+      "doi": "10.1007/s43032-021-00524-3",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38177974",
+      "title": "Pathogenic missense variation in PABPC1L/EPAB causes female infertility due to oocyte maturation arrest at the germinal vesicle stage.",
+      "first_author": "Okutman O",
+      "year": "2024",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-023-03009-1",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "34727571",
+      "title": "Novel bi-allelic variants in ACTL7A are associated with male infertility and total fertilization failure.",
+      "first_author": "Wang J",
+      "year": "2021",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deab228",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "42957105",
+      "title": "Clinical characteristics and maternal whole-exome sequencing findings in patients with recurrent oocyte, zygote, and early embryo maturation arrest: a single-center experience.",
+      "first_author": "Kahraman S",
+      "year": "2027",
+      "journal": "Gene",
+      "doi": "10.1016/j.gene.2026.150470",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "31704776",
+      "title": "Homozygous mutations in REC114 cause female infertility characterised by multiple pronuclei formation and early embryonic arrest.",
+      "first_author": "Wang W",
+      "year": "2020",
+      "journal": "J Med Genet",
+      "doi": "10.1136/jmedgenet-2019-106379",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34037756",
+      "title": "Novel biallelic mutations in MEI1: expanding the phenotypic spectrum to human embryonic arrest and recurrent implantation failure.",
+      "first_author": "Dong J",
+      "year": "2021",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deab118",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "42891780",
+      "title": "Novel heterozygous GMNN variants in human early embryonic arrest involving CHK1\u2011mediated cell cycle dysregulation.",
+      "first_author": "Hu H",
+      "year": "2026",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-026-04063-1",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41932285",
+      "title": "Lessons learned from the exome sequencing of nine cases of infertility and the way forward.",
+      "first_author": "Broojeni JV",
+      "year": "2026",
+      "journal": "Reprod Biomed Online",
+      "doi": "10.1016/j.rbmo.2025.105359",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "29697801",
+      "title": "Novel mutations in PATL2 cause female infertility with oocyte germinal vesicle arrest.",
+      "first_author": "Huang L",
+      "year": "2018",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/dey100",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41884623",
+      "title": "Case Report: Biallelic PADI6 frameshift variants contribute to preimplantation embryonic lethality.",
+      "first_author": "Jiao ST",
+      "year": "2026",
+      "journal": "Front Genet",
+      "doi": "10.3389/fgene.2026.1667814",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32222962",
+      "title": "A novel homozygous variant in NLRP5 is associate with human early embryonic arrest in a consanguineous Chinese family.",
+      "first_author": "Xu Y",
+      "year": "2020",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.13744",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39542389",
+      "title": "Homozygous missense variations of APC12 cause meiotic metaphase I arrest in oocytes and female infertility.",
+      "first_author": "Lin Y",
+      "year": "2025",
+      "journal": "Am J Obstet Gynecol",
+      "doi": "10.1016/j.ajog.2024.11.013",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42221552",
+      "title": "Meiotic gene variants contribute to recurrent blastulation failure.",
+      "first_author": "Chen X",
+      "year": "2026",
+      "journal": "Hum Reprod Open",
+      "doi": "10.1093/hropen/hoag039",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41014454",
+      "title": "Novel mutations in transducin-like enhancer of split 6 cause infertility in women with embryonic arrest.",
+      "first_author": "Tan J",
+      "year": "2025",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-025-03651-x",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32923619",
+      "title": "Disruption in ACTL7A causes acrosomal ultrastructural defects in human and mouse sperm as a novel male factor inducing early embryonic arrest.",
+      "first_author": "Xin A",
+      "year": "2020",
+      "journal": "Sci Adv",
+      "doi": "10.1126/sciadv.aaz4796",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "30765866",
+      "title": "Novel mutations in PATL2: expanding the mutational spectrum and corresponding phenotypic variability associated with female infertility.",
+      "first_author": "Wu L",
+      "year": "2019",
+      "journal": "J Hum Genet",
+      "doi": "10.1038/s10038-019-0568-6",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "29661911",
+      "title": "PATL2 is a key actor of oocyte maturation whose invalidation causes infertility in women and mice.",
+      "first_author": "Christou-Kent M",
+      "year": "2018",
+      "journal": "EMBO Mol Med",
+      "doi": "10.15252/emmm.201708515",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41566502",
+      "title": "Novel LHX8 variants associated with distinctive oocyte morphological abnormalities and maturation arrest in primary infertility.",
+      "first_author": "Sako Y",
+      "year": "2026",
+      "journal": "J Ovarian Res",
+      "doi": "10.1186/s13048-026-01978-2",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "34160777",
+      "title": "TUBB8 Mutations Cause Female Infertility with Large Polar Body Oocyte and Fertilization Failure.",
+      "first_author": "Liu Z",
+      "year": "2021",
+      "journal": "Reprod Sci",
+      "doi": "10.1007/s43032-021-00633-z",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "29463882",
+      "title": "The genetics of recurrent hydatidiform moles: new insights and lessons from a comprehensive analysis of 113 patients.",
+      "first_author": "Nguyen NMP",
+      "year": "2018",
+      "journal": "Mod Pathol",
+      "doi": "10.1038/s41379-018-0031-9",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "42330090",
+      "title": "Pathogenic variants in ACTRT3 lead to male infertility characterized by fertilization defects.",
+      "first_author": "Zhu H",
+      "year": "2026",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deag097",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42760497",
+      "title": "Novel and recurrent TUBB8 variants cause irreversible meiotic spindle defects and refractory ART failure in Chinese women with oocyte maturation arrest.",
+      "first_author": "Zhuang XJ",
+      "year": "2026",
+      "journal": "J Assist Reprod Genet",
+      "doi": "10.1007/s10815-026-04025-7",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42840748",
+      "title": "A novel homozygous DLGAP5 splice-site variant in a woman with oocyte maturation arrest and recurrent IVF failure: a case report.",
+      "first_author": "Jacob P",
+      "year": "2026",
+      "journal": "Front Genet",
+      "doi": "10.3389/fgene.2026.1963011",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40796344",
+      "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.",
+      "first_author": "Hu H",
+      "year": "2025",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deaf158",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41419020",
+      "title": "MEI4 variations drive female reproductive disorders via impaired oocyte abundance and developmental potential.",
+      "first_author": "Wang Y",
+      "year": "2026",
+      "journal": "J Genet Genomics",
+      "doi": "10.1016/j.jgg.2025.12.005",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40885416",
+      "title": "Farnesylation-dependent kinetochore targeting of centromere protein F is essential for oocyte meiotic progression and female fertility.",
+      "first_author": "Zhong O",
+      "year": "2026",
+      "journal": "Am J Obstet Gynecol",
+      "doi": "10.1016/j.ajog.2025.08.031",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

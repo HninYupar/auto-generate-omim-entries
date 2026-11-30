@@ -1,0 +1,89 @@
+{
+  "id": "r60",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "25735478",
+      "29056246"
+    ]
+  },
+  "summary": "fetched 2 of 2 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "25735478",
+      "title": "CACNA1A haploinsufficiency causes cognitive impairment, autism and epileptic encephalopathy with mild cerebellar symptoms.",
+      "authors": [
+        "Damaj L",
+        "Lupien-Meilleur A",
+        "Lortie A",
+        "Riou \u00c9",
+        "Ospina LH",
+        "Gagnon L",
+        "et al."
+      ],
+      "year": "2015",
+      "journal": "European journal of human genetics : EJHG",
+      "doi": "10.1038/ejhg.2015.21",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adult",
+        "Ataxia",
+        "Autistic Disorder",
+        "Brain Diseases",
+        "Calcium Channels",
+        "Cerebellar Diseases",
+        "Child",
+        "Child, Preschool",
+        "Cognition Disorders",
+        "Haploinsufficiency",
+        "Humans",
+        "Infant",
+        "Nystagmus, Pathologic",
+        "Point Mutation",
+        "Calcium Channels, N-Type"
+      ],
+      "abstract": "CACNA1A loss-of-function mutations classically present as episodic ataxia type 2 (EA2), with brief episodes of ataxia and nystagmus, or with progressive spinocerebellar ataxia (SCA6). A minority of patients carrying CACNA1A mutations develops epilepsy. Non-motor symptoms associated with these mutations are often overlooked. In this study, we report 16 affected individuals from four unrelated families presenting with a spectrum of cognitive impairment including intellectual deficiency, executive dysfunction, ADHD and/or autism, as well as childhood-onset epileptic encephalopathy with refractory absence epilepsy, febrile seizures, downbeat nystagmus and episodic ataxia. Sequencing revealed one CACNA1A gene deletion, two deleterious CACNA1A point mutations including one known stop-gain and one new frameshift variant and a new splice-site variant. This report illustrates the phenotypic heterogeneity of CACNA1A loss-of-function mutations and stresses the cognitive and epileptic manifestations caused by the loss of CaV2.1 channels function, presumably affecting cerebellar, cortical and limbic networks."
+    },
+    {
+      "pmid": "29056246",
+      "title": "Diagnostic Yield From 339 Epilepsy Patients Screened on a Clinical Gene Panel.",
+      "authors": [
+        "Butler KM",
+        "da Silva C",
+        "Alexander JJ",
+        "Hegde M",
+        "Escayg A"
+      ],
+      "year": "2017",
+      "journal": "Pediatric neurology",
+      "doi": "10.1016/j.pediatrneurol.2017.09.003",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Adolescent",
+        "Adult",
+        "Aged",
+        "Child",
+        "Child, Preschool",
+        "Epilepsy",
+        "Female",
+        "Genetic Predisposition to Disease",
+        "Humans",
+        "Infant",
+        "Male",
+        "Middle Aged",
+        "Mutation",
+        "Pathology, Molecular",
+        "Retrospective Studies",
+        "Tripeptidyl-Peptidase 1",
+        "Young Adult"
+      ],
+      "abstract": "BACKGROUND: The contribution of genetic factors to epilepsy has long been recognized and has been estimated to play a role in 70% to 80% of cases. Identification of a pathogenic variant can help families to better cope with the disorder, allows for genetic counseling to determine recurrence risk, and in some cases, can directly influence treatment options. In this study, we determined the diagnostic yield of a clinical gene panel applied to an unselected cohort of epilepsy patients.\nMETHODS: Variant reports from 339 clinically referred epilepsy patients screened using a 110-gene panel were retrospectively reviewed. Variants were classified using the American College of Medical Genetics and Genomics guidelines.\nRESULTS: Pathogenic or likely pathogenic variants were identified in 62 individuals (18%) and potentially causative variants were identified in an additional 21 individuals (6%). Causative and potentially causative variants were most frequently identified in SCN1A (n\u00a0=\u00a015) and KCNQ2 (n\u00a0=\u00a010). Other genes in which disease-causing variants were identified in multiple individuals included CDKL5, SCN2A, SCN8A, SCN1B, STXBP1, TPP1, PCDH19, CACNA1A, GABRA1, GRIN2A, SLC2A1, and TSC2. Sixteen additional genes had variants identified in single individuals.\nCONCLUSIONS: We identified 87 variants in 30 different genes that could explain disease, of which 54% were not previously reported. This study confirms the utility of targeted gene panel analysis in epilepsy and highlights several factors to improve the yield of diagnostic genetic testing, including the critical need for clinical phenotype information and parental samples, microarray analysis for whole exon deletions and duplications, and frequent update of panels to incorporate new disease genes."
+    }
+  ]
+}

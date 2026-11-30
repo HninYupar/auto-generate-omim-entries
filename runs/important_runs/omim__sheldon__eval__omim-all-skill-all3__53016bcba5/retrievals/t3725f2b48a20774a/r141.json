@@ -1,0 +1,25 @@
+{
+  "id": "r141",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "41718461[pmid] AND (biallelic[tiab] OR \"de novo\"[tiab] OR \"developmental and epileptic encephalopathy\"[tiab])",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '41718461[pmid] AND (biallelic[tiab] OR \"de novo\"[tiab] OR \"developmental and epileptic encephalopathy\"[tiab])'; showing 1 (PubMed read it as: 41718461[UID] AND (\"biallelic\"[Title/Abstract] OR \"de novo\"[Title/Abstract] OR \"developmental and epileptic encephalopathy\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41718461",
+      "title": "Expanding the phenotypic spectrum of CACNA1A-related developmental and epileptic encephalopathy in adults.",
+      "first_author": "Palumbo O",
+      "year": "2026",
+      "journal": "Epileptic Disord",
+      "doi": "10.1002/epd2.70207",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    }
+  ]
+}

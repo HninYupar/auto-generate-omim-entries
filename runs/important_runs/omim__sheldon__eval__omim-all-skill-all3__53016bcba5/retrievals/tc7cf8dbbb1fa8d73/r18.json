@@ -1,0 +1,25 @@
+{
+  "id": "r18",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"childhood-onset\"[tiab] OR \"early-onset\"[tiab]) AND lupus[tiab] AND (SAT1[tiab] OR \"polyamine metabolism\"[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "1 PubMed hits for '(\"childhood-onset\"[tiab] OR \"early-onset\"[tiab]) AND lupus[tiab] AND (SAT1[tiab] OR \"polyamine metabolism\"[tiab])'; showing 1 (PubMed read it as: (\"childhood-onset\"[Title/Abstract] OR \"early-onset\"[Title/Abstract]) AND \"lupus\"[Title/Abstract] AND (\"SAT1\"[Title/Abstract] OR \"polyamine metabolism\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35977808",
+      "title": "Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.",
+      "first_author": "Xu L",
+      "year": "2022",
+      "journal": "Ann Rheum Dis",
+      "doi": "10.1136/ard-2022-222795",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{# Finalize under `finalize: evidence`: the task statement first, exactly as the benchmark gives it; then the hypotheses in the order they were proposed (no ranking, no counts, no verdicts); the observations' content in the order filed (no verdicts); then every distinct result the run retrieved, in full. #}
+[system]
+You answer a task at the end of an investigation into it.
+{% if executable %}
+
+If the answer is an artifact, give the path of the best one in `file_path`. {{ executable }}
+{% endif %}
+
+Call submit_final once.
+
+[user]
+{% if attached | default(false) %}
+The investigation below is over; answer its task. Use the task statement that follows, exactly as it was given, to decide your answer: its instructions set the form of the answer and how specific it must be. After it come the hypotheses the investigation considered, in no particular order, each with the evidence that was filed on it.
+{% else %}
+The investigation below is over; answer its task. Use the task statement that follows, exactly as it was given, to decide your answer: its instructions set the form of the answer and how specific it must be. After it come the hypotheses the investigation considered, in no particular order{% if show_retrievals | default(true) %},{% if observations %} the observations it made,{% endif %} and the evidence it retrieved{% elif observations %}, and the observations it made{% endif %}.
+{% endif %}
+
+## Task
+
+{{ task }}
+{% if hypotheses %}
+
+## Hypotheses considered (in no particular order)
+
+{{ hypotheses }}
+{% endif %}
+{% if observations %}
+
+## Observations made (in the order filed)
+
+{{ observations }}
+{% endif %}
+{% if attached | default(false) or show_retrievals | default(true) %}
+
+## {{ 'Hypotheses and the evidence on each' if attached | default(false) else 'Evidence retrieved' }}
+
+{{ evidence }}
+{% endif %}
+
+---
+
+Answer the task stated at the top.

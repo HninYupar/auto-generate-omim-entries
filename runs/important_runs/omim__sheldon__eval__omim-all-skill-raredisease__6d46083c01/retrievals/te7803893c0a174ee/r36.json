@@ -1,0 +1,157 @@
+{
+  "id": "r36",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "36395215",
+      "33901174",
+      "17359303",
+      "41566502"
+    ]
+  },
+  "summary": "fetched 4 of 4 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "36395215",
+      "title": "The mechanism of acentrosomal spindle assembly in human oocytes.",
+      "authors": [
+        "Wu T",
+        "Dong J",
+        "Fu J",
+        "Kuang Y",
+        "Chen B",
+        "Gu H",
+        "et al."
+      ],
+      "year": "2022",
+      "journal": "Science (New York, N.Y.)",
+      "doi": "10.1126/science.abq7361",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Humans",
+        "Chromosome Segregation",
+        "Kinetochores",
+        "Microtubule-Associated Proteins",
+        "Microtubule-Organizing Center",
+        "Oocytes",
+        "Spindle Apparatus",
+        "Cells, Cultured",
+        "Phosphoproteins",
+        "Cell Cycle Proteins",
+        "Nerve Tissue Proteins"
+      ],
+      "abstract": "Meiotic spindle assembly ensures proper chromosome segregation in oocytes. However, the mechanisms behind spindle assembly in human oocytes remain largely unknown. We used three-dimensional high-resolution imaging of more than 2000 human oocytes to identify a structure that we named the human oocyte microtubule organizing center (huoMTOC). The proteins TACC3, CCP110, CKAP5, and DISC1 were found to be essential components of the huoMTOC. The huoMTOC arises beneath the oocyte cortex and migrates adjacent to the nuclear envelope before nuclear envelope breakdown (NEBD). After NEBD, the huoMTOC fragments and relocates on the kinetochores to initiate microtubule nucleation and spindle assembly. Disrupting the huoMTOC led to spindle assembly defects and oocyte maturation arrest. These results reveal a physiological mechanism of huoMTOC-regulated spindle assembly in human oocytes."
+    },
+    {
+      "pmid": "33901174",
+      "title": "Aurora kinase A is essential for meiosis in mouse oocytes.",
+      "authors": [
+        "Blengini CS",
+        "Ibrahimian P",
+        "Vaskovicova M",
+        "Drutovic D",
+        "Solc P",
+        "Schindler K"
+      ],
+      "year": "2021",
+      "journal": "PLoS genetics",
+      "doi": "10.1371/journal.pgen.1009327",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Aurora Kinase A",
+        "Aurora Kinase B",
+        "Aurora Kinase C",
+        "Cell Cycle Proteins",
+        "Cell Nucleus Division",
+        "Chromosome Segregation",
+        "Female",
+        "Fetal Proteins",
+        "Gene Expression Regulation, Developmental",
+        "Humans",
+        "Meiosis",
+        "Mice",
+        "Microtubule-Associated Proteins",
+        "Microtubule-Organizing Center",
+        "Oocytes",
+        "Protein Serine-Threonine Kinases",
+        "Proto-Oncogene Proteins",
+        "Spindle Apparatus",
+        "Spindle Poles",
+        "Polo-Like Kinase 1"
+      ],
+      "abstract": "The Aurora protein kinases are well-established regulators of spindle building and chromosome segregation in mitotic and meiotic cells. In mouse oocytes, there is significant Aurora kinase A (AURKA) compensatory abilities when the other Aurora kinase homologs are deleted. Whether the other homologs, AURKB or AURKC can compensate for loss of AURKA is not known. Using a conditional mouse oocyte knockout model, we demonstrate that this compensation is not reciprocal because female oocyte-specific knockout mice are sterile, and their oocytes fail to complete meiosis I. In determining AURKA-specific functions, we demonstrate that its first meiotic requirement is to activate Polo-like kinase 1 at acentriolar microtubule organizing centers (aMTOCs; meiotic spindle poles). This activation induces fragmentation of the aMTOCs, a step essential for building a bipolar spindle. We also show that AURKA is required for regulating localization of TACC3, another protein required for spindle building. We conclude that AURKA has multiple functions essential to completing MI that are distinct from AURKB and AURKC."
+    },
+    {
+      "pmid": "17359303",
+      "title": "TACC3 is required for the proper mitosis of sclerotome mesenchymal cells during formation of the axial skeleton.",
+      "authors": [
+        "Yao R",
+        "Natsume Y",
+        "Noda T"
+      ],
+      "year": "2007",
+      "journal": "Cancer science",
+      "doi": "10.1111/j.1349-7006.2007.00433.x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Apoptosis",
+        "Bone and Bones",
+        "Carrier Proteins",
+        "Cytokinesis",
+        "Fetal Proteins",
+        "Fibroblasts",
+        "Mesenchymal Stem Cells",
+        "Mice",
+        "Mice, Mutant Strains",
+        "Microtubule-Associated Proteins",
+        "Mitosis"
+      ],
+      "abstract": "Transforming acidic coiled-coil-containing (TACC) family members regulate mitotic spindles and have essential roles in embryogenesis. However, the functions of TACC3 in mitosis during mammalian development are not known. We have generated and characterized three mutant alleles of mouse Tacc3 including a conditional allele. Homozygous mutants of a hypomorphic allele exhibited malformations of the axial skeleton. The primary cause of this defect was the failure of mitosis in mesenchymal sclerotome cells. In vitro, 36% of primary mouse embryo fibroblasts (MEF) obtained from mutants homozygous for the hypomorphic allele and 67% of MEF from Tacc3 null mutants failed mitosis. In cloned immortalized MEF, Tacc3 depletion destabilized spindles and prevented chromosomes from aligning properly. Furthermore, chromosome separation and cytokinesis were also severely impaired. Chromosomes were moved randomly and cytokinesis initiated but the cleavage furrow eventually regressed, resulting in binucleate cells that then yielded aneuploid cells in the next cell division. Thus, in addition to spindle assembly, Tacc3 has critical roles in chromosome separation and cytokinesis, and is essential for the mitosis of sclerotome mesenchymal cells during axial formation in mammals."
+    },
+    {
+      "pmid": "41566502",
+      "title": "Novel LHX8 variants associated with distinctive oocyte morphological abnormalities and maturation arrest in primary infertility.",
+      "authors": [
+        "Sako Y",
+        "Inagaki H",
+        "Yanagihara A",
+        "Kinoshita K",
+        "Nakayama K",
+        "Mio Y",
+        "et al."
+      ],
+      "year": "2026",
+      "journal": "Journal of ovarian research",
+      "doi": "10.1186/s13048-026-01978-2",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Adult",
+        "Female",
+        "Humans",
+        "Exome Sequencing",
+        "Infertility, Female",
+        "LIM-Homeodomain Proteins",
+        "Oocytes",
+        "Pedigree",
+        "Transcription Factors",
+        "Genetic Variation"
+      ],
+      "abstract": "BACKGROUND: LHX8 gene encodes a germ cell specific transcription factor that is required for oocyte development. We evaluated two unrelated women with primary infertility who showed reproducible oocyte abnormalities across in vitro fertilization cycles, and we performed genomic and functional assays to clarify the role of LHX8. RESULTS: Whole exome sequencing identified heterozygous loss-of-function variants in LHX8 (NM_001001933.1) in both patients: c.778\u00a0C\u2009>\u2009T (p.Gln260Ter) in family 1 and c.581-1G\u2009>\u2009A in family 2. Both variants met the American College of Medical Genetics and Genomics criteria for likely pathogenicity. The two patients had high proportions of degenerated or immature oocytes and showed consistent morphologic features, including multiple cytoplasmic vacuoles, impaired zona pellucida function with accumulation of sperm in the perivitelline space, and poor embryo development. The splice site variant was inherited from a fertile mother, which indicates incomplete penetrance. A minigene assay confirmed the use of a cryptic acceptor site that produced a one nucleotide deletion and a frameshift, consistent with loss of function. CONCLUSIONS: These findings expand the phenotypic spectrum of LHX8 related infertility and provide mechanistic evidence that partial reduction of LHX8 activity compromises oocyte quality. Recognition of the characteristic morphology may guide genetic testing and counseling in cases of unexplained infertility."
+    }
+  ]
+}

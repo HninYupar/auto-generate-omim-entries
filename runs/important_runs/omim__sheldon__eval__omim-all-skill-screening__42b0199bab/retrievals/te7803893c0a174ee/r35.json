@@ -1,0 +1,48 @@
+{
+  "id": "r35",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "39471219"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "39471219",
+      "title": "COX15 deficiency causes oocyte ferroptosis.",
+      "authors": [
+        "Zhang Z",
+        "Yu R",
+        "Shi Q",
+        "Wu ZJ",
+        "Li Q",
+        "Mu J",
+        "et al."
+      ],
+      "year": "2024",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "doi": "10.1073/pnas.2406174121",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Humans",
+        "Oocytes",
+        "Female",
+        "Ferroptosis",
+        "Mitochondria",
+        "Infertility, Female",
+        "HeLa Cells",
+        "Reactive Oxygen Species",
+        "Mitochondrial Proteins",
+        "Saccharomyces cerevisiae",
+        "Adult",
+        "Exome Sequencing"
+      ],
+      "abstract": "Mitochondria play diverse roles in mammalian physiology. The architecture, activity, and physiological functions of mitochondria in oocytes are largely different from those in somatic cells, but the mitochondrial proteins related to oocyte quality and reproductive longevity remain largely unknown. Here, using whole-exome sequencing data from 1,024 women (characterized by oocyte maturation arrest and degenerated or morphologically abnormal oocytes) and 2,868 healthy controls, we performed a population and gene-based burden test for mitochondrial genes and identified a candidate gene, cytochrome c oxidase assembly protein 15 (COX15). We report that biallelic COX15 pathogenic variants cause human oocyte ferroptosis and female infertility in a recessive inheritance pattern. COX15 variants impaired mitochondrial respiration in Saccharomyces cerevisiae and led to reduced protein levels in HeLa cells. Oocyte-specific deletion of Cox15 led to impaired Fe2+ and reactive oxygen species homeostasis that caused mitochondrial dysfunction and ultimately sensitized oocytes to ferroptosis. In addition, ferrostatin-1 (an inhibitor of ferroptosis) could rescue the oocyte ferroptosis phenotype in vitro and ex vivo. Our findings not only provide a genetic diagnostic marker for oocyte development defects but also expand the spectrum of mitochondrial disorders to female infertility and contribute to unique insights into the role of ferroptosis in human oocyte defects."
+    }
+  ]
+}

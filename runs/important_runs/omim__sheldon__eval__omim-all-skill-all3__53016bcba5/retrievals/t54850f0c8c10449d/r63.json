@@ -1,0 +1,41 @@
+{
+  "id": "r63",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "37236357"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37236357",
+      "title": "\u0397igh-resolution structure of mammalian PI31-20S proteasome complex reveals mechanism of proteasome inhibition.",
+      "authors": [
+        "Hsu HC",
+        "Wang J",
+        "Kjellgren A",
+        "Li H",
+        "DeMartino GN"
+      ],
+      "year": "2023",
+      "journal": "The Journal of biological chemistry",
+      "doi": "10.1016/j.jbc.2023.104862",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Proteasome Endopeptidase Complex",
+        "Cytoplasm",
+        "Proteolysis",
+        "Proteostasis",
+        "Mammals"
+      ],
+      "abstract": "Proteasome-catalyzed protein degradation mediates and regulates critical aspects of many cellular functions and is an important element of proteostasis in health and disease. Proteasome function is determined in part by the types of proteasome holoenzymes formed between the 20S core particle that catalyzes peptide bond hydrolysis and any of multiple regulatory proteins to which it binds. One of these regulators, PI31, was previously identified as an in\u00a0vitro 20S proteasome inhibitor, but neither the molecular mechanism nor the possible physiologic significance of PI31-mediated proteasome inhibition has been clear. Here we report a high-resolution cryo-EM structure of the mammalian 20S proteasome in complex with PI31. The structure shows that two copies of the intrinsically disordered carboxyl terminus of PI31 are present in the central cavity of the closed-gate conformation of the proteasome and interact with proteasome catalytic sites in a manner that blocks proteolysis of substrates but resists their own degradation. The two inhibitory polypeptide chains appear to originate from PI31 monomers that enter the catalytic chamber from opposite ends of the 20S cylinder. We present evidence that PI31 can inhibit proteasome activity in mammalian cells and may serve regulatory functions for the control of cellular proteostasis."
+    }
+  ]
+}

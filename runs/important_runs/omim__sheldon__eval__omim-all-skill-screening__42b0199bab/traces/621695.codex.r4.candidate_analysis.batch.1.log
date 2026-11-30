@@ -1,0 +1,322 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t4a5f872bdb1a8ef2--candidate_analysis.batch.1--27de78
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21bb5-b45e-7d83-b90d-6453f19bc917
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: ARTHROGRYPOSIS MULTIPLEX CONGENITA 8, NEUROGENIC TYPE
+Symbol: AMC8
+Phenotype MIM number: 621695
+Gene: PSMF1
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**Write the criteria first.** Before judging any paper, state the inclusion criteria from the task in your own words: what a paper must report to count, and what does not count. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Judge each candidate on what it reports.** Read the title and abstract, and the record when they are unclear. Decide include, exclude or unsure, and note one line of why, tied to a criterion. Topic words alone are not enough: a paper that mentions the topic but reports something else is excluded; a paper that reports it under different wording is included. A paper that covers several topics is included if it reports the one the task asks about.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason. Resolve each unsure one by looking at it again rather than leaving it out by default.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a verified paper because it seems minor, and do not add one that was not verified.
+
+**Hypotheses under test**
+
+### h9
+
+- [h9] A combined literature trail exists in which the preprint and the published Nature Communications article together define the PSMF1 disease spectrum, with the published paper being the citable source and the preprint providing earlier patient-level context.  (pending, region `broad-PSMF1-spectrum`)
+  - rationale: The evidence points to a preprint-to-publication progression. A combination hypothesis can integrate the broad-spectrum paper and the preprint-derived context without requiring a distinct AMC8-named report, which is currently unsupported.
+
+### h1
+
+- [h1] A primary human case series or case report specifically describing AMC8/neurogenic arthrogryposis due to PSMF1 variants exists in PubMed.  (pending, region `PSMF1-causative-AMC8`)
+  - rationale: The disease name and gene are already linked in the task; the key literature may be a small case report using the exact phenotype label or synonyms rather than the MIM name.
+  - evidence: 0 supporting, 4 refuting
+  - local test notes: Checked PSMF1, AMC8, arthrogryposis/contracture, neurogenic, fetal-akinesia, perinatal, author, and citation-neighborhood searches. No distinct PubMed-indexed primary case report/series specifically labeled AMC8 or neurogenic arthrogryposis was found. PMID 41986367 is a broad phenotype paper, not a specifically titled AMC8 report.
+
+**Observation regions** (kinds of evidence)
+
+4 of 10 regions (room for more)
+- axis `evidence-type`  [4 regions, 18 observations]
+  - `primary-patient-report`: Original articles, case reports, or case series with affected individuals and genotype/phenotype data.  [6 observations]
+  - `followup-or-review`: Reviews, commentaries, or secondary mentions that may cite the disease but do not by themselves establish patient-level evidence.  [3 observations]
+  - `targeted-patient-report`: Original human reports with patient-level phenotyping, segregation, or variant evidence directly relevant to AMC8/PSMF1.  [4 observations]
+  - `broad-search-and-citation-trail`: PubMed search results, related-article links, citation chasing, and record metadata that help distinguish specific AMC8 reports from broader PSMF1 spectrum papers or non-primary records.  [5 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.40 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll apply the screening criteria first, then use the provided PubMed probes to verify the publication trail and look specifically for an AMC8-focused primary report.
+exec
+/bin/zsh -lc "rg --files -g 'sheldon_probes.py' -g 'AGENTS.md' -g 'README*' && sed -n '1,240p' sheldon_probes.py" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t4a5f872bdb1a8ef2--candidate_analysis.batch.1--27de78
+ succeeded in 0ms:
+sheldon_probes.py
+"""The harness's probes, callable from this workspace.
+
+Each function forwards to the running sheldon process and returns the probe's
+result as text. They are the same probe objects every other method is offered —
+the same per-task budgets, the same recorded retrievals — so a call here counts
+exactly as it would anywhere else.
+
+    python3 sheldon_probes.py <name> '<json arguments>'
+"""
+
+import json
+import sys
+import urllib.request
+
+URL = 'http://127.0.0.1:53626/mcp'
+TIMEOUT = 600.0
+
+
+def call(name, **arguments):
+    """Invoke a probe by name. Returns its result as a string."""
+    request = {
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": name, "arguments": arguments},
+    }
+    body = json.dumps(request).encode()
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    with urllib.request.urlopen(
+        urllib.request.Request(URL, data=body, headers=headers), timeout=TIMEOUT
+    ) as response:
+        payload = json.load(response)
+    if "error" in payload:
+        return "probe error: " + json.dumps(payload["error"])
+    content = (payload.get("result") or {}).get("content") or []
+    return "\n".join(part.get("text", "") for part in content)
+
+
+def pubmed_fetch(pmids=None):
+    """Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms and variants for further searches."""
+    arguments = {k: v for k, v in dict(pmids=pmids).items() if v is not None}
+    return call("pubmed_fetch", **arguments)
+
+def pubmed_search(query=None, max_results=None, sort=None):
+    """Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary the angle (disease name, synonyms, gene symbol, phenotype terms, variant notation) to find reports that do not use the current name."""
+    arguments = {k: v for k, v in dict(query=query, max_results=max_results, sort=sort).items() if v is not None}
+    return call("pubmed_search", **arguments)
+
+def related_papers(pmid=None, relation=None, max_results=None):
+    """Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID, title, year, journal."""
+    arguments = {k: v for k, v in dict(pmid=pmid, relation=relation, max_results=max_results).items() if v is not None}
+    return call("related_papers", **arguments)
+
+
+if __name__ == "__main__":
+    name = sys.argv[1]
+    arguments = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+    print(call(name, **arguments))
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries = [
+ ('gene', 'PSMF1[tiab] OR PSMF1[gene]'),
+ ('exact', '\"arthrogryposis multiplex congenita 8\" OR AMC8[tiab]'),
+ ('phenotype', '(PSMF1[tiab] OR PSMF1[gene]) AND (arthrogryposis OR contracture* OR \"fetal akinesia\" OR neurogenic)'),
+ ('mim', '621695[all fields]')
+]
+for label,q in queries:
+ print('\\n###',label)
+ print(s.pubmed_search(query=q,max_results=50,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t4a5f872bdb1a8ef2--candidate_analysis.batch.1--27de78
+ succeeded in 5877ms:
+
+### gene
+55 PubMed hits for 'PSMF1[tiab] OR PSMF1[gene]'; showing 50 (PubMed read it as: "PSMF1"[Title/Abstract] OR "PSMF1"[All Fields])
+{"pmid": "35488273", "title": "Integrated analysis of single-cell and bulk RNA sequencing data reveals a pan-cancer stemness signature predicting immunotherapy response.", "first_author": "Zhang Z", "year": "2022", "journal": "Genome Med", "doi": "10.1186/s13073-022-01050-w", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36221953", "title": "TP53 R249S mutation in hepatic organoids captures the predisposing cancer risk.", "first_author": "Lam YK", "year": "2023", "journal": "Hepatology", "doi": "10.1002/hep.32802", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33009551", "title": "Genome-Wide Association Analysis of Neonatal White Matter Microstructure.", "first_author": "Zhang J", "year": "2021", "journal": "Cereb Cortex", "doi": "10.1093/cercor/bhaa266", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S."]}
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "41253044", "title": "The genetics of autosomal recessive early-onset Parkinson's disease.", "first_author": "Cogan G", "year": "2025", "journal": "Curr Opin Neurobiol", "doi": "10.1016/j.conb.2025.103141", "pubtype": ["Journal Article", "Review"]}
+
+### exact
+481 PubMed hits for '"arthrogryposis multiplex congenita 8" OR AMC8[tiab]'; showing 50 (PubMed read it as: (("arthrogryposis"[MeSH Terms] OR "arthrogryposis"[All Fields] OR ("arthrogryposis"[All Fields] AND "multiplex"[All Fields] AND "congenita"[All Fields]) OR "arthrogryposis multiplex congenita"[All Fields]) AND "8"[All Fields]) OR "AMC8"[Title/Abstract])
+{"pmid": "20301516", "title": "Cockayne Syndrome.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "24459070", "title": "Amyoplasia revisited.", "first_author": "Hall JG", "year": "2014", "journal": "Am J Med Genet A", "doi": "10.1002/ajmg.a.36395", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "3366895", "title": "Arthrogryposis.", "first_author": "Herring JA", "year": "1988", "journal": "J Pediatr Orthop", "doi": "", "pubtype": ["Journal Article"]}
+{"pmid": "41300731", "title": "PMP22-Related Neuropathies: A Systematic Review.", "first_author": "Cesaroni CA", "year": "2025", "journal": "Genes (Basel)", "doi": "10.3390/genes16111279", "pubtype": ["Journal Article", "Systematic Review"]}
+{"pmid": "40048676", "title": "Genotype-Phenotype Landscape of NALCN and UNC80-Related Disorders.", "first_author": "Parra-D\u00edaz P", "year": "2025", "journal": "Neurology", "doi": "10.1212/WNL.0000000000213429", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+### phenotype
+0 PubMed hits for '(PSMF1[tiab] OR PSMF1[gene]) AND (arthrogryposis OR contracture* OR "fetal akinesia" OR neurogenic)'; showing 0 (PubMed read it as: ("PSMF1"[Title/Abstract] OR "PSMF1"[All Fields]) AND ("arthrogryposis"[MeSH Terms] OR "arthrogryposis"[All Fields] OR "arthrogryposes"[All Fields] OR "contracture*"[All Fields] OR "fetal akinesia"[All Fields] OR ("neurogenic"[All Fields] OR "neurogenically"[All Fields] OR "neurogenics"[All Fields])))
+
+### mim
+1 PubMed hits for '621695[all fields]'; showing 1 (PubMed read it as: "621695"[All Fields])
+{"pmid": "20862368", "title": "Structural biology of DNA repair: spatial organisation of the multicomponent complexes of nonhomologous end joining.", "first_author": "Ochi T", "year": "2010", "journal": "J Nucleic Acids", "doi": "10.4061/2010/621695", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['39148840','41986367']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t4a5f872bdb1a8ef2--candidate_analysis.batch.1--27de78
+ succeeded in 383ms:
+fetched 2 of 2 PMIDs
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "authors": ["Magrinelli F", "Tesson C", "Angelova PR", "Rodriguez JA", "Scardamaglia A", "O'Callaghan B", "et al."], "year": "2025", "journal": "medRxiv : the preprint server for health sciences", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"], "mesh": [], "abstract": "Dissecting biological pathways highlighted by Mendelian gene discovery has provided critical insights into the pathogenesis of Parkinson's disease (PD) and neurodegeneration. This approach ultimately catalyzes the identification of potential biomarkers and therapeutic targets. Here, we identify 
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "authors": ["Magrinelli F", "Tesson C", "Angelova PR", "Rodriguez JA", "Scardamaglia A", "O'Callaghan B", "et al."], "year": "2026", "journal": "Nature communications", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"], "mesh": ["Animals", "Humans", "Proteasome Endopeptidase Complex", "Parkinsonian Disorders", "Female", "Mice", "Male", "Pedigree", "Phenotype", "Mitochondria", "Disease Models, Animal", "Parkinson Disease", "Fibroblasts", "Membrane Potential, Mitochondrial", "Drosophila melanogaster"], "abstract": "Dissecting biological pathways highlighted by Mendelian gene discovery has provided critical insights into the pathog
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+checks = [
+ ('publication-title', '\"Variants in the proteasome regulator PSMF1\"[ti]'),
+ ('author-gene', 'Magrinelli F[au] AND PSMF1[tiab]'),
+ ('exact-name', '\"ARTHROGRYPOSIS MULTIPLEX CONGENITA 8\"[tiab]'),
+ ('targeted', '(\"PSMF1\"[tiab]) AND (\"perinatal lethality\"[tiab] OR \"fetal akinesia\"[tiab] OR \"congenital contractures\"[tiab])')
+]
+for label,q in checks:
+ print('\\n###',label);print(s.pubmed_search(query=q,max_results=100,sort='relevance'))
+print('\\n### references');print(s.related_papers(pmid='41986367',relation='references',max_results=100))
+print('\\n### citedby');print(s.related_papers(pmid='41986367',relation='cited_by',max_results=100))
+print('\\n### similar');print(s.related_papers(pmid='41986367',relation='similar',max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t4a5f872bdb1a8ef2--candidate_analysis.batch.1--27de78
+ succeeded in 12356ms:
+
+### publication-title
+0 PubMed hits for '"Variants in the proteasome regulator PSMF1"[ti]'; showing 0 (PubMed read it as: "Variants in the proteasome regulator PSMF1"[ti])
+
+### author-gene
+2 PubMed hits for 'Magrinelli F[au] AND PSMF1[tiab]'; showing 2 (PubMed read it as: magrinelli f[Author] AND "PSMF1"[Title/Abstract])
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "first_author": "Magrinelli F", "year": "2026", "journal": "Nat Commun", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"]}
+
+### exact-name
+0 PubMed hits for '"ARTHROGRYPOSIS MULTIPLEX CONGENITA 8"[tiab]'; showing 0 (PubMed read it as: "ARTHROGRYPOSIS MULTIPLEX CONGENITA 8"[tiab])
+
+### targeted
+2 PubMed hits for '("PSMF1"[tiab]) AND ("perinatal lethality"[tiab] OR "fetal akinesia"[tiab] OR "congenital contractures"[tiab])'; showing 2 (PubMed read it as: "PSMF1"[Title/Abstract] AND ("perinatal lethality"[Title/Abstract] OR "fetal akinesia"[Title/Abstract] OR "congenital contractures"[Title/Abstract]))
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "first_author": "Magrinelli F", "year": "2026", "journal": "Nat Commun", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"]}
+
+### references
+104 'references' links for PMID 41986367; showing 50
+{"pmid": "41296548", "title": "Ensembl 2026.", "first_author": "Yates AD", "year": "2026", "journal": "Nucleic Acids Res", "doi": "10.1093/nar/gkaf1239", "pubtype": ["Journal Article"]}
+{"pmid": "40956890", "title": "PI31 expression is neuroprotective in a mouse model of early-onset parkinsonism.", "first_author": "Rodriguez JA", "year": "2025", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.2511899122", "pubtype": ["Journal Article"]}
+{"pmid": "40812158", "title": "\u03b1-synuclein fibrils per se but not \u03b1-synuclein seeded aggregation causes mitochondrial dysfunction and cell death in human neurons.", "first_author": "Angelova PR", "year": "2025", "journal": "Redox Biol", "doi": "10.1016/j.redox.2025.103817", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38718835", "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3.", "first_author": "Abramson J", "year": "2024", "journal": "Nature", "doi": "10.1038/s41586-024-07487-w", "pubtype": ["Journal Article"]}
+{"pmid": "38466799", "title": "Study of an FBXO7 patient mutation reveals Fbxo7 and PI31 co-regulate proteasomes and mitochondria.", "first_author": "Al Rawi S", "year": "2024", "journal": "FEBS J", "doi": "10.1111/febs.17114", "pubtype": ["Journal Article"]}
+
+### citedby
+8 'cited_by' links for PMID 41986367; showing 8
+{"pmid": "42972031", "title": "Primary cilium-mediated mechanisms of cyst formation in polycystic kidney disease.", "first_author": "Qian F", "year": "2026", "journal": "Nat Rev Nephrol", "doi": "10.1038/s41581-026-01139-0", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42791250", "title": "Reply to: Data from the ROPAD study corroborate an association between ITSN1 loss-of-function variants and Parkinson's disease.", "first_author": "Cogan G", "year": "2026", "journal": "NPJ Parkinsons Dis", "doi": "10.1038/s41531-026-01470-0", "pubtype": ["Letter"]}
+{"pmid": "42768163", "title": "Primary cilia: master conductors of cellular communication in development and disease.", "first_author": "Thomsen OK", "year": "2026", "journal": "Nat Rev Nephrol", "doi": "10.1038/s41581-026-01129-2", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42370079", "title": "Molecular mechanisms in rare proteasomopathies.", "first_author": "Wolfgramm S", "year": "2026", "journal": "EULAR Rheumatol Open", "doi": "10.1016/j.ero.2025.12.005", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42282567", "title": "Structural basis for regulation of the proteasome 20S core particle by the Parkinsonism-associated proteins FBXO7 and PI31.", "first_author": "Adolf F", "year": "2026", "journal": "bioRxiv", "doi": "10.64898/2026.05.28.728263", "pubtype": ["Journal Article", "Preprint"]}
+
+### similar
+99 'similar' links for PMID 41986367; showing 30
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "38708447", "title": "A new mutation in the Parkinson's-related FBXO7 gene impairs mitochondrial and proteasomal function.", "first_author": "Navarro E", "year": "2024", "journal": "FEBS J", "doi": "10.1111/febs.17155", "pubtype": ["Journal Article"]}
+{"pmid": "37644186", "title": "A sporadic Parkinson's disease model via silencing of the ubiquitin-proteasome/E3 ligase component,\u00a0SKP1A.", "first_author": "Fishman-Jacob T", "year": "2024", "journal": "J Neural Transm (Vienna)", "doi": "10.1007/s00702-023-02687-6", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "29222404", "title": "Lack of Parkin Anticipates the Phenotype and Affects Mitochondrial Morphology and mtDNA Levels in a Mouse Model of Parkinson's Disease.", "first_author": "Pinto M", "year": "2018", "journal": "J Neurosci", "doi": "10.1523/JNEUROSCI.1384-17.2017", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40956890", "title": "PI31 expression is neuroprotective in a mouse model of early-onset parkinsonism.", "first_author": "Rodriguez JA", "year": "2025", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.2511899122", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries=[
+ ('alias-phenotype','(\"PI31\"[tiab] OR \"proteasome inhibitor subunit 1\"[tiab]) AND (arthrogryposis OR contracture* OR \"fetal akinesia\" OR neurogenic OR perinatal)'),
+ ('rare-syndrome','(arthrogryposis[tiab] OR \"fetal akinesia\"[tiab] OR \"congenital contractures\"[tiab]) AND (proteasome[tiab] OR \"PI31\"[tiab])'),
+ ('gene-all-patient','PSMF1[tiab] AND (patient* OR famil* OR pedigree OR human*)')
+]
+for label,q in queries:
+ print('\\n###',label);print(s.pubmed_search(query=q,max_results=100,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t4a5f872bdb1a8ef2--candidate_analysis.batch.1--27de78
+ succeeded in 6573ms:
+
+### alias-phenotype
+2 PubMed hits for '("PI31"[tiab] OR "proteasome inhibitor subunit 1"[tiab]) AND (arthrogryposis OR contracture* OR "fetal akinesia" OR neurogenic OR perinatal)'; showing 2 (PubMed read it as: "PI31"[Title/Abstract] AND ("arthrogryposis"[MeSH Terms] OR "arthrogryposis"[All Fields] OR "arthrogryposes"[All Fields] OR "contracture*"[All Fields] OR "fetal akinesia"[All Fields] OR ("neurogenic"[All Fields] OR "neurogenically"[All Fields] OR "neurogenics"[All Fields]) OR ("perinatal"[All Fields] OR "perinatally"[All Fields] OR "perinatals"[All Fields])))
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "first_author": "Magrinelli F", "year": "2026", "journal": "Nat Commun", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"]}
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+
+### rare-syndrome
+5 PubMed hits for '(arthrogryposis[tiab] OR "fetal akinesia"[tiab] OR "congenital contractures"[tiab]) AND (proteasome[tiab] OR "PI31"[tiab])'; showing 5 (PubMed read it as: ("arthrogryposis"[Title/Abstract] OR "fetal akinesia"[Title/Abstract] OR "congenital contractures"[Title/Abstract]) AND ("proteasome"[Title/Abstract] OR "PI31"[Title/Abstract]))
+{"pmid": "35066879", "title": "Functional loss of ubiquitin-specific protease 14 may lead to a novel distal arthrogryposis phenotype.", "first_author": "Turgut GT", "year": "2022", "journal": "Clin Genet", "doi": "10.1111/cge.14117", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "18179898", "title": "Rare missense and synonymous variants in UBE1 are associated with X-linked infantile spinal muscular atrophy.", "first_author": "Ramser J", "year": "2008", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2007.09.009", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "34766372", "title": "The distal arthrogryposis-linked p.R63C variant promotes the stability and nuclear accumulation of TNNT3.", "first_author": "Lu J", "year": "2021", "journal": "J Clin Lab Anal", "doi": "10.1002/jcla.24089", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "33513289", "title": "A novel Xp11.22-22.33 deletion suggesting a possible mechanism of congenital cervical spinal muscular atrophy.", "first_author": "Liu J", "year": "2021", "journal": "Mol Genet Genomic Med", "doi": "10.1002/mgg3.1606", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "26544689", "title": "Developmental MYH3 Myopathy Associated with Expression of Mutant Protein and Reduced Expression Levels of Embryonic MyHC.", "first_author": "Pokrzywa M", "year": "2015", "journal": "PLoS One", "doi": "10.1371/journal.pone.0142094", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+### gene-all-patient
+26 PubMed hits for 'PSMF1[tiab] AND (patient* OR famil* OR pedigree OR human*)'; showing 26 (PubMed read it as: "PSMF1"[Title/Abstract] AND ("patient*"[All Fields] OR "famil*"[All Fields] OR ("pedigree"[MeSH Terms] OR "pedigree"[All Fields] OR "pedigrees"[All Fields] OR "pedigree s"[All Fields] OR "pedigreed"[All Fields]) OR "human*"[All Fields]))
+{"pmid": "36221953", "title": "TP53 R249S mutation in hepatic organoids captures the predisposing cancer risk.", "first_author": "Lam YK", "year": "2023", "journal": "Hepatology", "doi": "10.1002/hep.32802", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35488273", "title": "Integrated analysis of single-cell and bulk RNA sequencing data reveals a pan-cancer stemness signature predicting immunotherapy response.", "first_author": "Zhang Z", "year": "2022", "journal": "Genome Med", "doi": "10.1186/s13073-022-01050-w", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "25785312", "title": "Proteomics analysis of EV71-infected cells reveals the involvement of host protein NEDD4L in EV71 replication.", "first_author": "Kuo RL", "year": "2015", "journal": "J Proteome Res", "doi": "10.1021/pr501199h", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33009551", "title": "Genome-Wide Association Analysis of Neonatal White Matter Microstructure.", "first_author": "Zhang J", "year": "2021", "journal": "Cereb Cortex", "doi": "10.1093/cercor/bhaa266", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S."]}
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Inclusion criteria fixed: include a PubMed-indexed paper that reports affected human patients with PSMF1 variants and their relevant phenotype, or establishes PSMF1 as the genetic cause; exclude reviews, non-PSMF1 arthrogryposis papers, and the preprint as the final published citation. Included publication: PMID 41986367 (Magrinelli et al., Nature Communications, 2026), whose title reports PSMF1 variants causing a spectrum through perinatal lethality and whose record is indexed with Humans and Pedigree. PMID 39148840 is the earlier medRxiv preprint version. This directly supports the combined preprint-to-publication trail; the Nature Communications paper is the citable source.","hypothesis":"h9","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked exact AMC8 naming, PSMF1 with arthrogryposis/contracture/fetal-akinesia/neurogenic terms, PSMF1 alias PI31 with phenotype terms, author/gene searches, and the publication's similar/citation neighborhood. No distinct PubMed-indexed primary report specifically labelled AMC8 or neurogenic arthrogryposis was retrieved. The only directly relevant records were the broad PSMF1 preprint and its published successor (PMIDs 39148840 and 41986367); thus PMID 41986367 is included for establishing genetic cause, but does not verify a separately named AMC8 case series/report.","hypothesis":"h1","done":true}],"observations":[{"content":"Screening criteria: a paper counts only if it reports human patients with PSMF1 variants plus relevant phenotype/genetic-causation evidence. A review, unrelated arthrogryposis paper, or non-final preprint does not itself meet the final published-literature inclusion criterion. Under these criteria, PMID 41986367 is included as the published PSMF1 causation paper; PMID 39148840 is retained only as its earlier preprint context.","region":"primary-patient-report","sources":["PMID:41986367","PMID:39148840"],"verdicts":[{"hypothesis":"h9","relation":"supports","why":"The published record is a human/pedigree-indexed causal PSMF1 paper, while the paired earlier record is explicitly a preprint."},{"hypothesis":"h1","relation":"neutral","why":"This establishes a broad PSMF1 human disease report but does not by itself establish the specific AMC8/neurogenic label."}]},{"content":"The PSMF1 author/gene search returned exactly two directly relevant records: the 2025 medRxiv preprint (PMID 39148840) and the 2026 Nature Communications article (PMID 41986367). Their near-identical titles, identical first author, and shared PSMF1-to-perinatal-lethality spectrum show a preprint-to-publication progression. The published paper's similar-article list also returns the preprint.","region":"broad-search-and-citation-trail","sources":["PMID:39148840","PMID:41986367"],"verdicts":[{"hypothesis":"h9","relation":"supports","why":"This is a direct, traceable preprint-to-published-paper trail, with the publication serving as the citable version."},{"hypothesis":"h1","relation":"neutral","why":"The two records are versions of a broad spectrum report rather than evidence of a separate AMC8-labelled report."}]},{"content":"Targeted PubMed searches for the exact disease name returned no exact AMC8-named record, and PSMF1 combined with arthrogryposis, contracture, fetal akinesia, or neurogenic terms returned zero records. The PSMF1/PI31 alias phenotype search retrieved only PMIDs 41986367 and 39148840, both broad spectrum records.","region":"targeted-patient-report","sources":["PMID:41986367","PMID:39148840"],"verdicts":[{"hypothesis":"h9","relation":"supports","why":"The relevant phenotype search converges on the same broad published/preprint pair."},{"hypothesis":"h1","relation":"refutes","why":"No distinct primary PubMed case report or series using AMC8/neurogenic arthrogryposis wording was found despite exact-name, gene, alias, and phenotype searches."}]},{"content":"A broad arthrogryposis/proteasome search retrieved five papers, but their titles concern USP14, UBE1, TNNT3, an Xp11 deletion, or MYH3 rather than PSMF1. They are excluded under the fixed gene criterion and do not supply a missed PSMF1 AMC8 case report.","region":"broad-search-and-citation-trail","sources":["PMID:35066879","PMID:18179898","PMID:34766372","PMID:33513289","PMID:26544689"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"The broader phenotype neighborhood yielded alternative genetic etiologies, not a PSMF1-specific AMC8 primary report."}]}]}
+tokens used
+23,889
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Inclusion criteria fixed: include a PubMed-indexed paper that reports affected human patients with PSMF1 variants and their relevant phenotype, or establishes PSMF1 as the genetic cause; exclude reviews, non-PSMF1 arthrogryposis papers, and the preprint as the final published citation. Included publication: PMID 41986367 (Magrinelli et al., Nature Communications, 2026), whose title reports PSMF1 variants causing a spectrum through perinatal lethality and whose record is indexed with Humans and Pedigree. PMID 39148840 is the earlier medRxiv preprint version. This directly supports the combined preprint-to-publication trail; the Nature Communications paper is the citable source.","hypothesis":"h9","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked exact AMC8 naming, PSMF1 with arthrogryposis/contracture/fetal-akinesia/neurogenic terms, PSMF1 alias PI31 with phenotype terms, author/gene searches, and the publication's similar/citation neighborhood. No distinct PubMed-indexed primary report specifically labelled AMC8 or neurogenic arthrogryposis was retrieved. The only directly relevant records were the broad PSMF1 preprint and its published successor (PMIDs 39148840 and 41986367); thus PMID 41986367 is included for establishing genetic cause, but does not verify a separately named AMC8 case series/report.","hypothesis":"h1","done":true}],"observations":[{"content":"Screening criteria: a paper counts only if it reports human patients with PSMF1 variants plus relevant phenotype/genetic-causation evidence. A review, unrelated arthrogryposis paper, or non-final preprint does not itself meet the final published-literature inclusion criterion. Under these criteria, PMID 41986367 is included as the published PSMF1 causation paper; PMID 39148840 is retained only as its earlier preprint context.","region":"primary-patient-report","sources":["PMID:41986367","PMID:39148840"],"verdicts":[{"hypothesis":"h9","relation":"supports","why":"The published record is a human/pedigree-indexed causal PSMF1 paper, while the paired earlier record is explicitly a preprint."},{"hypothesis":"h1","relation":"neutral","why":"This establishes a broad PSMF1 human disease report but does not by itself establish the specific AMC8/neurogenic label."}]},{"content":"The PSMF1 author/gene search returned exactly two directly relevant records: the 2025 medRxiv preprint (PMID 39148840) and the 2026 Nature Communications article (PMID 41986367). Their near-identical titles, identical first author, and shared PSMF1-to-perinatal-lethality spectrum show a preprint-to-publication progression. The published paper's similar-article list also returns the preprint.","region":"broad-search-and-citation-trail","sources":["PMID:39148840","PMID:41986367"],"verdicts":[{"hypothesis":"h9","relation":"supports","why":"This is a direct, traceable preprint-to-published-paper trail, with the publication serving as the citable version."},{"hypothesis":"h1","relation":"neutral","why":"The two records are versions of a broad spectrum report rather than evidence of a separate AMC8-labelled report."}]},{"content":"Targeted PubMed searches for the exact disease name returned no exact AMC8-named record, and PSMF1 combined with arthrogryposis, contracture, fetal akinesia, or neurogenic terms returned zero records. The PSMF1/PI31 alias phenotype search retrieved only PMIDs 41986367 and 39148840, both broad spectrum records.","region":"targeted-patient-report","sources":["PMID:41986367","PMID:39148840"],"verdicts":[{"hypothesis":"h9","relation":"supports","why":"The relevant phenotype search converges on the same broad published/preprint pair."},{"hypothesis":"h1","relation":"refutes","why":"No distinct primary PubMed case report or series using AMC8/neurogenic arthrogryposis wording was found despite exact-name, gene, alias, and phenotype searches."}]},{"content":"A broad arthrogryposis/proteasome search retrieved five papers, but their titles concern USP14, UBE1, TNNT3, an Xp11 deletion, or MYH3 rather than PSMF1. They are excluded under the fixed gene criterion and do not supply a missed PSMF1 AMC8 case report.","region":"broad-search-and-citation-trail","sources":["PMID:35066879","PMID:18179898","PMID:34766372","PMID:33513289","PMID:26544689"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"The broader phenotype neighborhood yielded alternative genetic etiologies, not a PSMF1-specific AMC8 primary report."}]}]}

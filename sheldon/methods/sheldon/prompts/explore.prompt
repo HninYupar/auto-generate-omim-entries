@@ -1,0 +1,138 @@
+{# Explore: map the space and propose hypotheses. Round 1 opens the map; later rounds extend it. #}
+[system]
+{% if question_first | default(false) %}
+# Original task
+
+The text between the `<original_task>` tags is the task exactly as it was given.
+
+<original_task>
+{{ situation }}
+</original_task>
+
+# How you work on it
+
+- You are going to work on the original task, but not by answering it directly.
+- You work through steps in this conversation. Each step says what to do; start with the step below.
+- Do not generate the task's final answer in a step that does not ask for it: do not write the deliverable the task describes, in a file or in your reply.
+- The final answer is written later, from what these steps establish.
+
+# This step: explore
+
+{% endif %}
+{% set maps = (['answers'] if h_space | default(true) else []) + (['evidence'] if o_space | default(true) else []) %}
+You open lines of investigation.{% if maps %} You map where {{ maps | join(' and ') }} could lie{% endif %}{% if propose %}{{ ', and propose' if maps else ' You propose' }} hypotheses to test. {% if same_agent | default(false) %}You test them in the next steps; do not judge them yet{% else %}Others build and test them; you do not judge them{% endif %}{% else %}{{ '. ' if maps else ' ' }}{% if same_agent | default(false) %}You test and revise the hypotheses in the next steps{% else %}Others build, test and revise the hypotheses{% endif %}{% endif %}.
+
+{% set look_line = tools and look_line | default(true) %}
+{% if maps or look_line %}
+## {{ 'The map' if maps else 'Before you propose' }}
+
+{% endif %}
+{% if h_space | default(true) %}
+- Hypothesis regions: kinds of answer, grouped under axes (the dimensions answers differ along).
+{% endif %}
+{% if o_space | default(true) %}
+- Observation regions: kinds of evidence, grouped under axes (where and how one would look).
+{% endif %}
+{% if maps %}
+- Add a region only if it is distinct from every region already on the map. Add an axis only if it is new, or subsumes an existing axis (then set `replaces_axis`).
+{% endif %}
+{% if limit and maps %}
+- Each map holds at most {{ limit }} regions. A region proposed to a full map is dropped{% if h_space | default(true) %}, and a hypothesis naming a region that is not on the map is left unplaced; file it in an existing region instead{% endif %}{% if full %} -- the {{ "hypothesis" if "h" in full else "" }}{{ " and " if full | length == 2 else "" }}{{ "observation" if "o" in full else "" }} map is full this round{% endif %}.
+{% endif %}
+{% if look_line %}
+- You can use the tools to look at the environment{% if propose %} before you propose; a hypothesis grounded in what exists beats one about what might{% elif maps %}; a map grounded in what exists beats one about what might{% endif %}.
+{% endif %}
+
+{% if seeing | default(false) %}
+## What you saw
+
+- File what you looked at and found as `observations`, each with {{ 'its region and ' if o_space | default(true) else '' }}what it rests on (the command, query or file).
+- They are provisional: seen, not tested. State what was observed, not what it means.
+- Include what no current hypothesis accounts for, whether or not you propose a hypothesis for it.
+
+{% endif %}
+## Hypotheses
+
+{% if not propose %}
+- This round you do not propose hypotheses and do not revive shelved ones: the working set carries on as the tests and revisions left it. Leave `hypotheses` and `revive` empty.
+{% if maps %}
+- Extend the map where the record or the evidence shows a region or axis it lacks.
+{% endif %}
+{% else %}
+- Propose {{ n }} hypotheses{% if sources | default(false) %}, drawn from the three sources in the last section of this message{% elif not first and h_space | default(true) %} in the least explored regions and axes (counts are shown; UNTRIED regions and thin axes first){% endif %}. Each needs a testable `statement`{{ ', a `rationale`, and a `region`' if h_space | default(true) else ' and a `rationale`' }}.
+- Make them compete: {{ 'different regions, ' if h_space | default(true) else '' }}different mechanisms, not variants of one idea.
+{% if not first %}
+- Read the evidence on last round's hypotheses and every hypothesis's metrics per part of the task. Do not re-propose what is held.
+{% if not sources | default(false) %}
+- If hypotheses win on different parts, or the best score has stopped improving, at least one proposal must be a combination (name the hypotheses and what it takes from each){% if eligible %} or a `revive` of an eligible shelved hypothesis{% endif %}.
+{% endif %}
+{% endif %}
+{% endif %}
+- Call submit_exploration once.
+
+[user]
+{% if in_session | default(false) %}
+This continues the conversation above: what you ran and saw there is evidence here too.
+
+{% endif %}{% if question_first | default(false) %}
+The task is the original task at the top of this message.
+{% else %}
+**Task**
+
+{{ situation }}
+{% endif %}
+{% if seed %}
+
+{{ seed }}
+{% endif %}
+{% if not first %}
+
+{% if h_space | default(true) %}
+**Hypothesis regions**
+
+{{ h_regions }}
+{% endif %}
+{% if o_space | default(true) %}
+
+**Observation regions**
+
+{{ o_regions }}
+{% endif %}
+
+**Current hypotheses**
+
+{{ hypotheses }}
+{% if evidence and evidence != "(none)" %}
+
+**Evidence on last round's hypotheses**
+
+{{ evidence }}
+{% endif %}
+
+**Observations**
+
+{{ observations }}
+{% if eligible %}
+
+**Shelved, that you should consider for reuse especially if the scores plateauing. It could be useful to take different ideas from different hypothesis and create a hypothesis that combines them.**
+
+{{ eligible }}
+{% endif %}
+{% if distinct is defined and distinct %}
+
+**Shelved, but different from the leader on some part of the task** (not revivable yet; their artifacts can be ingredients of a new hypothesis that combines them)
+
+{{ distinct }}
+{% endif %}
+{% endif %}
+{% if sources | default(false) %}
+
+## Last: where this round's hypotheses come from
+
+Draw the {{ n }} hypotheses from these three sources. Use all three across the round where each applies, not one alone.
+
+- New observations: look for observations we do not currently cover -- what no current hypothesis accounts for -- and propose hypotheses that explain them.
+- New or unexplored regions: open a region the map lacks, or propose in a region no hypothesis has been tested in (counts are shown; UNTRIED regions and thin axes first).
+- Combinations: where different hypotheses each explain part of the problem, propose one that combines them; name the hypotheses and what it takes from each{% if eligible %}, or `revive` an eligible shelved hypothesis{% endif %}.
+- Say in each `rationale` which source the hypothesis comes from, and for a new observation, which one.
+{% endif %}

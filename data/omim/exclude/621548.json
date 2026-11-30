@@ -1,0 +1,34 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "RETINITIS PIGMENTOSA 101",
+        "symbol": "RP101",
+        "phenotype_mim_number": "621548",
+        "gene": "CLN3"
+      },
+      "output": [
+        {
+          "pmid": "40461003",
+          "title": "A Rare Case of CLN3-associated isolated retinal degeneration with macular oedema."
+        },
+        {
+          "pmid": "28542676",
+          "title": "Detailed clinical phenotype and molecular genetic findings in CLN3-associated isolated retinal degeneration."
+        },
+        {
+          "pmid": "38516801",
+          "title": "A recessive CLN3 variant is responsible for delayed-onset retinal degeneration in Hereford cattle."
+        },
+        {
+          "pmid": "33507216",
+          "title": "Retinal phenotype of patients with isolated retinal degeneration due to CLN3 pathogenic variants in a French retinitis pigmentosa cohort."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621548"
+  }
+}

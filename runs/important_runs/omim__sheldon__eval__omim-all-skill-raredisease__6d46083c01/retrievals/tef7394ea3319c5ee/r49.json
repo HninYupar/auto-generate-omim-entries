@@ -1,0 +1,312 @@
+{
+  "id": "r49",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(BLOC-one-related complex[tiab] OR BORC[tiab]) AND (lysosome positioning[tiab] OR lysosome transport[tiab] OR ARL8[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "25 PubMed hits for '(BLOC-one-related complex[tiab] OR BORC[tiab]) AND (lysosome positioning[tiab] OR lysosome transport[tiab] OR ARL8[tiab])'; showing 25 (PubMed read it as: (\"bloc one related complex\"[Title/Abstract] OR \"BORC\"[Title/Abstract]) AND (\"lysosome positioning\"[Title/Abstract] OR \"lysosome transport\"[Title/Abstract] OR \"ARL8\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37213076",
+      "title": "Inhibition of endolysosome fusion increases exosome secretion.",
+      "first_author": "Shelke GV",
+      "year": "2023",
+      "journal": "J Cell Biol",
+      "doi": "10.1083/jcb.202209084",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Intramural"
+      ]
+    },
+    {
+      "pmid": "38128568",
+      "title": "Biallelic BORCS8 variants cause an infantile-onset neurodegenerative disorder with altered lysosome dynamics.",
+      "first_author": "De Pace R",
+      "year": "2024",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awad427",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36652947",
+      "title": "A BORC-dependent molecular pathway for vesiculation of cell corpse phagolysosomes.",
+      "first_author": "Fazeli G",
+      "year": "2023",
+      "journal": "Curr Biol",
+      "doi": "10.1016/j.cub.2022.12.041",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "30590083",
+      "title": "Drosophila Arl8 is a general positive regulator of lysosomal fusion events.",
+      "first_author": "Boda A",
+      "year": "2019",
+      "journal": "Biochim Biophys Acta Mol Cell Res",
+      "doi": "10.1016/j.bbamcr.2018.12.011",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35653304",
+      "title": "BORC-ARL8-HOPS ensemble is required for lysosomal cholesterol egress through NPC2.",
+      "first_author": "Anderson J",
+      "year": "2022",
+      "journal": "Mol Biol Cell",
+      "doi": "10.1091/mbc.E21-11-0595-T",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "28993468",
+      "title": "A Ragulator-BORC interaction controls lysosome positioning in response to amino acid availability.",
+      "first_author": "Pu J",
+      "year": "2017",
+      "journal": "J Cell Biol",
+      "doi": "10.1083/jcb.201703094",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "28320970",
+      "title": "BORC/kinesin-1 ensemble drives polarized transport of lysosomes into the axon.",
+      "first_author": "Far\u00edas GG",
+      "year": "2017",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.1616363114",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Intramural"
+      ]
+    },
+    {
+      "pmid": "40791729",
+      "title": "BLOC1S1 variants cause lysosomal and autophagic defects resulting in a hypomyelinating leukodystrophy with epileptic encephalopathy.",
+      "first_author": "De Pace R",
+      "year": "2025",
+      "journal": "medRxiv",
+      "doi": "10.1101/2025.07.17.25331211",
+      "pubtype": [
+        "Journal Article",
+        "Preprint"
+      ]
+    },
+    {
+      "pmid": "39016685",
+      "title": "Chemical genetic screens reveal defective lysosomal trafficking as synthetic lethal with NF1 loss.",
+      "first_author": "Bouley SJ",
+      "year": "2024",
+      "journal": "J Cell Sci",
+      "doi": "10.1242/jcs.262343",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S.",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "42490381",
+      "title": "TBC1D9 and TBC1D9B are ARL8 effectors that modulate exosome secretion through a RAB11A-exocyst pathway.",
+      "first_author": "Shelke GV",
+      "year": "2026",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.2527864123",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "25898167",
+      "title": "BORC, a multisubunit complex that regulates lysosome positioning.",
+      "first_author": "Pu J",
+      "year": "2015",
+      "journal": "Dev Cell",
+      "doi": "10.1016/j.devcel.2015.02.011",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Intramural"
+      ]
+    },
+    {
+      "pmid": "27057420",
+      "title": "Arf-like GTPase Arl8: Moving from the periphery to the center of lysosomal biology.",
+      "first_author": "Khatter D",
+      "year": "2015",
+      "journal": "Cell Logist",
+      "doi": "10.1080/21592799.2015.1086501",
+      "pubtype": [
+        "Review",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39740668",
+      "title": "The structure and assembly of the hetero-octameric BLOC-one-related complex.",
+      "first_author": "Ge X",
+      "year": "2025",
+      "journal": "Structure",
+      "doi": "10.1016/j.str.2024.12.001",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36640308",
+      "title": "Consecutive functions of small GTPases guide HOPS-mediated tethering of late endosomes and lysosomes.",
+      "first_author": "Schleinitz A",
+      "year": "2023",
+      "journal": "Cell Rep",
+      "doi": "10.1016/j.celrep.2022.111969",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37759474",
+      "title": "Presynaptic Precursor Vesicles-Cargo, Biogenesis, and Kinesin-Based Transport across Species.",
+      "first_author": "Petzoldt AG",
+      "year": "2023",
+      "journal": "Cells",
+      "doi": "10.3390/cells12182248",
+      "pubtype": [
+        "Journal Article",
+        "Review",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28823680",
+      "title": "BORC Regulates the Axonal Transport of Synaptic Vesicle Precursors by Activating ARL-8.",
+      "first_author": "Niwa S",
+      "year": "2017",
+      "journal": "Curr Biol",
+      "doi": "10.1016/j.cub.2017.07.013",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41887224",
+      "title": "BLOC1S1 variants cause lysosomal and autophagic defects resulting in a hypomyelinating leukodystrophy with epileptic encephalopathy.",
+      "first_author": "De Pace R",
+      "year": "2026",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2026.02.024",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32553155",
+      "title": "Synaptic Vesicle Precursors and Lysosomes Are Transported by Different Mechanisms in the Axon of Mammalian Neurons.",
+      "first_author": "De Pace R",
+      "year": "2020",
+      "journal": "Cell Rep",
+      "doi": "10.1016/j.celrep.2020.107775",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Intramural"
+      ]
+    },
+    {
+      "pmid": "40970386",
+      "title": "Maintenance of neuronal TDP-43 expression requires axonal lysosome transport.",
+      "first_author": "Ryan VH",
+      "year": "2025",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.104057",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41493273",
+      "title": "A Syd and RUFY dynein adaptor complex mediates axonal circulation of dense core vesicles.",
+      "first_author": "Lund VK",
+      "year": "2026",
+      "journal": "J Cell Biol",
+      "doi": "10.1083/jcb.202507071",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27851960",
+      "title": "BORC Functions Upstream of Kinesins 1 and 3 to Coordinate Regional Movement of Lysosomes along Different Microtubule Tracks.",
+      "first_author": "Guardia CM",
+      "year": "2016",
+      "journal": "Cell Rep",
+      "doi": "10.1016/j.celrep.2016.10.062",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39803527",
+      "title": "Maintenance of neuronal TDP-43 expression requires axonal lysosome transport.",
+      "first_author": "Ryan VH",
+      "year": "2025",
+      "journal": "bioRxiv",
+      "doi": "10.1101/2024.09.30.615241",
+      "pubtype": [
+        "Journal Article",
+        "Preprint"
+      ]
+    },
+    {
+      "pmid": "36717601",
+      "title": "BORC complex specific components and Kinesin-1 mediate autophagy evasion by the autophagy-resistant Mycobacterium tuberculosis Beijing strain.",
+      "first_author": "Tunganuntarat J",
+      "year": "2023",
+      "journal": "Sci Rep",
+      "doi": "10.1038/s41598-023-28983-5",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33852866",
+      "title": "Rab2 drives axonal transport of dense core vesicles and lysosomal organelles.",
+      "first_author": "Lund VK",
+      "year": "2021",
+      "journal": "Cell Rep",
+      "doi": "10.1016/j.celrep.2021.108973",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39416115",
+      "title": "Synergistic Role of Amino Acids in Enhancing mTOR Activation Through Lysosome Positioning.",
+      "first_author": "Kolaczkowski OM",
+      "year": "2024",
+      "journal": "bioRxiv",
+      "doi": "10.1101/2024.10.12.618047",
+      "pubtype": [
+        "Journal Article",
+        "Preprint"
+      ]
+    }
+  ]
+}

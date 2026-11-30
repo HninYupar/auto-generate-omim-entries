@@ -1,0 +1,27 @@
+{
+  "id": "r44",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "PSMF1[tiab] AND (\"magnetic resonance imaging\"[tiab] OR MRI[tiab] OR \"brain MRI\"[tiab])",
+    "max_results": 25,
+    "sort": "date"
+  },
+  "summary": "1 PubMed hits for 'PSMF1[tiab] AND (\"magnetic resonance imaging\"[tiab] OR MRI[tiab] OR \"brain MRI\"[tiab])'; showing 1 (PubMed read it as: \"PSMF1\"[Title/Abstract] AND (\"magnetic resonance imaging\"[Title/Abstract] OR \"MRI\"[Title/Abstract] OR \"brain MRI\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33009551",
+      "title": "Genome-Wide Association Analysis of Neonatal White Matter Microstructure.",
+      "first_author": "Zhang J",
+      "year": "2021",
+      "journal": "Cereb Cortex",
+      "doi": "10.1093/cercor/bhaa266",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    }
+  ]
+}

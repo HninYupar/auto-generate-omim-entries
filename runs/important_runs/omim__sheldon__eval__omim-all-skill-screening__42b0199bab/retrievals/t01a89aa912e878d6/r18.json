@@ -1,0 +1,47 @@
+{
+  "id": "r18",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(PSMF1[tiab] OR PI31[tiab]) AND (childhood[tiab] OR cognitive[tiab] OR brain abnormalit*[tiab] OR developmental[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "3 PubMed hits for '(PSMF1[tiab] OR PI31[tiab]) AND (childhood[tiab] OR cognitive[tiab] OR brain abnormalit*[tiab] OR developmental[tiab])'; showing 3 (PubMed read it as: (\"PSMF1\"[Title/Abstract] OR \"PI31\"[Title/Abstract]) AND (\"childhood\"[Title/Abstract] OR \"cognitive\"[Title/Abstract] OR \"brain abnormalit*\"[Title/Abstract] OR \"developmental\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41986367",
+      "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.",
+      "first_author": "Magrinelli F",
+      "year": "2026",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-026-71351-w",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "20680343",
+      "title": "Characterization and mRNA expression analysis of PI31, an endogenous proteasome inhibitor from Schistosoma mansoni.",
+      "first_author": "Botelho-Machado C",
+      "year": "2010",
+      "journal": "Parasitol Res",
+      "doi": "10.1007/s00436-010-1984-x",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39148840",
+      "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.",
+      "first_author": "Magrinelli F",
+      "year": "2025",
+      "journal": "medRxiv",
+      "doi": "10.1101/2024.06.19.24308302",
+      "pubtype": [
+        "Journal Article",
+        "Preprint"
+      ]
+    }
+  ]
+}

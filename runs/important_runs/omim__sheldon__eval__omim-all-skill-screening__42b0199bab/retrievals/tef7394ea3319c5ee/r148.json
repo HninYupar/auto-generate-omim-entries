@@ -1,0 +1,24 @@
+{
+  "id": "r148",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "42012897[pmid] AND \"seizure\"[tiab]",
+    "max_results": 2,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '42012897[pmid] AND \"seizure\"[tiab]'; showing 1 (PubMed read it as: 42012897[UID] AND \"seizure\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42012897",
+      "title": "Pathogenic variants in BORCS5 cause a spectrum of neurodevelopmental and neurodegenerative disorders with lysosomal dysfunction.",
+      "first_author": "Mencacci NE",
+      "year": "2026",
+      "journal": "J Clin Invest",
+      "doi": "10.1172/JCI195336",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

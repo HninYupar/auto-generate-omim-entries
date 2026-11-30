@@ -1,0 +1,63 @@
+{
+  "id": "r127",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "CACNA1A[tiab] AND \"de novo mutation\"[tiab] AND epilepsy[tiab]",
+    "max_results": 50,
+    "sort": "pub date"
+  },
+  "summary": "4 PubMed hits for 'CACNA1A[tiab] AND \"de novo mutation\"[tiab] AND epilepsy[tiab]'; showing 4 (PubMed read it as: \"CACNA1A\"[Title/Abstract] AND \"de novo mutation\"[Title/Abstract] AND \"epilepsy\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "23934111",
+      "title": "De novo mutations in epileptic encephalopathies.",
+      "first_author": "Epi4K Consortium",
+      "year": "2013",
+      "journal": "Nature",
+      "doi": "10.1038/nature12439",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, American Recovery and Reinvestment Act",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33737904",
+      "title": "From Genotype to Phenotype: Expanding the Clinical Spectrum of CACNA1A Variants in the Era of Next Generation Sequencing.",
+      "first_author": "Indelicato E",
+      "year": "2021",
+      "journal": "Front Neurol",
+      "doi": "10.3389/fneur.2021.639994",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "20837964",
+      "title": "De novo mutations in ATP1A2 and CACNA1A are frequent in early-onset sporadic hemiplegic migraine.",
+      "first_author": "Riant F",
+      "year": "2010",
+      "journal": "Neurology",
+      "doi": "10.1212/WNL.0b013e3181f25e8f",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41726570",
+      "title": "Genetic Risk Factors for Epilepsy: From Familial Studies to Gene Discoveries and Polygenic Risk Scores, Strides Toward Unlocking an Age-Old Question in Epilepsy.",
+      "first_author": "Yano ST",
+      "year": "2026",
+      "journal": "Epilepsy Curr",
+      "doi": "10.1177/15357597251410840",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    }
+  ]
+}

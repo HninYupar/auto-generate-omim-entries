@@ -1,0 +1,72 @@
+{
+  "id": "r58",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "35977808",
+      "38489184"
+    ]
+  },
+  "summary": "fetched 2 of 2 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35977808",
+      "title": "Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.",
+      "authors": [
+        "Xu L",
+        "Zhao J",
+        "Sun Q",
+        "Xu X",
+        "Wang L",
+        "Liu T",
+        "et al."
+      ],
+      "year": "2022",
+      "journal": "Annals of the rheumatic diseases",
+      "doi": "10.1136/ard-2022-222795",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "mesh": [
+        "Animals",
+        "Child",
+        "Female",
+        "Humans",
+        "Male",
+        "Mice",
+        "Genetic Predisposition to Disease",
+        "Homozygote",
+        "Lupus Erythematosus, Systemic",
+        "Spermine",
+        "Genetic Diseases, X-Linked",
+        "Acetyltransferases",
+        "Diamine N-Acetyltransferase"
+      ],
+      "abstract": "OBJECTIVES: Families that contain multiple siblings affected with childhood onset of systemic lupus erythematosus (SLE) likely have strong genetic predispositions. We performed whole exome sequencing (WES) to identify familial rare risk variants and to assess their effects in lupus.\nMETHODS: Sanger sequencing validated the two ultra-rare, predicted pathogenic risk variants discovered by WES and identified additional variants in 562 additional patients with SLE. Effects of a splice site variant and a frameshift variant were assessed using a Minigene assay and CRISPR/Cas9-mediated knock-in (KI) mice, respectively.\nRESULTS: The two familial ultra-rare, predicted loss-of-function (LOF) SAT1 variants exhibited X-linked recessive Mendelian inheritance in two unrelated African-American families. Each LOF variant was transmitted from the heterozygous unaffected mother to her two sons with childhood-onset SLE. The p.Asp40Tyr variant affected a splice donor site causing deleterious transcripts. The young hemizygous male and homozygous female Sat1 p.Glu92Leufs*6 KI mice spontaneously developed splenomegaly, enlarged glomeruli with leucocyte infiltration, proteinuria and elevated expression of type I interferon-inducible genes. SAT1 is highly expressed in neutrophils and encodes spermidine/spermine-N1-acetyltransferase 1 (SSAT1), a rate-limiting enzyme in polyamine catabolism. Young male KI mice exhibited neutrophil defects and decreased proportions of Foxp3 +CD4+ T-cell subsets. Circulating neutrophil counts and proportions of Foxp3 +CD4+ T cells correlated with decreased plasma levels of spermine in treatment-naive, incipient SLE patients.\nCONCLUSIONS: We identified two novel SAT1 LOF variants, showed the ability of the frameshift variant to confer murine lupus, highlighted the pathogenic role of dysregulated polyamine catabolism and identified SAT1 LOF variants as new monogenic causes for SLE."
+    },
+    {
+      "pmid": "38489184",
+      "title": "Polyamine Dysregulation and Nucleolar Disruption in Alzheimer's Disease.",
+      "authors": [
+        "Brooks WH"
+      ],
+      "year": "2024",
+      "journal": "Journal of Alzheimer's disease : JAD",
+      "doi": "10.3233/JAD-231184",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Humans",
+        "Polyamines",
+        "Alzheimer Disease",
+        "Cell Nucleolus",
+        "Autoimmune Diseases",
+        "RNA"
+      ],
+      "abstract": "A hypothesis of Alzheimer's disease etiology is proposed describing how cellular stress induces excessive polyamine synthesis and recycling which can disrupt nucleoli. Polyamines are essential in nucleolar functions, such as RNA folding and ribonucleoprotein assembly. Changes in the nucleolar pool of anionic RNA and cationic polyamines acting as counterions can cause significant nucleolar dynamics. Polyamine synthesis reduces S-adenosylmethionine which, at low levels, triggers tau phosphorylation. Also, polyamine recycling reduces acetyl-CoA needed for acetylcholine, which is low in Alzheimer's disease. Extraordinary nucleolar expansion and/or contraction can disrupt epigenetic control in peri-nucleolar chromatin, such as chromosome 14 with the presenilin-1 gene; chromosome 21 with the amyloid precursor protein gene; chromosome 17 with the tau gene; chromosome 19 with the APOE4 gene; and the inactive X chromosome (Xi; aka \"nucleolar satellite\") with normally silent spermine synthase (polyamine synthesis) and spermidine/spermine-N1-acetyltransferase (polyamine recycling) alleles. Chromosomes 17, 19 and the Xi have high concentrations of Alu elements which can be transcribed by RNA polymerase III if positioned nucleosomes are displaced from the Alu elements. A sudden flood of Alu RNA transcripts can competitively bind nucleolin which is usually bound to Alu sequences in structural RNAs that stabilize the nucleolar heterochromatic shell. This Alu competition leads to loss of nucleolar integrity with leaking of nucleolar polyamines that cause aggregation of phosphorylated tau. The hypothesis was developed with key word searches (e.g., PubMed) using relevant terms (e.g., Alzheimer's, lupus, nucleolin) based on a systems biology approach and exploring autoimmune disease tautology, gaining synergistic insights from other diseases."
+    }
+  ]
+}

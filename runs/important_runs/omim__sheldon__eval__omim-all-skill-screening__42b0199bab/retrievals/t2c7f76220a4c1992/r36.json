@@ -1,0 +1,39 @@
+{
+  "id": "r36",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(39298586[pmid] OR 42920069[pmid]) AND (GNAI2[tiab] OR \"germline\"[tiab] OR \"case description\"[tiab])",
+    "max_results": 10,
+    "sort": "date"
+  },
+  "summary": "2 PubMed hits for '(39298586[pmid] OR 42920069[pmid]) AND (GNAI2[tiab] OR \"germline\"[tiab] OR \"case description\"[tiab])'; showing 2 (PubMed read it as: (39298586[UID] OR 42920069[UID]) AND (\"GNAI2\"[Title/Abstract] OR \"germline\"[Title/Abstract] OR \"case description\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42920069",
+      "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.",
+      "first_author": "Giannakopoulos A",
+      "year": "2026",
+      "journal": "Hormones (Athens)",
+      "doi": "10.1007/s42000-026-00835-7",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "39298586",
+      "title": "Germline mutations in a G protein identify signaling cross-talk in T cells.",
+      "first_author": "Ham H",
+      "year": "2024",
+      "journal": "Science",
+      "doi": "10.1126/science.add8947",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, N.I.H., Extramural"
+      ]
+    }
+  ]
+}

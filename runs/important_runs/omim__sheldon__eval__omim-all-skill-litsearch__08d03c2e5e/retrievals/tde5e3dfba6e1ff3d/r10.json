@@ -1,0 +1,38 @@
+{
+  "id": "r10",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(SIT1[tiab] OR SIT1[gene]) AND (\"T cell receptor\"[tiab] OR \"T-cell receptor\"[tiab] OR \"loss of function\"[tiab] OR biallelic[tiab])",
+    "max_results": 20,
+    "sort": "date"
+  },
+  "summary": "2 PubMed hits for '(SIT1[tiab] OR SIT1[gene]) AND (\"T cell receptor\"[tiab] OR \"T-cell receptor\"[tiab] OR \"loss of function\"[tiab] OR biallelic[tiab])'; showing 2 (PubMed read it as: (\"SIT1\"[Title/Abstract] OR \"SIT1\"[All Fields]) AND (\"t cell receptor\"[Title/Abstract] OR \"t cell receptor\"[Title/Abstract] OR \"loss of function\"[Title/Abstract] OR \"biallelic\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42128181",
+      "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.",
+      "first_author": "Chen P",
+      "year": "2026",
+      "journal": "J Allergy Clin Immunol",
+      "doi": "10.1016/j.jaci.2026.03.030",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "10209036",
+      "title": "SHP2-interacting transmembrane adaptor protein (SIT), a novel disulfide-linked dimer regulating human T cell activation.",
+      "first_author": "Marie-Cardine A",
+      "year": "1999",
+      "journal": "J Exp Med",
+      "doi": "10.1084/jem.189.8.1181",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

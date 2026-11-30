@@ -1,0 +1,48 @@
+{
+  "id": "r128",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "CACNA1A[tiab] AND \"de novo variants\"[tiab] AND epilepsy[tiab]",
+    "max_results": 50,
+    "sort": "pub date"
+  },
+  "summary": "3 PubMed hits for 'CACNA1A[tiab] AND \"de novo variants\"[tiab] AND epilepsy[tiab]'; showing 3 (PubMed read it as: \"CACNA1A\"[Title/Abstract] AND \"de novo variants\"[Title/Abstract] AND \"epilepsy\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "31171384",
+      "title": "Genomic backgrounds of Japanese patients with undiagnosed neurodevelopmental disorders.",
+      "first_author": "Yamamoto T",
+      "year": "2019",
+      "journal": "Brain Dev",
+      "doi": "10.1016/j.braindev.2019.05.007",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "34727962",
+      "title": "Clinical and molecular spectrum of P/Q type calcium channel Cav2.1 in epileptic patients.",
+      "first_author": "Alehabib E",
+      "year": "2021",
+      "journal": "Orphanet J Rare Dis",
+      "doi": "10.1186/s13023-021-02101-y",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "30977854",
+      "title": "Use of a Dynamic Genetic Testing Approach for Childhood-Onset Epilepsy.",
+      "first_author": "Balciuniene J",
+      "year": "2019",
+      "journal": "JAMA Netw Open",
+      "doi": "10.1001/jamanetworkopen.2019.2129",
+      "pubtype": [
+        "Evaluation Study",
+        "Journal Article"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "r28",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "40796344"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40796344",
+      "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.",
+      "authors": [
+        "Hu H",
+        "Wan X",
+        "Sun J",
+        "Zhang S",
+        "Guo J",
+        "Zhang Y",
+        "et al."
+      ],
+      "year": "2025",
+      "journal": "Human reproduction (Oxford, England)",
+      "doi": "10.1093/humrep/deaf158",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Humans",
+        "Female",
+        "Animals",
+        "Mice",
+        "Spindle Apparatus",
+        "Embryonic Development",
+        "Infertility, Female",
+        "HeLa Cells",
+        "Microtubule-Associated Proteins",
+        "Exome Sequencing",
+        "Oocytes",
+        "Alleles"
+      ],
+      "abstract": "STUDY QUESTION: What effects do DLGAP5 defects have on human early embryo development?\nSUMMARY ANSWER: DLGAP5 deficiency disrupts normal spindle assembly through its interaction with TACC3, leading to female infertility characterized by recurrent early embryonic arrest (REEA).\nWHAT IS KNOWN ALREADY: REEA is a significant contributor to failures in assisted reproductive technology. While genetic factors play a crucial role, known gene variants account for only a small proportion of affected individuals, leaving many underlying genetic factors yet to be elucidated. The relationship between spindle assembly and early embryonic development has emerged as a key research focus, however, our understanding of bipolar spindles in human oocytes and early embryos remains limited, highlighting the need for further investigation into the essential molecular players involved.\nSTUDY DESIGN, SIZE, DURATION: A total of 488 female patients experiencing infertility characterized as REEA were recruited from a university-affiliated center from November 2021 to December 2023.\nPARTICIPANTS/MATERIALS, SETTING, METHODS: Whole-exome sequencing was performed on the REEA cohort to identify candidate variants. HeLa cells were transiently transfected with wild-type and mutant plasmids to evaluate protein abundance and localization. Mutant mRNAs were expressed at the zygote stage to monitor subsequent embryonic development. Immunoprecipitation-mass spectrometry was employed to identify altered interacting molecules associated with the candidate variants. Additionally, a site-directed mutant mouse model was developed to investigate the pathogenic mechanisms in vivo, validated with patient oocytes and arrested embryos.\nMAIN RESULTS AND THE ROLE OF CHANCE: The study identified two nonsense variants, one frameshift variant, and one missense pathogenic variant in the DLGAP5 gene of three independent families from the cohort of 488 REEA patients through whole-exome sequencing. All affected individuals displayed a Mendelian recessive inheritance pattern. These variants significantly altered protein length, abundance, or localization, resulting in spindle abnormalities in HeLa cells and mouse zygotes. Furthermore, the microinjection of exogenous mutant DLGAP5 mRNA into mouse zygote and the construction of Dlgap5 site-directed mutant mice successfully replicated the patient phenotypes. Functional studies, both in vivo and in vitro, revealed that DLGAP5 deficiency disrupts normal spindle assembly"
+    }
+  ]
+}

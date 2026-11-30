@@ -1,0 +1,49 @@
+{
+  "id": "r9",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "ATG12[gene] AND humans[mh] AND (cerebellar hypoplasia[mh] OR epilepsy[mh] OR seizures[mh] OR neurodevelopmental disorders[mh])",
+    "max_results": 20,
+    "sort": "pub_date"
+  },
+  "summary": "3 PubMed hits for 'ATG12[gene] AND humans[mh] AND (cerebellar hypoplasia[mh] OR epilepsy[mh] OR seizures[mh] OR neurodevelopmental disorders[mh])'; showing 3 (PubMed read it as: \"ATG12\"[All Fields] AND \"humans\"[MeSH Terms] AND (\"epilepsy\"[MeSH Terms] OR \"seizures\"[MeSH Terms] OR \"neurodevelopmental disorders\"[MeSH Terms]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41895291",
+      "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.",
+      "first_author": "Lambton J",
+      "year": "2026",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2026.03.002",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26812546",
+      "title": "Mutation in ATG5 reduces autophagy and leads to ataxia with developmental delay.",
+      "first_author": "Kim M",
+      "year": "2016",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.12245",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "21679777",
+      "title": "Decreased heat shock protein 27 expression and altered autophagy in human cells harboring A8344G mitochondrial DNA mutation.",
+      "first_author": "Chen CY",
+      "year": "2011",
+      "journal": "Mitochondrion",
+      "doi": "10.1016/j.mito.2011.05.014",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

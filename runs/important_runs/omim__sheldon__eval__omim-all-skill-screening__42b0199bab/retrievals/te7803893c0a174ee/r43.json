@@ -1,0 +1,24 @@
+{
+  "id": "r43",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "41005306[uid] AND \"maturation arrest\"[tiab]",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '41005306[uid] AND \"maturation arrest\"[tiab]'; showing 1 (PubMed read it as: 41005306[UID] AND \"maturation arrest\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41005306",
+      "title": "Genetic landscape of human oocyte/embryo defects.",
+      "first_author": "Chen B",
+      "year": "2026",
+      "journal": "Cell Genom",
+      "doi": "10.1016/j.xgen.2025.101012",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

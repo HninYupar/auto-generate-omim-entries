@@ -1,0 +1,26 @@
+{
+  "id": "r134",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "41370402[pmid] AND (CACNA1A[tiab] AND (epilepsy[tiab] OR seizures[tiab]) AND (developmental delay[tiab] OR developmental disability[tiab] OR encephalopathy[tiab]))",
+    "max_results": 5,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '41370402[pmid] AND (CACNA1A[tiab] AND (epilepsy[tiab] OR seizures[tiab]) AND (developmental delay[tiab] OR developmental disability[tiab] OR encephalopathy[tiab]))'; showing 1 (PubMed read it as: 41370402[UID] AND (\"CACNA1A\"[Title/Abstract] AND (\"epilepsy\"[Title/Abstract] OR \"seizures\"[Title/Abstract]) AND (\"developmental delay\"[Title/Abstract] OR \"developmental disability\"[Title/Abstract] OR \"encephalopathy\"[Title/Abstract])))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41370402",
+      "title": "Characterization of the functional and clinical impacts of CACNA1A missense variants found in neurodevelopmental disorders.",
+      "first_author": "Kurganov E",
+      "year": "2025",
+      "journal": "Sci Transl Med",
+      "doi": "10.1126/scitranslmed.adr0024",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

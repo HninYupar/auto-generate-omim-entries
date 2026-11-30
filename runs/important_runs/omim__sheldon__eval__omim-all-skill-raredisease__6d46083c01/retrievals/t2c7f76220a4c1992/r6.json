@@ -1,0 +1,109 @@
+{
+  "id": "r6",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "\"GNAI2\"[gene] AND (MAGIS OR immunodeficiency OR autoimmunity OR left-right axis OR heterotaxy OR ciliary OR cilia)",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "8 PubMed hits for '\"GNAI2\"[gene] AND (MAGIS OR immunodeficiency OR autoimmunity OR left-right axis OR heterotaxy OR ciliary OR cilia)'; showing 8 (PubMed read it as: \"GNAI2\"[All Fields] AND (\"MAGIS\"[All Fields] OR (\"immunodeficience\"[All Fields] OR \"immunodeficiences\"[All Fields] OR \"immunologic deficiency syndromes\"[MeSH Terms] OR (\"immunologic\"[All Fields] AND \"deficiency\"[All Fields] AND \"syndromes\"[All Fields]) OR \"immunologic deficiency syndromes\"[All Fields] OR \"immunodeficiencies\"[All Fields] OR \"immunodeficiency\"[All Fields]) OR (\"autoimmune\"[All Fields] OR \"autoimmunity\"[MeSH Terms] OR \"autoimmunity\"[All Fields] OR \"autoimmunities\"[All Fields] OR \"autoimmunization\"[All Fields] OR \"autoimmunizing\"[All Fields]) OR (\"left-right\"[All Fields] AND (\"axis, cervical vertebra\"[MeSH Terms] OR (\"axis\"[All Fields] AND \"cervical\"[All Fields] AND \"vertebra\"[All Fields]) OR \"cervical vertebra axis\"[All Fields] OR \"axis\"[All Fields])) OR (\"heterotaxy syndrome\"[MeSH Terms] OR (\"heterotaxy\"[All Fields] AND \"syndrome\"[All Fields]) OR \"heterotaxy syndrome\"[All Fields] OR \"heterotaxy\"[All Fields]) OR \"ciliary\"[All Fields] OR (\"cilia\"[MeSH Terms] OR \"cilia\"[All Fields] OR \"eyelashes\"[MeSH Terms] OR \"eyelashes\"[All Fields] OR \"cilias\"[All Fields])))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40926810",
+      "title": "MAGIS syndrome: phenotypes, pathogenesis, and treatment.",
+      "first_author": "Lamborn IT",
+      "year": "2025",
+      "journal": "J Hum Immun",
+      "doi": "10.70962/jhi.20250065",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42920069",
+      "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.",
+      "first_author": "Giannakopoulos A",
+      "year": "2026",
+      "journal": "Hormones (Athens)",
+      "doi": "10.1007/s42000-026-00835-7",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "26662512",
+      "title": "The GPSM2/LGN GoLoco motifs are essential for hearing.",
+      "first_author": "Bhonker Y",
+      "year": "2016",
+      "journal": "Mamm Genome",
+      "doi": "10.1007/s00335-015-9614-7",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40145347",
+      "title": "Functional Genomics Using High-Throughput Methods for Salivary Analysis in Sj\u00f6gren's Disease.",
+      "first_author": "Florezi GP",
+      "year": "2025",
+      "journal": "Oral Dis",
+      "doi": "10.1111/odi.15328",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "23977324",
+      "title": "The loss of Gnai2 and Gnai3 in B cells eliminates B lymphocyte compartments and leads to a hyper-IgM like syndrome.",
+      "first_author": "Hwang IY",
+      "year": "2013",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0072596",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, N.I.H., Intramural"
+      ]
+    },
+    {
+      "pmid": "14565934",
+      "title": "TCR-mediated hyper-responsiveness of autoimmune Galphai2(-/-) mice is an intrinsic na\u00efve CD4(+) T cell disorder selective for the Galphai2 subunit.",
+      "first_author": "Huang TT",
+      "year": "2003",
+      "journal": "Int Immunol",
+      "doi": "10.1093/intimm/dxg135",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S.",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "26232433",
+      "title": "B Lymphocyte-Specific Loss of Ric-8A Results in a G\u03b1 Protein Deficit and Severe Humoral Immunodeficiency.",
+      "first_author": "Boularan C",
+      "year": "2015",
+      "journal": "J Immunol",
+      "doi": "10.4049/jimmunol.1500523",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Intramural"
+      ]
+    },
+    {
+      "pmid": "11947921",
+      "title": "Identification of candidate genes for Sj\u00f6gren's syndrome using MRL/lpr mouse model of Sj\u00f6gren's syndrome and cDNA microarray analysis.",
+      "first_author": "Azuma T",
+      "year": "2002",
+      "journal": "Immunol Lett",
+      "doi": "10.1016/s0165-2478(01)00344-3",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

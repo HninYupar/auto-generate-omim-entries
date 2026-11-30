@@ -1,0 +1,129 @@
+{
+  "id": "r71",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "36675674",
+      "10209036",
+      "11491537"
+    ]
+  },
+  "summary": "fetched 3 of 3 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "36675674",
+      "title": "Discovery and Validation of a SIT1-Related Prognostic Signature Associated with Immune Infiltration in Cutaneous Melanoma.",
+      "authors": [
+        "Jia M",
+        "Liu C",
+        "Liu Y",
+        "Bao Z",
+        "Jiang Y",
+        "Sun X"
+      ],
+      "year": "2022",
+      "journal": "Journal of personalized medicine",
+      "doi": "10.3390/jpm13010013",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [],
+      "abstract": "Signaling threshold regulating transmembrane adaptor 1 (SIT1) encodes a disulfide-linked homodimeric lymphocyte-specific glycoprotein involved in immune cell activation. However, the relationship between SIT1 and the prognosis of skin cutaneous melanoma (SKCM) and tumor-infiltrating lymphocytes remains elusive. Here, we first compared the differences in SIT1 expression levels between SKCM tissues and adjacent normal tissues. Next, we found that the immune cell infiltration levels and signature pattern of immune infiltration were positively associated with the SIT1 gene mRNA levels. TCGA_SKCM RNA-seq data unveiled that the SIT1 upregulated several immune-associated signaling pathways in GSEA analysis. The high expression of SIT1 was closely related to improved survival in patients with SKCM. A pathway enrichment analysis of SIT1-associated immunomodulators indicated the involvement of the NF-\u03baB signaling pathways. Based on SIT1-associated immunomodulators, we built a 13-gene signature by LASSO Cox regression which served as an independent prognostic factor for the survival of melanoma patients. By using the signature risk score, we achieved a good prediction result for the immunotherapy response and survival of SKCM patients. Our findings provided evidence for SIT1's implication in tumor immunity and survival of SKCM patients. The nominated immune signature is a promising predictive model for prognosis and immunotherapy sensitivity in SKCM patients."
+    },
+    {
+      "pmid": "10209036",
+      "title": "SHP2-interacting transmembrane adaptor protein (SIT), a novel disulfide-linked dimer regulating human T cell activation.",
+      "authors": [
+        "Marie-Cardine A",
+        "Kirchgessner H",
+        "Bruyns E",
+        "Shevchenko A",
+        "Mann M",
+        "Autschbach F",
+        "et al."
+      ],
+      "year": "1999",
+      "journal": "The Journal of experimental medicine",
+      "doi": "10.1084/jem.189.8.1181",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adaptor Proteins, Signal Transducing",
+        "Amino Acid Sequence",
+        "Carrier Proteins",
+        "Cloning, Molecular",
+        "DNA-Binding Proteins",
+        "Dimerization",
+        "Disulfides",
+        "Gene Expression Regulation",
+        "Humans",
+        "Intracellular Signaling Peptides and Proteins",
+        "Jurkat Cells",
+        "Lymphocyte Activation",
+        "Membrane Glycoproteins",
+        "Membrane Proteins",
+        "Molecular Sequence Data",
+        "NFATC Transcription Factors",
+        "Nuclear Proteins",
+        "Phorbol Esters",
+        "Phosphorylation",
+        "Protein Tyrosine Phosphatase, Non-Receptor Type 11",
+        "Protein Tyrosine Phosphatase, Non-Receptor Type 6",
+        "Protein Tyrosine Phosphatases",
+        "RNA, Messenger",
+        "Receptors, Antigen, T-Cell",
+        "SH2 Domain-Containing Protein Tyrosine Phosphatases",
+        "Sequence Alignment",
+        "Signal Transduction",
+        "T-Lymphocytes",
+        "Transcription Factors",
+        "src Homology Domains"
+      ],
+      "abstract": "T lymphocytes express several low molecular weight transmembrane adaptor proteins that recruit src homology (SH)2 domain-containing intracellular molecules to the cell membrane via tyrosine-based signaling motifs. We describe here a novel molecule of this group termed SIT (SHP2 interacting transmembrane adaptor protein). SIT is a disulfide-linked homodimeric glycoprotein that is expressed in lymphocytes. After tyrosine phosphorylation by src and possibly syk protein tyrosine kinases SIT recruits the SH2 domain-containing tyrosine phosphatase SHP2 via an immunoreceptor tyrosine-based inhibition motif. Overexpression of SIT in Jurkat cells downmodulates T cell receptor- and phytohemagglutinin-mediated activation of the nuclear factor of activated T cells (NF-AT) by interfering with signaling processes that are probably located upstream of activation of phospholipase C. However, binding of SHP2 to SIT is not required for inhibition of NF-AT induction, suggesting that SIT not only regulates NF-AT activity but also controls NF-AT unrelated pathways of T cell activation involving SHP2."
+    },
+    {
+      "pmid": "11491537",
+      "title": "Complete sequence, genomic organization, and chromosomal localization of the human gene encoding the SHP2-interacting transmembrane adaptor protein (SIT).",
+      "authors": [
+        "H\u00fcbener C",
+        "Mincheva A",
+        "Lichter P",
+        "Schraven B",
+        "Bruyns E"
+      ],
+      "year": "2001",
+      "journal": "Immunogenetics",
+      "doi": "10.1007/s002510100328",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adaptor Proteins, Signal Transducing",
+        "Base Sequence",
+        "Binding Sites",
+        "Carrier Proteins",
+        "Chromosome Mapping",
+        "Chromosomes, Artificial",
+        "Chromosomes, Human, Pair 9",
+        "Exons",
+        "Gene Expression",
+        "Humans",
+        "In Situ Hybridization, Fluorescence",
+        "Introns",
+        "Lymphoid Tissue",
+        "Membrane Glycoproteins",
+        "Membrane Proteins",
+        "Molecular Sequence Data",
+        "Promoter Regions, Genetic",
+        "Sequence Analysis, DNA",
+        "Signal Transduction",
+        "Transcription Factors"
+      ],
+      "abstract": ""
+    }
+  ]
+}

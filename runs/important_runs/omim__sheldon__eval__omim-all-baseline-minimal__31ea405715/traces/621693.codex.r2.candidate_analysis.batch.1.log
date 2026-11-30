@@ -1,0 +1,234 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t54850f0c8c10449d--candidate_analysis.batch.1--438d4c
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21abc-471d-70e3-8d7b-9c817fc2e6b3
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: PARKINSON DISEASE 27, AUTOSOMAL RECESSIVE EARLY-ONSET
+Symbol: PARK27
+Phenotype MIM number: 621693
+Gene: PSMF1
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Hypotheses under test**
+
+### h3
+
+- [h3] A later cohort or letter reports additional PARK27 patients with PSMF1 variants, extending the phenotype or replication beyond the first discovery paper.  (pending, region `followup_cohort_or_letter`)
+  - rationale: For rare Mendelian disease, follow-up letters or cohort screens often provide replication or broaden the phenotypic spectrum after the initial causal report; PubMed titles can reveal these secondary patient reports even when abstracts are missing.
+
+### h4
+
+- [h4] The available preprint is the non-peer-reviewed precursor of the published PSMF1 discovery paper and should not be counted as an independent report of PARK27 patients.  (pending, region `preprint_or_unpublished_report`)
+  - rationale: When PubMed shows both a medRxiv record and a journal article with the same author list and nearly identical title, they are typically the same study in different publication states; distinguishing them helps isolate the published literature on the disease.
+
+**Observation regions** (kinds of evidence)
+
+4 of 10 regions (room for more)
+- axis `literature source`  [2 regions, 6 observations]
+  - `primary_case_or_discovery_papers`: Original reports of affected patients/families, variant discovery, segregation, and functional assays.  [4 observations]
+  - `secondary_reviews_and_overviews`: Reviews, commentaries, and broader overviews that mention PSMF1/PARK27 but are not primary discovery papers.  [2 observations]
+- axis `paper metadata`  [1 regions, 0 observations]
+  - `letter_without_abstract`: PubMed records that are letters or brief communications with limited metadata, useful for spotting possible follow-up patient reports that cannot be fully assessed from PubMed alone.  [0 observations]
+- axis `publication status`  [1 regions, 0 observations]
+  - `peer_reviewed_vs_preprint`: Records distinguishing the published journal article from medRxiv or other preprint versions of the same PSMF1 finding.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.81 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll search PubMed directly for the discovery report, possible follow-up patient reports, and any preprint/journal pairing, then verify the key records’ full metadata and abstracts.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+queries = [
+    'PSMF1[tiab]',
+    '\"Parkinson disease 27\"[tiab] OR PARK27[tiab]',
+    '(PSMF1[tiab]) AND (Parkinson*[tiab] OR parkinsonism[tiab])',
+    '(PSMF1[tiab]) AND (medRxiv[tiab] OR preprint[pt])'
+]
+for q in queries:
+    print('\\nQUERY:', q)
+    print(s.pubmed_search(query=q, max_results=50, sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t54850f0c8c10449d--candidate_analysis.batch.1--438d4c
+ succeeded in 4919ms:
+
+QUERY: PSMF1[tiab]
+31 PubMed hits for 'PSMF1[tiab]'; showing 31 (PubMed read it as: "PSMF1"[Title/Abstract])
+{"pmid": "35488273", "title": "Integrated analysis of single-cell and bulk RNA sequencing data reveals a pan-cancer stemness signature predicting immunotherapy response.", "first_author": "Zhang Z", "year": "2022", "journal": "Genome Med", "doi": "10.1186/s13073-022-01050-w", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "first_author": "Magrinelli F", "year": "2026", "journal": "Nat Commun", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"]}
+{"pmid": "38708447", "title": "A new mutation in the Parkinson's-related FBXO7 gene impairs mitochondrial and proteasomal function.", "first_author": "Navarro E", "year": "2024", "journal": "FEBS J", "doi": "10.1111/febs.17155", "pubtype": ["Journal Article"]}
+{"pmid": "41253044", "title": "The genetics of autosomal recessive early-onset Parkinson's disease.", "first_author": "Cogan G", "year": "2025", "journal": "Curr Opin Neurobiol", "doi": "10.1016/j.conb.2025.103141", "pubtype": ["Journal Article", "Review"]}
+
+QUERY: "Parkinson disease 27"[tiab] OR PARK27[tiab]
+0 PubMed hits for '"Parkinson disease 27"[tiab] OR PARK27[tiab]'; showing 0 (PubMed read it as: "Parkinson disease 27"[tiab] OR PARK27[tiab])
+
+QUERY: (PSMF1[tiab]) AND (Parkinson*[tiab] OR parkinsonism[tiab])
+6 PubMed hits for '(PSMF1[tiab]) AND (Parkinson*[tiab] OR parkinsonism[tiab])'; showing 6 (PubMed read it as: "PSMF1"[Title/Abstract] AND ("parkinson*"[Title/Abstract] OR "parkinsonism"[Title/Abstract]))
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "41253044", "title": "The genetics of autosomal recessive early-onset Parkinson's disease.", "first_author": "Cogan G", "year": "2025", "journal": "Curr Opin Neurobiol", "doi": "10.1016/j.conb.2025.103141", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "first_author": "Magrinelli F", "year": "2026", "journal": "Nat Commun", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"]}
+{"pmid": "38708447", "title": "A new mutation in the Parkinson's-related FBXO7 gene impairs mitochondrial and proteasomal function.", "first_author": "Navarro E", "year": "2024", "journal": "FEBS J", "doi": "10.1111/febs.17155", "pubtype": ["Journal Article"]}
+{"pmid": "42282567", "title": "Structural basis for regulation of the proteasome 20S core particle by the Parkinsonism-associated proteins FBXO7 and PI31.", "first_author": "Adolf F", "year": "2026", "journal": "bioRxiv", "doi": "10.64898/2026.05.28.728263", "pubtype": ["Journal Article", "Preprint"]}
+
+QUERY: (PSMF1[tiab]) AND (medRxiv[tiab] OR preprint[pt])
+2 PubMed hits for '(PSMF1[tiab]) AND (medRxiv[tiab] OR preprint[pt])'; showing 2 (PubMed read it as: "PSMF1"[Title/Abstract] AND ("medRxiv"[Title/Abstract] OR "preprint"[Publication Type]))
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "42282567", "title": "Structural basis for regulation of the proteasome 20S core particle by the Parkinsonism-associated proteins FBXO7 and PI31.", "first_author": "Adolf F", "year": "2026", "journal": "bioRxiv", "doi": "10.64898/2026.05.28.728263", "pubtype": ["Journal Article", "Preprint"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+print('FETCH')
+print(s.pubmed_fetch(pmids=['39148840','41986367','41253044']))
+print('\\nCITED_BY PUBLISHED')
+print(s.related_papers(pmid='41986367', relation='cited_by', max_results=100))
+print('\\nSIMILAR PUBLISHED')
+print(s.related_papers(pmid='41986367', relation='similar', max_results=100))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t54850f0c8c10449d--candidate_analysis.batch.1--438d4c
+ succeeded in 2163ms:
+FETCH
+fetched 3 of 3 PMIDs
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "authors": ["Magrinelli F", "Tesson C", "Angelova PR", "Rodriguez JA", "Scardamaglia A", "O'Callaghan B", "et al."], "year": "2025", "journal": "medRxiv : the preprint server for health sciences", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"], "mesh": [], "abstract": "Dissecting biological pathways highlighted by Mendelian gene discovery has provided critical insights into the pathogenesis of Parkinson's disease (PD) and neurodegeneration. This approach ultimately catalyzes the identification of potential biomarkers and therapeutic targets. Here, we identify 
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "authors": ["Magrinelli F", "Tesson C", "Angelova PR", "Rodriguez JA", "Scardamaglia A", "O'Callaghan B", "et al."], "year": "2026", "journal": "Nature communications", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"], "mesh": ["Animals", "Humans", "Proteasome Endopeptidase Complex", "Parkinsonian Disorders", "Female", "Mice", "Male", "Pedigree", "Phenotype", "Mitochondria", "Disease Models, Animal", "Parkinson Disease", "Fibroblasts", "Membrane Potential, Mitochondrial", "Drosophila melanogaster"], "abstract": "Dissecting biological pathways highlighted by Mendelian gene discovery has provided critical insights into the pathog
+{"pmid": "41253044", "title": "The genetics of autosomal recessive early-onset Parkinson's disease.", "authors": ["Cogan G", "Lesage S", "Brice A"], "year": "2025", "journal": "Current opinion in neurobiology", "doi": "10.1016/j.conb.2025.103141", "pubtype": ["Journal Article", "Review"], "mesh": ["Humans", "Parkinson Disease", "Mutation", "Age of Onset", "Genes, Recessive", "Ubiquitin-Protein Ligases"], "abstract": "Early-onset Parkinson's disease (EOPD) is usually defined as Parkinson's disease (PD) occurring before the age of 40-50 years. Unlike late-onset PD, EOPD is often due to pathogenic mutations in autosomal recessive genes. Two phenotypes can be distinguished: typical EOPD, which progresses slowly (PRKN, PINK1 and DJ-1), and atypical PD, often associated with additional symptoms 
+
+CITED_BY PUBLISHED
+8 'cited_by' links for PMID 41986367; showing 8
+{"pmid": "42972031", "title": "Primary cilium-mediated mechanisms of cyst formation in polycystic kidney disease.", "first_author": "Qian F", "year": "2026", "journal": "Nat Rev Nephrol", "doi": "10.1038/s41581-026-01139-0", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42791250", "title": "Reply to: Data from the ROPAD study corroborate an association between ITSN1 loss-of-function variants and Parkinson's disease.", "first_author": "Cogan G", "year": "2026", "journal": "NPJ Parkinsons Dis", "doi": "10.1038/s41531-026-01470-0", "pubtype": ["Letter"]}
+{"pmid": "42768163", "title": "Primary cilia: master conductors of cellular communication in development and disease.", "first_author": "Thomsen OK", "year": "2026", "journal": "Nat Rev Nephrol", "doi": "10.1038/s41581-026-01129-2", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42370079", "title": "Molecular mechanisms in rare proteasomopathies.", "first_author": "Wolfgramm S", "year": "2026", "journal": "EULAR Rheumatol Open", "doi": "10.1016/j.ero.2025.12.005", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42282567", "title": "Structural basis for regulation of the proteasome 20S core particle by the Parkinsonism-associated proteins FBXO7 and PI31.", "first_author": "Adolf F", "year": "2026", "journal": "bioRxiv", "doi": "10.64898/2026.05.28.728263", "pubtype": ["Journal Article", "Preprint"]}
+
+SIMILAR PUBLISHED
+99 'similar' links for PMID 41986367; showing 50
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "38708447", "title": "A new mutation in the Parkinson's-related FBXO7 gene impairs mitochondrial and proteasomal function.", "first_author": "Navarro E", "year": "2024", "journal": "FEBS J", "doi": "10.1111/febs.17155", "pubtype": ["Journal Article"]}
+{"pmid": "37644186", "title": "A sporadic Parkinson's disease model via silencing of the ubiquitin-proteasome/E3 ligase component,\u00a0SKP1A.", "first_author": "Fishman-Jacob T", "year": "2024", "journal": "J Neural Transm (Vienna)", "doi": "10.1007/s00702-023-02687-6", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "29222404", "title": "Lack of Parkin Anticipates the Phenotype and Affects Mitochondrial Morphology and mtDNA Levels in a Mouse Model of Parkinson's Disease.", "first_author": "Pinto M", "year": "2018", "journal": "J Neurosci", "doi": "10.1523/JNEUROSCI.1384-17.2017", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40956890", "title": "PI31 expression is neuroprotective in a mouse model of early-onset parkinsonism.", "first_author": "Rodriguez JA", "year": "2025", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.2511899122", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+queries = [
+ '(Magrinelli F[au]) AND (PSMF1[tiab] OR proteasome regulator[tiab])',
+ '(\"PSMF1\"[tiab] OR \"proteasome inhibitor PI31\"[tiab] OR \"PI31\"[tiab]) AND (patient*[tiab] OR famil*[tiab] OR cohort[tiab] OR case*[tiab])',
+ '\"Variants in the proteasome regulator PSMF1\"[ti]',
+ '(PSMF1[tiab]) AND 2026[dp]'
+]
+for q in queries:
+ print('\\nQUERY:',q)
+ print(s.pubmed_search(query=q,max_results=100,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t54850f0c8c10449d--candidate_analysis.batch.1--438d4c
+ succeeded in 4705ms:
+
+QUERY: (Magrinelli F[au]) AND (PSMF1[tiab] OR proteasome regulator[tiab])
+2 PubMed hits for '(Magrinelli F[au]) AND (PSMF1[tiab] OR proteasome regulator[tiab])'; showing 2 (PubMed read it as: magrinelli f[Author] AND ("PSMF1"[Title/Abstract] OR "proteasome regulator"[Title/Abstract]))
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "first_author": "Magrinelli F", "year": "2026", "journal": "Nat Commun", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"]}
+
+QUERY: ("PSMF1"[tiab] OR "proteasome inhibitor PI31"[tiab] OR "PI31"[tiab]) AND (patient*[tiab] OR famil*[tiab] OR cohort[tiab] OR case*[tiab])
+23 PubMed hits for '("PSMF1"[tiab] OR "proteasome inhibitor PI31"[tiab] OR "PI31"[tiab]) AND (patient*[tiab] OR famil*[tiab] OR cohort[tiab] OR case*[tiab])'; showing 23 (PubMed read it as: ("PSMF1"[Title/Abstract] OR "proteasome inhibitor PI31"[Title/Abstract] OR "PI31"[Title/Abstract]) AND ("patient*"[Title/Abstract] OR "famil*"[Title/Abstract] OR "cohort"[Title/Abstract] OR "case*"[Title/Abstract]))
+{"pmid": "35488273", "title": "Integrated analysis of single-cell and bulk RNA sequencing data reveals a pan-cancer stemness signature predicting immunotherapy response.", "first_author": "Zhang Z", "year": "2022", "journal": "Genome Med", "doi": "10.1186/s13073-022-01050-w", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "first_author": "Magrinelli F", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "36221953", "title": "TP53 R249S mutation in hepatic organoids captures the predisposing cancer risk.", "first_author": "Lam YK", "year": "2023", "journal": "Hepatology", "doi": "10.1002/hep.32802", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40956890", "title": "PI31 expression is neuroprotective in a mouse model of early-onset parkinsonism.", "first_author": "Rodriguez JA", "year": "2025", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.2511899122", "pubtype": ["Journal Article"]}
+{"pmid": "38466799", "title": "Study of an FBXO7 patient mutation reveals Fbxo7 and PI31 co-regulate proteasomes and mitochondria.", "first_author": "Al Rawi S", "year": "2024", "journal": "FEBS J", "doi": "10.1111/febs.17114", "pubtype": ["Journal Article"]}
+
+QUERY: "Variants in the proteasome regulator PSMF1"[ti]
+0 PubMed hits for '"Variants in the proteasome regulator PSMF1"[ti]'; showing 0 (PubMed read it as: "Variants in the proteasome regulator PSMF1"[ti])
+
+QUERY: (PSMF1[tiab]) AND 2026[dp]
+4 PubMed hits for '(PSMF1[tiab]) AND 2026[dp]'; showing 4 (PubMed read it as: "PSMF1"[Title/Abstract] AND 2026/01/01:2026/12/31[Date - Publication])
+{"pmid": "42649079", "title": "PSMF1 Variants in a German Parkinson's Disease Cohort.", "first_author": "Gabbert C", "year": "2026", "journal": "Mov Disord", "doi": "10.1002/mds.70473", "pubtype": ["Letter"]}
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "first_author": "Magrinelli F", "year": "2026", "journal": "Nat Commun", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"]}
+{"pmid": "42945227", "title": "Transcriptomic Profiling of PBMCs via Bulk RNA-Sequencing in Posner-Schlossman Syndrome Reveals Immune Dysregulation and Altered Viral Response.", "first_author": "Peng SM", "year": "2026", "journal": "Ocul Immunol Inflamm", "doi": "10.1080/09273948.2026.2746986", "pubtype": ["Journal Article"]}
+{"pmid": "42282567", "title": "Structural basis for regulation of the proteasome 20S core particle by the Parkinsonism-associated proteins FBXO7 and PI31.", "first_author": "Adolf F", "year": "2026", "journal": "bioRxiv", "doi": "10.64898/2026.05.28.728263", "pubtype": ["Journal Article", "Preprint"]}
+
+codex
+The broad gene search surfaced a 2026 Movement Disorders letter specifically titled “PSMF1 Variants in a German Parkinson’s Disease Cohort.” I’m checking its PubMed record now, alongside the discovery article and preprint, to distinguish a genuine replication from a mention.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['42649079','41986367','39148840']))
+print('\\nRELATED LETTER')
+print(s.related_papers(pmid='42649079', relation='references', max_results=50))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t54850f0c8c10449d--candidate_analysis.batch.1--438d4c
+ succeeded in 1559ms:
+fetched 3 of 3 PMIDs
+{"pmid": "42649079", "title": "PSMF1 Variants in a German Parkinson's Disease Cohort.", "authors": ["Gabbert C", "Much C", "Wengh\u00f6fer A", "Fienemann A", "Schaake S", "L\u00fcth T", "et al."], "year": "2026", "journal": "Movement disorders : official journal of the Movement Disorder Society", "doi": "10.1002/mds.70473", "pubtype": ["Letter"], "mesh": [], "abstract": ""}
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "authors": ["Magrinelli F", "Tesson C", "Angelova PR", "Rodriguez JA", "Scardamaglia A", "O'Callaghan B", "et al."], "year": "2026", "journal": "Nature communications", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"], "mesh": ["Animals", "Humans", "Proteasome Endopeptidase Complex", "Parkinsonian Disorders", "Female", "Mice", "Male", "Pedigree", "Phenotype", "Mitochondria", "Disease Models, Animal", "Parkinson Disease", "Fibroblasts", "Membrane Potential, Mitochondrial", "Drosophila melanogaster"], "abstract": "Dissecting biological pathways highlighted by Mendelian gene discovery has provided critical insights into the pathog
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "authors": ["Magrinelli F", "Tesson C", "Angelova PR", "Rodriguez JA", "Scardamaglia A", "O'Callaghan B", "et al."], "year": "2025", "journal": "medRxiv : the preprint server for health sciences", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"], "mesh": [], "abstract": "Dissecting biological pathways highlighted by Mendelian gene discovery has provided critical insights into the pathogenesis of Parkinson's disease (PD) and neurodegeneration. This approach ultimately catalyzes the identification of potential biomarkers and therapeutic targets. Here, we identify 
+
+RELATED LETTER
+0 'references' links for PMID 42649079; showing 0
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Searched PSMF1/PI31 with Parkinsonism, patient/cohort terms, date limits, and cited/similar records; verified PMID 42649079. The later Movement Disorders letter supports a follow-up cohort report. Done.","hypothesis":"h3","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Compared the PubMed records for the medRxiv preprint (PMID 39148840) and Nature Communications article (PMID 41986367), including authors, titles, subject, and publication types. They are the same PSMF1 discovery study in preprint and journal forms, not independent patient reports. Done.","hypothesis":"h4","done":true}],"observations":[{"content":"PubMed identifies a later 2026 Movement Disorders Letter, “PSMF1 Variants in a German Parkinson's Disease Cohort” (Gabbert et al.; PMID 42649079). Its title directly describes PSMF1 variants in an additional national Parkinson's cohort. The PubMed record has no abstract, so PubMed alone cannot establish the exact variants, patient count, phenotype, or whether every variant is pathogenic.","region":"followup_cohort_or_letter","sources":["42649079"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"This is a later cohort letter specifically about PSMF1 variants in Parkinson's disease, consistent with replication/follow-up beyond the discovery report."},{"hypothesis":"h4","relation":"neutral","why":"The letter is a distinct later report and does not bear on whether the medRxiv record is a precursor of the discovery article."}]},{"content":"The targeted 2026 PSMF1 search returned the German-cohort letter and the 2026 Nature Communications PSMF1 discovery article, but no other PSMF1 Parkinson's patient/cohort papers; broader PSMF1/PI31 patient-family-cohort searches likewise did not surface another PARK27 clinical report. This limits evidence for additional follow-up reports but does not undermine the identified letter.","region":"followup_cohort_or_letter","sources":["42649079","41986367","39148840"],"verdicts":[{"hypothesis":"h3","relation":"neutral","why":"It shows that the German-cohort letter is the identifiable later follow-up in the searched PubMed record set, rather than multiple independently confirmed follow-up reports."},{"hypothesis":"h4","relation":"neutral","why":"Search coverage does not distinguish publication states of the discovery study."}]},{"content":"The medRxiv record (PMID 39148840) and peer-reviewed Nature Communications record (PMID 41986367) have the same first six listed authors (Magrinelli, Tesson, Angelova, Rodriguez, Scardamaglia, O'Callaghan), nearly identical PSMF1 phenotypic-spectrum titles, and the same stated disease scope. PMID 39148840 is explicitly typed Preprint, while PMID 41986367 is a Journal Article.","region":"preprint_or_unpublished_report","sources":["39148840","41986367"],"verdicts":[{"hypothesis":"h3","relation":"neutral","why":"This comparison concerns the discovery study's publication state, not the later German-cohort letter."},{"hypothesis":"h4","relation":"supports","why":"The matched author list, near-matched title and scope, and preprint-versus-journal types show the medRxiv item is the precursor version of the journal discovery paper, not an independent patient report."}]},{"content":"The two discovery-study records differ in wording: the preprint title specifies “early-onset Parkinson's disease” and “disrupt mitochondrial function,” whereas the journal title says “parkinsonism.” These editorial/title changes do not provide evidence of a separate cohort or separate report.","region":"preprint_or_unpublished_report","sources":["39148840","41986367"],"verdicts":[{"hypothesis":"h3","relation":"neutral","why":"Title wording changes do not address later replication."},{"hypothesis":"h4","relation":"neutral","why":"The differences warrant not treating the titles as literally identical, but they do not refute the strong same-study evidence from authors, gene, and scope."}]}]}
+tokens used
+21,579
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Searched PSMF1/PI31 with Parkinsonism, patient/cohort terms, date limits, and cited/similar records; verified PMID 42649079. The later Movement Disorders letter supports a follow-up cohort report. Done.","hypothesis":"h3","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Compared the PubMed records for the medRxiv preprint (PMID 39148840) and Nature Communications article (PMID 41986367), including authors, titles, subject, and publication types. They are the same PSMF1 discovery study in preprint and journal forms, not independent patient reports. Done.","hypothesis":"h4","done":true}],"observations":[{"content":"PubMed identifies a later 2026 Movement Disorders Letter, “PSMF1 Variants in a German Parkinson's Disease Cohort” (Gabbert et al.; PMID 42649079). Its title directly describes PSMF1 variants in an additional national Parkinson's cohort. The PubMed record has no abstract, so PubMed alone cannot establish the exact variants, patient count, phenotype, or whether every variant is pathogenic.","region":"followup_cohort_or_letter","sources":["42649079"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"This is a later cohort letter specifically about PSMF1 variants in Parkinson's disease, consistent with replication/follow-up beyond the discovery report."},{"hypothesis":"h4","relation":"neutral","why":"The letter is a distinct later report and does not bear on whether the medRxiv record is a precursor of the discovery article."}]},{"content":"The targeted 2026 PSMF1 search returned the German-cohort letter and the 2026 Nature Communications PSMF1 discovery article, but no other PSMF1 Parkinson's patient/cohort papers; broader PSMF1/PI31 patient-family-cohort searches likewise did not surface another PARK27 clinical report. This limits evidence for additional follow-up reports but does not undermine the identified letter.","region":"followup_cohort_or_letter","sources":["42649079","41986367","39148840"],"verdicts":[{"hypothesis":"h3","relation":"neutral","why":"It shows that the German-cohort letter is the identifiable later follow-up in the searched PubMed record set, rather than multiple independently confirmed follow-up reports."},{"hypothesis":"h4","relation":"neutral","why":"Search coverage does not distinguish publication states of the discovery study."}]},{"content":"The medRxiv record (PMID 39148840) and peer-reviewed Nature Communications record (PMID 41986367) have the same first six listed authors (Magrinelli, Tesson, Angelova, Rodriguez, Scardamaglia, O'Callaghan), nearly identical PSMF1 phenotypic-spectrum titles, and the same stated disease scope. PMID 39148840 is explicitly typed Preprint, while PMID 41986367 is a Journal Article.","region":"preprint_or_unpublished_report","sources":["39148840","41986367"],"verdicts":[{"hypothesis":"h3","relation":"neutral","why":"This comparison concerns the discovery study's publication state, not the later German-cohort letter."},{"hypothesis":"h4","relation":"supports","why":"The matched author list, near-matched title and scope, and preprint-versus-journal types show the medRxiv item is the precursor version of the journal discovery paper, not an independent patient report."}]},{"content":"The two discovery-study records differ in wording: the preprint title specifies “early-onset Parkinson's disease” and “disrupt mitochondrial function,” whereas the journal title says “parkinsonism.” These editorial/title changes do not provide evidence of a separate cohort or separate report.","region":"preprint_or_unpublished_report","sources":["39148840","41986367"],"verdicts":[{"hypothesis":"h3","relation":"neutral","why":"Title wording changes do not address later replication."},{"hypothesis":"h4","relation":"neutral","why":"The differences warrant not treating the titles as literally identical, but they do not refute the strong same-study evidence from authors, gene, and scope."}]}]}

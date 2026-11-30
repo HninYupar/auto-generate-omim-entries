@@ -1,0 +1,97 @@
+{
+  "id": "r53",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(TACC3[tiab] OR \"TACC 3\"[tiab]) AND (family[tiab] OR families[tiab] OR women[tiab] OR patients[tiab]) AND (oocyte[tiab] OR embryo[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "7 PubMed hits for '(TACC3[tiab] OR \"TACC 3\"[tiab]) AND (family[tiab] OR families[tiab] OR women[tiab] OR patients[tiab]) AND (oocyte[tiab] OR embryo[tiab])'; showing 7 (PubMed read it as: (\"TACC3\"[Title/Abstract] OR \"TACC 3\"[Title/Abstract]) AND (\"family\"[Title/Abstract] OR \"families\"[Title/Abstract] OR \"women\"[Title/Abstract] OR \"patients\"[Title/Abstract]) AND (\"oocyte\"[Title/Abstract] OR \"embryo\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "36674642",
+      "title": "PAK1 Is Involved in the Spindle Assembly during the First Meiotic Division in Porcine Oocytes.",
+      "first_author": "Peng L",
+      "year": "2023",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms24021123",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39834092",
+      "title": "Pathogenic variants of TUBB8 cause oocyte spindle defects by disrupting with EB1/CAKP5 interactions and potential treatment targeting microtubule acetylation through HDAC6 inhibition.",
+      "first_author": "Luo H",
+      "year": "2025",
+      "journal": "Clin Transl Med",
+      "doi": "10.1002/ctm2.70193",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27991556",
+      "title": "KIF2A regulates the spindle assembly and the metaphase I-anaphase I transition in mouse oocyte.",
+      "first_author": "Chen MH",
+      "year": "2016",
+      "journal": "Sci Rep",
+      "doi": "10.1038/srep39337",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17359303",
+      "title": "TACC3 is required for the proper mitosis of sclerotome mesenchymal cells during formation of the axial skeleton.",
+      "first_author": "Yao R",
+      "year": "2007",
+      "journal": "Cancer Sci",
+      "doi": "10.1111/j.1349-7006.2007.00433.x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40796344",
+      "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.",
+      "first_author": "Hu H",
+      "year": "2025",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deaf158",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "12389629",
+      "title": "AINT/ERIC/TACC: an expanding family of proteins with C-terminal coiled coil domains.",
+      "first_author": "Lappin TR",
+      "year": "2002",
+      "journal": "Leuk Lymphoma",
+      "doi": "10.1080/1042819022386644",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "11121038",
+      "title": "The TACC domain identifies a family of centrosomal proteins that can interact with microtubules.",
+      "first_author": "Gergely F",
+      "year": "2000",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.97.26.14352",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "r33",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(PSMF1[tiab] OR PI31[tiab]) AND (letter[pt] OR review[pt]) AND (Parkinson*[tiab] OR parkinsonism[tiab])",
+    "max_results": 20,
+    "sort": "date"
+  },
+  "summary": "3 PubMed hits for '(PSMF1[tiab] OR PI31[tiab]) AND (letter[pt] OR review[pt]) AND (Parkinson*[tiab] OR parkinsonism[tiab])'; showing 3 (PubMed read it as: (\"PSMF1\"[Title/Abstract] OR \"PI31\"[Title/Abstract]) AND (\"letter\"[Publication Type] OR \"review\"[Publication Type]) AND (\"parkinson*\"[Title/Abstract] OR \"parkinsonism\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41253044",
+      "title": "The genetics of autosomal recessive early-onset Parkinson's disease.",
+      "first_author": "Cogan G",
+      "year": "2025",
+      "journal": "Curr Opin Neurobiol",
+      "doi": "10.1016/j.conb.2025.103141",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "42649079",
+      "title": "PSMF1 Variants in a German Parkinson's Disease Cohort.",
+      "first_author": "Gabbert C",
+      "year": "2026",
+      "journal": "Mov Disord",
+      "doi": "10.1002/mds.70473",
+      "pubtype": [
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "24107298",
+      "title": "Beyond ubiquitination: the atypical functions of Fbxo7 and other F-box proteins.",
+      "first_author": "Nelson DE",
+      "year": "2013",
+      "journal": "Open Biol",
+      "doi": "10.1098/rsob.130131",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    }
+  ]
+}

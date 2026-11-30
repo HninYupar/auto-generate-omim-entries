@@ -1,0 +1,42 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "DAMSEH-DANSON NEURODEVELOPMENTAL DISORDER",
+        "symbol": "DADAND",
+        "phenotype_mim_number": "621591",
+        "gene": "SNX27"
+      },
+      "output": [
+        {
+          "pmid": "28252636",
+          "title": "The Exome Clinic and the role of medical genetics expertise in the interpretation of exome sequencing results."
+        },
+        {
+          "pmid": "21300787",
+          "title": "Deficiency of sorting nexin 27 (SNX27) leads to growth retardation and elevated levels of N-methyl-D-aspartate receptor 2C (NR2C)."
+        },
+        {
+          "pmid": "25894286",
+          "title": "A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration."
+        },
+        {
+          "pmid": "31721175",
+          "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities."
+        },
+        {
+          "pmid": "41609011",
+          "title": "Novel variants identified in families with SNX27-related neurodevelopmental disorder, aiding in characterizing its genotypic and phenotypic spectrum."
+        },
+        {
+          "pmid": "23524343",
+          "title": "Loss of sorting nexin 27 contributes to excitatory synaptic dysfunction by modulating glutamate receptor recycling in Down's syndrome."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621591"
+  }
+}

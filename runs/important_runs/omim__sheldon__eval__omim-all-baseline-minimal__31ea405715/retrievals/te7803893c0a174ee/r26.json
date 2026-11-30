@@ -1,0 +1,36 @@
+{
+  "id": "r26",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TACC3[ti] AND (infertility[tiab] OR oocyte[tiab] OR zygote[tiab] OR embryo[tiab] OR \"maturation arrest\"[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for 'TACC3[ti] AND (infertility[tiab] OR oocyte[tiab] OR zygote[tiab] OR embryo[tiab] OR \"maturation arrest\"[tiab])'; showing 2 (PubMed read it as: \"TACC3\"[Title] AND (\"infertility\"[Title/Abstract] OR \"oocyte\"[Title/Abstract] OR \"zygote\"[Title/Abstract] OR \"embryo\"[Title/Abstract] OR \"maturation arrest\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "17359303",
+      "title": "TACC3 is required for the proper mitosis of sclerotome mesenchymal cells during formation of the axial skeleton.",
+      "first_author": "Yao R",
+      "year": "2007",
+      "journal": "Cancer Sci",
+      "doi": "10.1111/j.1349-7006.2007.00433.x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38413710",
+      "title": "Male meiotic spindle poles are stabilized by TACC3 and cKAP5/chTOG differently from female meiotic or somatic mitotic spindles in mice.",
+      "first_author": "Simerly C",
+      "year": "2024",
+      "journal": "Sci Rep",
+      "doi": "10.1038/s41598-024-55376-z",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

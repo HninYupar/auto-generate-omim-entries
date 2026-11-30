@@ -1,0 +1,26 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "NEURODEVELOPMENTAL DISORDER WITH CONGENITAL CARDIAC DEFECTS AND VARIABLE RENAL AND OCULAR ABNORMALITIES",
+        "symbol": "NEDCRO",
+        "phenotype_mim_number": "621474",
+        "gene": "KDM2B"
+      },
+      "output": [
+        {
+          "pmid": "36322151",
+          "title": "Delineation of a KDM2B-related neurodevelopmental disorder and its associated DNA methylation signature."
+        },
+        {
+          "pmid": "40420380",
+          "title": "KDM2B variants in the CxxC domain impair its DNA-binding ability and cause a distinct neurodevelopmental syndrome."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621474"
+  }
+}

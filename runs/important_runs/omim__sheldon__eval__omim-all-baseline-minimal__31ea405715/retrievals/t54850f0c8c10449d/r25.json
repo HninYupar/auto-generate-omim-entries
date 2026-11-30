@@ -1,0 +1,25 @@
+{
+  "id": "r25",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "PSMF1[tiab] AND Parkinson*[tiab] AND review[pt]",
+    "max_results": 20,
+    "sort": "date"
+  },
+  "summary": "1 PubMed hits for 'PSMF1[tiab] AND Parkinson*[tiab] AND review[pt]'; showing 1 (PubMed read it as: \"PSMF1\"[Title/Abstract] AND \"parkinson*\"[Title/Abstract] AND \"review\"[Publication Type])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41253044",
+      "title": "The genetics of autosomal recessive early-onset Parkinson's disease.",
+      "first_author": "Cogan G",
+      "year": "2025",
+      "journal": "Curr Opin Neurobiol",
+      "doi": "10.1016/j.conb.2025.103141",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    }
+  ]
+}

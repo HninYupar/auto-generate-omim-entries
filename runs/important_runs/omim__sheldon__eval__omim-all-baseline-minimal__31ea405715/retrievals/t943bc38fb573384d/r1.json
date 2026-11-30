@@ -1,0 +1,24 @@
+{
+  "id": "r1",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(ATG12[gene] OR ATG12[tiab]) AND (neurodevelopmental disorder with seizures and cerebellar hypoplasia[tiab] OR NEDSCH[tiab] OR cerebellar hypoplasia[tiab] AND seizures[tiab] AND neurodevelopmental disorder[tiab])",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '(ATG12[gene] OR ATG12[tiab]) AND (neurodevelopmental disorder with seizures and cerebellar hypoplasia[tiab] OR NEDSCH[tiab] OR cerebellar hypoplasia[tiab] AND seizures[tiab] AND neurodevelopmental disorder[tiab])'; showing 1 (PubMed read it as: (\"ATG12\"[All Fields] OR \"ATG12\"[Title/Abstract]) AND (((((\"neurodevelopmental disorders\"[MeSH Terms] OR (\"neurodevelopmental\"[All Fields] AND \"disorders\"[All Fields]) OR \"neurodevelopmental disorders\"[All Fields] OR (\"neurodevelopmental\"[All Fields] AND \"disorder\"[All Fields]) OR \"neurodevelopmental disorder\"[All Fields]) AND (\"seizural\"[All Fields] OR \"seizure s\"[All Fields] OR \"seizured\"[All Fields] OR \"seizures\"[MeSH Terms] OR \"seizures\"[All Fields] OR \"seizure\"[All Fields] OR \"seizuring\"[All Fields])) AND \"and cerebellar hypoplasia\"[Title/Abstract]) OR \"cerebellar hypoplasia\"[Title/Abstract]) AND \"seizures\"[Title/Abstract] AND \"neurodevelopmental disorder\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41895291",
+      "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.",
+      "first_author": "Lambton J",
+      "year": "2026",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2026.03.002",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

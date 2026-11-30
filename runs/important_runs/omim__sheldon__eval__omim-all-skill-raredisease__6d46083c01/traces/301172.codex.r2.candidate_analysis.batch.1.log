@@ -1,0 +1,314 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tc7cf8dbbb1fa8d73--candidate_analysis.batch.1--e1e5cf
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21bc2-ccba-7b00-96d4-62a286a65cd6
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: SYSTEMIC LUPUS ERYTHEMATOSUS 19
+Symbol: SLEB19
+Phenotype MIM number: 301172
+Gene: SAT1
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: rare-disease-genetics
+
+Use whichever part fits the stage you are in.
+
+**What the literature on a genetic disease consists of.** The papers that establish a gene-disease relationship are usually: the first report(s) of affected patients with variants in the gene, often in one or a few families; later case reports and cohort studies that confirm it and widen the phenotype; and functional or animal-model studies showing how the variants cause the disease. Look for each kind separately; a search tuned to one kind tends to miss the others.
+
+**Names vary.** A disease is often described before it has its current name, or only by its gene and main features ("biallelic variants in GENE cause ..."). Search by gene plus phenotype words, not only by the disease name. Genes have former symbols and aliases; include them. Variant notation (c. and p. changes) and terms for inheritance (de novo, biallelic, homozygous, compound heterozygous, dominant, X-linked) are useful search terms.
+
+**One gene can cause distinct disorders.** The same gene may cause different conditions depending on inheritance, the kind of variant (loss or gain of function) or the part of the protein affected. Numbered or lettered series of a disease name often mark such differences. Work out early which disorder the task concerns: its inheritance, its typical onset and its main features. Then judge every paper by whether it reports that disorder, not merely the same gene.
+
+**New diseases have short literatures.** A recently described disorder may rest on one or two papers. Make sure the founding paper is found, then check for later reports before concluding there are none.
+
+**Hypotheses under test**
+
+### h4
+
+- [h4] The published genetic cause of SLEB19 is a primary human case report of X-linked childhood-onset systemic lupus erythematosus with loss-of-function SAT1 variants in affected patients.  (pending, region `patient_causal_report`)
+  - rationale: This is the most direct interpretation of the disease symbol and prior retrievals; if true, the literature should center on a founding patient/family report rather than multiple unrelated mechanistic papers.
+
+### h5
+
+- [h5] Independent post-founding clinical literature on SAT1-related SLEB19 is sparse, with at most a review or citation follow-up and little or no additional patient series beyond the founding report.  (pending, region `replication_and_followup`)
+  - rationale: The current search results suggest the disease may rest on a single foundational paper, so a separate replication/follow-up literature may be limited and worth distinguishing from the founding report.
+
+**Observation regions** (kinds of evidence)
+
+3 of 10 regions (room for more)
+- axis `literature type`  [2 regions, 5 observations]
+  - `founding_patient_report`: Primary human case/family reports that identify affected patients and SAT1 variants as the cause of the disease.  [3 observations]
+  - `mechanistic_followup`: Functional, cellular, or animal studies that explain how SAT1 variants or SAT1 pathway disruption could drive lupus phenotypes.  [2 observations]
+- axis `search angle`  [1 regions, 0 observations]
+  - `gene_and_phenotype_queries`: PubMed searches combining SAT1 or aliases with disease names, lupus phenotype terms, inheritance terms, and variant language to capture papers that do not use the current disease name.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.82 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll search PubMed from both the SAT1/gene and phenotype angles, then verify the primary paper and its citation trail before judging each hypothesis.
+exec
+/bin/zsh -lc "sed -n '1,240p' sheldon_probes.py" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tc7cf8dbbb1fa8d73--candidate_analysis.batch.1--e1e5cf
+ succeeded in 0ms:
+"""The harness's probes, callable from this workspace.
+
+Each function forwards to the running sheldon process and returns the probe's
+result as text. They are the same probe objects every other method is offered —
+the same per-task budgets, the same recorded retrievals — so a call here counts
+exactly as it would anywhere else.
+
+    python3 sheldon_probes.py <name> '<json arguments>'
+"""
+
+import json
+import sys
+import urllib.request
+
+URL = 'http://127.0.0.1:56750/mcp'
+TIMEOUT = 600.0
+
+
+def call(name, **arguments):
+    """Invoke a probe by name. Returns its result as a string."""
+    request = {
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": name, "arguments": arguments},
+    }
+    body = json.dumps(request).encode()
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    with urllib.request.urlopen(
+        urllib.request.Request(URL, data=body, headers=headers), timeout=TIMEOUT
+    ) as response:
+        payload = json.load(response)
+    if "error" in payload:
+        return "probe error: " + json.dumps(payload["error"])
+    content = (payload.get("result") or {}).get("content") or []
+    return "\n".join(part.get("text", "") for part in content)
+
+
+def pubmed_fetch(pmids=None):
+    """Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms and variants for further searches."""
+    arguments = {k: v for k, v in dict(pmids=pmids).items() if v is not None}
+    return call("pubmed_fetch", **arguments)
+
+def pubmed_search(query=None, max_results=None, sort=None):
+    """Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary the angle (disease name, synonyms, gene symbol, phenotype terms, variant notation) to find reports that do not use the current name."""
+    arguments = {k: v for k, v in dict(query=query, max_results=max_results, sort=sort).items() if v is not None}
+    return call("pubmed_search", **arguments)
+
+def related_papers(pmid=None, relation=None, max_results=None):
+    """Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID, title, year, journal."""
+    arguments = {k: v for k, v in dict(pmid=pmid, relation=relation, max_results=max_results).items() if v is not None}
+    return call("related_papers", **arguments)
+
+
+if __name__ == "__main__":
+    name = sys.argv[1]
+    arguments = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+    print(call(name, **arguments))
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_search(query='SAT1[tiab] AND (lupus[tiab] OR \"systemic lupus erythematosus\"[tiab] OR SLE[tiab])', max_results=30, sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tc7cf8dbbb1fa8d73--candidate_analysis.batch.1--e1e5cf
+ succeeded in 601ms:
+2 PubMed hits for 'SAT1[tiab] AND (lupus[tiab] OR "systemic lupus erythematosus"[tiab] OR SLE[tiab])'; showing 2 (PubMed read it as: "SAT1"[Title/Abstract] AND ("lupus"[Title/Abstract] OR "systemic lupus erythematosus"[Title/Abstract] OR "SLE"[Title/Abstract]))
+{"pmid": "35977808", "title": "Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.", "first_author": "Xu L", "year": "2022", "journal": "Ann Rheum Dis", "doi": "10.1136/ard-2022-222795", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "37438615", "title": "Genetics of SLE: mechanistic insights from monogenic disease and disease-associated variants.", "first_author": "Vinuesa CG", "year": "2023", "journal": "Nat Rev Nephrol", "doi": "10.1038/s41581-023-00732-x", "pubtype": ["Journal Article", "Review"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_fetch(pmids=['35977808','37438615']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tc7cf8dbbb1fa8d73--candidate_analysis.batch.1--e1e5cf
+ succeeded in 969ms:
+fetched 2 of 2 PMIDs
+{"pmid": "35977808", "title": "Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.", "authors": ["Xu L", "Zhao J", "Sun Q", "Xu X", "Wang L", "Liu T", "et al."], "year": "2022", "journal": "Annals of the rheumatic diseases", "doi": "10.1136/ard-2022-222795", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"], "mesh": ["Animals", "Child", "Female", "Humans", "Male", "Mice", "Genetic Predisposition to Disease", "Homozygote", "Lupus Erythematosus, Systemic", "Spermine", "Genetic Diseases, X-Linked", "Acetyltransferases", "Diamine N-Acetyltransferase"], "abstract": "OBJECTIVES: Families that contain multiple siblings affected with childhood onset of systemic lupus erythematosus (SLE) likely have strong genetic predispositions. We p
+{"pmid": "37438615", "title": "Genetics of SLE: mechanistic insights from monogenic disease and disease-associated variants.", "authors": ["Vinuesa CG", "Shen N", "Ware T"], "year": "2023", "journal": "Nature reviews. Nephrology", "doi": "10.1038/s41581-023-00732-x", "pubtype": ["Journal Article", "Review"], "mesh": ["Animals", "Mice", "Genome-Wide Association Study", "Lupus Erythematosus, Systemic", "Autoimmunity", "Autoantibodies", "DNA", "Genetic Predisposition to Disease"], "abstract": "The past few years have provided important insights into the genetic architecture of systemic autoimmunity through aggregation of findings from genome-wide association studies (GWAS) and whole-exome or whole-genome sequencing studies. In the prototypic systemic autoimmune disease systemic lupus erythema
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+queries=[
+ '(SAT1[tiab] OR SSAT[tiab] OR \"spermidine/spermine N1-acetyltransferase\"[tiab]) AND (lupus[tiab] OR autoimmun*[tiab])',
+ '(SAT1[tiab] OR SSAT[tiab]) AND (variant*[tiab] OR mutation*[tiab] OR \"X-linked\"[tiab] OR child*[tiab])',
+ '\"X-linked childhood-onset systemic lupus erythematosus\"[tiab]',
+ 'SAT1[tiab] AND (patient*[tiab] OR famil*[tiab] OR sibling*[tiab] OR case*[tiab])'
+]
+for q in queries:
+ print('QUERY',q)
+ print(sheldon_probes.pubmed_search(query=q,max_results=50,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tc7cf8dbbb1fa8d73--candidate_analysis.batch.1--e1e5cf
+ succeeded in 6173ms:
+QUERY (SAT1[tiab] OR SSAT[tiab] OR "spermidine/spermine N1-acetyltransferase"[tiab]) AND (lupus[tiab] OR autoimmun*[tiab])
+5 PubMed hits for '(SAT1[tiab] OR SSAT[tiab] OR "spermidine/spermine N1-acetyltransferase"[tiab]) AND (lupus[tiab] OR autoimmun*[tiab])'; showing 5 (PubMed read it as: ("SAT1"[Title/Abstract] OR "SSAT"[Title/Abstract] OR "spermidine/spermine N1-acetyltransferase"[Title/Abstract]) AND ("lupus"[Title/Abstract] OR "autoimmun*"[Title/Abstract]))
+{"pmid": "38489184", "title": "Polyamine Dysregulation and Nucleolar Disruption in Alzheimer's Disease.", "first_author": "Brooks WH", "year": "2024", "journal": "J Alzheimers Dis", "doi": "10.3233/JAD-231184", "pubtype": ["Journal Article"]}
+{"pmid": "35977808", "title": "Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.", "first_author": "Xu L", "year": "2022", "journal": "Ann Rheum Dis", "doi": "10.1136/ard-2022-222795", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "31342587", "title": "CEST MRI with distribution-based analysis for assessment of early stage disease activity in a mouse model of multiple sclerosis: An initial study.", "first_author": "Liu T", "year": "2019", "journal": "NMR Biomed", "doi": "10.1002/nbm.4139", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37438615", "title": "Genetics of SLE: mechanistic insights from monogenic disease and disease-associated variants.", "first_author": "Vinuesa CG", "year": "2023", "journal": "Nat Rev Nephrol", "doi": "10.1038/s41581-023-00732-x", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "41021591", "title": "Machine learning-based transcriptomic analysis identifies NAMPT and SAT1 as potential biomarkers and therapeutic targets in ferroptosis-associated rheumatoid arthritis.", "first_author": "Soorya Narayana Sasikumar D", "year": "2025", "journal": "PLoS One", "doi": "10.1371/journal.pone.0333556", "pubtype": ["Journal Article"]}
+QUERY (SAT1[tiab] OR SSAT[tiab]) AND (variant*[tiab] OR mutation*[tiab] OR "X-linked"[tiab] OR child*[tiab])
+135 PubMed hits for '(SAT1[tiab] OR SSAT[tiab]) AND (variant*[tiab] OR mutation*[tiab] OR "X-linked"[tiab] OR child*[tiab])'; showing 50 (PubMed read it as: ("SAT1"[Title/Abstract] OR "SSAT"[Title/Abstract]) AND ("variant*"[Title/Abstract] OR "mutation*"[Title/Abstract] OR "X-linked"[Title/Abstract] OR "child*"[Title/Abstract]))
+{"pmid": "35977808", "title": "Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.", "first_author": "Xu L", "year": "2022", "journal": "Ann Rheum Dis", "doi": "10.1136/ard-2022-222795", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "40485050", "title": "Dauricine Overcomes Osimertinib Resistance in Lung Cancer by Inducing Ferroptosis via Stabilizing SAT1.", "first_author": "Men B", "year": "2025", "journal": "Cancer Sci", "doi": "10.1111/cas.70113", "pubtype": ["Journal Article"]}
+{"pmid": "37438615", "title": "Genetics of SLE: mechanistic insights from monogenic disease and disease-associated variants.", "first_author": "Vinuesa CG", "year": "2023", "journal": "Nat Rev Nephrol", "doi": "10.1038/s41581-023-00732-x", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "27480411", "title": "SSAT State-of-the-Art Conference: New Frontiers in Liver Surgery.", "first_author": "Torzilli G", "year": "2017", "journal": "J Gastrointest Surg", "doi": "10.1007/s11605-016-3193-0", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "41219185", "title": "Targeting polyamine metabolism and ferroptosis enhances the efficacy of KRAS-targeted therapy depending on KEAP1 status.", "first_author": "Bian Y", "year": "2025", "journal": "Nat Commun", "doi": "10.1038/s41467-025-65441-4", "pubtype": ["Journal Article"]}
+QUERY "X-linked childhood-onset systemic lupus erythematosus"[tiab]
+0 PubMed hits for '"X-linked childhood-onset systemic lupus erythematosus"[tiab]'; showing 0 (PubMed read it as: "X-linked childhood-onset systemic lupus erythematosus"[tiab])
+QUERY SAT1[tiab] AND (patient*[tiab] OR famil*[tiab] OR sibling*[tiab] OR case*[tiab])
+186 PubMed hits for 'SAT1[tiab] AND (patient*[tiab] OR famil*[tiab] OR sibling*[tiab] OR case*[tiab])'; showing 50 (PubMed read it as: "SAT1"[Title/Abstract] AND ("patient*"[Title/Abstract] OR "famil*"[Title/Abstract] OR "sibling*"[Title/Abstract] OR "case*"[Title/Abstract]))
+{"pmid": "39689813", "title": "Foot-and-mouth disease in Asia.", "first_author": "Rahman MA", "year": "2025", "journal": "Virus Res", "doi": "10.1016/j.virusres.2024.199514", "pubtype": ["Journal Article", "Review", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38429478", "title": "Cancer-associated fibroblast-derived acetate promotes pancreatic cancer development by altering polyamine metabolism via the ACSS2-SP1-SAT1 axis.", "first_author": "Murthy D", "year": "2024", "journal": "Nat Cell Biol", "doi": "10.1038/s41556-024-01372-4", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "35977808", "title": "Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.", "first_author": "Xu L", "year": "2022", "journal": "Ann Rheum Dis", "doi": "10.1136/ard-2022-222795", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "40180916", "title": "A noncanonical role of SAT1 enables anchorage independence and peritoneal metastasis in ovarian cancer.", "first_author": "Zheng C", "year": "2025", "journal": "Nat Commun", "doi": "10.1038/s41467-025-58525-8", "pubtype": ["Journal Article"]}
+{"pmid": "40536697", "title": "Ezetimibe Engineered L14-8 Suppresses Advanced Prostate Cancer by Activating PLK1/TP53-SAT1-Induced Ferroptosis.", "first_author": "Zhang Y", "year": "2025", "journal": "Adv Sci (Weinh)", "doi": "10.1002/advs.202504192", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+for rel in ['cited_by','similar','references']:
+ print('REL',rel)
+ print(sheldon_probes.related_papers(pmid='35977808',relation=rel,max_results=50))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tc7cf8dbbb1fa8d73--candidate_analysis.batch.1--e1e5cf
+ succeeded in 5320ms:
+REL cited_by
+20 'cited_by' links for PMID 35977808; showing 20
+{"pmid": "42293750", "title": "Functional analysis of genes enriched in male reproductive organs: validation via fertility assessment of 14 knockout mouse lines.", "first_author": "Takemoto K", "year": "2026", "journal": "Front Cell Dev Biol", "doi": "10.3389/fcell.2026.1851315", "pubtype": ["Journal Article"]}
+{"pmid": "42281945", "title": "Towards precision medicine for systemic lupus erythematosus and neuropsychiatric manifestations.", "first_author": "de Aquino BM", "year": "2025", "journal": "Expert Rev Precis Med Drug Dev", "doi": "10.1080/23808993.2025.2560307", "pubtype": ["Journal Article"]}
+{"pmid": "41410901", "title": "Juvenile-onset Systemic Lupus Erythematosus: Recent Advances in Pathogenesis and Treatment.", "first_author": "Natoli V", "year": "2025", "journal": "Curr Rheumatol Rep", "doi": "10.1007/s11926-025-01207-7", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "41088181", "title": "Three intronic variants altering RNA splicing were identified in the CLCN5 gene by minigene assay.", "first_author": "Qiao D", "year": "2025", "journal": "BMC Med Genomics", "doi": "10.1186/s12920-025-02230-4", "pubtype": ["Journal Article"]}
+{"pmid": "40654372", "title": "Advancements in CRISPR/Cas systems for disease treatment.", "first_author": "Xu Y", "year": "2025", "journal": "Acta Pharm Sin B", "doi": "10.1016/j.apsb.2025.05.007", "pubtype": ["Journal Article", "Review"]}
+REL similar
+99 'similar' links for PMID 35977808; showing 50
+{"pmid": "30008451", "title": "Whole Exome Sequencing in Early-onset Systemic Lupus Erythematosus.", "first_author": "Batu ED", "year": "2018", "journal": "J Rheumatol", "doi": "10.3899/jrheum.171358", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38739464", "title": "Detection of genetic mutations underlying early-onset systemic lupus erythematosus.", "first_author": "Sener S", "year": "2024", "journal": "Lupus", "doi": "10.1177/09612033241255011", "pubtype": ["Journal Article"]}
+{"pmid": "28544690", "title": "Brief Report: Deficiency of Complement 1r Subcomponent in Early-Onset Systemic Lupus Erythematosus: The Role of Disease-Modifying Alleles in a Monogenic Disease.", "first_author": "Demirkaya E", "year": "2017", "journal": "Arthritis Rheumatol", "doi": "10.1002/art.40158", "pubtype": ["Journal Article", "Research Support, N.I.H., Intramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36379578", "title": "Genome-Wide Sequencing Identified Rare Genetic Variants for Childhood-Onset Monogenic Lupus.", "first_author": "Misztal MC", "year": "2023", "journal": "J Rheumatol", "doi": "10.3899/jrheum.220513", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "30707351", "title": "Whole-genome sequencing identifies complex contributions to genetic risk by variants in genes causing monogenic systemic lupus erythematosus.", "first_author": "Alml\u00f6f JC", "year": "2019", "journal": "Hum Genet", "doi": "10.1007/s00439-018-01966-7", "pubtype": ["Journal Article"]}
+REL references
+57 'references' links for PMID 35977808; showing 50
+{"pmid": "38263665", "title": "Contribution of rare and predicted pathogenic gene variants to childhood-onset lupus: a large, genetic panel analysis of British and French cohorts.", "first_author": "Belot A", "year": "2020", "journal": "Lancet Rheumatol", "doi": "10.1016/S2665-9913(19)30142-0", "pubtype": ["Journal Article"]}
+{"pmid": "35477763", "title": "TLR7 gain-of-function genetic variation causes human lupus.", "first_author": "Brown GJ", "year": "2022", "journal": "Nature", "doi": "10.1038/s41586-022-04642-z", "pubtype": ["Journal Article"]}
+{"pmid": "35283196", "title": "Whole-genome sequencing identifies rare missense variants of WNT16 and ERVW-1 causing the systemic lupus erythematosus.", "first_author": "Chen J", "year": "2022", "journal": "Genomics", "doi": "10.1016/j.ygeno.2022.110332", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35269518", "title": "Polyamine Immunometabolism: Central Regulators of Inflammation, Cancer and Autoimmunity.", "first_author": "Chia TY", "year": "2022", "journal": "Cells", "doi": "10.3390/cells11050896", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Review"]}
+{"pmid": "35149194", "title": "Systemic lupus erythematosus as a genetic disease.", "first_author": "Harley ITW", "year": "2022", "journal": "Clin Immunol", "doi": "10.1016/j.clim.2022.108953", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+
+codex
+The direct gene–phenotype search identifies one 2022 primary article and one 2023 review. I’m now checking gene-indexed and citation-follow-up results to distinguish genuine additional patient evidence from papers that merely cite the discovery.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+queries=[
+ 'SAT1[gene] AND \"Lupus Erythematosus, Systemic\"[mh]',
+ 'SAT1[gene] AND (\"2022/01/01\"[dp] : \"3000\"[dp])',
+ '(\"spermine acetyltransferase\"[tiab] OR \"spermidine acetyltransferase\"[tiab] OR \"diamine N-acetyltransferase\"[tiab]) AND lupus[tiab]',
+ '(SAT1[tiab] OR SSAT[tiab]) AND (\"systemic lupus erythematosus\"[tiab] OR \"childhood-onset lupus\"[tiab] OR \"juvenile-onset lupus\"[tiab])'
+]
+for q in queries:
+ print('QUERY',q)
+ print(sheldon_probes.pubmed_search(query=q,max_results=100,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tc7cf8dbbb1fa8d73--candidate_analysis.batch.1--e1e5cf
+ succeeded in 6675ms:
+QUERY SAT1[gene] AND "Lupus Erythematosus, Systemic"[mh]
+2 PubMed hits for 'SAT1[gene] AND "Lupus Erythematosus, Systemic"[mh]'; showing 2 (PubMed read it as: "SAT1"[All Fields] AND "lupus erythematosus, systemic"[MeSH Terms])
+{"pmid": "35977808", "title": "Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.", "first_author": "Xu L", "year": "2022", "journal": "Ann Rheum Dis", "doi": "10.1136/ard-2022-222795", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "37438615", "title": "Genetics of SLE: mechanistic insights from monogenic disease and disease-associated variants.", "first_author": "Vinuesa CG", "year": "2023", "journal": "Nat Rev Nephrol", "doi": "10.1038/s41581-023-00732-x", "pubtype": ["Journal Article", "Review"]}
+QUERY SAT1[gene] AND ("2022/01/01"[dp] : "3000"[dp])
+247 PubMed hits for 'SAT1[gene] AND ("2022/01/01"[dp] : "3000"[dp])'; showing 100 (PubMed read it as: "SAT1"[All Fields] AND 2022/01/01:3000/12/31[Date - Publication])
+{"pmid": "41340461", "title": "Ferroptosis-Related Gene SAT1 Contributes to Immune Responses in Acute Pancreatitis.", "first_author": "Zhou K", "year": "2025", "journal": "J Gene Med", "doi": "10.1002/jgm.70063", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39689813", "title": "Foot-and-mouth disease in Asia.", "first_author": "Rahman MA", "year": "2025", "journal": "Virus Res", "doi": "10.1016/j.virusres.2024.199514", "pubtype": ["Journal Article", "Review", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36963394", "title": "Urea cycle activation triggered by host-microbiota maladaptation driving colorectal tumorigenesis.", "first_author": "Chen H", "year": "2023", "journal": "Cell Metab", "doi": "10.1016/j.cmet.2023.03.003", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40180916", "title": "A noncanonical role of SAT1 enables anchorage independence and peritoneal metastasis in ovarian cancer.", "first_author": "Zheng C", "year": "2025", "journal": "Nat Commun", "doi": "10.1038/s41467-025-58525-8", "pubtype": ["Journal Article"]}
+{"pmid": "38429478", "title": "Cancer-associated fibroblast-derived acetate promotes pancreatic cancer development by altering polyamine metabolism via the ACSS2-SP1-SAT1 axis.", "first_author": "Murthy D", "year": "2024", "journal": "Nat Cell Biol", "doi": "10.1038/s41556-024-01372-4", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+QUERY ("spermine acetyltransferase"[tiab] OR "spermidine acetyltransferase"[tiab] OR "diamine N-acetyltransferase"[tiab]) AND lupus[tiab]
+0 PubMed hits for '("spermine acetyltransferase"[tiab] OR "spermidine acetyltransferase"[tiab] OR "diamine N-acetyltransferase"[tiab]) AND lupus[tiab]'; showing 0 (PubMed read it as: ("spermine acetyltransferase"[Title/Abstract] OR "spermidine acetyltransferase"[Title/Abstract] OR "diamine N-acetyltransferase"[Title/Abstract]) AND "lupus"[Title/Abstract])
+QUERY (SAT1[tiab] OR SSAT[tiab]) AND ("systemic lupus erythematosus"[tiab] OR "childhood-onset lupus"[tiab] OR "juvenile-onset lupus"[tiab])
+2 PubMed hits for '(SAT1[tiab] OR SSAT[tiab]) AND ("systemic lupus erythematosus"[tiab] OR "childhood-onset lupus"[tiab] OR "juvenile-onset lupus"[tiab])'; showing 2 (PubMed read it as: ("SAT1"[Title/Abstract] OR "SSAT"[Title/Abstract]) AND ("systemic lupus erythematosus"[Title/Abstract] OR "childhood-onset lupus"[Title/Abstract] OR "juvenile-onset lupus"[Title/Abstract]))
+{"pmid": "35977808", "title": "Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.", "first_author": "Xu L", "year": "2022", "journal": "Ann Rheum Dis", "doi": "10.1136/ard-2022-222795", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "37438615", "title": "Genetics of SLE: mechanistic insights from monogenic disease and disease-associated variants.", "first_author": "Vinuesa CG", "year": "2023", "journal": "Nat Rev Nephrol", "doi": "10.1038/s41581-023-00732-x", "pubtype": ["Journal Article", "Review"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_fetch(pmids=['38739464','36379578','42281945','41410901']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tc7cf8dbbb1fa8d73--candidate_analysis.batch.1--e1e5cf
+ succeeded in 910ms:
+fetched 4 of 4 PMIDs
+{"pmid": "38739464", "title": "Detection of genetic mutations underlying early-onset systemic lupus erythematosus.", "authors": ["Sener S", "Sag E", "Han X", "Bilginer Y", "Zhou Q", "Ozen S"], "year": "2024", "journal": "Lupus", "doi": "10.1177/09612033241255011", "pubtype": ["Journal Article"], "mesh": ["Humans", "Lupus Erythematosus, Systemic", "Female", "Male", "Mutation", "Child", "Age of Onset", "Child, Preschool", "Exome Sequencing", "Genetic Predisposition to Disease", "Endodeoxyribonucleases", "Homozygote", "Mitogen-Activated Protein Kinase Phosphatases", "Interferon-Induced Helicase, IFIH1"], "abstract": "OBJECTIVE: We aimed to investigate the presence of monogenic causes of systemic lupus erythematosus (SLE) in our early-onset SLE patients.\nMETHODS: Fifteen pediatric SLE cases w
+{"pmid": "36379578", "title": "Genome-Wide Sequencing Identified Rare Genetic Variants for Childhood-Onset Monogenic Lupus.", "authors": ["Misztal MC", "Liao F", "Couse M", "Cao J", "Dominguez D", "Lau L", "et al."], "year": "2023", "journal": "The Journal of rheumatology", "doi": "10.3899/jrheum.220513", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Child", "Female", "Male", "Lupus Erythematosus, Systemic", "Base Sequence", "Sequence Analysis, DNA", "Exome Sequencing", "Genetic Predisposition to Disease", "Polymorphism, Single Nucleotide"], "abstract": "OBJECTIVE: Genetics play an important role in systemic lupus erythematosus (SLE) pathogenesis. We calculated the prevalence of rare variants in known monogenic lupus genes among children suspected 
+{"pmid": "42281945", "title": "Towards precision medicine for systemic lupus erythematosus and neuropsychiatric manifestations.", "authors": ["de Aquino BM", "Mazzola TN", "Julio PR", "Silva RM", "Sepresse SR", "Niewold TB", "et al."], "year": "2025", "journal": "Expert review of precision medicine and drug development", "doi": "10.1080/23808993.2025.2560307", "pubtype": ["Journal Article"], "mesh": [], "abstract": "INTRODUCTION: Systemic lupus erythematosus (SLE) is a multisystem disease with a heterogenous pathophysiological mechanisms that lead to a variety of clinical, immunological, and neuropsychiatric manifestations.\nAREAS COVERED: In this review, we will summarize the current understanding of molecular pathways involved in SLE and neuropsychiatric manifestations, focusing on genet
+{"pmid": "41410901", "title": "Juvenile-onset Systemic Lupus Erythematosus: Recent Advances in Pathogenesis and Treatment.", "authors": ["Natoli V", "Charras A", "Smith EM", "Hedrich CM"], "year": "2025", "journal": "Current rheumatology reports", "doi": "10.1007/s11926-025-01207-7", "pubtype": ["Journal Article", "Review"], "mesh": ["Humans", "Lupus Erythematosus, Systemic", "Child", "Antibodies, Monoclonal, Humanized", "Immunosuppressive Agents"], "abstract": "PURPOSE OF REVIEW: This review summarizes recent advances in understanding the pathogenesis and therapeutic landscape of juvenile-onset systemic lupus erythematosus (jSLE), with a focus on how emerging genetic and immunologic insights inform patient stratification, targeted treatments, and Treat-to-Target (T2T) approaches in pediat
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Verified the primary human report (PMID 35977808): its title explicitly reports loss-of-function SAT1 variants causing X-linked childhood-onset SLE, and its abstract begins by describing families with multiple siblings affected by childhood-onset SLE. MeSH includes Humans, Child, Genetic Diseases X-Linked, and SLE. No contradictory SAT1-lupus patient publication was retrieved.","hypothesis":"h4","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked direct gene/phenotype, alias, inheritance/variant, gene-indexed MeSH, date-limited, and citation-follow-up angles. Direct SAT1/SLE searches consistently returned the 2022 founding paper and a 2023 review (PMID 37438615), not an independent SAT1 patient series. The founding paper has later citations, including broad SLE reviews and cohorts, but these retrievals did not identify additional SAT1-affected patients.","hypothesis":"h5","done":true}],"observations":[{"content":"The primary report is Xu et al., 2022, “Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.” Its PubMed record classifies it as a journal research article; the abstract opens with families containing multiple siblings with childhood-onset SLE, and its MeSH terms include Humans, Child, SLE, and Genetic Diseases X-Linked.","region":"founding_patient_report","sources":["35977808"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"This is direct primary human-family evidence for the stated SAT1 loss-of-function, X-linked childhood-onset SLE claim."},{"hypothesis":"h5","relation":"neutral","why":"It establishes the founding report but does not by itself determine the size of subsequent literature."}]},{"content":"Gene-and-phenotype searches using SAT1, SSAT, and full enzyme-name aliases with lupus, autoimmune, childhood-onset, juvenile-onset, inheritance, and variant terms retrieved the Xu 2022 paper as the only direct SAT1/SLE research report. The only other direct SAT1/SLE hit was a 2023 review.","region":"gene_and_phenotype_queries","sources":["35977808","37438615"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"The focused searches independently recover the exact proposed causal-report description and did not reveal a competing causal framing."},{"hypothesis":"h5","relation":"supports","why":"Across multiple naming and phenotype angles, no independent SAT1 patient series was retrieved; the additional direct result is a review."}]},{"content":"A gene-indexed SLE MeSH search likewise returned exactly two records: the Xu primary article and the Vinuesa 2023 review. A broader post-2022 SAT1 gene query returned many SAT1 papers, predominantly on unrelated cancer, metabolism, and other biology, rather than additional lupus patient reports.","region":"replication_and_followup","sources":["35977808","37438615"],"verdicts":[{"hypothesis":"h4","relation":"neutral","why":"This check concerns later literature rather than the primary report’s patient-level causality."},{"hypothesis":"h5","relation":"supports","why":"The gene-indexed SLE result set contains one causal report plus one review, while broader SAT1 publication volume is unrelated to SLE."}]},{"content":"The Xu paper’s cited-by retrieval contains later SLE-oriented reviews and clinical/genetic papers, including 2025 reviews and a 2024 early-onset SLE genetic study. Fetching the two later primary early-onset/childhood-onset cohort records showed they concern monogenic SLE broadly and do not identify SAT1 in their returned title, MeSH metadata, or displayed abstract content. Thus later citation activity is not evidence of an independent SAT1 case series.","region":"replication_and_followup","sources":["35977808","38739464","36379578","42281945","41410901"],"verdicts":[{"hypothesis":"h4","relation":"neutral","why":"Later broad SLE literature neither contradicts nor independently verifies the founding SAT1 patient report."},{"hypothesis":"h5","relation":"supports","why":"Citation follow-up finds review/general-cohort engagement but no retrieved additional SAT1-specific patient series."}]}]}
+tokens used
+25,869
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Verified the primary human report (PMID 35977808): its title explicitly reports loss-of-function SAT1 variants causing X-linked childhood-onset SLE, and its abstract begins by describing families with multiple siblings affected by childhood-onset SLE. MeSH includes Humans, Child, Genetic Diseases X-Linked, and SLE. No contradictory SAT1-lupus patient publication was retrieved.","hypothesis":"h4","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked direct gene/phenotype, alias, inheritance/variant, gene-indexed MeSH, date-limited, and citation-follow-up angles. Direct SAT1/SLE searches consistently returned the 2022 founding paper and a 2023 review (PMID 37438615), not an independent SAT1 patient series. The founding paper has later citations, including broad SLE reviews and cohorts, but these retrievals did not identify additional SAT1-affected patients.","hypothesis":"h5","done":true}],"observations":[{"content":"The primary report is Xu et al., 2022, “Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.” Its PubMed record classifies it as a journal research article; the abstract opens with families containing multiple siblings with childhood-onset SLE, and its MeSH terms include Humans, Child, SLE, and Genetic Diseases X-Linked.","region":"founding_patient_report","sources":["35977808"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"This is direct primary human-family evidence for the stated SAT1 loss-of-function, X-linked childhood-onset SLE claim."},{"hypothesis":"h5","relation":"neutral","why":"It establishes the founding report but does not by itself determine the size of subsequent literature."}]},{"content":"Gene-and-phenotype searches using SAT1, SSAT, and full enzyme-name aliases with lupus, autoimmune, childhood-onset, juvenile-onset, inheritance, and variant terms retrieved the Xu 2022 paper as the only direct SAT1/SLE research report. The only other direct SAT1/SLE hit was a 2023 review.","region":"gene_and_phenotype_queries","sources":["35977808","37438615"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"The focused searches independently recover the exact proposed causal-report description and did not reveal a competing causal framing."},{"hypothesis":"h5","relation":"supports","why":"Across multiple naming and phenotype angles, no independent SAT1 patient series was retrieved; the additional direct result is a review."}]},{"content":"A gene-indexed SLE MeSH search likewise returned exactly two records: the Xu primary article and the Vinuesa 2023 review. A broader post-2022 SAT1 gene query returned many SAT1 papers, predominantly on unrelated cancer, metabolism, and other biology, rather than additional lupus patient reports.","region":"replication_and_followup","sources":["35977808","37438615"],"verdicts":[{"hypothesis":"h4","relation":"neutral","why":"This check concerns later literature rather than the primary report’s patient-level causality."},{"hypothesis":"h5","relation":"supports","why":"The gene-indexed SLE result set contains one causal report plus one review, while broader SAT1 publication volume is unrelated to SLE."}]},{"content":"The Xu paper’s cited-by retrieval contains later SLE-oriented reviews and clinical/genetic papers, including 2025 reviews and a 2024 early-onset SLE genetic study. Fetching the two later primary early-onset/childhood-onset cohort records showed they concern monogenic SLE broadly and do not identify SAT1 in their returned title, MeSH metadata, or displayed abstract content. Thus later citation activity is not evidence of an independent SAT1 case series.","region":"replication_and_followup","sources":["35977808","38739464","36379578","42281945","41410901"],"verdicts":[{"hypothesis":"h4","relation":"neutral","why":"Later broad SLE literature neither contradicts nor independently verifies the founding SAT1 patient report."},{"hypothesis":"h5","relation":"supports","why":"Citation follow-up finds review/general-cohort engagement but no retrieved additional SAT1-specific patient series."}]}]}

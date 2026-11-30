@@ -1,0 +1,300 @@
+{
+  "id": "r23",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "35977808",
+      "37848037",
+      "36379578",
+      "38739464",
+      "37438615",
+      "42293750",
+      "42281945",
+      "41410901",
+      "41088181",
+      "40654372"
+    ]
+  },
+  "summary": "fetched 10 of 10 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35977808",
+      "title": "Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.",
+      "authors": [
+        "Xu L",
+        "Zhao J",
+        "Sun Q",
+        "Xu X",
+        "Wang L",
+        "Liu T",
+        "et al."
+      ],
+      "year": "2022",
+      "journal": "Annals of the rheumatic diseases",
+      "doi": "10.1136/ard-2022-222795",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "mesh": [
+        "Animals",
+        "Child",
+        "Female",
+        "Humans",
+        "Male",
+        "Mice",
+        "Genetic Predisposition to Disease",
+        "Homozygote",
+        "Lupus Erythematosus, Systemic",
+        "Spermine",
+        "Genetic Diseases, X-Linked",
+        "Acetyltransferases",
+        "Diamine N-Acetyltransferase"
+      ],
+      "abstract": "OBJECTIVES: Families that contain multiple siblings affected with childhood onset of systemic lupus erythematosus (SLE) likely have strong genetic predispositions. We performed whole exome sequencing (WES) to identify familial rare risk variants and to assess their effects in lupus.\nMETHODS: Sanger sequencing validated the two ultra-rare, predicted pathogenic risk variants discovered by WES and identified additional variants in 562 additional patients with SLE. Effects of a splice site variant and a frameshift variant were assessed using a Minigene assay and CRISPR/Cas9-mediated knock-in (KI) mice, respectively.\nRESULTS: The two familial ultra-rare, predicted loss-of-function (LOF) SAT1 variants exhibited X-linked recessive Mendelian inheritance in two unrelated African-American families. Each LOF variant was transmitted from the heterozygous unaffected mother to her two sons with childhood-onset SLE. The p.Asp40Tyr variant affected a splice donor site causing deleterious transcripts. The young hemizygous male and homozygous female Sat1 p.Glu92Leufs*6 KI mice spontaneously developed splenomegaly, enlarged glomeruli with leucocyte infiltration, proteinuria and elevated expression of type I interferon-inducible genes. SAT1 is highly expressed in neutrophils and encodes spermidine/spermine-N1-acetyltransferase 1 (SSAT1), a rate-limiting enzyme in polyamine catabolism. Young male KI mice exhibited neutrophil defects and decreased proportions of Foxp3 +CD4+ T-cell subsets. Circulating neutrophil counts and proportions of Foxp3 +CD4+ T cells correlated with decreased plasma levels of spermine in treatment-naive, incipient SLE patients.\nCONCLUSIONS: We identified two novel SAT1 LOF variants, showed the ability of the frameshift variant to confer murine lupus, highlighted the pathogenic role of dysregulated polyamine catabolism and identified SAT1 LOF variants as new monogenic causes for SLE."
+    },
+    {
+      "pmid": "37848037",
+      "title": "Polyamine metabolism controls B-to-Z DNA transition to orchestrate DNA sensor cGAS activity.",
+      "authors": [
+        "Zhao C",
+        "Ma Y",
+        "Zhang M",
+        "Gao X",
+        "Liang W",
+        "Qin Y",
+        "et al."
+      ],
+      "year": "2023",
+      "journal": "Immunity",
+      "doi": "10.1016/j.immuni.2023.09.012",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Spermine",
+        "Spermidine",
+        "DNA, Z-Form",
+        "DNA, B-Form",
+        "DNA",
+        "Nucleotidyltransferases",
+        "Polyamines",
+        "Immunity, Innate"
+      ],
+      "abstract": "Cyclic guanosine monophosphate (GMP)-AMP (cGAMP) synthase (cGAS) is a universal double-stranded DNA (dsDNA) sensor that recognizes foreign and self-DNA in the cytoplasm and initiates innate immune responses and has been implicated in various infectious and non-infectious contexts. cGAS binds to the backbone of dsDNA and generates the second messenger, cGAMP, which activates the stimulator of interferon genes (STING). Here, we show that the endogenous polyamines spermine and spermidine attenuated cGAS activity and innate immune responses. Mechanistically, spermine and spermidine induced the transition of B-form DNA to Z-form DNA (Z-DNA), thereby decreasing its binding affinity with cGAS. Spermidine/spermine N1-acetyltransferase 1 (SAT1), the rate-limiting enzyme in polyamine catabolism that decreases the cellular concentrations of spermine and spermidine, enhanced cGAS activation by inhibiting cellular Z-DNA accumulation; SAT1 deficiency promoted herpes simplex virus 1 (HSV-1) replication in\u00a0vivo. The results indicate that spermine and spermidine induce dsDNA to adopt the Z-form conformation and that SAT1-mediated polyamine metabolism orchestrates cGAS activity."
+    },
+    {
+      "pmid": "36379578",
+      "title": "Genome-Wide Sequencing Identified Rare Genetic Variants for Childhood-Onset Monogenic Lupus.",
+      "authors": [
+        "Misztal MC",
+        "Liao F",
+        "Couse M",
+        "Cao J",
+        "Dominguez D",
+        "Lau L",
+        "et al."
+      ],
+      "year": "2023",
+      "journal": "The Journal of rheumatology",
+      "doi": "10.3899/jrheum.220513",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Humans",
+        "Child",
+        "Female",
+        "Male",
+        "Lupus Erythematosus, Systemic",
+        "Base Sequence",
+        "Sequence Analysis, DNA",
+        "Exome Sequencing",
+        "Genetic Predisposition to Disease",
+        "Polymorphism, Single Nucleotide"
+      ],
+      "abstract": "OBJECTIVE: Genetics play an important role in systemic lupus erythematosus (SLE) pathogenesis. We calculated the prevalence of rare variants in known monogenic lupus genes among children suspected of monogenic lupus.\nMETHODS: We completed paired-end genome-wide sequencing (whole genome sequencing [WGS] or whole exome sequencing) in patients suspected of monogenic lupus, and focused on 36 monogenic lupus genes. We prioritized rare (minor allele frequency < 1%) exonic, nonsynonymous, and splice variants with predicted pathogenicity classified as deleterious variants (Combined Annotation Dependent Depletion [CADD], PolyPhen2, and Sorting Intolerant From Tolerant [SIFT] scores). Additional filtering restricted to predicted damaging variants by considering reported zygosity. In those with WGS (n = 69), we examined copy number variants (CNVs) > 1 kb in size. We created additive non-HLA and HLA SLE genetic risk scores (GRSs) using common SLE-risk single-nucleotide polymorphisms. We tested the relationship between SLE GRSs and the number of rare variants with multivariate logistic models, adjusted for sex, ancestry, and age of diagnosis.\nRESULTS: The cohort included 71 patients, 80% female, with a mean age at diagnosis of 8.9 (SD 3.2) years. We identified predicted damaging variants in 9 (13%) patients who were significantly younger at diagnosis compared to those without a predicted damaging variant (6.8 [SD 2.1] years vs 9.2 [SD 3.2] years, P = 0.01). We did not identify damaging CNVs. There was no significant association between non-HLA or HLA SLE GRSs and the odds of carrying \u2265 1 rare variant in multivariate analyses.\nCONCLUSION: In a cohort of patients with suspected monogenic lupus who underwent genome-wide sequencing, 13% carried rare predicted damaging variants for monogenic lupus. Additional studies are needed to validate our findings."
+    },
+    {
+      "pmid": "38739464",
+      "title": "Detection of genetic mutations underlying early-onset systemic lupus erythematosus.",
+      "authors": [
+        "Sener S",
+        "Sag E",
+        "Han X",
+        "Bilginer Y",
+        "Zhou Q",
+        "Ozen S"
+      ],
+      "year": "2024",
+      "journal": "Lupus",
+      "doi": "10.1177/09612033241255011",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Humans",
+        "Lupus Erythematosus, Systemic",
+        "Female",
+        "Male",
+        "Mutation",
+        "Child",
+        "Age of Onset",
+        "Child, Preschool",
+        "Exome Sequencing",
+        "Genetic Predisposition to Disease",
+        "Endodeoxyribonucleases",
+        "Homozygote",
+        "Mitogen-Activated Protein Kinase Phosphatases",
+        "Interferon-Induced Helicase, IFIH1"
+      ],
+      "abstract": "OBJECTIVE: We aimed to investigate the presence of monogenic causes of systemic lupus erythematosus (SLE) in our early-onset SLE patients.\nMETHODS: Fifteen pediatric SLE cases who had early disease onset (\u22646 years) were enrolled in this study. All patients fulfilled the Systemic Lupus International Collaborating Clinics (SLICC) criteria. Genomic DNA was used for whole exome sequencing (WES). Pathogenic variants were confirmed by Sanger sequencing.\nRESULTS: The median age at diagnosis of 15 early-onset SLE patients included in the study was 4 (2-6) years (F/M = 12/3). Significant gene mutations were detected in five of these patients (33.3%). Patients 1 and 2 with homozygous DNASE1L3 mutations [c.320+4_320+7del and G188\u00a0A (c.563\u00a0G>C) variants] had skin involvement and oral ulcers. One of them (patient 1) had arthritis and nephritis, and another (patient 2) had nonscarring alopecia and thrombocytopenia. They are currently clinically inactive but have positive serological findings. Patient 3 with homozygous pathogenic ACP5 mutation [G109\u00a0R (c.325\u00a0G>A) variant] had arthritis, nephritis, short stature, and skeletal dysplasia. Patient 4 with a heterozygote novel IFIH1 mutation [L809\u00a0F (c.2425\u00a0C>T) variant] had skin findings and leukopenia. Patient 5 with novel C1S variant [homozygous C147\u00a0W (c.441\u00a0C>G) variant] had marked skin findings, oral ulcers, nonscarring alopecia, pancytopenia, and low total hemolytic complement CH50 level. All patients have responded to the treatments and have low Systemic Lupus Erythematosus Disease Activity Index (SLEDAI) scores, on therapy.\nCONCLUSION: Genetic causes should be investigated in early-onset SLE, for better management and genetic counseling. On the other hand, multicenter studies may help to further define genotype-phenotype associations."
+    },
+    {
+      "pmid": "37438615",
+      "title": "Genetics of SLE: mechanistic insights from monogenic disease and disease-associated variants.",
+      "authors": [
+        "Vinuesa CG",
+        "Shen N",
+        "Ware T"
+      ],
+      "year": "2023",
+      "journal": "Nature reviews. Nephrology",
+      "doi": "10.1038/s41581-023-00732-x",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh": [
+        "Animals",
+        "Mice",
+        "Genome-Wide Association Study",
+        "Lupus Erythematosus, Systemic",
+        "Autoimmunity",
+        "Autoantibodies",
+        "DNA",
+        "Genetic Predisposition to Disease"
+      ],
+      "abstract": "The past few years have provided important insights into the genetic architecture of systemic autoimmunity through aggregation of findings from genome-wide association studies (GWAS) and whole-exome or whole-genome sequencing studies. In the prototypic systemic autoimmune disease systemic lupus erythematosus (SLE), monogenic disease accounts for a small fraction of cases but has been instrumental in the elucidation of disease mechanisms. Defects in the\u00a0clearance or digestion of extracellular or intracellular DNA or RNA lead to increased sensing of nucleic acids, which can break B cell tolerance and induce the production of type I interferons leading to tissue damage. Current data suggest that multiple GWAS SLE risk alleles act in concert with rare functional variants to promote SLE development. Moreover, introduction of orthologous variant alleles into mice has revealed that pathogenic X-linked dominant and recessive SLE can be caused by novel variants in TLR7 and SAT1, respectively. Such bespoke models of disease help to\u00a0unravel pathogenic pathways and can be used to test targeted therapies. Cell type-specific expression data revealed that most GWAS SLE risk genes are highly expressed in age-associated B cells (ABCs), which supports the view that ABCs produce lupus autoantibodies and contribute to end-organ damage by persisting in inflamed tissues, including the kidneys. ABCs have thus emerged as key targets of promising precision therapeutics."
+    },
+    {
+      "pmid": "42293750",
+      "title": "Functional analysis of genes enriched in male reproductive organs: validation via fertility assessment of 14 knockout mouse lines.",
+      "authors": [
+        "Takemoto K",
+        "Kent K",
+        "Nozawa K",
+        "Tonai S",
+        "Pham AH",
+        "Fujimoto T",
+        "et al."
+      ],
+      "year": "2026",
+      "journal": "Frontiers in cell and developmental biology",
+      "doi": "10.3389/fcell.2026.1851315",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [],
+      "abstract": "Tissue-restricted gene expression serves as a key indicator of functional importance within specific organs. Despite advances in high-throughput sequencing and genome editing over the past decade, this principle remains the gold standard for identifying candidate genes for functional studies. In reproductive biology, testis-restricted expression is anticipated to indicate genes crucial for gametogenesis, given the conserved features shared between spermatogenesis and oogenesis. Concurrently, rapid evolution of spermatogenesis-related genes is well documented and thought to arise through duplication and subsequent mutation of ubiquitously expressed genes. In this study, we established 14 knockout (KO) mouse lines for male reproductive organ-enriched genes, all of which exhibited normal growth and fertility in natural mating assays. These genes share sequence similarity with previously characterized gene families or functionally defined paralogs. These observations indicate that while these genes acquired enriched expressions in male reproductive organ following their evolutionary origin, they may represent: (1) currently non-functional loci, (2) genes with redundant functions compensated by paralogs, or (3) genes undergoing loss of function."
+    },
+    {
+      "pmid": "42281945",
+      "title": "Towards precision medicine for systemic lupus erythematosus and neuropsychiatric manifestations.",
+      "authors": [
+        "de Aquino BM",
+        "Mazzola TN",
+        "Julio PR",
+        "Silva RM",
+        "Sepresse SR",
+        "Niewold TB",
+        "et al."
+      ],
+      "year": "2025",
+      "journal": "Expert review of precision medicine and drug development",
+      "doi": "10.1080/23808993.2025.2560307",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [],
+      "abstract": "INTRODUCTION: Systemic lupus erythematosus (SLE) is a multisystem disease with a heterogenous pathophysiological mechanisms that lead to a variety of clinical, immunological, and neuropsychiatric manifestations.\nAREAS COVERED: In this review, we will summarize the current understanding of molecular pathways involved in SLE and neuropsychiatric manifestations, focusing on genetic and epigenetic mechanisms and the implications of these findings in differences observed in treatment response.\nEXPERT OPINION: Great progress has been made in understanding the heterogeneity in SLE, which may help direct therapy. However, neuropsychiatric manifestations still are a challenge in clinical practice, and future studies are needed to identify relevant diagnostic and prognostic biomarkers."
+    },
+    {
+      "pmid": "41410901",
+      "title": "Juvenile-onset Systemic Lupus Erythematosus: Recent Advances in Pathogenesis and Treatment.",
+      "authors": [
+        "Natoli V",
+        "Charras A",
+        "Smith EM",
+        "Hedrich CM"
+      ],
+      "year": "2025",
+      "journal": "Current rheumatology reports",
+      "doi": "10.1007/s11926-025-01207-7",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh": [
+        "Humans",
+        "Lupus Erythematosus, Systemic",
+        "Child",
+        "Antibodies, Monoclonal, Humanized",
+        "Immunosuppressive Agents"
+      ],
+      "abstract": "PURPOSE OF REVIEW: This review summarizes recent advances in understanding the pathogenesis and therapeutic landscape of juvenile-onset systemic lupus erythematosus (jSLE), with a focus on how emerging genetic and immunologic insights inform patient stratification, targeted treatments, and Treat-to-Target (T2T) approaches in pediatric care.\nRECENT FINDINGS: Studies of (ultra-)rare gene variants (e.g., affecting TLR7, UNC93B1, PLD4, PTPN2, BACH2) aided in understanding key pathogenic pathways, and allowed linking these to associated clinical phenotypes. Multi-ancestral genomic studies and cumulative genetic metrics are refining links between patient ancestry, disease expression, genetic burden and variability, supporting personalized management. The therapeutic armamentarium has expanded with the approval of the first two biologic agents for SLE, belimumab and anifrolumab, alongside emerging molecular therapies such as protein kinase inhibitors (including JAK inhibitors), and new approaches to lupus nephritis induction using multitarget regimens that combine standard therapy with belimumab or calcineurin inhibitors. Early experience with CD19-directed CAR-T cells promises remarkable efficacy with sustained drug-free remission and good short-term safety in refractory SLE, although long-term outcomes remain under evaluation. Pediatric T2T strategies have been adapted to jSLE, and achievement of these targets are associate with improved disease control and reduced long-term damage. Recent findings confirm that converging genetic variants and immune pathway dysregulation underlie the heterogeneity of jSLE, supporting precision management. Advances in biologic and cellular therapies, together with paediatric T2T strategies, promise to improve outcomes. Future priorities include integrating genomic stratification into clinical practice and conducting dedicated pediatric trials of novel targeted therapies."
+    },
+    {
+      "pmid": "41088181",
+      "title": "Three intronic variants altering RNA splicing were identified in the CLCN5 gene by minigene assay.",
+      "authors": [
+        "Qiao D",
+        "Liu X",
+        "Bottillo I",
+        "Zhang R",
+        "Shao L"
+      ],
+      "year": "2025",
+      "journal": "BMC medical genomics",
+      "doi": "10.1186/s12920-025-02230-4",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Chloride Channels",
+        "Humans",
+        "Introns",
+        "RNA Splicing",
+        "Exons",
+        "RNA Precursors",
+        "Nephrolithiasis",
+        "RNA Splice Sites",
+        "Genetic Diseases, X-Linked"
+      ],
+      "abstract": "BACKGROUND: The Dent disease 1 is a rarely inherited renal tubular disease caused by variants in the CLCN5 gene. Increasing evidence suggests that many intronic variants can affect the normal splicing of pre-mRNA by altering various splicing regulatory signals. Therefore, this study aims to provide novel insights into the impact of intronic variants of CLCN5 on pre-mRNA splicing. METHODS: We analyzed intronic variants of the CLCN5 gene from the Clinvar database, selected four candidate variants using bioinformatics analysis, and identified candidate variants that may alter the splicing of pre-mRNA through minigene assays. RESULTS: Our study revealed that, among four candidate variants, three intronic variants in CLCN5 resulted in splicing alterations(c.603\u2009+\u20094\u00a0A\u2009>\u2009G, c.727\u20133\u00a0C\u2009>\u2009A, and c.933\u2009+\u20093\u00a0A\u2009>\u2009C). Intronic variants c.603\u2009+\u20094\u00a0A\u2009>\u2009G and c.727\u20133\u00a0C\u2009>\u2009A induce aberrant splicing that result in partial exon deletions by activating cryptic donor and acceptor splice sites, respectively. In contrast, the c.933\u2009+\u20093\u00a0A\u2009>\u2009C variant disrupts the classical donor splice site of exon 7, leading to complete exon skipping. CONCLUSIONS: To our knowledge, this is a comprehensive study regarding alterations in pre-mRNA of intronic variants in the causal gene CLCN5 of Dent disease. In addition, we propose the importance of assessing the effect of intronic single nucleotide substitutions on CLCN5 at the mRNA level in the absence of patient RNA samples and show that minigenes functional analysis is valuable for assessing the effect of splicing in vitro."
+    },
+    {
+      "pmid": "40654372",
+      "title": "Advancements in CRISPR/Cas systems for disease treatment.",
+      "authors": [
+        "Xu Y",
+        "Le H",
+        "Wu Q",
+        "Wang N",
+        "Gong C"
+      ],
+      "year": "2025",
+      "journal": "Acta pharmaceutica Sinica. B",
+      "doi": "10.1016/j.apsb.2025.05.007",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh": [],
+      "abstract": "The clustered regularly interspaced short palindromic repeats (CRISPR)-Cas (CRISPR-associated proteins) is an adaptive immune system present in most bacteria and archaea, protecting them from infection by exogenous genetic elements. Due to its simplicity, cost-effectiveness, and precise gene editing capabilities, CRISPR/Cas technology has emerged as a promising tool for treating diseases. The continuous refinement of derivative systems has further broadened its scope in disease treatment. Nevertheless, the heterogeneous physiopathological nature of diseases and variations in disease onset sites pose significant challenges for in vivo applications of CRISPR systems. The efficiency of CRISPR systems in disease treatment is directly influenced by the performance of the delivery system. Additionally, concerns such as off-target effects present crucial hurdles in the clinical implementation of CRISPR systems. This review provides a comprehensive overview of the development of CRISPR systems, vector technologies, and their applications in disease treatment, while also addressing the challenges encountered in clinical settings. Furthermore, future research directions are outlined to pave the way for advancements in CRISPR-based therapies."
+    }
+  ]
+}

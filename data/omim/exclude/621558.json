@@ -1,0 +1,34 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "RETINAL DYSTROPHY, ZEITZ-HAN TYPE",
+        "symbol": "RDZH",
+        "phenotype_mim_number": "621558",
+        "gene": "UBAP1L"
+      },
+      "output": [
+        {
+          "pmid": "38420906",
+          "title": "Loss-of-function variants in UBAP1L cause autosomal recessive retinal degeneration."
+        },
+        {
+          "pmid": "39325468",
+          "title": "Biallelic loss-of-function variants in UBAP1L and nonsyndromic retinal dystrophies."
+        },
+        {
+          "pmid": "41378939",
+          "title": "Ubap1l knockout mice model recapitulates retinal degeneration phenotype observed in patients and exhibits irregular photoreceptor morphology."
+        },
+        {
+          "pmid": "38293907",
+          "title": "Variants in UBAP1L lead to autosomal recessive rod-cone and cone-rod dystrophy."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621558"
+  }
+}

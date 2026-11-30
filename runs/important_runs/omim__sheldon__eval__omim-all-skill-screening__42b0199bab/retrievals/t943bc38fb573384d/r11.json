@@ -1,0 +1,26 @@
+{
+  "id": "r11",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"autophagy-related 12\"[tiab]) AND (developmental[tiab] OR seizure*[tiab])",
+    "max_results": 100,
+    "sort": "pub date"
+  },
+  "summary": "1 PubMed hits for '(\"autophagy-related 12\"[tiab]) AND (developmental[tiab] OR seizure*[tiab])'; showing 1 (PubMed read it as: \"autophagy-related 12\"[Title/Abstract] AND (\"developmental\"[Title/Abstract] OR \"seizure*\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "32677505",
+      "title": "Autophagy core protein ATG5 is required for elongating spermatid development, sperm individualization and normal fertility in male mice.",
+      "first_author": "Huang Q",
+      "year": "2021",
+      "journal": "Autophagy",
+      "doi": "10.1080/15548627.2020.1783822",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

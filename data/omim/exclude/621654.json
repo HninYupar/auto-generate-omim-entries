@@ -1,0 +1,26 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "HYPOSULFATEMIA WITH SKELETAL DYSPLASIA",
+        "symbol": "HSSD",
+        "phenotype_mim_number": "621654",
+        "gene": "SLC13A1"
+      },
+      "output": [
+        {
+          "pmid": "39925707",
+          "title": "Biallelic SLC13A1 loss-of-function variants result in impaired sulfate transport and skeletal phenotypes, including short stature, scoliosis, and skeletal dysplasia."
+        },
+        {
+          "pmid": "36175384",
+          "title": "Biallelic variants in the SLC13A1 sulfate transporter gene cause hyposulfatemia with a mild spondylo-epi-metaphyseal dysplasia."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621654"
+  }
+}

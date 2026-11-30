@@ -1,0 +1,188 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tef7394ea3319c5ee--candidate_analysis.batch.1--e25aa2
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21bc9-1489-79d0-9416-9b006bb55490
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: NEURODEGENERATION, INFANTILE-ONSET, WITH OPTIC ATROPHY AND STRUCTURAL BRAIN ABNORMALITIES 2
+Symbol: NDOABA2
+Phenotype MIM number: 621704
+Gene: BORCS5
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: rare-disease-genetics
+
+Use whichever part fits the stage you are in.
+
+**What the literature on a genetic disease consists of.** The papers that establish a gene-disease relationship are usually: the first report(s) of affected patients with variants in the gene, often in one or a few families; later case reports and cohort studies that confirm it and widen the phenotype; and functional or animal-model studies showing how the variants cause the disease. Look for each kind separately; a search tuned to one kind tends to miss the others.
+
+**Names vary.** A disease is often described before it has its current name, or only by its gene and main features ("biallelic variants in GENE cause ..."). Search by gene plus phenotype words, not only by the disease name. Genes have former symbols and aliases; include them. Variant notation (c. and p. changes) and terms for inheritance (de novo, biallelic, homozygous, compound heterozygous, dominant, X-linked) are useful search terms.
+
+**One gene can cause distinct disorders.** The same gene may cause different conditions depending on inheritance, the kind of variant (loss or gain of function) or the part of the protein affected. Numbered or lettered series of a disease name often mark such differences. Work out early which disorder the task concerns: its inheritance, its typical onset and its main features. Then judge every paper by whether it reports that disorder, not merely the same gene.
+
+**New diseases have short literatures.** A recently described disorder may rest on one or two papers. Make sure the founding paper is found, then check for later reports before concluding there are none.
+
+**Observation regions**
+
+6 of 10 regions (room for more)
+- axis `retrieval source`  [2 regions, 6 observations]
+  - `pubmed-gene-phenotype-search`: PubMed search results using BORCS5 plus disease/phenotype terms, inheritance terms, and disease-name synonyms  [4 observations]
+  - `mechanism-search`: PubMed searches targeting BORCS5/BORC/lysosome trafficking, model systems, and functional studies relevant to disease mechanism.  [2 observations]
+- axis `article type`  [1 regions, 3 observations]
+  - `preprint-vs-journal`: Differences between preprints and peer-reviewed journal articles for the same study or related study  [3 observations]
+- axis `paper content`  [1 regions, 4 observations]
+  - `case-report-confirmation`: Abstract/full-text evidence that a paper reports patients, families, or pathogenic BORCS5 variants linked to the disease  [4 observations]
+- axis `general`  [2 regions, 2 observations]
+  - `paper-authorship-comparison`:   [1 observations]
+  - `publication-chronology`:   [1 observations]
+
+**Hypotheses**
+
+- [h5] A distinct mechanism paper on BORCS5/NDOABA2 should be expected in the lysosome-transport/BORC pathway literature, and it may provide functional support but not additional human cases.  (tested, region `cellular-lysosomal`)
+  - rationale: The disease gene is a BORC subunit, so mechanistic papers are likely to be about lysosome positioning/trafficking or model systems rather than patient ascertainment; this is a separate literature axis from case reports and founding human genetics.
+  - evidence: 2 supporting, 0 refuting
+  - local test notes: Checked BORCS5-specific and BORC/lysosome-transport PubMed searches and fetched the relevant records. General BORC mechanism literature exists, including structural/assembly and endosomal-trafficking papers (PMIDs 39740668, 41557793), without patient-case-report indexing. The Mencacci human genetics study itself also provides lysosomal functional context and includes zebrafish in MeSH (PMID 42012897). The claim stands, with the qualification that the distinct papers are pathway-level BORC biology rather than additional NDOABA2 patient series.
+- [h6] The founding human genetics evidence for NDOABA2 is best treated as the Mencacci multi-family BORCS5 series, with the Fisher and Mahmood papers as later phenotypic expansions rather than the primary gene-disease establishment.  (tested, region `founding-human-genetics`)
+  - rationale: Direct PubMed retrieval shows the Mencacci study is the only multi-family optic-atrophy series, while Fisher and Mahmood are separate case reports with different phenotypes; this is a competing publication-type interpretation worth testing against precise publication dates and abstracts.
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: Checked PubMed gene/phenotype retrieval, article metadata/abstracts, and preprint-versus-journal status. Mencacci reports 16 individuals in 9 families (PMID 42012897); its 2025 preprint is the same study (PMID 40385417). Fisher and Mahmood are explicitly indexed as single-case Case Reports with distinct titles/phenotypes (PMIDs 40621786, 42827379). The claim stands; do not count the Mencacci preprint and journal article as independent founding reports.
+
+**Observations so far**
+
+- [o1] A broad PubMed title/abstract search for BORCS5 or BLOC1S4 returned 12 records, of which the disease-relevant human records were Mencacci 2025 preprint/2026 journal article, Fisher 2025 case report, and Mahmood 2026 case report. Searches by current NDOABA2 name returned no disease paper, showing that the literature is indexed by gene/phenotype rather than that current label.  [region `pubmed-gene-phenotype-search`, sources PMID:40385417, PMID:42012897, PMID:40621786, PMID:42827379]
+  - supports h1: The gene-directed search identifies a human BORCS5 genetics study, while the disease-name miss demonstrates why gene/phenotype searching was required.
+  - supports h2: The same search identifies two additional, separately titled patient case reports.
+- [o2] Mencacci et al. appears as a 2025 medRxiv preprint (PMID 40385417) and a 2026 peer-reviewed Journal of Clinical Investigation article (PMID 42012897) with the same title, author lead, and study theme. The preprint abstract reports 12 cases from seven families with biallelic BORCS5 variants; the peer-reviewed abstract reports 16 individuals from nine families. These are versions/expansions of one study, not two independent confirmations.  [region `preprint-vs-journal`, sources PMID:40385417, PMID:42012897]
+  - supports h1: The peer-reviewed paper is a human biallelic-BORCS5 series and therefore supports the core founding-study claim.
+  - refutes h2: Counting the preprint and journal article as separate subsequent patient papers would falsely inflate follow-up evidence.
+- [o3] Targeted PubMed searches show that PMID 42012897 contains BORCS5 with optic atrophy, neuroaxonal dystrophy, '16 individuals,' and '9 families.' Its abstract identifies 16 people from nine families and its MeSH indexing includes humans, infants/children, neurodevelopmental disorders, and neurodegenerative diseases.  [region `case-report-confirmation`, sources PMID:42012897]
+  - supports h1: This is direct PubMed evidence of a multi-family human BORCS5 series with the relevant neurodegenerative and optic-atrophy phenotype.
+  - neutral h2: It establishes the core series but does not itself establish that a later independent paper expanded the phenotype.
+- [o4] Fisher et al. (PMID 40621786; Am J Med Genet A 2025) is indexed as a human case report and its title specifies neuroaxonal dystrophy with osteopetrosis caused by a novel biallelic homozygous nonsense BORCS5 variant. The abstract states that no genetic variant had previously been linked to the NAD-with-osteopetrosis syndrome.  [region `case-report-confirmation`, sources PMID:40621786]
+  - refutes h1: Its 2025 publication year and independent genetic finding mean the precise assertion that the Mencacci-style series was chronologically the first human genetics paper is not established by the available PubMed metadata.
+  - supports h2: It is direct evidence of an additional BORCS5 patient/family phenotype including both neuroaxonal dystrophy and osteopetrosis.
+- [o5] Mahmood et al. (PMID 42827379; Int J Dev Neurosci 2026) is indexed as a human case report; its title reports a novel BORCS5 loss-of-function variant in a patient with a rare neurodevelopmental disorder. A targeted BORCS5/neuroaxonal-dystrophy search retrieves this paper alongside the Mencacci and Fisher reports.  [region `case-report-confirmation`, sources PMID:42827379]
+  - neutral h1: It is later patient evidence but does not determine which report first established the gene-disease relationship.
+  - supports h2: It supplies another independent patient report and extends BORCS5 clinical reporting to a neurodevelopmental presentation.
+- [o6] Citation-graph checks found no cited-by records for Fisher (PMID 40621786) or Mahmood (PMID 42827379), and the cited-by papers for Mencacci did not report additional BORCS5 patients. This is compatible with their recent publication dates and is not evidence against their patient findings.  [region `pubmed-gene-phenotype-search`, sources PMID:42012897, PMID:40621786, PMID:42827379]
+  - neutral h1: Citation absence neither validates nor contradicts the founding patient series.
+  - refutes h2: No citation-graph evidence supports further follow-up papers beyond the identified case reports; this limits, but does not negate, the demonstrated expansion.
+- [o7] Direct phenotype comparison: the PubMed query BORCS5 AND (optic atrophy OR osteopetrosis) returned exactly the Mencacci preprint/journal pair (PMIDs 40385417, 42012897) and Fisher case report (PMID 40621786). Mencacci is the optic-atrophy record; Fisher is the osteopetrosis record. Thus the current NDOABA2-defining optic-atrophy feature is specifically represented in the multi-family Mencacci study, whereas osteopetrosis marks an additional clinical presentation.  [region `pubmed-gene-phenotype-search`, sources PMID:40385417, PMID:42012897, PMID:40621786]
+  - supports h1: The founding-series candidate is the one directly retrieved with BORCS5 and optic atrophy, a defining feature of the requested disease.
+  - supports h2: Fisher’s separate osteopetrosis-associated presentation demonstrates phenotypic breadth beyond the optic-atrophy presentation.
+- [o8] I checked PubMed author intersections to test whether the named case reports were merely the same author group reporting the Mencacci cohort. BORCS5 searches requiring both Mencacci and Fisher returned zero records; requiring both Mencacci and Mahmood also returned zero records. This does not prove that no patient overlaps, but it supports treating the reports as distinct publications rather than duplicate author-group publications.  [region `paper-authorship-comparison`, sources PMID:42012897, PMID:40621786, PMID:42827379]
+  - neutral h1: Different author groups do not alter the direct evidence that Mencacci reports the multi-family biallelic BORCS5 series.
+  - supports h2: The absence of author overlap makes the Fisher and Mahmood case reports more credible as independent follow-up literature rather than bibliographic duplicates.
+- [o9] Publication-type comparison favors one foundational study plus separate follow-up reports: Mencacci’s records are explicitly a preprint (PMID 40385417) and a peer-reviewed journal article (PMID 42012897) with the same title, while Fisher and Mahmood are separately titled peer-reviewed Case Reports (PMIDs 40621786 and 42827379). The preprint/journal pair must therefore be collapsed, but the two case reports remain distinct literature items.  [region `preprint-vs-journal`, sources PMID:40385417, PMID:42012897, PMID:40621786, PMID:42827379]
+  - supports h1: The peer-reviewed Mencacci article remains the strongest multi-family human genetics evidence, not a model-only study.
+  - supports h2: After collapsing the duplicate preprint/journal records, two separately published patient case reports still remain as phenotype-expansion evidence.
+- [o10] The chronology remains unresolved rather than disproven: PubMed labels both the Mencacci preprint and Fisher article as 2025, while the peer-reviewed Mencacci version is 2026. The available PubMed retrieval supplies publication years but not enough precise date metadata to determine whether Fisher followed the April 2025 Mencacci preprint. Therefore it cannot establish that the Fisher report was subsequent to the first public BORCS5 report.  [region `publication-chronology`, sources PMID:40385417, PMID:42012897, PMID:40621786]
+  - neutral h1: The core founding human-series evidence stands, but exact chronological priority is not resolved by these records.
+  - refutes h2: The word 'subsequent' is not securely supported for Fisher from year-only PubMed metadata, even though its distinct phenotype and publication are established.
+- [o11] The focused BORCS5 phenotype search retrieved four relevant records: Mencacci’s 2025 medRxiv preprint and 2026 JCI article, Fisher’s 2025 neuroaxonal-dystrophy-with-osteopetrosis case report, and Mahmood’s 2026 neurodevelopmental-disorder case report. The disease-name-only search returned no hits, showing why gene/phenotype retrieval was necessary.  [region `pubmed-gene-phenotype-search`, sources 40385417, 42012897, 40621786, 42827379]
+  - supports h6: It identifies a multi-family Mencacci series alongside two separately indexed case reports with distinct reported phenotypes.
+  - neutral h5: This is a human-case retrieval, not a test of pathway mechanism literature.
+- [o12] Mencacci’s peer-reviewed abstract reports 16 individuals from 9 families with pathogenic BORCS5 variants; the corresponding preprint reports 12 cases from seven families. Fisher and Mahmood are both indexed by PubMed as Case Reports, whereas Mencacci’s journal publication is a Journal Article without Case Reports indexing.  [region `case-report-confirmation`, sources 42012897, 40385417, 40621786, 42827379]
+  - supports h6: The substantially larger multi-family ascertainment and publication types support treating Mencacci as the primary gene-disease establishment and the other records as subsequent individual-case evidence.
+  - neutral h5: These records establish the human-case axis, not whether independent mechanism studies exist.
+- [o13] The Mencacci preprint (2025, DOI containing 2025.04.30) and 2026 JCI paper have the same title, first author, and central BORCS5-spectrum framing, so they represent preprint and peer-reviewed versions of one study rather than two independent series. Fisher is dated 2025 and Mahmood 2026 in PubMed; the retrieved metadata does not establish a finer ordering between the two 2025 records.  [region `preprint-vs-journal`, sources 40385417, 42012897, 40621786, 42827379]
+  - supports h6: It supports the Mencacci series as one founding evidentiary unit and prevents double counting; it also mildly limits any claim of exact day-level precedence over Fisher.
+  - neutral h5: Publication-version status does not bear on the pathway-literature claim.
+- [o14] A BORC/lysosome-transport search retrieved distinct pathway papers: Ge et al. describe BORC structure and assembly and state that BORC controls lysosomal and synaptic-vesicle transport/positioning via ARL8; de Araujo et al. describe BORC/BLOC-1 endolysosomal trafficking. Neither is indexed as a Case Report, and the latter’s MeSH emphasizes models, C. elegans, lysosomes, and protein transport rather than a human BORCS5 phenotype.  [region `mechanism-search`, sources 39740668, 41557793]
+  - neutral h6: These are not patient ascertainment papers.
+  - supports h5: They confirm a distinct lysosome/endolysosomal-transport mechanism axis that offers biological support without adding NDOABA2 cases.
+- [o15] A BORCS5-specific functional search retrieved Mencacci’s preprint and journal article but, after excluding the three patient-paper author groups, chiefly returned non-NDOABA2 biology (for example Mycobacterium/autophagy and general BORC assemblies). Thus the functional rationale is present, but PubMed does not show a separate disease-specific mechanistic patient study beyond Mencacci; the distinct support is principally general BORC pathway biology.  [region `mechanism-search`, sources 40385417, 42012897, 36717601, 41557793]
+  - neutral h6: This does not change the relative human-genetics status of the case papers.
+  - supports h5: It supports the predicted separation between functional/pathway literature and human-case literature, while delimiting the mechanism papers as pathway-level rather than new NDOABA2 case evidence.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.62 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m comparing the evidence by evidentiary role: whether a record contains NDOABA2-relevant human ascertainment versus only BORC pathway biology, so the two claims are not conflated.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_search(query='(BORCS5[tiab] OR BLOC1S8[tiab]) AND (\"optic atrophy\"[tiab] OR osteopetrosis[tiab] OR \"neurodevelopmental disorder\"[tiab] OR lysosomal[tiab])', max_results=30, sort='relevance'))
+print(sheldon_probes.pubmed_fetch(pmids=['42012897','40621786','42827379','39740668','41557793']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tef7394ea3319c5ee--candidate_analysis.batch.1--e25aa2
+ succeeded in 1629ms:
+9 PubMed hits for '(BORCS5[tiab] OR BLOC1S8[tiab]) AND ("optic atrophy"[tiab] OR osteopetrosis[tiab] OR "neurodevelopmental disorder"[tiab] OR lysosomal[tiab])'; showing 9 (PubMed read it as: ("BORCS5"[Title/Abstract] OR "BLOC1S8"[Title/Abstract]) AND ("optic atrophy"[Title/Abstract] OR "osteopetrosis"[Title/Abstract] OR "neurodevelopmental disorder"[Title/Abstract] OR "lysosomal"[Title/Abstract]))
+{"pmid": "27927957", "title": "The Proteome of BLOC-1 Genetic Defects Identifies the Arp2/3 Actin Polymerization Complex to Function Downstream of the Schizophrenia Susceptibility Factor Dysbindin at the Synapse.", "first_author": "Gokhale A", "year": "2016", "journal": "J Neurosci", "doi": "10.1523/JNEUROSCI.1321-16.2016", "pubtype": ["Journal Article"]}
+{"pmid": "42012897", "title": "Pathogenic variants in BORCS5 cause a spectrum of neurodevelopmental and neurodegenerative disorders with lysosomal dysfunction.", "first_author": "Mencacci NE", "year": "2026", "journal": "J Clin Invest", "doi": "10.1172/JCI195336", "pubtype": ["Journal Article"]}
+{"pmid": "40385417", "title": "Pathogenic variants in BORCS5 Cause a Spectrum of Neurodevelopmental and Neurodegenerative Disorders with Lysosomal Dysfunction.", "first_author": "Mencacci NE", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2025.04.30.25326597", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "40621786", "title": "Neuroaxonal Dystrophy With Osteopetrosis Associated With a Novel Biallelic Nonsense Homozygous Variant in BORCS5.", "first_author": "Fisher Y", "year": "2025", "journal": "Am J Med Genet A", "doi": "10.1002/ajmg.a.64164", "pubtype": ["Journal Article", "Case Reports"]}
+{"pmid": "39740668", "title": "The structure and assembly of the hetero-octameric BLOC-one-related complex.", "first_author": "Ge X", "year": "2025", "journal": "Structure", "doi": "10.1016/j.str.2024.12.001", "pubtype": ["Journal Article"]}
+fetched 5 of 5 PMIDs
+{"pmid": "42012897", "title": "Pathogenic variants in BORCS5 cause a spectrum of neurodevelopmental and neurodegenerative disorders with lysosomal dysfunction.", "authors": ["Mencacci NE", "Minakaki G", "Maroofian R", "De Pace R", "Paimboeuf A", "Branco Fonseca T", "et al."], "year": "2026", "journal": "The Journal of clinical investigation", "doi": "10.1172/JCI195336", "pubtype": ["Journal Article"], "mesh": ["Humans", "Animals", "Female", "Zebrafish", "Lysosomes", "Male", "Neurodegenerative Diseases", "Neurodevelopmental Disorders", "Child, Preschool", "Child", "Infant", "Zebrafish Proteins", "Adult"], "abstract": "BORCS5 encodes a subunit of the BLOC-One-Related Complex (BORC), which is known to promote anterograde movement and fusion of lysosomes. We identified 16 individuals from 9 fa
+{"pmid": "40621786", "title": "Neuroaxonal Dystrophy With Osteopetrosis Associated With a Novel Biallelic Nonsense Homozygous Variant in BORCS5.", "authors": ["Fisher Y", "Greenberg O", "Shannon P", "Staines A", "McGivern B", "Napier MP", "et al."], "year": "2025", "journal": "American journal of medical genetics. Part A", "doi": "10.1002/ajmg.a.64164", "pubtype": ["Journal Article", "Case Reports"], "mesh": ["Humans", "Osteopetrosis", "Homozygote", "Female", "Codon, Nonsense", "Male", "Neuroaxonal Dystrophies", "Pedigree", "Consanguinity", "Phenotype", "Alleles", "Exome Sequencing"], "abstract": "Neuroaxonal dystrophy (NAD) with osteopetrosis syndrome (OMIM # 600329) was first reported in a consanguineous Moroccan Jewish family. However, to date, no genetic variant has been linked to this
+{"pmid": "42827379", "title": "A Novel BORCS5 Loss-Of-Function Variant in a Patient With a Rare Neurodevelopmental Disorder.", "authors": ["Mahmood A", "Shah AA", "Zaman G", "Masroof S", "Waqas A", "Umair M"], "year": "2026", "journal": "International journal of developmental neuroscience : the official journal of the International Society for Developmental Neuroscience", "doi": "10.1002/jdn.70182", "pubtype": ["Journal Article", "Case Reports"], "mesh": ["Humans", "Loss of Function Mutation", "Models, Molecular", "Neurodevelopmental Disorders", "Pedigree"], "abstract": "BACKGROUND: The BORCS5 is an important and critical component of the BLOC-one-related complex (BORC), involved in kinesin-dependent anterograde lysosomal transport. Aberrations in the octameric protein complex encompass le
+{"pmid": "39740668", "title": "The structure and assembly of the hetero-octameric BLOC-one-related complex.", "authors": ["Ge X", "Ren J", "Gu K", "Gong W", "Shen K", "Feng W"], "year": "2025", "journal": "Structure (London, England : 1993)", "doi": "10.1016/j.str.2024.12.001", "pubtype": ["Journal Article"], "mesh": ["Models, Molecular", "Multiprotein Complexes", "Humans", "Protein Binding", "Protein Multimerization", "Mutation", "ADP-Ribosylation Factors", "Animals"], "abstract": "BORC (BLOC-one-related complex) is a hetero-octameric complex, consisting of eight coiled-coil proteins (BORCS1-8). BORC controls lysosomal and synaptic vesicle transport and positioning by recruiting ARL8. The structural mechanisms underlying BORC assembly and ARL8 activation remain unclear. Here, we reconstit
+{"pmid": "41557793", "title": "BORC assemblies integrate BLOC-1 subunits to diversify endosomal trafficking functions.", "authors": ["de Araujo MEG", "J Amann S", "Stasyk T", "Schleiffer A", "Rauch E", "Fl\u00fcmann P", "et al."], "year": "2026", "journal": "Proceedings of the National Academy of Sciences of the United States of America", "doi": "10.1073/pnas.2515691123", "pubtype": ["Journal Article"], "mesh": ["Animals", "Endosomes", "Caenorhabditis elegans", "Caenorhabditis elegans Proteins", "Humans", "Protein Transport", "Nerve Tissue Proteins", "Lysosomes", "Phosphorylation", "Models, Molecular"], "abstract": "BORC and BLOC-1 are multisubunit complexes that regulate endolysosomal trafficking. Although they are presumed to be distinct, their paralogous origins and shared subunits sugg
+
+codex
+{"observations":[{"content":"I rechecked the five key PubMed records together. Mencacci is the only retrieved record whose abstract reports a multi-family human series (16 individuals from 9 families) and whose indexing includes humans, infants/children, neurodevelopmental and neurodegenerative disorders. Fisher and Mahmood are separately indexed human Case Reports; Fisher is specifically indexed for osteopetrosis/neuroaxonal dystrophy and Mahmood for a neurodevelopmental disorder.","region":"case-report-confirmation","sources":["42012897","40621786","42827379"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"The direct human ascertainment is strongest for the Mencacci multi-family series, while the other papers are distinct single-case reports with broader/different presentations."},{"hypothesis":"h5","relation":"neutral","why":"These records establish patient evidence, not a distinct mechanism-paper axis."}]},{"content":"I compared the human papers with the two pathway papers retrieved by the same BORCS5/BORC phenotype-and-lysosome search. Ge et al. is a structural/assembly study of the eight-subunit BORC complex and says BORC controls lysosomal/synaptic-vesicle transport through ARL8. de Araujo et al. is indexed for endosomes, lysosomes, protein transport, models, and C. elegans. Neither is indexed as a Case Report or carries the human patient/phenotype indexing found for Mencacci, Fisher, and Mahmood.","region":"mechanism-search","sources":["39740668","41557793","42012897","40621786","42827379"],"verdicts":[{"hypothesis":"h5","relation":"supports","why":"A distinct BORC trafficking/lysosome mechanism literature is present and is separated from human-case ascertainment."},{"hypothesis":"h6","relation":"supports","why":"The contrast confirms that pathway papers cannot replace the Mencacci human series as founding genetic evidence."}]},{"content":"The combined BORCS5 search retrieved Mencacci’s journal article and preprint, Fisher, and the general BORC structural paper. The Mencacci title explicitly joins pathogenic BORCS5 variants with neurodevelopmental/neurodegenerative disease and lysosomal dysfunction; the pathway paper title instead concerns BORC structure/assembly. Thus the same search separates disease-establishing human genetics from mechanistic support rather than revealing another NDOABA2 patient series.","region":"pubmed-gene-phenotype-search","sources":["42012897","40385417","40621786","39740668"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"The Mencacci series is the direct disease-gene evidence relevant to NDOABA2; its preprint and journal version remain one study."},{"hypothesis":"h5","relation":"supports","why":"The structural BORC record provides pathway-level functional context but no additional patient cohort."}]}],"summary":"The hypotheses are complementary, not competing. h6 has the stronger direct answer to the disease-literature task: Mencacci is the multi-family human BORCS5 evidence, with Fisher and Mahmood distinct case-report expansions. h5 is supported as a separate, supplementary mechanism axis: BORC lysosome-transport studies explain biological plausibility but do not add NDOABA2 patients."}
+tokens used
+39,303
+{"observations":[{"content":"I rechecked the five key PubMed records together. Mencacci is the only retrieved record whose abstract reports a multi-family human series (16 individuals from 9 families) and whose indexing includes humans, infants/children, neurodevelopmental and neurodegenerative disorders. Fisher and Mahmood are separately indexed human Case Reports; Fisher is specifically indexed for osteopetrosis/neuroaxonal dystrophy and Mahmood for a neurodevelopmental disorder.","region":"case-report-confirmation","sources":["42012897","40621786","42827379"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"The direct human ascertainment is strongest for the Mencacci multi-family series, while the other papers are distinct single-case reports with broader/different presentations."},{"hypothesis":"h5","relation":"neutral","why":"These records establish patient evidence, not a distinct mechanism-paper axis."}]},{"content":"I compared the human papers with the two pathway papers retrieved by the same BORCS5/BORC phenotype-and-lysosome search. Ge et al. is a structural/assembly study of the eight-subunit BORC complex and says BORC controls lysosomal/synaptic-vesicle transport through ARL8. de Araujo et al. is indexed for endosomes, lysosomes, protein transport, models, and C. elegans. Neither is indexed as a Case Report or carries the human patient/phenotype indexing found for Mencacci, Fisher, and Mahmood.","region":"mechanism-search","sources":["39740668","41557793","42012897","40621786","42827379"],"verdicts":[{"hypothesis":"h5","relation":"supports","why":"A distinct BORC trafficking/lysosome mechanism literature is present and is separated from human-case ascertainment."},{"hypothesis":"h6","relation":"supports","why":"The contrast confirms that pathway papers cannot replace the Mencacci human series as founding genetic evidence."}]},{"content":"The combined BORCS5 search retrieved Mencacci’s journal article and preprint, Fisher, and the general BORC structural paper. The Mencacci title explicitly joins pathogenic BORCS5 variants with neurodevelopmental/neurodegenerative disease and lysosomal dysfunction; the pathway paper title instead concerns BORC structure/assembly. Thus the same search separates disease-establishing human genetics from mechanistic support rather than revealing another NDOABA2 patient series.","region":"pubmed-gene-phenotype-search","sources":["42012897","40385417","40621786","39740668"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"The Mencacci series is the direct disease-gene evidence relevant to NDOABA2; its preprint and journal version remain one study."},{"hypothesis":"h5","relation":"supports","why":"The structural BORC record provides pathway-level functional context but no additional patient cohort."}]}],"summary":"The hypotheses are complementary, not competing. h6 has the stronger direct answer to the disease-literature task: Mencacci is the multi-family human BORCS5 evidence, with Fisher and Mahmood distinct case-report expansions. h5 is supported as a separate, supplementary mechanism axis: BORC lysosome-transport studies explain biological plausibility but do not add NDOABA2 patients."}

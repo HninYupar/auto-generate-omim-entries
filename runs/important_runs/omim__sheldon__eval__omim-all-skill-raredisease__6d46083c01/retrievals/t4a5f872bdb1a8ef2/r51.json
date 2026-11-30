@@ -1,0 +1,24 @@
+{
+  "id": "r51",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "42649079[pmid] AND (arthrogryposis[tiab] OR perinatal[tiab] OR congenital[tiab] OR Parkinson*[tiab] OR biallelic[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "1 PubMed hits for '42649079[pmid] AND (arthrogryposis[tiab] OR perinatal[tiab] OR congenital[tiab] OR Parkinson*[tiab] OR biallelic[tiab])'; showing 1 (PubMed read it as: 42649079[UID] AND (\"arthrogryposis\"[Title/Abstract] OR \"perinatal\"[Title/Abstract] OR \"congenital\"[Title/Abstract] OR \"parkinson*\"[Title/Abstract] OR \"biallelic\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42649079",
+      "title": "PSMF1 Variants in a German Parkinson's Disease Cohort.",
+      "first_author": "Gabbert C",
+      "year": "2026",
+      "journal": "Mov Disord",
+      "doi": "10.1002/mds.70473",
+      "pubtype": [
+        "Letter"
+      ]
+    }
+  ]
+}

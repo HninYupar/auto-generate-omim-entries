@@ -1,0 +1,204 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t54850f0c8c10449d--candidate_analysis.h7.1--a3110d
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21abe-5282-73d1-b023-921026caacd1
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: PARKINSON DISEASE 27, AUTOSOMAL RECESSIVE EARLY-ONSET
+Symbol: PARK27
+Phenotype MIM number: 621693
+Gene: PSMF1
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Observation regions**
+
+6 of 10 regions (room for more)
+- axis `literature source`  [2 regions, 7 observations]
+  - `primary_case_or_discovery_papers`: Original reports of affected patients/families, variant discovery, segregation, and functional assays.  [5 observations]
+  - `secondary_reviews_and_overviews`: Reviews, commentaries, and broader overviews that mention PSMF1/PARK27 but are not primary discovery papers.  [2 observations]
+- axis `paper metadata`  [1 regions, 2 observations]
+  - `letter_without_abstract`: PubMed records that are letters or brief communications with limited metadata, useful for spotting possible follow-up patient reports that cannot be fully assessed from PubMed alone.  [2 observations]
+- axis `publication status`  [1 regions, 1 observations]
+  - `peer_reviewed_vs_preprint`: Records distinguishing the published journal article from medRxiv or other preprint versions of the same PSMF1 finding.  [1 observations]
+- axis `general`  [2 regions, 8 observations]
+  - `followup_cohort_or_letter`:   [6 observations]
+  - `preprint_or_unpublished_report`:   [2 observations]
+
+**Hypotheses**
+
+- [h1] A primary discovery paper establishes PSMF1 as the genetic cause of PARK27 by reporting affected patients/families with biallelic PSMF1 variants and disease-relevant functional data.  (tested, region `single_gene_causal_report`)
+  - rationale: For rare Mendelian disease, the key literature is usually a discovery paper with patient ascertainment, variant segregation, and mechanistic support. The 2025/2026 PSMF1 papers returned by PubMed are strong candidates, especially the Nat Commun article.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: Confirmed the primary discovery report: Magrinelli et al., Nature Communications 2026 (PMID 41986367), DOI 10.1038/s41467-026-71351-w. PubMed indexes it as a human journal article with Pedigree, Parkinson Disease, Fibroblasts, Mitochondria, animal-model, and mitochondrial-membrane-potential terms; targeted PSMF1/biallelic searching retrieves it. No contradictory PubMed evidence found. The 2025 medRxiv record is the preprint version, not an independent discovery.
+- [h2] PARK27 is discussed in reviews of autosomal recessive early-onset Parkinson disease, but the disease-gene assignment depends on citing one or more primary case/discovery reports rather than the review itself.  (tested, region `review_or_context`)
+  - rationale: A review can help locate the underlying patient paper, but it does not itself constitute evidence of affected patients or causal establishment. The 2025 Current Opinion in Neurobiology review is a candidate context paper.
+  - evidence: 5 supporting, 0 refuting
+  - local test notes: Confirmed the contextual review: Cogan, Lesage, and Brice, Current Opinion in Neurobiology 2025 (PMID 41253044), DOI 10.1016/j.conb.2025.103141. It is explicitly indexed as a Review and is retrieved by PSMF1-and-Parkinson title/abstract searching. The causal/patient evidence instead comes from the primary Magrinelli Nature Communications article; no evidence refuted this distinction.
+- [h4] The available preprint is the non-peer-reviewed precursor of the published PSMF1 discovery paper and should not be counted as an independent report of PARK27 patients.  (tested, region `preprint_or_unpublished_report`)
+  - rationale: When PubMed shows both a medRxiv record and a journal article with the same author list and nearly identical title, they are typically the same study in different publication states; distinguishing them helps isolate the published literature on the disease.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: Compared the PubMed records for the medRxiv preprint (PMID 39148840) and Nature Communications article (PMID 41986367), including authors, titles, subject, and publication types. They are the same PSMF1 discovery study in preprint and journal forms, not independent patient reports. Done.
+- [h6] A later Movement Disorders letter describes PSMF1 variants in a German Parkinson’s disease cohort, but PubMed metadata alone cannot confirm additional qualifying PARK27 patients, pathogenic variants, replication, or phenotypic extension.  (tested, region `followup_cohort_or_letter`)
+  - rationale: Refine: the distinct later letter supports a follow-up candidate (o7, o11), but its absent abstract and MeSH terms leave the original patient/replication clause unverified from permitted PubMed evidence (o3, o12).
+  - refines h3
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: No artifact was needed. PubMed fetch confirms the later Gabbert et al. Movement Disorders item is a Letter with an empty abstract and no MeSH terms; its title supplies the German-cohort/PSMF1-variant signal but metadata cannot establish patient count, variants, pathogenicity, replication, or phenotype. No artifact flaw applies.
+- [h7] A later cohort letter or brief report may extend PSMF1/PARK27 evidence by adding additional patients or variants, but from PubMed metadata alone it may remain impossible to verify pathogenicity or full phenotype details.  (tested, region `followup_cohort_or_letter`)
+  - rationale: Follow-up literature in rare disease often appears as letters with sparse metadata; such items can be real patient reports even when PubMed abstracts are absent.
+  - evidence: 2 supporting, 0 refuting
+  - local test notes: PubMed search and fetch were completed. No artifact was needed or crashed. The limitation is inherent to the PubMed record, not a flaw in h7: PMID 42649079 is indexed as a Letter and provides no abstract or MeSH terms, so its title supports a PSMF1 cohort/variant follow-up but cannot establish patient count, variant-level pathogenicity, segregation, or phenotype details. The related-record result links it with the 2026 full PSMF1 discovery article, but does not prove that the letter contains additional patients.
+
+**Observations so far**
+
+- [o1] The published Magrinelli et al. Nature Communications article is the key primary PSMF1 report (PMID 41986367). Its title states that PSMF1 variants cause a phenotypic spectrum including parkinsonism; PubMed classifies it as a Journal Article and indexes Humans, Pedigree, Parkinson Disease, Fibroblasts, Mitochondria, mitochondrial membrane potential, mice, and Drosophila. A targeted PSMF1 plus biallelic/homozygous/compound-heterozygous search retrieves this report. These records support patient/family genetic evidence plus disease-relevant functional work. The matching 2025 medRxiv item (PMID 39148840) has the same author lead and near-identical title, so it is a preprint version rather than an additional independent report.  [region `primary_case_or_discovery_papers`, sources PMID:41986367, PMID:39148840]
+  - supports h1: The primary report, its pedigree/human indexing, biallelic-targeted retrieval, and functional-system indexing support PSMF1 causal establishment.
+  - supports h2: It supplies the primary report on which a contextual review's disease-gene discussion must rely.
+- [o2] Cogan et al., 'The genetics of autosomal recessive early-onset Parkinson's disease' is a 2025 Current Opinion in Neurobiology Review (PMID 41253044), retrieved by a PSMF1-and-Parkinson title/abstract search. Its abstract frames autosomal-recessive early-onset PD broadly; its Review publication type means it is contextual secondary literature, not a primary patient/segregation study.  [region `secondary_reviews_and_overviews`, sources PMID:41253044, PMID:41986367]
+  - neutral h1: The review does not itself add primary patient or functional evidence.
+  - supports h2: It is direct evidence that PSMF1/Parkinson literature includes an autosomal-recessive EOPD review, while its review classification distinguishes it from the primary causal report.
+- [o3] The remaining non-preprint PSMF1/Parkinson hits include a 2026 Movement Disorders letter, 'PSMF1 Variants in a German Parkinson's Disease Cohort' (PMID 42649079), but PubMed provides no abstract or MeSH terms. It is therefore a plausible follow-up cohort report but cannot be used from PubMed metadata alone to establish the required affected-patient details or causal conclusion.  [region `primary_case_or_discovery_papers`, sources PMID:42649079]
+  - neutral h1: The unavailable abstract is an evidence limitation for this letter, not evidence against the already confirmed primary discovery claim.
+  - neutral h2: It neither establishes nor contradicts the role of the review versus the primary discovery article.
+- [o4] I compared the fetched PubMed records for the two competing roles. PMID 41986367 is a Nature Communications Journal Article with Humans, Pedigree, Parkinson Disease, Fibroblasts, Mitochondria, mitochondrial membrane potential, animal-model, and Drosophila indexing. PMID 41253044 is explicitly a Current Opinion in Neurobiology Review, with broad early-onset/autosomal-recessive PD framing and no pedigree or experimental-system indexing. Thus the observed metadata separates primary causal/functional evidence from secondary synthesis.  [region `primary_case_or_discovery_papers`, sources PMID:41986367, PMID:41253044]
+  - supports h1: The primary article's human/pedigree and functional-model indexing is the pattern expected for a causal discovery report.
+  - supports h2: The directly compared review classification shows that the review is secondary context rather than the patient/functional evidence source.
+- [o5] I searched PSMF1[tiab] AND Parkinson*[tiab] AND review[pt]. PubMed returned exactly one hit: the 2025 Cogan, Lesage, and Brice review (PMID 41253044). In the broader PSMF1/Parkinson search, the Magrinelli Nature Communications paper (PMID 41986367) instead appears as a Journal Article, alongside the preprint and a later letter. This observed division supports using the review for context and the Magrinelli paper for causal evidence.  [region `secondary_reviews_and_overviews`, sources PMID:41253044, PMID:41986367, PMID:39148840, PMID:42649079]
+  - supports h1: The causal candidate remains the non-review primary article, while the review-only filter isolates a different literature role.
+  - supports h2: The only PSMF1/Parkinson review retrieved is contextual secondary literature, distinct from the primary discovery article.
+- [o6] I also attempted a non-review/non-preprint exclusion query, but the probe's displayed PubMed interpretation unexpectedly retained both review and preprint filters and returned zero hits, despite the prior broader search returning PMID 41986367 as a Journal Article. I treated that zero as a query/parsing artifact and did not use it as evidence against either claim. Separately, PMID 42649079 remains a Letter with no abstract or MeSH terms, so its title alone cannot distinguish whether it independently reports qualifying patients.  [region `primary_case_or_discovery_papers`, sources PMID:41986367, PMID:42649079]
+  - neutral h1: The flawed exclusion result cannot refute the primary-report claim; the letter's missing abstract also cannot add or negate causal evidence.
+  - neutral h2: Neither the malformed exclusion result nor the unabstracted letter tests whether the review depends on primary reports.
+- [o7] PubMed identifies a later 2026 Movement Disorders Letter, “PSMF1 Variants in a German Parkinson's Disease Cohort” (Gabbert et al.; PMID 42649079). Its title directly describes PSMF1 variants in an additional national Parkinson's cohort. The PubMed record has no abstract, so PubMed alone cannot establish the exact variants, patient count, phenotype, or whether every variant is pathogenic.  [region `followup_cohort_or_letter`, sources 42649079]
+  - supports h3: This is a later cohort letter specifically about PSMF1 variants in Parkinson's disease, consistent with replication/follow-up beyond the discovery report.
+  - neutral h4: The letter is a distinct later report and does not bear on whether the medRxiv record is a precursor of the discovery article.
+- [o8] The targeted 2026 PSMF1 search returned the German-cohort letter and the 2026 Nature Communications PSMF1 discovery article, but no other PSMF1 Parkinson's patient/cohort papers; broader PSMF1/PI31 patient-family-cohort searches likewise did not surface another PARK27 clinical report. This limits evidence for additional follow-up reports but does not undermine the identified letter.  [region `followup_cohort_or_letter`, sources 42649079, 41986367, 39148840]
+  - neutral h3: It shows that the German-cohort letter is the identifiable later follow-up in the searched PubMed record set, rather than multiple independently confirmed follow-up reports.
+  - neutral h4: Search coverage does not distinguish publication states of the discovery study.
+- [o9] The medRxiv record (PMID 39148840) and peer-reviewed Nature Communications record (PMID 41986367) have the same first six listed authors (Magrinelli, Tesson, Angelova, Rodriguez, Scardamaglia, O'Callaghan), nearly identical PSMF1 phenotypic-spectrum titles, and the same stated disease scope. PMID 39148840 is explicitly typed Preprint, while PMID 41986367 is a Journal Article.  [region `preprint_or_unpublished_report`, sources 39148840, 41986367]
+  - neutral h3: This comparison concerns the discovery study's publication state, not the later German-cohort letter.
+  - supports h4: The matched author list, near-matched title and scope, and preprint-versus-journal types show the medRxiv item is the precursor version of the journal discovery paper, not an independent patient report.
+- [o10] The two discovery-study records differ in wording: the preprint title specifies “early-onset Parkinson's disease” and “disrupt mitochondrial function,” whereas the journal title says “parkinsonism.” These editorial/title changes do not provide evidence of a separate cohort or separate report.  [region `preprint_or_unpublished_report`, sources 39148840, 41986367]
+  - neutral h3: Title wording changes do not address later replication.
+  - neutral h4: The differences warrant not treating the titles as literally identical, but they do not refute the strong same-study evidence from authors, gene, and scope.
+- [o11] I searched PSMF1 with the two relevant author names. PubMed returned exactly three matching records: Magrinelli's 2025 medRxiv preprint (PMID 39148840), Magrinelli's 2026 Nature Communications article (PMID 41986367), and Gabbert's 2026 Movement Disorders letter (PMID 42649079). The letter has a different first author, journal, DOI, title, and Letter publication type from the matched Magrinelli pair; it is therefore a distinct later publication, not another version of their preprint.  [region `letter_without_abstract`, sources PMID:39148840, PMID:41986367, PMID:42649079]
+  - supports h3: The distinct Gabbert letter is a later PSMF1/Parkinson cohort publication rather than a duplicate discovery-study record.
+  - supports h4: The search separates the distinct follow-up letter from the two Magrinelli records, reinforcing that only the Magrinelli pair constitute alternate publication states.
+- [o12] I compared the publication metadata already fetched for the three PSMF1/Parkinson records. PMID 39148840 is explicitly a medRxiv Preprint with DOI 10.1101/2024.06.19.24308302; PMID 41986367 is a Nature Communications Journal Article with DOI 10.1038/s41467-026-71351-w and the same leading author list and near-identical PSMF1 phenotype title. PMID 42649079 is instead a later Movement Disorders Letter with no abstract or MeSH terms. Thus the available PubMed evidence supports counting the Nature Communications paper as the published discovery report, excluding the preprint as duplicate, and retaining the letter only as a limited-metadata follow-up candidate.  [region `peer_reviewed_vs_preprint`, sources PMID:39148840, PMID:41986367, PMID:42649079]
+  - supports h3: The letter remains the only distinct later PSMF1/Parkinson cohort-oriented record found, although its absent abstract limits patient-level confirmation.
+  - supports h4: The explicitly preprint-tagged medRxiv record and matched peer-reviewed Magrinelli journal article have the expected precursor/published relationship.
+- [o13] PubMed records Gabbert et al., “PSMF1 Variants in a German Parkinson's Disease Cohort,” in Movement Disorders (2026) as a Letter. The record has an empty abstract and no MeSH terms, so PubMed metadata cannot confirm qualifying PARK27 patients, specific pathogenic variants, replication, or phenotypic extension.  [region `followup_cohort_or_letter`, sources o11, o12]
+  - supports h6: The title supports a distinct later German-cohort follow-up, while the absent abstract and indexing leave all substantive qualifying-patient claims unverified from permitted PubMed evidence.
+- [o14] PubMed’s similar-articles results for the Gabbert letter include both the published Magrinelli et al. Nature Communications PSMF1 paper and its medRxiv preprint, linking the letter to the PSMF1 discovery literature without adding assessable patient-level evidence.  [region `followup_cohort_or_letter`, sources o7, o11]
+  - supports h6: The association supports treating the letter as a follow-up candidate, not as independently verified replication or a qualifying case report.
+- [o15] I fetched the four directly competing record types. Magrinelli et al. (PMID 41986367) is a Nature Communications Journal Article indexed for Humans, Pedigree, Parkinson Disease, Fibroblasts, Mitochondria, mitochondrial membrane potential, mice, and Drosophila. The matching Magrinelli medRxiv record (PMID 39148840) has the same six leading authors and closely matching PSMF1 phenotype title but is tagged Preprint. Gabbert et al. (PMID 42649079) is instead a Movement Disorders Letter with an empty abstract and no MeSH; Cogan et al. (PMID 41253044) is tagged Review.  [region `primary_case_or_discovery_papers`, sources PMID:41986367, PMID:39148840, PMID:42649079, PMID:41253044]
+  - supports h1: The published record alone has the human/pedigree and disease-relevant functional indexing expected of the qualifying causal discovery report.
+  - supports h2: The explicitly Review-tagged Cogan record is distinguishable from the primary Magrinelli journal article.
+  - supports h4: Matched authors and scope, with Preprint versus published journal types, support one study in two publication states.
+  - supports h6: The later letter is distinct but its empty abstract and absent MeSH prevent confirmation of additional qualifying patients or replication.
+- [o16] PubMed identifies a later record, PMID 42649079 (Gabbert, 2026, Movement Disorders), titled “PSMF1 Variants in a German Parkinson's Disease Cohort.” It is publication type Letter. This supports the existence of the kind of later cohort letter anticipated by h7, although its title alone does not demonstrate which patients or variants are newly reported.  [region `followup_cohort_or_letter`, sources 42649079]
+  - supports h7: A later PSMF1 cohort letter exists and is explicitly indexed as a Letter.
+- [o17] The PubMed fetch for PMID 42649079 contains an empty abstract and no MeSH terms. The available metadata therefore cannot verify variant pathogenicity, segregation, patient number, or full phenotype; it only supplies the title, authors, journal, DOI, and Letter publication type.  [region `letter_without_abstract`, sources 42649079]
+  - supports h7: It directly demonstrates the predicted metadata limitation for a follow-up letter.
+- [o18] PubMed's similar-article results for the letter include PMID 41986367, the 2026 Nature Communications PSMF1 article, and PMID 39148840, its medRxiv preprint. PMID 41986367 is a full Journal Article with human/pedigree and Parkinson disease indexing, whereas PMID 39148840 is indexed as a Preprint. These records establish the discovery-paper context but do not supply the missing contents of the Gabbert letter.  [region `followup_cohort_or_letter`, sources 42649079, 41986367, 39148840]
+  - neutral h7: The linkage makes the letter plausibly relevant to the PSMF1 finding, but PubMed metadata cannot confirm that it adds distinct patients or pathogenic variants.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.42 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m weighing the claims against the same PubMed records, focusing on the distinction between the verified primary article, its duplicate preprint, and the unabstracted German-cohort letter.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+# Check the authoritative PubMed metadata for the competing records and whether
+# the published discovery paper has any citation link to the distinct letter.
+print('FETCH')
+print(sheldon_probes.pubmed_fetch(pmids=['41986367','39148840','42649079','41253044']))
+print('CITED_BY_DISCOVERY')
+print(sheldon_probes.related_papers(pmid='41986367',relation='cited_by',max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t54850f0c8c10449d--candidate_analysis.h7.1--a3110d
+ succeeded in 1078ms:
+FETCH
+fetched 4 of 4 PMIDs
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "authors": ["Magrinelli F", "Tesson C", "Angelova PR", "Rodriguez JA", "Scardamaglia A", "O'Callaghan B", "et al."], "year": "2026", "journal": "Nature communications", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"], "mesh": ["Animals", "Humans", "Proteasome Endopeptidase Complex", "Parkinsonian Disorders", "Female", "Mice", "Male", "Pedigree", "Phenotype", "Mitochondria", "Disease Models, Animal", "Parkinson Disease", "Fibroblasts", "Membrane Potential, Mitochondrial", "Drosophila melanogaster"], "abstract": "Dissecting biological pathways highlighted by Mendelian gene discovery has provided critical insights into the pathog
+{"pmid": "39148840", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.", "authors": ["Magrinelli F", "Tesson C", "Angelova PR", "Rodriguez JA", "Scardamaglia A", "O'Callaghan B", "et al."], "year": "2025", "journal": "medRxiv : the preprint server for health sciences", "doi": "10.1101/2024.06.19.24308302", "pubtype": ["Journal Article", "Preprint"], "mesh": [], "abstract": "Dissecting biological pathways highlighted by Mendelian gene discovery has provided critical insights into the pathogenesis of Parkinson's disease (PD) and neurodegeneration. This approach ultimately catalyzes the identification of potential biomarkers and therapeutic targets. Here, we identify 
+{"pmid": "42649079", "title": "PSMF1 Variants in a German Parkinson's Disease Cohort.", "authors": ["Gabbert C", "Much C", "Wengh\u00f6fer A", "Fienemann A", "Schaake S", "L\u00fcth T", "et al."], "year": "2026", "journal": "Movement disorders : official journal of the Movement Disorder Society", "doi": "10.1002/mds.70473", "pubtype": ["Letter"], "mesh": [], "abstract": ""}
+{"pmid": "41253044", "title": "The genetics of autosomal recessive early-onset Parkinson's disease.", "authors": ["Cogan G", "Lesage S", "Brice A"], "year": "2025", "journal": "Current opinion in neurobiology", "doi": "10.1016/j.conb.2025.103141", "pubtype": ["Journal Article", "Review"], "mesh": ["Humans", "Parkinson Disease", "Mutation", "Age of Onset", "Genes, Recessive", "Ubiquitin-Protein Ligases"], "abstract": "Early-onset Parkinson's disease (EOPD) is usually defined as Parkinson's disease (PD) occurring before the age of 40-50 years. Unlike late-onset PD, EOPD is often due to pathogenic mutations in autosomal recessive genes. Two phenotypes can be distinguished: typical EOPD, which progresses slowly (PRKN, PINK1 and DJ-1), and atypical PD, often associated with additional symptoms 
+CITED_BY_DISCOVERY
+8 'cited_by' links for PMID 41986367; showing 8
+{"pmid": "42972031", "title": "Primary cilium-mediated mechanisms of cyst formation in polycystic kidney disease.", "first_author": "Qian F", "year": "2026", "journal": "Nat Rev Nephrol", "doi": "10.1038/s41581-026-01139-0", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42791250", "title": "Reply to: Data from the ROPAD study corroborate an association between ITSN1 loss-of-function variants and Parkinson's disease.", "first_author": "Cogan G", "year": "2026", "journal": "NPJ Parkinsons Dis", "doi": "10.1038/s41531-026-01470-0", "pubtype": ["Letter"]}
+{"pmid": "42768163", "title": "Primary cilia: master conductors of cellular communication in development and disease.", "first_author": "Thomsen OK", "year": "2026", "journal": "Nat Rev Nephrol", "doi": "10.1038/s41581-026-01129-2", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42370079", "title": "Molecular mechanisms in rare proteasomopathies.", "first_author": "Wolfgramm S", "year": "2026", "journal": "EULAR Rheumatol Open", "doi": "10.1016/j.ero.2025.12.005", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42282567", "title": "Structural basis for regulation of the proteasome 20S core particle by the Parkinsonism-associated proteins FBXO7 and PI31.", "first_author": "Adolf F", "year": "2026", "journal": "bioRxiv", "doi": "10.64898/2026.05.28.728263", "pubtype": ["Journal Article", "Preprint"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+print([x for x in dir(sheldon_probes) if 'submit' in x.lower()])
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t54850f0c8c10449d--candidate_analysis.h7.1--a3110d
+ succeeded in 0ms:
+[]
+
+codex
+{"observations":[{"content":"I fetched and compared all four directly relevant PubMed records. PMID 41986367 is a Nature Communications Journal Article indexed for Humans, Pedigree, Parkinson Disease, Fibroblasts, Mitochondria, mitochondrial membrane potential, mice, and Drosophila. PMID 39148840 has the same six leading authors and closely matching PSMF1 title/scope but is a medRxiv Preprint. PMID 42649079 is a distinct 2026 Movement Disorders Letter with an empty abstract and no MeSH terms. PMID 41253044 is a Current Opinion in Neurobiology Review.","region":"primary_case_or_discovery_papers","sources":["PMID:41986367","PMID:39148840","PMID:42649079","PMID:41253044"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The published Magrinelli article has the human/pedigree and disease-relevant functional indexing expected for the primary causal report."},{"hypothesis":"h2","relation":"supports","why":"The explicitly Review-tagged Cogan record is clearly secondary to the primary Magrinelli Journal Article."},{"hypothesis":"h4","relation":"supports","why":"Matching leading authors and scope, together with Preprint versus Journal Article types, support a single study in two publication states."},{"hypothesis":"h6","relation":"supports","why":"The later letter is distinct, but its empty abstract and absent MeSH prevent verification of qualifying patients, pathogenicity, replication, or phenotype."},{"hypothesis":"h7","relation":"supports","why":"The distinct later cohort letter exists, while its PubMed metadata cannot establish its patient- or variant-level contribution."}]},{"content":"I checked PubMed's cited-by links for the published discovery article (PMID 41986367). PubMed returned later citing records, but this check did not add patient-level content for the Gabbert letter; the fetched letter record remains the only direct permitted evidence for its contents, and that record is abstractless.","region":"followup_cohort_or_letter","sources":["PMID:41986367","PMID:42649079"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"Citation-link checking does not alter the direct primary-report metadata supporting causal establishment."},{"hypothesis":"h6","relation":"supports","why":"The additional citation check did not overcome the letter's missing abstract, reinforcing that PubMed cannot confirm its substantive follow-up claims."},{"hypothesis":"h7","relation":"supports","why":"No citation-link result supplies the missing pathogenicity or phenotype details predicted to be unavailable from metadata alone."}]}],"summary":"The records separate cleanly: PMID 41986367 is the published primary discovery report; PMID 39148840 is its preprint precursor; PMID 41253044 is contextual review literature; and PMID 42649079 is a distinct but unassessable-from-PubMed-metadata follow-up candidate. h6 is the more evidence-calibrated formulation of the letter finding than h7 because it avoids implying unverified extension while retaining the observed cohort-letter signal."}
+tokens used
+29,747
+{"observations":[{"content":"I fetched and compared all four directly relevant PubMed records. PMID 41986367 is a Nature Communications Journal Article indexed for Humans, Pedigree, Parkinson Disease, Fibroblasts, Mitochondria, mitochondrial membrane potential, mice, and Drosophila. PMID 39148840 has the same six leading authors and closely matching PSMF1 title/scope but is a medRxiv Preprint. PMID 42649079 is a distinct 2026 Movement Disorders Letter with an empty abstract and no MeSH terms. PMID 41253044 is a Current Opinion in Neurobiology Review.","region":"primary_case_or_discovery_papers","sources":["PMID:41986367","PMID:39148840","PMID:42649079","PMID:41253044"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The published Magrinelli article has the human/pedigree and disease-relevant functional indexing expected for the primary causal report."},{"hypothesis":"h2","relation":"supports","why":"The explicitly Review-tagged Cogan record is clearly secondary to the primary Magrinelli Journal Article."},{"hypothesis":"h4","relation":"supports","why":"Matching leading authors and scope, together with Preprint versus Journal Article types, support a single study in two publication states."},{"hypothesis":"h6","relation":"supports","why":"The later letter is distinct, but its empty abstract and absent MeSH prevent verification of qualifying patients, pathogenicity, replication, or phenotype."},{"hypothesis":"h7","relation":"supports","why":"The distinct later cohort letter exists, while its PubMed metadata cannot establish its patient- or variant-level contribution."}]},{"content":"I checked PubMed's cited-by links for the published discovery article (PMID 41986367). PubMed returned later citing records, but this check did not add patient-level content for the Gabbert letter; the fetched letter record remains the only direct permitted evidence for its contents, and that record is abstractless.","region":"followup_cohort_or_letter","sources":["PMID:41986367","PMID:42649079"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"Citation-link checking does not alter the direct primary-report metadata supporting causal establishment."},{"hypothesis":"h6","relation":"supports","why":"The additional citation check did not overcome the letter's missing abstract, reinforcing that PubMed cannot confirm its substantive follow-up claims."},{"hypothesis":"h7","relation":"supports","why":"No citation-link result supplies the missing pathogenicity or phenotype details predicted to be unavailable from metadata alone."}]}],"summary":"The records separate cleanly: PMID 41986367 is the published primary discovery report; PMID 39148840 is its preprint precursor; PMID 41253044 is contextual review literature; and PMID 42649079 is a distinct but unassessable-from-PubMed-metadata follow-up candidate. h6 is the more evidence-calibrated formulation of the letter finding than h7 because it avoids implying unverified extension while retaining the observed cohort-letter signal."}

@@ -1,0 +1,305 @@
+{
+  "id": "r45",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "36395215",
+      "24003142",
+      "38413710",
+      "26789871",
+      "32063091",
+      "40639803",
+      "40796344",
+      "40252251"
+    ]
+  },
+  "summary": "fetched 8 of 8 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "36395215",
+      "title": "The mechanism of acentrosomal spindle assembly in human oocytes.",
+      "authors": [
+        "Wu T",
+        "Dong J",
+        "Fu J",
+        "Kuang Y",
+        "Chen B",
+        "Gu H",
+        "et al."
+      ],
+      "year": "2022",
+      "journal": "Science (New York, N.Y.)",
+      "doi": "10.1126/science.abq7361",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Humans",
+        "Chromosome Segregation",
+        "Kinetochores",
+        "Microtubule-Associated Proteins",
+        "Microtubule-Organizing Center",
+        "Oocytes",
+        "Spindle Apparatus",
+        "Cells, Cultured",
+        "Phosphoproteins",
+        "Cell Cycle Proteins",
+        "Nerve Tissue Proteins"
+      ],
+      "abstract": "Meiotic spindle assembly ensures proper chromosome segregation in oocytes. However, the mechanisms behind spindle assembly in human oocytes remain largely unknown. We used three-dimensional high-resolution imaging of more than 2000 human oocytes to identify a structure that we named the human oocyte microtubule organizing center (huoMTOC). The proteins TACC3, CCP110, CKAP5, and DISC1 were found to be essential components of the huoMTOC. The huoMTOC arises beneath the oocyte cortex and migrates adjacent to the nuclear envelope before nuclear envelope breakdown (NEBD). After NEBD, the huoMTOC fragments and relocates on the kinetochores to initiate microtubule nucleation and spindle assembly. Disrupting the huoMTOC led to spindle assembly defects and oocyte maturation arrest. These results reveal a physiological mechanism of huoMTOC-regulated spindle assembly in human oocytes."
+    },
+    {
+      "pmid": "24003142",
+      "title": "Self-assembly and sorting of acentrosomal microtubules by TACC3 facilitate kinetochore capture during the mitotic spindle assembly.",
+      "authors": [
+        "Fu W",
+        "Chen H",
+        "Wang G",
+        "Luo J",
+        "Deng Z",
+        "Xin G",
+        "et al."
+      ],
+      "year": "2013",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "doi": "10.1073/pnas.1312382110",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Blotting, Western",
+        "Fluorescent Antibody Technique",
+        "HeLa Cells",
+        "Humans",
+        "Kinetochores",
+        "Microtubule-Associated Proteins",
+        "Microtubules",
+        "RNA Interference",
+        "RNA, Small Interfering",
+        "Spindle Apparatus"
+      ],
+      "abstract": "Kinetochore capture by dynamic kinetochore microtubule fibers (K fibers) is essential for proper chromosome alignment and accurate distribution of the replicated genome during cell division. Although this capture process has been extensively studied, the mechanisms underlying the initiation of this process and the proper formation of the K fibers remain largely unknown. Here we show that transforming acidic coiled-coil-containing protein 3 (TACC3) is essential for kinetochore capture and proper K-fiber formation in HeLa cells. To observe the assembly of acentrosomal microtubules more clearly, the cells were released from higher concentrations of nocodazole into zero or lower concentrations. We find that small acentrosomal TACC3-microtubule aster formation near the kinetochores and binding of the asters with the kinetochores are the initial steps of the kinetochore capture by the acentrosomal microtubules, and that the sorting of kinetochore-captured acentrosomal microtubules with centrosomal microtubules leads to the capture of kinetochore by centrosomal microtubules from both spindle poles. We demonstrate that the sorting of the TACC3-associated microtubules with the centrosomal microtubules is a crucial process for spindle assembly and chromosome movement. These findings, which are also supported in the unperturbed mitosis without nocodazole, reveal a critical TACC3-dependent acentrosomal microtubule nucleation and sorting process to regulate kinetochore-microtubule connections and provide deep insight into the mechanisms of mitotic spindle assembly and chromosome alignment."
+    },
+    {
+      "pmid": "38413710",
+      "title": "Male meiotic spindle poles are stabilized by TACC3 and cKAP5/chTOG differently from female meiotic or somatic mitotic spindles in mice.",
+      "authors": [
+        "Simerly C",
+        "Robertson E",
+        "Harrison C",
+        "Ward S",
+        "George C",
+        "Deleon J",
+        "et al."
+      ],
+      "year": "2024",
+      "journal": "Scientific reports",
+      "doi": "10.1038/s41598-024-55376-z",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Animals",
+        "Female",
+        "Male",
+        "Mice",
+        "Aurora Kinase A",
+        "Cell Cycle Proteins",
+        "Glycols",
+        "Meiosis",
+        "Microtubule-Associated Proteins",
+        "Microtubules",
+        "Oocytes",
+        "Semen",
+        "Spindle Apparatus",
+        "Spindle Poles",
+        "Fetal Proteins"
+      ],
+      "abstract": "Transforming acidic acid coiled-coil protein 3 (TACC3) and cytoskeleton associated protein 5 (cKAP5; or colonic hepatic tumor overexpressed gene, chTOG) are vital for spindle assembly and stabilization initiated through TACC3 Aurora-A kinase interaction. Here, TACC3 and cKAP5/chTOG localization with monospecific antibodies is investigated in eGFP-centrin-2- expressing mouse meiotic spermatocytes. Both proteins bind spermatocyte spindle poles but neither kinetochore nor interpolar microtubules, unlike in mitotic mouse fibroblasts or female meiotic oocyte spindles. Spermatocytes do not display a liquid-like spindle domain (LISD), although fusing them into maturing oocytes generates LISD-like TACC3 condensates around sperm chromatin but sparse microtubule assembly. Microtubule inhibitors do not reduce TACC3 and cKAP5/chTOG spindle pole binding. MLN 8237 Aurora-A kinase inhibitor removes TACC3, not cKAP5/chTOG, disrupting spindle organization, chromosome alignment, and impacting spindle pole \u03b3-tubulin intensity. The LISD disruptor 1,6-hexanediol abolished TACC3 in spermatocytes, impacting spindle bipolarity and chromosome organization. Cold microtubule disassembly and rescue experiments in the presence of 1,6-hexanediol reinforce the concept that spermatocyte TACC3 spindle pole presence is not required for spindle pole microtubule assembly. Collectively, meiotic spermatocytes without a LISD localize TACC3 and cKAP5/chTOG exclusively at spindle poles to support meiotic spindle pole stabilization during male meiosis, different from either female meiosis or mitosis."
+    },
+    {
+      "pmid": "26789871",
+      "title": "Mutations in TUBB8 and Human Oocyte Meiotic Arrest.",
+      "authors": [
+        "Feng R",
+        "Sang Q",
+        "Kuang Y",
+        "Sun X",
+        "Yan Z",
+        "Zhang S",
+        "et al."
+      ],
+      "year": "2016",
+      "journal": "The New England journal of medicine",
+      "doi": "10.1056/NEJMoa1510791",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adult",
+        "Animals",
+        "Female",
+        "Humans",
+        "Infertility, Female",
+        "Meiosis",
+        "Mice",
+        "Microtubules",
+        "Mutation",
+        "Oocytes",
+        "RNA",
+        "Spindle Apparatus",
+        "Tubulin"
+      ],
+      "abstract": "Background Human reproduction depends on the fusion of a mature oocyte with a sperm cell to form a fertilized egg. The genetic events that lead to the arrest of human oocyte maturation are unknown. Methods We sequenced the exomes of five members of a four-generation family, three of whom had infertility due to oocyte meiosis I arrest. We performed Sanger sequencing of a candidate gene, TUBB8, in DNA samples from these members, additional family members, and members of 23 other affected families. The expression of TUBB8 and all other \u03b2-tubulin isotypes was assessed in human oocytes, early embryos, sperm cells, and several somatic tissues by means of a quantitative reverse-transcriptase-polymerase-chain-reaction assay. We evaluated the effect of the TUBB8 mutations on the assembly of the heterodimer consisting of one \u03b1-tubulin polypeptide and one \u03b2-tubulin polypeptide (\u03b1/\u03b2-tubulin heterodimer) in vitro, on microtubule architecture in HeLa cells, on microtubule dynamics in yeast cells, and on spindle assembly in mouse and human oocytes. Results We identified seven mutations in the primate-specific gene TUBB8 that were responsible for oocyte meiosis I arrest in 7 of the 24 families. TUBB8 expression is unique to oocytes and the early embryo, in which this gene accounts for almost all the expressed \u03b2-tubulin. The mutations affect chaperone-dependent folding and assembly of the \u03b1/\u03b2-tubulin heterodimer, disrupt microtubule behavior on expression in cultured cells, alter microtubule dynamics in vivo, and cause catastrophic spindle-assembly defects and maturation arrest on expression in mouse and human oocytes. Conclusions TUBB8 mutations have dominant-negative effects that disrupt microtubule behavior and oocyte meiotic spindle assembly and maturation, causing female infertility. (Funded by the National Basic Research Program of China and others.)."
+    },
+    {
+      "pmid": "32063091",
+      "title": "Oocyte maturation arrest produced by TUBB8 mutations: impact of genetic disorders in infertility treatment.",
+      "authors": [
+        "Lanuza-L\u00f3pez MC",
+        "Mart\u00ednez-Garza SG",
+        "Sol\u00f3rzano-V\u00e1zquez JF",
+        "Paz-Cervantes D",
+        "Gonz\u00e1lez-Ortega C",
+        "Maldonado-Rosas I",
+        "et al."
+      ],
+      "year": "2020",
+      "journal": "Gynecological endocrinology : the official journal of the International Society of Gynecological Endocrinology",
+      "doi": "10.1080/09513590.2020.1725968",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "mesh": [
+        "Adult",
+        "DNA Mutational Analysis",
+        "Female",
+        "Genetic Diseases, Inborn",
+        "Humans",
+        "Infertility, Female",
+        "Mexico",
+        "Mutation",
+        "Oogenesis",
+        "Pedigree",
+        "Pregnancy",
+        "Prognosis",
+        "Reproductive Techniques, Assisted",
+        "Treatment Outcome",
+        "Tubulin"
+      ],
+      "abstract": "Oocyte maturation defect is a challenging situation in the management of infertility, the etiology may be related to endocrine causes, protocols used in ovarian stimulation, oocyte intrinsic defects or procedures in embryology laboratory. We report three Mexican females in treatment for primary infertility with non-mature oocytes after ovary stimulation and oocyte capture in whom a genetic diagnosis of TUBB8-oocyte maturation defect was revealed by exome sequencing. Two couples achieved pregnancies though oocyte donation after establishing the genetic etiology. Our results expand the role of TUBB8-disorders in patients of non-Asian ethnicity. Oocyte maturation defects of monogenic origin are a growing group of disorders that endocrinologists and reproductive medicine specialists should be aware in order to provide referral to genetics for establish a correct and opportune diagnosis."
+    },
+    {
+      "pmid": "40639803",
+      "title": "Pathogenic variants in DLGAP5 cause female infertility characterized by oocyte maturation arrest and embryonic arrest.",
+      "authors": [
+        "Qu R",
+        "Liang F",
+        "Fan L",
+        "Shi R",
+        "Chen Z",
+        "Chen B",
+        "et al."
+      ],
+      "year": "2025",
+      "journal": "Human reproduction (Oxford, England)",
+      "doi": "10.1093/humrep/deaf139",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Female",
+        "Infertility, Female",
+        "Animals",
+        "Humans",
+        "Mice",
+        "Oocytes",
+        "Adult",
+        "Embryonic Development",
+        "Exome Sequencing",
+        "Oogenesis",
+        "Mutation"
+      ],
+      "abstract": "STUDY QUESTION: Can new genetic factors responsible for oocyte defects be identified in infertile women, especially for those with spindle assembly defects?\nSUMMARY ANSWER: We identified homozygous and compound heterozygous variants of DLGAP5 in three infertile individuals from two independent families.\nWHAT IS KNOWN ALREADY: Some genes have been found to be responsible for female infertility with oocyte maturation defects. During mitosis, DLGAP5 is involved in promoting microtubule polymerization and spindle formation.\nSTUDY DESIGN, SIZE, DURATION: The DLGAP5 variants were identified by whole-exome sequencing in a cohort of 3627 female infertility patients diagnosed with oocyte maturation defects or embryonic development problems, and all participants were recruited from 2015 to 2023. Thirty-six hours after cell transfection, the expression levels of wild-type (WT) and mutant DLGAP5 were evaluated by western blot (n\u2009=\u20093 biological replicates). Human germinal vesicle (GV) oocytes retrieved from assisted reproductive procedure were introduced for cRNA (n\u2009=\u20093-5 oocytes per group) and antibody injection (n\u2009=\u200910-15 oocytes per group). Knock-in (KI) mouse model was generated by CRISPR-Cas9 and genotyping was performed at postnatal Days 10-15. Sexually mature females (6-10\u2009weeks old) were used for fertility test (n\u2009=\u20096 mice per group, lasts 6-8\u2009months), western blot (n\u2009=\u20093 biological replicates), IVF (n\u2009=\u20093 biological replicates), embryos collection (n\u2009=\u20093 biological replicates), immunofluorescence (n\u2009=\u20093 biological replicates), RNA-sequencing (RNA-seq, n\u2009=\u20093 biological replicates), and other functional assays between 2019 and 2023.\nPARTICIPANTS/MATERIALS, SETTING, METHODS: The DLGAP5 variants were identified by whole-exome sequencing and further confirmed by Sanger sequencing. Western blot was used to detect the expression of mutant DLGAP5 in HEK-293T cells after transfection. cRNA injection and immunofluorescence were performed to view the location of DLGAP5 in human oocytes. Knockdown of DLGAP5 by Trim-Away in human oocytes was conducted to observe the effect of DLGAP5 on spindle assembly and oocyte maturation. Then, Dlgap5 KI mice were constructed to mimic the phenotype of the affected individuals. After phenotypic assessment, western blot, IVF, assessment of embryonic development, chromosome counting, RNA-seq, and quantitative real-time PCR were performed to elucidate the pathological mechanism of DLGAP5 variants.\nMAIN RESULTS AND THE ROLE OF CHANCE: We ide"
+    },
+    {
+      "pmid": "40796344",
+      "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.",
+      "authors": [
+        "Hu H",
+        "Wan X",
+        "Sun J",
+        "Zhang S",
+        "Guo J",
+        "Zhang Y",
+        "et al."
+      ],
+      "year": "2025",
+      "journal": "Human reproduction (Oxford, England)",
+      "doi": "10.1093/humrep/deaf158",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Humans",
+        "Female",
+        "Animals",
+        "Mice",
+        "Spindle Apparatus",
+        "Embryonic Development",
+        "Infertility, Female",
+        "HeLa Cells",
+        "Microtubule-Associated Proteins",
+        "Exome Sequencing",
+        "Oocytes",
+        "Alleles"
+      ],
+      "abstract": "STUDY QUESTION: What effects do DLGAP5 defects have on human early embryo development?\nSUMMARY ANSWER: DLGAP5 deficiency disrupts normal spindle assembly through its interaction with TACC3, leading to female infertility characterized by recurrent early embryonic arrest (REEA).\nWHAT IS KNOWN ALREADY: REEA is a significant contributor to failures in assisted reproductive technology. While genetic factors play a crucial role, known gene variants account for only a small proportion of affected individuals, leaving many underlying genetic factors yet to be elucidated. The relationship between spindle assembly and early embryonic development has emerged as a key research focus, however, our understanding of bipolar spindles in human oocytes and early embryos remains limited, highlighting the need for further investigation into the essential molecular players involved.\nSTUDY DESIGN, SIZE, DURATION: A total of 488 female patients experiencing infertility characterized as REEA were recruited from a university-affiliated center from November 2021 to December 2023.\nPARTICIPANTS/MATERIALS, SETTING, METHODS: Whole-exome sequencing was performed on the REEA cohort to identify candidate variants. HeLa cells were transiently transfected with wild-type and mutant plasmids to evaluate protein abundance and localization. Mutant mRNAs were expressed at the zygote stage to monitor subsequent embryonic development. Immunoprecipitation-mass spectrometry was employed to identify altered interacting molecules associated with the candidate variants. Additionally, a site-directed mutant mouse model was developed to investigate the pathogenic mechanisms in vivo, validated with patient oocytes and arrested embryos.\nMAIN RESULTS AND THE ROLE OF CHANCE: The study identified two nonsense variants, one frameshift variant, and one missense pathogenic variant in the DLGAP5 gene of three independent families from the cohort of 488 REEA patients through whole-exome sequencing. All affected individuals displayed a Mendelian recessive inheritance pattern. These variants significantly altered protein length, abundance, or localization, resulting in spindle abnormalities in HeLa cells and mouse zygotes. Furthermore, the microinjection of exogenous mutant DLGAP5 mRNA into mouse zygote and the construction of Dlgap5 site-directed mutant mice successfully replicated the patient phenotypes. Functional studies, both in vivo and in vitro, revealed that DLGAP5 deficiency disrupts normal spindle assembly"
+    },
+    {
+      "pmid": "40252251",
+      "title": "CKAP5 deficiency induces premature ovarian insufficiency.",
+      "authors": [
+        "Hu Z",
+        "Gao J",
+        "Long P",
+        "Quan R",
+        "Huang F",
+        "Jiang J",
+        "et al."
+      ],
+      "year": "2025",
+      "journal": "EBioMedicine",
+      "doi": "10.1016/j.ebiom.2025.105718",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Primary Ovarian Insufficiency",
+        "Female",
+        "Humans",
+        "Animals",
+        "Mice",
+        "Mice, Knockout",
+        "Granulosa Cells",
+        "Disease Models, Animal",
+        "Ovarian Reserve",
+        "Autophagy",
+        "Adult",
+        "Ovary",
+        "Gene Expression Profiling",
+        "Oocytes",
+        "Ovarian Follicle"
+      ],
+      "abstract": "BACKGROUND: Premature ovarian insufficiency (POI) is characterized by ovarian dysfunction that develops from diminished ovarian reserve (DOR). The exact aetiology of POI remains poorly understood. This study aims to elucidate the role of CKAP5 in the regulation of ovarian function and fertility.\nMETHODS: Bulk RNA sequencing of granulosa cells was conducted in the control group and in the patients with DOR to screen for candidate genes, which were further validated by gene burden analysis in a next-generation sequencing cohort of POI and control individuals. Additionally, ovarian reserve was evaluated in heterozygous Ckap5 knockout mice, alongside the ovarian and oocyte single-cell transcriptome analysis. The regulatory mechanism of CKAP5 was studied through in vivo and in vitro experiments.\nFINDINGS: CKAP5 was identified as a key hub gene associated with ovarian ageing. Heterozygous Ckap5 knockout mice exhibited a POI-like phenotype, characterized by a reduced primordial follicle pool and accelerated follicular atresia. CKAP5 promotes autophagy via ATG7 and simultaneously supports DNA damage repair through the ATM. Finally, a variant in CKAP5 (NM_0001008938.4, c.630 + 7_630 + 11delCAAAA) was identified in patients with POI, resulting in protein truncation and loss of function.\nINTERPRETATION: CKAP5 deficiency induces premature ovarian insufficiency in both humans and mice.\nFUNDING: The National Key R&D Program of China (2017YFC1001100), the National Natural Science Foundation of China (81501248, 81471453 and 81801295), the Health Research Project of Hunan Provincial Health Commission (W20243018), the Science and Technology Innovation Program of Hunan Province (2021RC3031), the National Natural Science Foundation of Hunan Province (2022JJ30066), the Scientific Research Program of Hunan Provincial Health Commission (202205033471 and 21B0058), the Open Research Fund of Hunan Provincial Key Laboratory of Regional Hereditary Birth Defects Prevention and Control (HPKL2023013)."
+    }
+  ]
+}

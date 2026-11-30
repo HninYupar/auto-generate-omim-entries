@@ -1,0 +1,24 @@
+{
+  "id": "r107",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "\"PSMF1\"[tiab] AND \"German\"[tiab]",
+    "max_results": 50,
+    "sort": "pub date"
+  },
+  "summary": "1 PubMed hits for '\"PSMF1\"[tiab] AND \"German\"[tiab]'; showing 1 (PubMed read it as: \"PSMF1\"[Title/Abstract] AND \"German\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42649079",
+      "title": "PSMF1 Variants in a German Parkinson's Disease Cohort.",
+      "first_author": "Gabbert C",
+      "year": "2026",
+      "journal": "Mov Disord",
+      "doi": "10.1002/mds.70473",
+      "pubtype": [
+        "Letter"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "r16",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TACC3[tiab] AND (\"human oocytes\"[tiab] OR \"human embryo\"[tiab] OR \"human zygote\"[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for 'TACC3[tiab] AND (\"human oocytes\"[tiab] OR \"human embryo\"[tiab] OR \"human zygote\"[tiab])'; showing 2 (PubMed read it as: \"TACC3\"[Title/Abstract] AND (\"human oocytes\"[Title/Abstract] OR \"human embryo\"[Title/Abstract] OR \"human zygote\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "36395215",
+      "title": "The mechanism of acentrosomal spindle assembly in human oocytes.",
+      "first_author": "Wu T",
+      "year": "2022",
+      "journal": "Science",
+      "doi": "10.1126/science.abq7361",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40796344",
+      "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.",
+      "first_author": "Hu H",
+      "year": "2025",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deaf158",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

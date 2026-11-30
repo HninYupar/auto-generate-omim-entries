@@ -1,0 +1,27 @@
+{
+  "id": "r24",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "39298586[pmid] AND (GNAI2[tiab] AND (patient*[tiab] OR individual*[tiab] OR \"germline\"[tiab]))",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '39298586[pmid] AND (GNAI2[tiab] AND (patient*[tiab] OR individual*[tiab] OR \"germline\"[tiab]))'; showing 1 (PubMed read it as: 39298586[UID] AND (\"GNAI2\"[Title/Abstract] AND (\"patient*\"[Title/Abstract] OR \"individual*\"[Title/Abstract] OR \"germline\"[Title/Abstract])))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "39298586",
+      "title": "Germline mutations in a G protein identify signaling cross-talk in T cells.",
+      "first_author": "Ham H",
+      "year": "2024",
+      "journal": "Science",
+      "doi": "10.1126/science.add8947",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, N.I.H., Extramural"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "OOCYTE/ZYGOTE/EMBRYO MATURATION ARREST 29",
+        "symbol": "OZEMA29",
+        "phenotype_mim_number": "621770",
+        "gene": "TBPL2"
+      },
+      "output": [
+        {
+          "pmid": "37804378",
+          "title": "Compound heterozygous mutations in TBPL2 were identified in an infertile woman with impaired ovarian folliculogenesis."
+        },
+        {
+          "pmid": "33541821",
+          "title": "A recurrent mutation in TBPL2 causes diminished ovarian reserve and female infertility."
+        },
+        {
+          "pmid": "39566493",
+          "title": "Inherited infertility: mapping loci associated with impaired female reproduction."
+        },
+        {
+          "pmid": "33966269",
+          "title": "A homozygous missense mutation in TBPL2 is associated with oocyte maturation arrest and degeneration."
+        },
+        {
+          "pmid": "33893736",
+          "title": "A homozygous variant in TBPL2 was identified in women with oocyte maturation defects and infertility."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621770"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "r95",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "621695[all fields] OR (PSMF1[tiab] AND (arthrogryposis[tiab] OR contracture*[tiab]))",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '621695[all fields] OR (PSMF1[tiab] AND (arthrogryposis[tiab] OR contracture*[tiab]))'; showing 1 (PubMed read it as: \"621695\"[All Fields] OR (\"PSMF1\"[Title/Abstract] AND (\"arthrogryposis\"[Title/Abstract] OR \"contracture*\"[Title/Abstract])))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "20862368",
+      "title": "Structural biology of DNA repair: spatial organisation of the multicomponent complexes of nonhomologous end joining.",
+      "first_author": "Ochi T",
+      "year": "2010",
+      "journal": "J Nucleic Acids",
+      "doi": "10.4061/2010/621695",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

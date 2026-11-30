@@ -1,0 +1,36 @@
+{
+  "id": "r14",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"spermidine/spermine N1-acetyltransferase\"[tiab] OR SAT1[tiab]) AND (\"B-to-Z DNA\"[tiab] OR cGAS[tiab])",
+    "max_results": 50,
+    "sort": "date"
+  },
+  "summary": "2 PubMed hits for '(\"spermidine/spermine N1-acetyltransferase\"[tiab] OR SAT1[tiab]) AND (\"B-to-Z DNA\"[tiab] OR cGAS[tiab])'; showing 2 (PubMed read it as: (\"spermidine/spermine N1-acetyltransferase\"[Title/Abstract] OR \"SAT1\"[Title/Abstract]) AND (\"B-to-Z DNA\"[Title/Abstract] OR \"cGAS\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37848037",
+      "title": "Polyamine metabolism controls B-to-Z DNA transition to orchestrate DNA sensor cGAS activity.",
+      "first_author": "Zhao C",
+      "year": "2023",
+      "journal": "Immunity",
+      "doi": "10.1016/j.immuni.2023.09.012",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "42222888",
+      "title": "Polyamine sequestration of 2'3'-cGAMP constrains intercellular transmission and STING engagement to subvert antitumor immunity.",
+      "first_author": "Ma Y",
+      "year": "2026",
+      "journal": "J Clin Invest",
+      "doi": "10.1172/JCI201460",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "MENDEZ-JOHNSON IMMUNONEUROLOGIC SYNDROME",
+        "symbol": "MEJINS",
+        "phenotype_mim_number": "621585",
+        "gene": "RNU6ATAC"
+      },
+      "output": [
+        {
+          "pmid": "40975062",
+          "title": "Transcriptome-wide outlier approach identifies individuals with minor spliceopathies."
+        },
+        {
+          "pmid": "41864208",
+          "title": "Bi-allelic variants in the non-protein-coding minor spliceosome components RNU6ATAC and RNU4ATAC cause syndromic monogenic autoimmune diabetes."
+        },
+        {
+          "pmid": "41808409",
+          "title": "Bi-allelic RNU6ATAC variants cause a minor spliceopathy characterized by transcriptome-wide minor intron retention and multisystem manifestations."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621585"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "MULTIPLE ENDOCRINE NEOPLASIA, TYPE V",
+        "symbol": "MEN5",
+        "phenotype_mim_number": "621678",
+        "gene": "MAX"
+      },
+      "output": [
+        {
+          "pmid": "33112832",
+          "title": "Genetic predisposition to neural crest-derived tumors: revisiting the role of KIF1B."
+        },
+        {
+          "pmid": "39147856",
+          "title": "International consensus statement on the diagnosis and management of phaeochromocytoma and paraganglioma in children and adolescents."
+        },
+        {
+          "pmid": "41478460",
+          "title": "Multiple endocrine neoplasia type 5 due to germline MAX mutations: a systematic review of tumor spectrum and clinical features."
+        },
+        {
+          "pmid": "21685915",
+          "title": "Exome sequencing identifies MAX mutations as a cause of hereditary pheochromocytoma."
+        },
+        {
+          "pmid": "39934510",
+          "title": "Expanding the phenotype of multiple endocrine neoplasia type 5 (MEN5): Pituitary gigantism, myelolipoma and familial pheochromocytoma due to a germline pathogenic MAX variant."
+        },
+        {
+          "pmid": "39279998",
+          "title": "Genotype and clinical phenotype characteristics of MAX germline mutation-associated pheochromocytoma/paraganglioma syndrome."
+        },
+        {
+          "pmid": "42181030",
+          "title": "A contemporary overview of multiple endocrine neoplasia syndromes: MEN syndromes 1-5 and beyond."
+        },
+        {
+          "pmid": "35285003",
+          "title": "Overview of the 2022 WHO classification of familial endocrine tumor syndromes."
+        },
+        {
+          "pmid": "38325596",
+          "title": "Updates on the genetics of multiple endocrine neoplasia."
+        },
+        {
+          "pmid": "18334619",
+          "title": "The kinesin KIF1B-beta acts downstream from EglN3 to induce apoptosis and is a potential 1p36 tumor suppressor."
+        },
+        {
+          "pmid": "33367756",
+          "title": "Multiple endocrine tumors associated with germline MAX mutations: multiple endocrine neoplasia type 5?"
+        },
+        {
+          "pmid": "29534198",
+          "title": "18F-FDOPA PET/CT imaging of MAX-related pheochromocytoma."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621678"
+  }
+}

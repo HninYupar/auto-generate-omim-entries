@@ -1,0 +1,30 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "CONGENITAL FIBROSIS OF EXTRAOCULAR MUSCLES 3A, SYNDROMIC 2, WITH JOINT CONTRACTURES, DEVELOPMENTAL DELAY, AND PERIPHERAL NEUROPATHY",
+        "symbol": "CFEOM3A2",
+        "phenotype_mim_number": "621666",
+        "gene": "TUBB3"
+      },
+      "output": [
+        {
+          "pmid": "36494820",
+          "title": "Clinical and genetic characteristics of Chinese patients with congenital cranial dysinnervation disorders."
+        },
+        {
+          "pmid": "20074521",
+          "title": "Human TUBB3 mutations perturb microtubule dynamics, kinesin interactions, and axon guidance."
+        },
+        {
+          "pmid": "34652576",
+          "title": "TUBB3 Arg262His causes a recognizable syndrome including CFEOM3, facial palsy, joint contractures, and early-onset peripheral neuropathy."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621666"
+  }
+}

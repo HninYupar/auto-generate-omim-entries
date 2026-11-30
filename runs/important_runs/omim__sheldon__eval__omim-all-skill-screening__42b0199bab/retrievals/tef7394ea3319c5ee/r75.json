@@ -1,0 +1,12 @@
+{
+  "id": "r75",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(42012897[pmid] OR 40621786[pmid] OR 42827379[pmid]) AND (infantile[tiab] OR infant[tiab])",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "0 PubMed hits for '(42012897[pmid] OR 40621786[pmid] OR 42827379[pmid]) AND (infantile[tiab] OR infant[tiab])'; showing 0 (PubMed read it as: (42012897[UID] OR 40621786[UID] OR 42827379[UID]) AND (\"infantile\"[Title/Abstract] OR \"infant\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": []
+}

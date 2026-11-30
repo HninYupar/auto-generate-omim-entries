@@ -1,0 +1,24 @@
+{
+  "id": "r30",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "42420675[pmid] AND (patient*[tiab] OR individual*[tiab] OR subject*[tiab])",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '42420675[pmid] AND (patient*[tiab] OR individual*[tiab] OR subject*[tiab])'; showing 1 (PubMed read it as: 42420675[UID] AND (\"patient*\"[Title/Abstract] OR \"individual*\"[Title/Abstract] OR \"subject*\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42420675",
+      "title": "The NeuroWES project: lessons learned from comprehensive phenotyping and genetic analysis of neurodevelopmental disorders over a decade.",
+      "first_author": "Cardaropoli S",
+      "year": "2026",
+      "journal": "Hum Genet",
+      "doi": "10.1007/s00439-026-02843-4",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

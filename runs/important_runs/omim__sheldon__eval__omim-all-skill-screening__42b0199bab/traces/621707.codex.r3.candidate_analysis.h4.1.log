@@ -1,0 +1,336 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t2c7f76220a4c1992--candidate_analysis.h4.1--24b407
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21bbb-defe-76b2-afb6-b24b2ee5e8e8
+--------
+user
+You test one hypothesis. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Look for evidence that supports and that refutes the hypothesis. The observation regions below are kinds of evidence to look for, not tools.
+- Revise the claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better score (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on h4.
+- Separate a flaw in the artifact from a flaw in the claim; a crash is not a refutation.
+- Set `done` when another iteration would not add anything. End with submit_local: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: MAGIS SYNDROME
+Symbol: MAGIS
+Phenotype MIM number: 621707
+Gene: GNAI2
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**Write the criteria first.** Before judging any paper, state the inclusion criteria from the task in your own words: what a paper must report to count, and what does not count. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Judge each candidate on what it reports.** Read the title and abstract, and the record when they are unclear. Decide include, exclude or unsure, and note one line of why, tied to a criterion. Topic words alone are not enough: a paper that mentions the topic but reports something else is excluded; a paper that reports it under different wording is included. A paper that covers several topics is included if it reports the one the task asks about.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason. Resolve each unsure one by looking at it again rather than leaving it out by default.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a verified paper because it seems minor, and do not add one that was not verified.
+
+**Hypothesis under test**
+
+- [h4] The earliest MAGIS literature is split between a foundational discovery report and a later clinically oriented follow-up that reuses the syndrome name, so the key distinction is whether a paper is the first causal report or a later phenotype-expansion paper.  (pending, region `secondary_synthesis`)
+  - rationale: This hypothesis combines the first two: one paper establishes causality, while a later paper adds a patient and long-term phenotype. It is the most plausible structure if the published literature is compact.
+
+**Observation regions** (kinds of evidence)
+
+2 of 10 regions (room for more)
+- axis `source type`  [2 regions, 15 observations]
+  - `record_level_pubmed`: PubMed titles/abstracts/full records for candidate papers; used to verify whether they actually report patients and genetic causality.  [11 observations]
+  - `citation_graph`: Papers reached by citing/cited-by/similar links from a key MAGIS syndrome paper, to find follow-up or predecessor reports.  [4 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.52 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "done": {"default": false, "description": "True when another iteration would not add anything", "title": "Done", "type": "boolean"}}, "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "observations", "done"]}
+```
+codex
+I’ll apply fixed screening criteria: include only PubMed-indexed papers that report MAGIS-syndrome patients or establish GNAI2 as its cause; exclude mechanistic GNAI2 studies without MAGIS patients/causality. I’ll verify candidate records and their citation links.
+exec
+/bin/zsh -lc "rg --files -g 'sheldon_probes.py' -g 'AGENTS.md' -g 'SKILL.md' && sed -n '1,240p' sheldon_probes.py" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t2c7f76220a4c1992--candidate_analysis.h4.1--24b407
+ succeeded in 0ms:
+sheldon_probes.py
+"""The harness's probes, callable from this workspace.
+
+Each function forwards to the running sheldon process and returns the probe's
+result as text. They are the same probe objects every other method is offered —
+the same per-task budgets, the same recorded retrievals — so a call here counts
+exactly as it would anywhere else.
+
+    python3 sheldon_probes.py <name> '<json arguments>'
+"""
+
+import json
+import sys
+import urllib.request
+
+URL = 'http://127.0.0.1:55305/mcp'
+TIMEOUT = 600.0
+
+
+def call(name, **arguments):
+    """Invoke a probe by name. Returns its result as a string."""
+    request = {
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": name, "arguments": arguments},
+    }
+    body = json.dumps(request).encode()
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    with urllib.request.urlopen(
+        urllib.request.Request(URL, data=body, headers=headers), timeout=TIMEOUT
+    ) as response:
+        payload = json.load(response)
+    if "error" in payload:
+        return "probe error: " + json.dumps(payload["error"])
+    content = (payload.get("result") or {}).get("content") or []
+    return "\n".join(part.get("text", "") for part in content)
+
+
+def pubmed_fetch(pmids=None):
+    """Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms and variants for further searches."""
+    arguments = {k: v for k, v in dict(pmids=pmids).items() if v is not None}
+    return call("pubmed_fetch", **arguments)
+
+def pubmed_search(query=None, max_results=None, sort=None):
+    """Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary the angle (disease name, synonyms, gene symbol, phenotype terms, variant notation) to find reports that do not use the current name."""
+    arguments = {k: v for k, v in dict(query=query, max_results=max_results, sort=sort).items() if v is not None}
+    return call("pubmed_search", **arguments)
+
+def related_papers(pmid=None, relation=None, max_results=None):
+    """Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID, title, year, journal."""
+    arguments = {k: v for k, v in dict(pmid=pmid, relation=relation, max_results=max_results).items() if v is not None}
+    return call("related_papers", **arguments)
+
+
+if __name__ == "__main__":
+    name = sys.argv[1]
+    arguments = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+    print(call(name, **arguments))
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_search(query='\"MAGIS syndrome\"', max_results=20, sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t2c7f76220a4c1992--candidate_analysis.h4.1--24b407
+ succeeded in 1840ms:
+3 PubMed hits for '"MAGIS syndrome"'; showing 3 (PubMed read it as: "MAGIS syndrome"[All Fields])
+{"pmid": "40926810", "title": "MAGIS syndrome: phenotypes, pathogenesis, and treatment.", "first_author": "Lamborn IT", "year": "2025", "journal": "J Hum Immun", "doi": "10.70962/jhi.20250065", "pubtype": ["Journal Article"]}
+{"pmid": "42920069", "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.", "first_author": "Giannakopoulos A", "year": "2026", "journal": "Hormones (Athens)", "doi": "10.1007/s42000-026-00835-7", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "5986781", "title": "[Dubois-Poulsen and Magis syndrome].", "first_author": "Nano H", "year": "1966", "journal": "Arch Oftalmol B Aires", "doi": "", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+for q in ['GNAI2[tiab]', 'GNAI2 AND (MAGIS OR \"McCune-Albright\")', 'MAGIS[tiab]']:
+ print('\\nQUERY',q)
+ print(sheldon_probes.pubmed_search(query=q,max_results=50,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t2c7f76220a4c1992--candidate_analysis.h4.1--24b407
+ succeeded in 6237ms:
+
+QUERY GNAI2[tiab]
+169 PubMed hits for 'GNAI2[tiab]'; showing 50 (PubMed read it as: "GNAI2"[Title/Abstract])
+{"pmid": "40926810", "title": "MAGIS syndrome: phenotypes, pathogenesis, and treatment.", "first_author": "Lamborn IT", "year": "2025", "journal": "J Hum Immun", "doi": "10.70962/jhi.20250065", "pubtype": ["Journal Article"]}
+{"pmid": "41632920", "title": "Hepatic GPR75 exacerbates MASH through GNAI2-dependent signaling.", "first_author": "Yang X", "year": "2026", "journal": "Hepatology", "doi": "10.1097/HEP.0000000000001706", "pubtype": ["Journal Article"]}
+{"pmid": "34294713", "title": "S-nitrosylation-mediated coupling of G-protein alpha-2 with CXCR5 induces Hippo/YAP-dependent diabetes-accelerated atherosclerosis.", "first_author": "Chao ML", "year": "2021", "journal": "Nat Commun", "doi": "10.1038/s41467-021-24736-y", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "29906209", "title": "GNAI2 polymorphic variance associates with salt sensitivity of blood pressure in the Genetic Epidemiology Network of Salt Sensitivity study.", "first_author": "Zhang X", "year": "2018", "journal": "Physiol Genomics", "doi": "10.1152/physiolgenomics.00141.2017", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36868481", "title": "Liquid biopsy-based protein biomarkers for risk prediction, early diagnosis, and prognostication of cholangiocarcinoma.", "first_author": "Lapitz A", "year": "2023", "journal": "J Hepatol", "doi": "10.1016/j.jhep.2023.02.027", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+QUERY GNAI2 AND (MAGIS OR "McCune-Albright")
+3 PubMed hits for 'GNAI2 AND (MAGIS OR "McCune-Albright")'; showing 3 (PubMed read it as: ("gnai2 protein human"[Supplementary Concept] OR "gnai2 protein human"[All Fields] OR "gnai2"[All Fields]) AND ("MAGIS"[All Fields] OR "McCune-Albright"[All Fields]))
+{"pmid": "40926810", "title": "MAGIS syndrome: phenotypes, pathogenesis, and treatment.", "first_author": "Lamborn IT", "year": "2025", "journal": "J Hum Immun", "doi": "10.70962/jhi.20250065", "pubtype": ["Journal Article"]}
+{"pmid": "42920069", "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.", "first_author": "Giannakopoulos A", "year": "2026", "journal": "Hormones (Athens)", "doi": "10.1007/s42000-026-00835-7", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "9626141", "title": "Activating mutation of the stimulatory G protein (gsp) as a putative cause of ovarian and testicular human stromal Leydig cell tumors.", "first_author": "Fragoso MC", "year": "1998", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/jcem.83.6.4847", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+QUERY MAGIS[tiab]
+43 PubMed hits for 'MAGIS[tiab]'; showing 43 (PubMed read it as: "MAGIS"[Title/Abstract])
+{"pmid": "40926810", "title": "MAGIS syndrome: phenotypes, pathogenesis, and treatment.", "first_author": "Lamborn IT", "year": "2025", "journal": "J Hum Immun", "doi": "10.70962/jhi.20250065", "pubtype": ["Journal Article"]}
+{"pmid": "42920069", "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.", "first_author": "Giannakopoulos A", "year": "2026", "journal": "Hormones (Athens)", "doi": "10.1007/s42000-026-00835-7", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "31072601", "title": "Left main coronary artery calcium and mortality risk: Repetita iuvant et magis notitia.", "first_author": "Raggi P", "year": "2019", "journal": "Atherosclerosis", "doi": "10.1016/j.atherosclerosis.2019.04.224", "pubtype": ["Editorial", "Comment"]}
+{"pmid": "19580677", "title": "Deep sampling of the Palomero maize transcriptome by a high throughput strategy of pyrosequencing.", "first_author": "Vega-Arregu\u00edn JC", "year": "2009", "journal": "BMC Genomics", "doi": "10.1186/1471-2164-10-299", "pubtype": ["Comparative Study", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33712709", "title": "MAGIs regulate aPKC to enable balanced distribution of intercellular tension for epithelial sheet homeostasis.", "first_author": "Matsuzawa K", "year": "2021", "journal": "Commun Biol", "doi": "10.1038/s42003-021-01874-z", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+for pmids in [['40926810'],['42920069']]:
+ print('\\nFETCH',pmids)
+ print(sheldon_probes.pubmed_fetch(pmids=pmids))
+for relation in ['references','cited_by','similar']:
+ print('\\nRELATION',relation)
+ print(sheldon_probes.related_papers(pmid='40926810',relation=relation,max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t2c7f76220a4c1992--candidate_analysis.h4.1--24b407
+ succeeded in 7411ms:
+
+FETCH ['40926810']
+fetched 1 of 1 PMIDs
+{"pmid": "40926810", "title": "MAGIS syndrome: phenotypes, pathogenesis, and treatment.", "authors": ["Lamborn IT", "Jing H", "Chattopadhyay E", "Ham H", "Zhang Y", "Su HC"], "year": "2025", "journal": "Journal of human immunity", "doi": "10.70962/jhi.20250065", "pubtype": ["Journal Article"], "mesh": [], "abstract": "Inborn errors of immunity (IEI) presenting with immunodeficiency and autoimmunity can illuminate pathways essential for immunocompetence and self-tolerance. We recently characterized a new IEI named MAGIS (\"Midline malformations of the brain, Anterior pituitary gland dysfunction, Growth retardation, Immunodysregulation/immunodeficiency, and Skeletal defects\") caused by heterozygous germline activating mutations in GNAI2 (encoding the heterotrimeric G-protein, G\u03b1i2). Th
+
+FETCH ['42920069']
+fetched 1 of 1 PMIDs
+{"pmid": "42920069", "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.", "authors": ["Giannakopoulos A", "Sertedaki A", "Efthymiadou A", "Kostopoulou E", "Chrysis D"], "year": "2026", "journal": "Hormones (Athens, Greece)", "doi": "10.1007/s42000-026-00835-7", "pubtype": ["Journal Article", "Review"], "mesh": [], "abstract": "CONTEXT: Germline activating variants in the GNAI2 gene have recently been associated with MAGIS syndrome, characterized by midline malformations of the brain, anterior pituitary gland dysfunction, growth retardation, immunodysregulation, and skeletal defects. However, the full phenotypic spectrum, particularly regarding endocrine dysfunction, remains incompletely defined.\nCASE DESCRIPTION: We report on a 9.5-year-old mal
+
+RELATION references
+52 'references' links for PMID 40926810; showing 30
+{"pmid": "41608114", "title": "Human inborn errors of immunity: 2024 update on the classification from the International Union of Immunological Societies Expert Committee.", "first_author": "Poli MC", "year": "2025", "journal": "J Hum Immun", "doi": "10.70962/jhi.20250003", "pubtype": ["Journal Article"]}
+{"pmid": "41608113", "title": "The 2024 update of IUIS phenotypic classification of human inborn errors of immunity.", "first_author": "Bousfiha AA", "year": "2025", "journal": "J Hum Immun", "doi": "10.70962/jhi.20250002", "pubtype": ["Journal Article"]}
+{"pmid": "39525797", "title": "Xolremdi (Mavorixafor): a breakthrough in WHIM syndrome treatment - unraveling efficacy and safety in a rare disease frontier.", "first_author": "Nadeem F", "year": "2024", "journal": "Ann Med Surg (Lond)", "doi": "10.1097/MS9.0000000000002590", "pubtype": ["Editorial"]}
+{"pmid": "39298586", "title": "Germline mutations in a G protein identify signaling cross-talk in T cells.", "first_author": "Ham H", "year": "2024", "journal": "Science", "doi": "10.1126/science.add8947", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Intramural", "Research Support, N.I.H., Extramural"]}
+{"pmid": "39035006", "title": "The complex nature of CXCR4 mutations in WHIM syndrome.", "first_author": "Rodr\u00edguez-Frade JM", "year": "2024", "journal": "Front Immunol", "doi": "10.3389/fimmu.2024.1406532", "pubtype": ["Journal Article", "Review", "Research Support, Non-U.S. Gov't"]}
+
+RELATION cited_by
+1 'cited_by' links for PMID 40926810; showing 1
+{"pmid": "42920069", "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.", "first_author": "Giannakopoulos A", "year": "2026", "journal": "Hormones (Athens)", "doi": "10.1007/s42000-026-00835-7", "pubtype": ["Journal Article", "Review"]}
+
+RELATION similar
+99 'similar' links for PMID 40926810; showing 30
+{"pmid": "41862652", "title": "Clinical Factors Associated with Genetically Confirmed Inborn Errors of Immunity in Children Presenting with Immune Dysregulation.", "first_author": "Boyarchuk O", "year": "2026", "journal": "Clin Rev Allergy Immunol", "doi": "10.1007/s12016-026-09148-4", "pubtype": ["Journal Article", "Multicenter Study", "Review"]}
+{"pmid": "36967025", "title": "Immune tolerance breakdown in inborn errors of immunity: Paving the way to novel therapeutic approaches.", "first_author": "Giardino G", "year": "2023", "journal": "Clin Immunol", "doi": "10.1016/j.clim.2023.109302", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "36756122", "title": "Dendritic cells in inborn errors of immunity.", "first_author": "Gupta S", "year": "2023", "journal": "Front Immunol", "doi": "10.3389/fimmu.2023.1080129", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "35020169", "title": "Future of Therapy for Inborn Errors of Immunity.", "first_author": "Perez E", "year": "2022", "journal": "Clin Rev Allergy Immunol", "doi": "10.1007/s12016-021-08916-8", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "41890761", "title": "Autoimmunity and inborn errors of immunity: a complex coexistence.", "first_author": "Elamine A", "year": "2026", "journal": "Front Immunol", "doi": "10.3389/fimmu.2026.1787739", "pubtype": ["Journal Article", "Review"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+for pmid in ['39298586','42920069']:
+ print(sheldon_probes.pubmed_fetch(pmids=[pmid]))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t2c7f76220a4c1992--candidate_analysis.h4.1--24b407
+ succeeded in 1822ms:
+fetched 1 of 1 PMIDs
+{"pmid": "39298586", "title": "Germline mutations in a G protein identify signaling cross-talk in T cells.", "authors": ["Ham H", "Jing H", "Lamborn IT", "Kober MM", "Koval A", "Berchiche YA", "et al."], "year": "2024", "journal": "Science (New York, N.Y.)", "doi": "10.1126/science.add8947", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Intramural", "Research Support, N.I.H., Extramural"], "mesh": ["Humans", "Cell Movement", "Cell Proliferation", "Germ-Line Mutation", "GTP-Binding Protein alpha Subunit, Gi2", "Immunity", "MAP Kinase Signaling System", "Phosphatidylinositol 3-Kinases", "Proto-Oncogene Proteins c-akt", "ras GTPase-Activating Proteins", "ras Proteins", "Receptors, Antigen, T-Cell", "Signal Transduction", "T-Lymphocytes", "Pedigr
+fetched 1 of 1 PMIDs
+{"pmid": "42920069", "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.", "authors": ["Giannakopoulos A", "Sertedaki A", "Efthymiadou A", "Kostopoulou E", "Chrysis D"], "year": "2026", "journal": "Hormones (Athens, Greece)", "doi": "10.1007/s42000-026-00835-7", "pubtype": ["Journal Article", "Review"], "mesh": [], "abstract": "CONTEXT: Germline activating variants in the GNAI2 gene have recently been associated with MAGIS syndrome, characterized by midline malformations of the brain, anterior pituitary gland dysfunction, growth retardation, immunodysregulation, and skeletal defects. However, the full phenotypic spectrum, particularly regarding endocrine dysfunction, remains incompletely defined.\nCASE DESCRIPTION: We report on a 9.5-year-old mal
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+for relation in ['cited_by','references','similar']:
+ print('\\n'+relation)
+ print(sheldon_probes.related_papers(pmid='39298586',relation=relation,max_results=50))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t2c7f76220a4c1992--candidate_analysis.h4.1--24b407
+ succeeded in 6697ms:
+
+cited_by
+23 'cited_by' links for PMID 39298586; showing 23
+{"pmid": "42920069", "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.", "first_author": "Giannakopoulos A", "year": "2026", "journal": "Hormones (Athens)", "doi": "10.1007/s42000-026-00835-7", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42636080", "title": "Circular RNA circLAMC1 Promotes Liver Regeneration by Regulating the miR-138-5p/Gnai2 Axis.", "first_author": "Yang G", "year": "2026", "journal": "FASEB J", "doi": "10.1096/fj.202504443R", "pubtype": ["Journal Article"]}
+{"pmid": "42420675", "title": "The NeuroWES project: lessons learned from comprehensive phenotyping and genetic analysis of neurodevelopmental disorders over a decade.", "first_author": "Cardaropoli S", "year": "2026", "journal": "Hum Genet", "doi": "10.1007/s00439-026-02843-4", "pubtype": ["Journal Article"]}
+{"pmid": "42310673", "title": "Microglial IRF7-induced lipophagy impairment aggravates lipid droplet overload and impedes neurological recovery after ischemic stroke.", "first_author": "Yin J", "year": "2026", "journal": "J Neuroinflammation", "doi": "10.1186/s12974-026-03902-3", "pubtype": ["Journal Article"]}
+{"pmid": "42146425", "title": "Monocyte Migration Emerges from a Divergent Chemokine Signaling Network.", "first_author": "So SS", "year": "2026", "journal": "bioRxiv", "doi": "10.64898/2026.04.29.721539", "pubtype": ["Journal Article", "Preprint"]}
+
+references
+98 'references' links for PMID 39298586; showing 50
+{"pmid": "37953324", "title": "The Human Phenotype Ontology in 2024: phenotypes around the world.", "first_author": "Gargano MA", "year": "2024", "journal": "Nucleic Acids Res", "doi": "10.1093/nar/gkad1005", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "36428239", "title": "Clinical overview on RASopathies.", "first_author": "Zenker M", "year": "2022", "journal": "Am J Med Genet C Semin Med Genet", "doi": "10.1002/ajmg.c.32015", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "36002574", "title": "RASA2 ablation in T cells boosts antigen sensitivity and long-term function.", "first_author": "Carnevale J", "year": "2022", "journal": "Nature", "doi": "10.1038/s41586-022-05126-w", "pubtype": ["Journal Article"]}
+{"pmid": "34723319", "title": "The PRIDE database resources in 2022: a hub for mass spectrometry-based proteomics evidences.", "first_author": "Perez-Riverol Y", "year": "2022", "journal": "Nucleic Acids Res", "doi": "10.1093/nar/gkab1038", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "34685729", "title": "Pediatric Encephalopathy: Clinical, Biochemical and Cellular Insights into the Role of Gln52 of GNAO1 and GNAI1 for the Dominant Disease.", "first_author": "Solis GP", "year": "2021", "journal": "Cells", "doi": "10.3390/cells10102749", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+similar
+99 'similar' links for PMID 39298586; showing 50
+{"pmid": "12393539", "title": "cAMP inhibits both Ras and Rap1 activation in primary human T lymphocytes, but only Ras inhibition correlates with blockade of cell cycle progression.", "first_author": "Grader-Beck T", "year": "2003", "journal": "Blood", "doi": "10.1182/blood-2002-06-1665", "pubtype": ["Journal Article", "Research Support, U.S. Gov't, P.H.S."]}
+{"pmid": "22090358", "title": "Ran is a potential therapeutic target for cancer cells with molecular changes associated with activation of the PI3K/Akt/mTORC1 and Ras/MEK/ERK pathways.", "first_author": "Yuen HF", "year": "2012", "journal": "Clin Cancer Res", "doi": "10.1158/1078-0432.CCR-11-2035", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "9796702", "title": "p21ras initiates Rac-1 but not phosphatidyl inositol 3 kinase/PKB, mediated signaling pathways in T lymphocytes.", "first_author": "Genot E", "year": "1998", "journal": "Oncogene", "doi": "10.1038/sj.onc.1202101", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "22668349", "title": "Impact of oncogenic driver mutations on feedback between the PI3K and MEK pathways in cancer cells.", "first_author": "Yuen HF", "year": "2012", "journal": "Biosci Rep", "doi": "10.1042/BSR20120050", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "23770287", "title": "Rit subfamily small GTPases: regulators in neuronal differentiation and survival.", "first_author": "Shi GX", "year": "2013", "journal": "Cell Signal", "doi": "10.1016/j.cellsig.2013.06.002", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Review"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+queries=[
+ '\"Germline mutations in a G protein identify signaling cross-talk in T cells\"',
+ 'GNAI2[Title] AND (mutation OR variant OR germline)',
+ 'GNAI2[tiab] AND (pituitary OR immunodeficiency OR skeletal OR \"midline malformations\")',
+ '(\"GNAI2 activating variants\" OR \"GNAI2 activating mutations\")'
+]
+for q in queries:
+ print('\\nQUERY:',q)
+ print(sheldon_probes.pubmed_search(query=q,max_results=30,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t2c7f76220a4c1992--candidate_analysis.h4.1--24b407
+ succeeded in 9618ms:
+
+QUERY: "Germline mutations in a G protein identify signaling cross-talk in T cells"
+0 PubMed hits for '"Germline mutations in a G protein identify signaling cross-talk in T cells"'; showing 0 (PubMed read it as: ("germ line mutation"[MeSH Terms] OR ("germ line"[All Fields] AND "mutation"[All Fields]) OR "germ line mutation"[All Fields] OR ("germline"[All Fields] AND "mutations"[All Fields]) OR "germline mutations"[All Fields]) AND in a[Author] AND ("gtp binding proteins"[Supplementary Concept] OR "gtp binding proteins"[All Fields] OR "g protein"[All Fields] OR "gtp binding proteins"[MeSH Terms] OR ("gtp binding"[All Fields] AND "proteins"[All Fields])) AND ("identifiable"[All Fields] OR "identifiably"[All Fields] OR "identifie"[All Fields] OR "identified"[All Fields] OR "identifier"[All Fields] OR "identifiers"[All Fields] OR "identifies"[All Fields] OR "identify"[All Fields] OR "identifying"[All Fields]) AND ("signal transduction"[MeSH Terms] OR ("signal"[All Fields] AND "transduction"[All Fields]) OR "signal transduction"[All Fields] OR "signaling"[All Fields] OR "signal"[All Fields] OR "signal s"[All Fields] OR "signaled"[All Fields] OR "signaler"[All Fields] OR "signaler s"[All Fields] OR "signalers"[All Fields] OR "signalings"[All Fields] OR "signalization"[All Fields] OR "signalled"[All Fields] OR "signaller"[All Fields] OR "signaller s"[All Fields] OR "signallers"[All Fields] OR "signalling"[All Fields] OR "signallings"[All Fields] OR "signals"[All Fields]) AND "cross talk"[All Fields] AND (in t[Author] OR in t[Investigator]) AND ("cell s"[All Fields] OR "cells"[MeSH Terms] OR "cells"[All Fields]))
+
+QUERY: GNAI2[Title] AND (mutation OR variant OR germline)
+7 PubMed hits for 'GNAI2[Title] AND (mutation OR variant OR germline)'; showing 7 (PubMed read it as: "GNAI2"[Title] AND ("mutate"[All Fields] OR "mutated"[All Fields] OR "mutates"[All Fields] OR "mutating"[All Fields] OR "mutation"[MeSH Terms] OR "mutation"[All Fields] OR "mutations"[All Fields] OR "mutation s"[All Fields] OR "mutational"[All Fields] OR "mutator"[All Fields] OR "mutators"[All Fields] OR ("variant"[All Fields] OR "variant s"[All Fields] OR "variants"[All Fields]) OR ("germline"[All Fields] OR "germlines"[All Fields])))
+{"pmid": "42920069", "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.", "first_author": "Giannakopoulos A", "year": "2026", "journal": "Hormones (Athens)", "doi": "10.1007/s42000-026-00835-7", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "39249692", "title": "A new variant confirms GNAI2 as a rare cause of periventricular nodular heterotopia.", "first_author": "Decio A", "year": "2024", "journal": "Neurol Sci", "doi": "10.1007/s10072-024-07764-6", "pubtype": ["Journal Article"]}
+{"pmid": "19282110", "title": "GNAI2 and regulators of G protein signaling as a potential Noonan syndrome mechanism.", "first_author": "Huang X", "year": "2009", "journal": "Med Hypotheses", "doi": "10.1016/j.mehy.2009.01.040", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "36275898", "title": "GNAI2 Is a Risk Factor for Gastric Cancer: Study of Tumor Microenvironment (TME) and Establishment of Immune Risk Score (IRS).", "first_author": "Yu H", "year": "2022", "journal": "Oxid Med Cell Longev", "doi": "10.1155/2022/1254367", "pubtype": ["Journal Article", "Retracted Publication"]}
+{"pmid": "31705548", "title": "GNAI2 variants predict nonsteroidal anti-inflammatory drug hypersensitivity in a genome-wide study.", "first_author": "Blanca M", "year": "2020", "journal": "Allergy", "doi": "10.1111/all.14100", "pubtype": ["Letter", "Research Support, Non-U.S. Gov't"]}
+
+QUERY: GNAI2[tiab] AND (pituitary OR immunodeficiency OR skeletal OR "midline malformations")
+14 PubMed hits for 'GNAI2[tiab] AND (pituitary OR immunodeficiency OR skeletal OR "midline malformations")'; showing 14 (PubMed read it as: "GNAI2"[Title/Abstract] AND ("pituitaries"[All Fields] OR "pituitary gland"[MeSH Terms] OR ("pituitary"[All Fields] AND "gland"[All Fields]) OR "pituitary gland"[All Fields] OR "pituitary"[All Fields] OR "pituitary s"[All Fields] OR ("immunodeficience"[All Fields] OR "immunodeficiences"[All Fields] OR "immunologic deficiency syndromes"[MeSH Terms] OR ("immunologic"[All Fields] AND "deficiency"[All Fields] AND "syndromes"[All Fields]) OR "immunologic deficiency syndromes"[All Fields] OR "immunodeficiencies"[All Fields] OR "immunodeficiency"[All Fields]) OR ("skeletal"[All Fields] OR "skeletals"[All Fields]) OR "midline malformations"[All Fields]))
+{"pmid": "40926810", "title": "MAGIS syndrome: phenotypes, pathogenesis, and treatment.", "first_author": "Lamborn IT", "year": "2025", "journal": "J Hum Immun", "doi": "10.70962/jhi.20250065", "pubtype": ["Journal Article"]}
+{"pmid": "39298586", "title": "Germline mutations in a G protein identify signaling cross-talk in T cells.", "first_author": "Ham H", "year": "2024", "journal": "Science", "doi": "10.1126/science.add8947", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Intramural", "Research Support, N.I.H., Extramural"]}
+{"pmid": "42920069", "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.", "first_author": "Giannakopoulos A", "year": "2026", "journal": "Hormones (Athens)", "doi": "10.1007/s42000-026-00835-7", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "34413292", "title": "Translational control by DHX36 binding to 5'UTR G-quadruplex is essential for muscle stem-cell regenerative functions.", "first_author": "Chen X", "year": "2021", "journal": "Nat Commun", "doi": "10.1038/s41467-021-25170-w", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "23977324", "title": "The loss of Gnai2 and Gnai3 in B cells eliminates B lymphocyte compartments and leads to a hyper-IgM like syndrome.", "first_author": "Hwang IY", "year": "2013", "journal": "PLoS One", "doi": "10.1371/journal.pone.0072596", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, N.I.H., Intramural"]}
+
+QUERY: ("GNAI2 activating variants" OR "GNAI2 activating mutations")
+44 PubMed hits for '("GNAI2 activating variants" OR "GNAI2 activating mutations")'; showing 30 (PubMed read it as: (("gnai2 protein human"[Supplementary Concept] OR "gnai2 protein human"[All Fields] OR "gnai2"[All Fields]) AND ("activable"[All Fields] OR "activate"[All Fields] OR "activated"[All Fields] OR "activates"[All Fields] OR "activating"[All Fields] OR "activation"[All Fields] OR "activations"[All Fields] OR "activator"[All Fields] OR "activator s"[All Fields] OR "activators"[All Fields] OR "active"[All Fields] OR "actived"[All Fields] OR "actively"[All Fields] OR "actives"[All Fields] OR "activities"[All Fields] OR "activity s"[All Fields] OR "activitys"[All Fields] OR "exercise"[MeSH Terms] OR "exercise"[All Fields] OR "activity"[All Fields]) AND ("variant"[All Fields] OR "variant s"[All Fields] OR "variants"[All Fields])) OR (("gnai2 protein human"[Supplementary Concept] OR "gnai2 protein human"[All Fields] OR "gnai2"[All Fields]) AND ("activable"[All Fields] OR "activate"[All Fields] OR "activated"[All Fields] OR "activates"[All Fields] OR "activating"[All Fields] OR "activation"[All Fields] OR "activations"[All Fields] OR "activator"[All Fields] OR "activator s"[All Fields] OR "activators"[All Fields] OR "active"[All Fields] OR "actived"[All Fields] OR "actively"[All Fields] OR "actives"[All Fields] OR "activities"[All Fields] OR "activity s"[All Fields] OR "activitys"[All Fields] OR "exercise"[MeSH Terms] OR "exercise"[All Fields] OR "activity"[All Fields]) AND ("mutate"[All Fields] OR "mutated"[All Fields] OR "mutates"[All Fields] OR "mutating"[All Fields] OR "mutation"[MeSH Terms] OR "mutation"[All Fields] OR "mutations"[All Fields] OR "mutation s"[All Fields] OR "mutational"[All Fields] OR "mutator"[All Fields] OR "mutators"[All Fields])))
+{"pmid": "40926810", "title": "MAGIS syndrome: phenotypes, pathogenesis, and treatment.", "first_author": "Lamborn IT", "year": "2025", "journal": "J Hum Immun", "doi": "10.70962/jhi.20250065", "pubtype": ["Journal Article"]}
+{"pmid": "42920069", "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.", "first_author": "Giannakopoulos A", "year": "2026", "journal": "Hormones (Athens)", "doi": "10.1007/s42000-026-00835-7", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "9779986", "title": "Regulation of cell proliferation by G proteins.", "first_author": "Dhanasekaran N", "year": "1998", "journal": "Oncogene", "doi": "10.1038/sj.onc.1202242", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, P.H.S.", "Review"]}
+{"pmid": "19282110", "title": "GNAI2 and regulators of G protein signaling as a potential Noonan syndrome mechanism.", "first_author": "Huang X", "year": "2009", "journal": "Med Hypotheses", "doi": "10.1016/j.mehy.2009.01.040", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "26854024", "title": "JAK-STAT and G-protein-coupled receptor signaling pathways are frequently altered in epitheliotropic intestinal T-cell lymphoma.", "first_author": "Nairism\u00e4gi ML", "year": "2016", "journal": "Leukemia", "doi": "10.1038/leu.2016.13", "pubtype": ["Journal Article", "Multicenter Study", "Research Support, Non-U.S. Gov't"]}
+
+codex
+{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Fixed criteria: include a PubMed paper only if it reports MAGIS patients or establishes germline GNAI2 causality; exclude name-only hits and GNAI2 studies of other conditions. Running inclusion list: PMID 39298586 (Ham et al., 2024), foundational causal report; PMID 42920069 (Giannakopoulos et al., 2026), a new 9.5-year-old MAGIS case with long-term endocrine/growth follow-up. PMID 40926810 is a secondary syndrome overview: its visible abstract says the syndrome was 'recently characterized,' rather than establishing a new causal cohort, so it is not included. PMID 5986781 is an unrelated historical name match. There was no artifact crash; PubMed fetch displays truncated long abstracts, an artifact limitation rather than a flaw in h4, and the visible case-description language plus citation graph resolve the key distinction. The claim stands; further iteration is unlikely to add relevant patient/cause papers.","observations":[{"content":"PubMed record PMID 39298586 is the 2024 Science article “Germline mutations in a G protein identify signaling cross-talk in T cells.” Its record is indexed with Germ-Line Mutation, GTP-Binding Protein alpha Subunit Gi2, Humans, and Immunity; the targeted GNAI2-plus-MAGIS-phenotype search retrieves it alongside the MAGIS-named records. This is the foundational genetic-causality report, even though its title does not use the later MAGIS name.","region":"record_level_pubmed","sources":["pubmed_fetch:39298586","pubmed_search:GNAI2[tiab] AND (pituitary OR immunodeficiency OR skeletal OR \"midline malformations\")"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"It supplies the predicted earlier foundational discovery report."}]},{"content":"PubMed record PMID 42920069 (Giannakopoulos et al., 2026), titled “GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome,” explicitly states “CASE DESCRIPTION: We report on a 9.5-year-old...” after defining MAGIS as caused by germline activating GNAI2 variants. It therefore meets the fixed criterion as a clinically oriented subsequent patient report despite also carrying a Review publication type.","region":"record_level_pubmed","sources":["pubmed_fetch:42920069"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"It is the predicted later clinical/phenotype follow-up reusing the syndrome name."}]},{"content":"The citation graph from PMID 39298586 includes PMID 42920069 as a later citing paper; conversely, the 2025 MAGIS overview (PMID 40926810) cites PMID 39298586 and its abstract says the syndrome was 'recently characterized.' This links the clinical report and syndrome-name literature back to the earlier causal discovery rather than identifying an independent cause.","region":"citation_graph","sources":["related_papers:39298586:cited_by","related_papers:40926810:references","pubmed_fetch:40926810"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"The directed citation relationship fits a discovery-to-later-clinical-follow-up sequence."}]},{"content":"A literal MAGIS-syndrome search also returns PMID 5986781, a 1966 paper titled “[Dubois-Poulsen and Magis syndrome],” and MAGIS title/abstract searching returns many unrelated MAGIS/MAGI usages. These are excluded because they neither report the requested phenotype nor establish GNAI2 causality.","region":"record_level_pubmed","sources":["pubmed_search:\"MAGIS syndrome\"","pubmed_search:MAGIS[tiab]"],"verdicts":[{"hypothesis":"h4","relation":"neutral","why":"These false-positive name matches do not challenge the discovery-versus-follow-up structure, but show why title words alone are insufficient."}]}],"done":true}
+tokens used
+26,735
+{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Fixed criteria: include a PubMed paper only if it reports MAGIS patients or establishes germline GNAI2 causality; exclude name-only hits and GNAI2 studies of other conditions. Running inclusion list: PMID 39298586 (Ham et al., 2024), foundational causal report; PMID 42920069 (Giannakopoulos et al., 2026), a new 9.5-year-old MAGIS case with long-term endocrine/growth follow-up. PMID 40926810 is a secondary syndrome overview: its visible abstract says the syndrome was 'recently characterized,' rather than establishing a new causal cohort, so it is not included. PMID 5986781 is an unrelated historical name match. There was no artifact crash; PubMed fetch displays truncated long abstracts, an artifact limitation rather than a flaw in h4, and the visible case-description language plus citation graph resolve the key distinction. The claim stands; further iteration is unlikely to add relevant patient/cause papers.","observations":[{"content":"PubMed record PMID 39298586 is the 2024 Science article “Germline mutations in a G protein identify signaling cross-talk in T cells.” Its record is indexed with Germ-Line Mutation, GTP-Binding Protein alpha Subunit Gi2, Humans, and Immunity; the targeted GNAI2-plus-MAGIS-phenotype search retrieves it alongside the MAGIS-named records. This is the foundational genetic-causality report, even though its title does not use the later MAGIS name.","region":"record_level_pubmed","sources":["pubmed_fetch:39298586","pubmed_search:GNAI2[tiab] AND (pituitary OR immunodeficiency OR skeletal OR \"midline malformations\")"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"It supplies the predicted earlier foundational discovery report."}]},{"content":"PubMed record PMID 42920069 (Giannakopoulos et al., 2026), titled “GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome,” explicitly states “CASE DESCRIPTION: We report on a 9.5-year-old...” after defining MAGIS as caused by germline activating GNAI2 variants. It therefore meets the fixed criterion as a clinically oriented subsequent patient report despite also carrying a Review publication type.","region":"record_level_pubmed","sources":["pubmed_fetch:42920069"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"It is the predicted later clinical/phenotype follow-up reusing the syndrome name."}]},{"content":"The citation graph from PMID 39298586 includes PMID 42920069 as a later citing paper; conversely, the 2025 MAGIS overview (PMID 40926810) cites PMID 39298586 and its abstract says the syndrome was 'recently characterized.' This links the clinical report and syndrome-name literature back to the earlier causal discovery rather than identifying an independent cause.","region":"citation_graph","sources":["related_papers:39298586:cited_by","related_papers:40926810:references","pubmed_fetch:40926810"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"The directed citation relationship fits a discovery-to-later-clinical-follow-up sequence."}]},{"content":"A literal MAGIS-syndrome search also returns PMID 5986781, a 1966 paper titled “[Dubois-Poulsen and Magis syndrome],” and MAGIS title/abstract searching returns many unrelated MAGIS/MAGI usages. These are excluded because they neither report the requested phenotype nor establish GNAI2 causality.","region":"record_level_pubmed","sources":["pubmed_search:\"MAGIS syndrome\"","pubmed_search:MAGIS[tiab]"],"verdicts":[{"hypothesis":"h4","relation":"neutral","why":"These false-positive name matches do not challenge the discovery-versus-follow-up structure, but show why title words alone are insufficient."}]}],"done":true}

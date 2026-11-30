@@ -1,0 +1,36 @@
+{
+  "id": "r83",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"Developmental and epileptic encephalopathy 42\"[tiab] OR DEE42B[tiab] OR 621692[All Fields])",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for '(\"Developmental and epileptic encephalopathy 42\"[tiab] OR DEE42B[tiab] OR 621692[All Fields])'; showing 2 (PubMed read it as: \"Developmental and epileptic encephalopathy 42\"[Title/Abstract] OR \"621692\"[All Fields])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35041321",
+      "title": "[Diversity of CACNA1A-related disorders].",
+      "first_author": "Rudenskaya GE",
+      "year": "2021",
+      "journal": "Zh Nevrol Psikhiatr Im S S Korsakova",
+      "doi": "10.17116/jnevro2021121121106",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42272544",
+      "title": "Facing the Side Effects: Patient-Reported Adverse Outcomes of NSAIDs for Chronic Pain Management in North India.",
+      "first_author": "Bakshi K",
+      "year": "2026",
+      "journal": "J Patient Exp",
+      "doi": "10.1177/23743735261459747",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

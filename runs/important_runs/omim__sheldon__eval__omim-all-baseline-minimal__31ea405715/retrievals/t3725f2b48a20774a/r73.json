@@ -1,0 +1,50 @@
+{
+  "id": "r73",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "CACNA1A[tiab] AND (epileptic encephalopathy[tiab] OR epileptic encephalopathies[tiab]) AND \"2016\"[dp]",
+    "max_results": 100,
+    "sort": "pub date"
+  },
+  "summary": "3 PubMed hits for 'CACNA1A[tiab] AND (epileptic encephalopathy[tiab] OR epileptic encephalopathies[tiab]) AND \"2016\"[dp]'; showing 3 (PubMed read it as: \"CACNA1A\"[Title/Abstract] AND (\"epileptic encephalopathy\"[Title/Abstract] OR \"epileptic encephalopathies\"[Title/Abstract]) AND 2016/01/01:2016/12/31[Date - Publication])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "27476654",
+      "title": "De Novo Mutations in SLC1A2 and CACNA1A Are Important Causes of Epileptic Encephalopathies.",
+      "first_author": "Epi4K Consortium",
+      "year": "2016",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2016.06.003",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "27250579",
+      "title": "Biallelic CACNA1A mutations cause early onset epileptic encephalopathy with progressive cerebral, cerebellar, and optic nerve atrophy.",
+      "first_author": "Reinson K",
+      "year": "2016",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.37678",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27212419",
+      "title": "Dramatic Response After Lamotrigine in a Patient With Epileptic Encephalopathy and a De NovoCACNA1A Variant.",
+      "first_author": "Byers HM",
+      "year": "2016",
+      "journal": "Pediatr Neurol",
+      "doi": "10.1016/j.pediatrneurol.2016.03.012",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    }
+  ]
+}

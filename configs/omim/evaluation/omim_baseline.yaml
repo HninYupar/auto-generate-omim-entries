@@ -1,0 +1,79 @@
+# HELD-OUT EVALUATION. Identical to ../training/omim_baseline.yaml except split: eval and the tag.
+# Do not look at these results and then change a skill: that turns the
+# evaluation diseases into training data.
+# OMIM baseline: out-of-the-box SHELDON asked only for "relevant papers".
+# The same method, models, tools and budget as omim_codexround_schema_message.yaml;
+# only the task statement differs: the disease, symbol, MIM number and gene,
+# then "Find relevant papers on this disease. Use PubMed; do not consult OMIM."
+# No definition of what counts as relevant and no search advice: those are
+# for skills to add, and every skill config is compared against this one.
+#
+#   sheldon run -c configs/omim/evaluation/omim_baseline.yaml --dry-run
+#   sheldon run -c configs/omim/evaluation/omim_baseline.yaml
+extends: ../../default.yaml
+
+benchmark: omim
+split: eval           # the 20 held-out diseases (data/omim/evaluation): run only once the skills are frozen
+method: sheldon
+engine: toolloop
+effort: default
+
+max_rounds: 4
+max_calls: null
+max_usd: 5.0
+max_seconds: 3600
+
+tag: omim-eval-baseline-mini-terra   # prompt - toolloop model - codex model
+concurrency: 5
+
+# tasks: every disease in the split (data/omim/training for split: train)
+
+params:
+  mode: session
+  n_initial: 2
+  select_k: 2
+  rounds: 4
+  # With no score to rank by, the closing call is asked from the evidence
+  # (as in 098 for DiagnosisArena; OMIM's recall is only known after the run).
+  finalize: evidence
+  candidate_analysis_min_gain_pct: 0.5
+  candidate_analysis_patience: 2
+  candidate_analysis_concurrent: true
+  set_aside_cooldown: 3
+  stagnation_rounds: 2
+  max_regions: 10
+  
+  candidate_analysis_max_evals: 1
+  candidate_analysis_batch: true
+  session_all_tools: true
+  round_in_codex: true
+  candidate_analysis_engine: codex
+  candidate_analysis_engine_params:
+    binary: codex
+    timeout: 1200
+    spend_urge: false
+    session_schema: message
+    serve_probes: true       # codex gets the PubMed tools over MCP
+    # `research` (the mentor's setting): codex reaches the PubMed tools
+    # through a script it runs in its shell (sheldon_probes.py), which needs
+    # the shell's network. `reason` cuts that off and codex can test nothing.
+    # Without the network jail (Linux only) the shell can reach the internet
+    # too, omim.org included: after a run, check the codex logs for "omim.org".
+    mode: research
+    cwd: scratch/omim-codex-work
+    usd_watchdog: true
+    rates: [2.00, 12.00]
+    probe_timeout: 600
+  engine_params:
+    timeout: 600
+
+  # --- OMIM-specific ---
+  # No web: a web search can land on omim.org, the answer key. The PubMed
+  # probes are the solver's only tools; `probes: []` drops run_shell too.
+  web_tools: false
+  probes: []
+  offer_tools: true
+  network_jail: false        # omim has no jail (and macOS has no bubblewrap)
+  benchmark_opts:
+    gene_hint: true          # as in the earlier OMIM runs; false hides the gene
+    prompt: baseline         # the disease and "find relevant papers"; no definition of relevant, no advice

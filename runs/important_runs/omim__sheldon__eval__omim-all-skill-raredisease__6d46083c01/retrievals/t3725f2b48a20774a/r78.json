@@ -1,0 +1,63 @@
+{
+  "id": "r78",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "CACNA1A[tiab] AND (atrophy[tiab] OR \"cerebellar atrophy\"[tiab]) AND (biallelic[tiab] OR \"compound heterozygous\"[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "4 PubMed hits for 'CACNA1A[tiab] AND (atrophy[tiab] OR \"cerebellar atrophy\"[tiab]) AND (biallelic[tiab] OR \"compound heterozygous\"[tiab])'; showing 4 (PubMed read it as: \"CACNA1A\"[Title/Abstract] AND (\"atrophy\"[Title/Abstract] OR \"cerebellar atrophy\"[Title/Abstract]) AND (\"biallelic\"[Title/Abstract] OR \"compound heterozygous\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "36063114",
+      "title": "Biallelic CACNA1A variants: Review of literature and report of a child with drug-resistant epilepsy and developmental delay.",
+      "first_author": "Wong-Spracklen VMY",
+      "year": "2022",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.62960",
+      "pubtype": [
+        "Case Reports",
+        "Review",
+        "Research Support, Non-U.S. Gov't",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39416668",
+      "title": "Intrafamilial neurological phenotypic variability due to either biallelic or monoallelic pathogenic variants in CACNA1A.",
+      "first_author": "Mammadova D",
+      "year": "2024",
+      "journal": "Front Neurol",
+      "doi": "10.3389/fneur.2024.1458109",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24091540",
+      "title": "Diagnostic utility of whole exome sequencing in patients showing cerebellar and/or vermis atrophy in childhood.",
+      "first_author": "Ohba C",
+      "year": "2013",
+      "journal": "Neurogenetics",
+      "doi": "10.1007/s10048-013-0375-8",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27250579",
+      "title": "Biallelic CACNA1A mutations cause early onset epileptic encephalopathy with progressive cerebral, cerebellar, and optic nerve atrophy.",
+      "first_author": "Reinson K",
+      "year": "2016",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.37678",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

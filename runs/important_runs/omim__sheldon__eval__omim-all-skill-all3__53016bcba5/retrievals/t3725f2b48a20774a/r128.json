@@ -1,0 +1,38 @@
+{
+  "id": "r128",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "CACNA1A[tiab] AND (adult[tiab] OR adulthood[tiab]) AND (\"developmental and epileptic encephalopathy\"[tiab] OR \"epileptic encephalopathy\"[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "2 PubMed hits for 'CACNA1A[tiab] AND (adult[tiab] OR adulthood[tiab]) AND (\"developmental and epileptic encephalopathy\"[tiab] OR \"epileptic encephalopathy\"[tiab])'; showing 2 (PubMed read it as: \"CACNA1A\"[Title/Abstract] AND (\"adult\"[Title/Abstract] OR \"adulthood\"[Title/Abstract]) AND (\"developmental and epileptic encephalopathy\"[Title/Abstract] OR \"epileptic encephalopathy\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41718461",
+      "title": "Expanding the phenotypic spectrum of CACNA1A-related developmental and epileptic encephalopathy in adults.",
+      "first_author": "Palumbo O",
+      "year": "2026",
+      "journal": "Epileptic Disord",
+      "doi": "10.1002/epd2.70207",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    },
+    {
+      "pmid": "27250579",
+      "title": "Biallelic CACNA1A mutations cause early onset epileptic encephalopathy with progressive cerebral, cerebellar, and optic nerve atrophy.",
+      "first_author": "Reinson K",
+      "year": "2016",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.37678",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

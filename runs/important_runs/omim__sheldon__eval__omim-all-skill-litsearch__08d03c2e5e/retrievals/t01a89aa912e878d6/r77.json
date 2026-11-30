@@ -1,0 +1,633 @@
+{
+  "id": "r77",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"early-onset Parkinson\"[tiab] OR \"childhood-onset neurodegeneration\"[tiab] OR \"movement disorder\"[tiab]) AND (PSMF1[tiab] OR proteasome[tiab])",
+    "max_results": 50,
+    "sort": "date"
+  },
+  "summary": "60 PubMed hits for '(\"early-onset Parkinson\"[tiab] OR \"childhood-onset neurodegeneration\"[tiab] OR \"movement disorder\"[tiab]) AND (PSMF1[tiab] OR proteasome[tiab])'; showing 50 (PubMed read it as: (\"early-onset Parkinson\"[Title/Abstract] OR \"childhood-onset neurodegeneration\"[Title/Abstract] OR \"movement disorder\"[Title/Abstract]) AND (\"PSMF1\"[Title/Abstract] OR \"proteasome\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "28273839",
+      "title": "Parkinson's Disease: From Pathogenesis to Pharmacogenomics.",
+      "first_author": "Cacabelos R",
+      "year": "2017",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms18030551",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "26926119",
+      "title": "Targeting \u03b1-synuclein: Therapeutic options.",
+      "first_author": "Dehay B",
+      "year": "2016",
+      "journal": "Mov Disord",
+      "doi": "10.1002/mds.26568",
+      "pubtype": [
+        "Journal Article",
+        "Review",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39148840",
+      "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.",
+      "first_author": "Magrinelli F",
+      "year": "2025",
+      "journal": "medRxiv",
+      "doi": "10.1101/2024.06.19.24308302",
+      "pubtype": [
+        "Journal Article",
+        "Preprint"
+      ]
+    },
+    {
+      "pmid": "15767499",
+      "title": "Molecular pathogenesis of Parkinson disease.",
+      "first_author": "Eriksen JL",
+      "year": "2005",
+      "journal": "Arch Neurol",
+      "doi": "10.1001/archneur.62.3.353",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S.",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "35701754",
+      "title": "Impaired mitochondrial accumulation and Lewy pathology in neuron-specific FBXO7-deficient mice.",
+      "first_author": "Noda S",
+      "year": "2022",
+      "journal": "Mol Brain",
+      "doi": "10.1186/s13041-022-00936-5",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "16022590",
+      "title": "Molecular pathophysiology of Parkinson's disease.",
+      "first_author": "Moore DJ",
+      "year": "2005",
+      "journal": "Annu Rev Neurosci",
+      "doi": "10.1146/annurev.neuro.28.061604.135718",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S.",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "33354788",
+      "title": "Cytosolic PINK1 orchestrates protein translation during proteasomal stress by phosphorylating the translation elongation factor eEF1A1.",
+      "first_author": "Qin S",
+      "year": "2021",
+      "journal": "FEBS Lett",
+      "doi": "10.1002/1873-3468.14030",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "29151169",
+      "title": "Parkinson's disease: experimental models and reality.",
+      "first_author": "Jiang P",
+      "year": "2018",
+      "journal": "Acta Neuropathol",
+      "doi": "10.1007/s00401-017-1788-5",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "30242232",
+      "title": "Parkin-dependent regulation of the MCU complex component MICU1.",
+      "first_author": "Matteucci A",
+      "year": "2018",
+      "journal": "Sci Rep",
+      "doi": "10.1038/s41598-018-32551-7",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "29294000",
+      "title": "Familial paroxysmal kinesigenic dyskinesia is associated with mutations in the KCNA1 gene.",
+      "first_author": "Yin XM",
+      "year": "2018",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/ddx430",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41253044",
+      "title": "The genetics of autosomal recessive early-onset Parkinson's disease.",
+      "first_author": "Cogan G",
+      "year": "2025",
+      "journal": "Curr Opin Neurobiol",
+      "doi": "10.1016/j.conb.2025.103141",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "40643555",
+      "title": "Structural and Functional Characterization of N-Glycanase-1 Pathogenic Variants.",
+      "first_author": "Banning A",
+      "year": "2025",
+      "journal": "Cells",
+      "doi": "10.3390/cells14131036",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36086934",
+      "title": "Homozygous CADPS2 Mutations Cause Neurodegenerative Disease with Lewy Body-like Pathology in Parrots.",
+      "first_author": "Lorenzo-Betancor O",
+      "year": "2022",
+      "journal": "Mov Disord",
+      "doi": "10.1002/mds.29211",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "15603737",
+      "title": "BAG5 inhibits parkin and enhances dopaminergic neuron degeneration.",
+      "first_author": "Kalia SK",
+      "year": "2004",
+      "journal": "Neuron",
+      "doi": "10.1016/j.neuron.2004.11.026",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35398354",
+      "title": "The molecular basis of spinocerebellar ataxia type 48 caused by a de novo mutation in the ubiquitin ligase CHIP.",
+      "first_author": "Umano A",
+      "year": "2022",
+      "journal": "J Biol Chem",
+      "doi": "10.1016/j.jbc.2022.101899",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "23503661",
+      "title": "Landscape of the PARKIN-dependent ubiquitylome in response to mitochondrial depolarization.",
+      "first_author": "Sarraf SA",
+      "year": "2013",
+      "journal": "Nature",
+      "doi": "10.1038/nature12043",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28520211",
+      "title": "Aging and Parkinson's disease: Different sides of the same coin?",
+      "first_author": "Collier TJ",
+      "year": "2017",
+      "journal": "Mov Disord",
+      "doi": "10.1002/mds.27037",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "28004338",
+      "title": "Network Analysis Identifies Disease-Specific Pathways for Parkinson's Disease.",
+      "first_author": "Monti C",
+      "year": "2018",
+      "journal": "Mol Neurobiol",
+      "doi": "10.1007/s12035-016-0326-0",
+      "pubtype": [
+        "Journal Article",
+        "Meta-Analysis",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "15325839",
+      "title": "Pathogenetic mechanisms of parkin in Parkinson's disease.",
+      "first_author": "Hattori N",
+      "year": "2004",
+      "journal": "Lancet",
+      "doi": "10.1016/S0140-6736(04)16901-8",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "38508312",
+      "title": "The SCF-FBW7\u03b2 E3 ligase mediates ubiquitination and degradation of the serine/threonine protein kinase PINK1.",
+      "first_author": "Jeon SJ",
+      "year": "2024",
+      "journal": "J Biol Chem",
+      "doi": "10.1016/j.jbc.2024.107198",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36739586",
+      "title": "The Ubiquitin Proteasome System as a Therapeutic Area in Parkinson's Disease.",
+      "first_author": "Suresh K",
+      "year": "2023",
+      "journal": "Neuromolecular Med",
+      "doi": "10.1007/s12017-023-08738-1",
+      "pubtype": [
+        "Journal Article",
+        "Review",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "29138676",
+      "title": "Resveratrol Modulation of Protein Expression in parkin-Mutant Human Skin Fibroblasts: A Proteomic Approach.",
+      "first_author": "Vergara D",
+      "year": "2017",
+      "journal": "Oxid Med Cell Longev",
+      "doi": "10.1155/2017/2198243",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37353944",
+      "title": "Cdk5 phosphorylation-dependent C9orf72 degradation promotes neuronal death in Parkinson's disease models.",
+      "first_author": "Xu X",
+      "year": "2023",
+      "journal": "CNS Neurosci Ther",
+      "doi": "10.1111/cns.14319",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "12859888",
+      "title": "Are ubiquitination pathways central to Parkinson's disease?",
+      "first_author": "Giasson BI",
+      "year": "2003",
+      "journal": "Cell",
+      "doi": "10.1016/s0092-8674(03)00509-9",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S.",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "29346549",
+      "title": "Transcriptome and functional analysis in a Drosophila model of NGLY1 deficiency provides insight into therapeutic approaches.",
+      "first_author": "Owings KG",
+      "year": "2018",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/ddy026",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34057223",
+      "title": "Thyroarytenoid Muscle Gene Expression in a Rat Model of Early-Onset Parkinson's Disease.",
+      "first_author": "Lechner SA",
+      "year": "2021",
+      "journal": "Laryngoscope",
+      "doi": "10.1002/lary.29661",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "20577640",
+      "title": "Cross-talk between mitochondria and proteasome in Parkinson's disease pathogenesis.",
+      "first_author": "Branco DM",
+      "year": "2010",
+      "journal": "Front Aging Neurosci",
+      "doi": "10.3389/fnagi.2010.00017",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "16239241",
+      "title": "Endoplasmic reticulum stress and mitochondrial cell death pathways mediate A53T mutant alpha-synuclein-induced toxicity.",
+      "first_author": "Smith WW",
+      "year": "2005",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/ddi396",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "20942788",
+      "title": "Molecular chaperones as rational drug targets for Parkinson's disease therapeutics.",
+      "first_author": "Kalia SK",
+      "year": "2010",
+      "journal": "CNS Neurol Disord Drug Targets",
+      "doi": "10.2174/187152710793237386",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "18047737",
+      "title": "Role of the ubiquitin proteasome system in Parkinson's disease.",
+      "first_author": "Lim KL",
+      "year": "2007",
+      "journal": "BMC Biochem",
+      "doi": "10.1186/1471-2091-8-S1-S13",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "34571878",
+      "title": "\u03b1-Synuclein Decreases the Abundance of Proteasome Subunits and Alters Ubiquitin Conjugates in Yeast.",
+      "first_author": "Popova B",
+      "year": "2021",
+      "journal": "Cells",
+      "doi": "10.3390/cells10092229",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41403389",
+      "title": "Reversing Autophagy Inhibition Ameliorates Neurodegeneration in Hereditary Spastic Paraplegia Caused by a Degradation-Resistant SPAST Mutation.",
+      "first_author": "Zhang D",
+      "year": "2026",
+      "journal": "Mov Disord",
+      "doi": "10.1002/mds.70150",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    },
+    {
+      "pmid": "16823625",
+      "title": "Cellular and molecular mechanisms of Parkinson's disease: neurotoxins, causative genes, and inflammatory cytokines.",
+      "first_author": "Nagatsu T",
+      "year": "2006",
+      "journal": "Cell Mol Neurobiol",
+      "doi": "10.1007/s10571-006-9061-9",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "22033559",
+      "title": "Biology of Parkinson's disease: pathogenesis and pathophysiology of a multisystem neurodegenerative disorder.",
+      "first_author": "Alexander GE",
+      "year": "2004",
+      "journal": "Dialogues Clin Neurosci",
+      "doi": "10.31887/DCNS.2004.6.3/galexander",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "18067415",
+      "title": "Ubiquitin-proteasome system dysfunction in Parkinson's disease: current evidence and controversies.",
+      "first_author": "Lim KL",
+      "year": "2007",
+      "journal": "Expert Rev Proteomics",
+      "doi": "10.1586/14789450.4.6.769",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "15252205",
+      "title": "Nitrosative stress linked to sporadic Parkinson's disease: S-nitrosylation of parkin regulates its E3 ubiquitin ligase activity.",
+      "first_author": "Yao D",
+      "year": "2004",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.0404161101",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "22748208",
+      "title": "A homozygous mutation in KCTD7 links neuronal ceroid lipofuscinosis to the ubiquitin-proteasome system.",
+      "first_author": "Staropoli JF",
+      "year": "2012",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2012.05.023",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "11032911",
+      "title": "Rat alpha-synuclein interacts with Tat binding protein 1, a component of the 26S proteasomal complex.",
+      "first_author": "Ghee M",
+      "year": "2000",
+      "journal": "J Neurochem",
+      "doi": "10.1046/j.1471-4159.2000.0752221.x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "19711117",
+      "title": "Biochemical and pathological correlates of cognitive and behavioural change in DLB/PDD.",
+      "first_author": "Francis PT",
+      "year": "2009",
+      "journal": "J Neurol",
+      "doi": "10.1007/s00415-009-5247-7",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "24651605",
+      "title": "Mutations in NGLY1 cause an inherited disorder of the endoplasmic reticulum-associated degradation pathway.",
+      "first_author": "Enns GM",
+      "year": "2014",
+      "journal": "Genet Med",
+      "doi": "10.1038/gim.2014.22",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "19023331",
+      "title": "Aggresome-forming TTRAP mediates pro-apoptotic properties of Parkinson's disease-associated DJ-1 missense mutations.",
+      "first_author": "Zucchelli S",
+      "year": "2009",
+      "journal": "Cell Death Differ",
+      "doi": "10.1038/cdd.2008.169",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34180557",
+      "title": "CSF Protein Level of Neurotransmitter Secretion, Synaptic Plasticity, and Autophagy in PD and DLB.",
+      "first_author": "Lerche S",
+      "year": "2021",
+      "journal": "Mov Disord",
+      "doi": "10.1002/mds.28704",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "32585871",
+      "title": "Maackiain Ameliorates 6-Hydroxydopamine and SNCA Pathologies by Modulating the PINK1/Parkin Pathway in Models of Parkinson's Disease in Caenorhabditis elegans and the SH-SY5Y Cell Line.",
+      "first_author": "Tsai RT",
+      "year": "2020",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms21124455",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "19892136",
+      "title": "Chapter 33: the history of movement disorders.",
+      "first_author": "Lanska DJ",
+      "year": "2010",
+      "journal": "Handb Clin Neurol",
+      "doi": "10.1016/S0072-9752(08)02133-7",
+      "pubtype": [
+        "Historical Article",
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "30740222",
+      "title": "Molecular targets for modulating the protein translation vital to proteostasis and neuron degeneration in Parkinson's disease.",
+      "first_author": "Zhou ZD",
+      "year": "2019",
+      "journal": "Transl Neurodegener",
+      "doi": "10.1186/s40035-019-0145-0",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "28964753",
+      "title": "Dysregulated microRNAs in neural system: Implication in pathogenesis and biomarker development in Parkinson's disease.",
+      "first_author": "Lu J",
+      "year": "2017",
+      "journal": "Neuroscience",
+      "doi": "10.1016/j.neuroscience.2017.09.033",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "18976704",
+      "title": "Is malfunction of the ubiquitin proteasome system the primary cause of alpha-synucleinopathies and other chronic human neurodegenerative disease?",
+      "first_author": "Bedford L",
+      "year": "2008",
+      "journal": "Biochim Biophys Acta",
+      "doi": "10.1016/j.bbadis.2008.10.009",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "18586549",
+      "title": "Proteasomal inhibition reduces parkin mRNA in PC12 and SH-SY5Y cells.",
+      "first_author": "Koch A",
+      "year": "2009",
+      "journal": "Parkinsonism Relat Disord",
+      "doi": "10.1016/j.parkreldis.2008.05.005",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "30760976",
+      "title": "Oxidative Stress Regulated Iron Regulatory Protein IRP2 Through FBXL5-Mediated Ubiquitination-Proteasome Way in SH-SY5Y Cells.",
+      "first_author": "Jiao Q",
+      "year": "2019",
+      "journal": "Front Neurosci",
+      "doi": "10.3389/fnins.2019.00020",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "17166173",
+      "title": "p53-dependent neuronal cell death in a DJ-1-deficient zebrafish model of Parkinson's disease.",
+      "first_author": "Bretaud S",
+      "year": "2007",
+      "journal": "J Neurochem",
+      "doi": "10.1111/j.1471-4159.2006.04291.x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

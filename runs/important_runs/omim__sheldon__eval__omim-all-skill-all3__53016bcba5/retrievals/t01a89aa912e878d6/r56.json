@@ -1,0 +1,36 @@
+{
+  "id": "r56",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(childhood-onset[tiab] OR childhood[tiab]) AND (neurodegeneration[tiab] OR parkinsonism[tiab]) AND (PSMF1[tiab] OR \"proteasome inhibitor PI31\"[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "2 PubMed hits for '(childhood-onset[tiab] OR childhood[tiab]) AND (neurodegeneration[tiab] OR parkinsonism[tiab]) AND (PSMF1[tiab] OR \"proteasome inhibitor PI31\"[tiab])'; showing 2 (PubMed read it as: (\"childhood-onset\"[Title/Abstract] OR \"childhood\"[Title/Abstract]) AND (\"neurodegeneration\"[Title/Abstract] OR \"parkinsonism\"[Title/Abstract]) AND (\"PSMF1\"[Title/Abstract] OR \"proteasome inhibitor PI31\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "39148840",
+      "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.",
+      "first_author": "Magrinelli F",
+      "year": "2025",
+      "journal": "medRxiv",
+      "doi": "10.1101/2024.06.19.24308302",
+      "pubtype": [
+        "Journal Article",
+        "Preprint"
+      ]
+    },
+    {
+      "pmid": "41986367",
+      "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.",
+      "first_author": "Magrinelli F",
+      "year": "2026",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-026-71351-w",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

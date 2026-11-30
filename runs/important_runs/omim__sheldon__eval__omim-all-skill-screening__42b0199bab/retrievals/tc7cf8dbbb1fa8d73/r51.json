@@ -1,0 +1,44 @@
+{
+  "id": "r51",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "37848037"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37848037",
+      "title": "Polyamine metabolism controls B-to-Z DNA transition to orchestrate DNA sensor cGAS activity.",
+      "authors": [
+        "Zhao C",
+        "Ma Y",
+        "Zhang M",
+        "Gao X",
+        "Liang W",
+        "Qin Y",
+        "et al."
+      ],
+      "year": "2023",
+      "journal": "Immunity",
+      "doi": "10.1016/j.immuni.2023.09.012",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Spermine",
+        "Spermidine",
+        "DNA, Z-Form",
+        "DNA, B-Form",
+        "DNA",
+        "Nucleotidyltransferases",
+        "Polyamines",
+        "Immunity, Innate"
+      ],
+      "abstract": "Cyclic guanosine monophosphate (GMP)-AMP (cGAMP) synthase (cGAS) is a universal double-stranded DNA (dsDNA) sensor that recognizes foreign and self-DNA in the cytoplasm and initiates innate immune responses and has been implicated in various infectious and non-infectious contexts. cGAS binds to the backbone of dsDNA and generates the second messenger, cGAMP, which activates the stimulator of interferon genes (STING). Here, we show that the endogenous polyamines spermine and spermidine attenuated cGAS activity and innate immune responses. Mechanistically, spermine and spermidine induced the transition of B-form DNA to Z-form DNA (Z-DNA), thereby decreasing its binding affinity with cGAS. Spermidine/spermine N1-acetyltransferase 1 (SAT1), the rate-limiting enzyme in polyamine catabolism that decreases the cellular concentrations of spermine and spermidine, enhanced cGAS activation by inhibiting cellular Z-DNA accumulation; SAT1 deficiency promoted herpes simplex virus 1 (HSV-1) replication in\u00a0vivo. The results indicate that spermine and spermidine induce dsDNA to adopt the Z-form conformation and that SAT1-mediated polyamine metabolism orchestrates cGAS activity."
+    }
+  ]
+}

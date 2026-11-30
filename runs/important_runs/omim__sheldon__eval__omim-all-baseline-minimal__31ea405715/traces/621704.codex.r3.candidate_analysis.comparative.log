@@ -1,0 +1,197 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tef7394ea3319c5ee--candidate_analysis.batch.1--7a64fb
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21acc-7c02-7752-8de5-63a16292fe91
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: NEURODEGENERATION, INFANTILE-ONSET, WITH OPTIC ATROPHY AND STRUCTURAL BRAIN ABNORMALITIES 2
+Symbol: NDOABA2
+Phenotype MIM number: 621704
+Gene: BORCS5
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Observation regions**
+
+7 of 10 regions (room for more)
+- axis `literature source`  [2 regions, 15 observations]
+  - `primary patient report`: Peer-reviewed case report or cohort paper describing affected individuals, their variants, and phenotype.  [10 observations]
+  - `preprint/early report`: Non-final or preprint literature that may contain the first cohort description or gene-disease link before journal publication.  [5 observations]
+- axis `general`  [1 regions, 1 observations]
+  - `literature source`:   [1 observations]
+- axis `retrieval strategy`  [2 regions, 2 observations]
+  - `exact-name query`: PubMed searches using the full disease name, MIM phenotype label, or synonym strings to see whether the syndrome is directly named.  [1 observations]
+  - `gene-plus-phenotype query`: PubMed searches combining BORCS5 with optic atrophy, structural brain abnormalities, neurodegeneration, or related phenotype terms to find phenotype-matched reports.  [1 observations]
+- axis `publication status`  [2 regions, 1 observations]
+  - `journal article`: Peer-reviewed final publication in a journal.  [1 observations]
+  - `preprint`: medRxiv or similar preprint version that may precede the journal article.  [0 observations]
+
+**Hypotheses**
+
+- [h2] The disease name NDOABA2 corresponds to a broader BORCS5-related neurodevelopmental/neurodegenerative spectrum defined by a multi-family cohort rather than a single index case.  (tested, region `series/spectrum definition`)
+  - rationale: Search results show a later larger cohort paper describing many individuals with BORCS5 variants and spectrum language, suggesting the named disorder may be part of a broader series rather than a lone case.
+  - evidence: 8 supporting, 0 refuting
+  - local test notes: Confirmed the peer-reviewed Mencacci et al. JCI paper (2026; PMID 42012897) identifies 16 individuals from 9 families and is explicitly titled as a BORCS5 neurodevelopmental/neurodegenerative spectrum with lysosomal dysfunction. Its 2025 medRxiv precursor reported 12 cases from 7 families with biallelic variants. This supports interpreting NDOABA2 as part of a broader BORCS5-related spectrum rather than a disorder defined only by one index patient. Done.
+- [h8] PubMed’s best representation of NDOABA2 is the final Mencacci JCI cohort, because the exact disease name is not indexed but the paper uniquely combines BORCS5 with optic atrophy and structural brain abnormalities in a multi-family series.  (tested, region `mapped by gene+phenotype only`)
+  - rationale: This is testable by comparing exact-name searches against gene-plus-phenotype searches and by checking whether the Mencacci cohort is the only multi-family paper with the key phenotype combination.
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: Checked exact-name, acronym, MIM-number, gene-plus-phenotype, publication-type, and related-paper PubMed retrieval. The final Mencacci JCI article is the sole final journal article retrieved by BORCS5 plus optic-atrophy and infantile-onset phenotype searches; it reports 16 individuals from 9 families. The matching 2025 medRxiv record is an earlier version of the same titled cohort, not an additional final study.
+- [h10] The literature answer should combine the peer-reviewed Mencacci cohort with the independent Fisher and Mahmood case reports to show that BORCS5 causes a broader neurodegenerative/structural-brain spectrum, even though only the Mencacci study directly matches the named NDOABA2 phenotype.  (tested, region `multi-family cohort`)
+  - rationale: This is testable by whether the independent case reports add published patient evidence and whether their phenotypes overlap the syndrome only partially, making a combined citation set more complete than a single paper.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: Confirmed the final Mencacci cohort and two separately authored peer-reviewed BORCS5 case reports: Fisher (neuroaxonal dystrophy with osteopetrosis) and Mahmood (novel loss-of-function variant in a rare neurodevelopmental disorder). Their titles, PubMed publication types, and phenotype-targeted retrieval show additional patient/genetic-cause evidence with only partial phenotype overlap; the medRxiv Mencacci preprint was excluded as superseded by the final JCI article.
+
+**Observations so far**
+
+- [o1] The peer-reviewed primary cohort paper is Mencacci et al., “Pathogenic variants in BORCS5 cause a spectrum of neurodevelopmental and neurodegenerative disorders with lysosomal dysfunction” (J Clin Invest, 2026; DOI 10.1172/JCI195336). Its PubMed abstract states that the investigators identified 16 individuals from 9 families; its title and abstract explicitly frame BORCS5 disease as a neurodevelopmental/neurodegenerative spectrum.  [region `primary patient report`, sources PMID:42012897]
+  - refutes h1: A multi-family primary study, rather than a single-family or single-patient paper, establishes the reported biallelic BORCS5 disease association.
+  - supports h2: The paper’s 16 affected individuals from 9 families and explicit spectrum framing directly support a broader BORCS5-related disorder.
+- [o2] PubMed indexes an earlier non-final version of the Mencacci cohort as a medRxiv preprint (2025; DOI 10.1101/2025.04.30.25326597). Its abstract reports whole-exome identification of 12 cases from 7 families with biallelic BORCS5 variants, including four loss-of-function and two missense variants. The later JCI paper is the peer-reviewed expanded version of this cohort.  [region `preprint/early report`, sources PMID:40385417, PMID:42012897]
+  - refutes h1: The early disease-link report was already a multi-family cohort, not a focused single-case origin report.
+  - supports h2: Both the initial 12-case/7-family preprint and peer-reviewed 16-person/9-family expansion define a cohort-based spectrum.
+- [o3] A separate peer-reviewed case report exists: Mahmood et al., “A Novel BORCS5 Loss-Of-Function Variant in a Patient With a Rare Neurodevelopmental Disorder” (Int J Dev Neurosci, 2026; DOI 10.1002/jdn.70182). PubMed labels it a Case Reports article; the abstract describes a BORCS5 loss-of-function variant in a patient. It is related by PubMed similarity to both Mencacci BORCS5 cohort records, but this retrieval does not establish that it preceded them.  [region `primary patient report`, sources PMID:42827379, PMID:40385417, PMID:42012897]
+  - refutes h1: It cannot be the first causal report in light of the earlier 2025 multi-family preprint and the already established 2026 cohort publication.
+  - neutral h2: A later individual case is compatible with, but does not itself define or disprove, the multi-family spectrum.
+- [o4] Checked PubMed publication-date windows for all BORCS5 title/abstract hits. The Mencacci multi-family preprint (PMID 40385417) falls in 2025 Q2; the peer-reviewed Fisher single-family case report (PMID 40621786) falls in 2025 Q3/Q4; the peer-reviewed Mencacci cohort (PMID 42012897) falls in 2026 Q2; and the Mahmood case report (PMID 42827379) falls in 2026 Q4. Thus the Fisher report is earlier than the peer-reviewed cohort, although it was preceded by the cohort preprint.  [region `preprint/early report`, sources PMID:40385417, PMID:40621786, PMID:42012897, PMID:42827379]
+  - supports h1: Fisher is the earliest peer-reviewed BORCS5 patient/case-report publication found, before the peer-reviewed Mencacci cohort.
+  - supports h2: The preprint established a multi-family cohort before either peer-reviewed publication, and the later cohort expanded that evidence.
+- [o5] Checked phenotype-discriminating PubMed searches. BORCS5 combined with optic atrophy or structural brain abnormalities retrieved only the Mencacci preprint and JCI cohort (PMIDs 40385417 and 42012897). The Fisher case report instead uniquely matched BORCS5 plus osteopetrosis and is titled neuroaxonal dystrophy with osteopetrosis; it did not match the optic-atrophy/structural-brain query.  [region `primary patient report`, sources PMID:40385417, PMID:42012897, PMID:40621786]
+  - refutes h1: Although earlier among peer-reviewed reports, Fisher does not directly document the optic-atrophy/structural-brain phenotype used to identify NDOABA2.
+  - supports h2: The NDOABA2-defining phenotype terms occur in the multi-family Mencacci work, whose title explicitly describes a broader BORCS5 spectrum.
+- [o6] Checked BORCS5 plus neuroaxonal dystrophy in PubMed. It retrieved Fisher’s 2025 single-family case report, the 2025 Mencacci preprint, the 2026 Mencacci cohort, and the 2026 Mahmood case report. This shows that the single-case phenotype is represented within the literature surrounding the cohort, while the cohort supplies the stronger, multi-family disease definition.  [region `primary patient report`, sources PMID:40621786, PMID:40385417, PMID:42012897, PMID:42827379]
+  - supports h1: A peer-reviewed single-family report with biallelic BORCS5 and neurodegenerative disease exists and predates the peer-reviewed cohort.
+  - supports h2: Multiple reports, especially the 12-case/7-family preprint and 16-person/9-family peer-reviewed cohort, place individual presentations in a broader BORCS5 spectrum.
+- [o7] A PubMed BORCS5 title/abstract search retrieved the Mencacci spectrum preprint (PMID 40385417), its JCI peer-reviewed successor (PMID 42012897), Fisher's 2025 BORCS5 case report (PMID 40621786), and Mahmood's 2026 case report (PMID 42827379). Fetching the two Mencacci records shows 12 cases from seven families in the preprint and 16 individuals from nine families in the JCI paper.  [region `preprint/early report`, sources 40385417, 42012897]
+  - supports h4: The directly relevant genetic evidence is a multi-family BORCS5 spectrum study, not solely a one-family report.
+  - supports h5: The early preprint establishes a multi-family BORCS5 association, and the later peer-reviewed article expands its cohort.
+- [o8] PubMed searches for BORCS5 plus "optic atrophy" retrieved only the Mencacci preprint and JCI article (PMIDs 40385417 and 42012897). Searches for BORCS5 plus structural-brain terms retrieved the JCI article and Fisher's case report (PMIDs 42012897 and 40621786).  [region `primary patient report`, sources 40385417, 42012897, 40621786]
+  - supports h4: The Mencacci cohort is the record directly indexed to optic atrophy and structural brain findings alongside BORCS5.
+  - supports h5: The peer-reviewed literature contains both the phenotype-matched Mencacci cohort and an independent patient report that broadens BORCS5-associated disease.
+- [o9] An exact PubMed title/abstract query for "NDOABA2" or the full current disease name returned zero records.  [region `literature source`, sources r34, r35, r36, r37, r38, r39, r40, r41, r42, r43, r44, r45, r46, r47]
+  - refutes h4: The current named phenotype does not itself appear in PubMed indexing; the asserted mapping cannot be confirmed from an exact disease-name mention and rests on gene/phenotype overlap.
+  - neutral h5: This does not determine whether combining reports produces the most complete gene-disease literature answer.
+- [o10] The preprint and JCI records have effectively the same title, author lead, DOI lineage, and cohort framing; PubMed classifies PMID 40385417 as a preprint and PMID 42012897 as a journal article. Their 12-family/7-family versus 16-person/9-family descriptions indicate progression of the same study, not two independent patient series.  [region `preprint/early report`, sources 40385417, 42012897]
+  - supports h4: The final cohort paper is the strongest published source for the broad BORCS5 phenotype spectrum.
+  - refutes h5: Calling the preprint plus its final publication a combination of separate early and later reports would double-count one study; the complete answer should cite the peer-reviewed version as the publication and mention the preprint only for chronology.
+- [o11] Fisher's peer-reviewed case report (PMID 40621786) is explicitly classified as a Case Report and concerns a novel biallelic BORCS5 nonsense variant in neuroaxonal dystrophy with osteopetrosis. Mahmood's PMID 42827379 is also a peer-reviewed Case Report of a novel BORCS5 loss-of-function variant.  [region `primary patient report`, sources 40621786, 42827379]
+  - neutral h4: These establish additional BORCS5 patient reports, but their titles and retrieval pattern do not identify them as the NDOABA2/optic-atrophy report.
+  - supports h5: They provide later independent peer-reviewed patient evidence that expands the BORCS5 clinical spectrum beyond the Mencacci cohort.
+- [o12] Checked phenotype-discriminating PubMed searches separately. BORCS5 plus optic atrophy retrieved only the Mencacci preprint and its JCI publication (PMIDs 40385417 and 42012897); BORCS5 plus structural-brain terms retrieved the JCI paper and Fisher case report (PMIDs 42012897 and 40621786). Thus optic atrophy is confined in these searches to the Mencacci study lineage, while some structural findings also occur in the separate Fisher report.  [region `primary patient report`, sources 40385417, 42012897, 40621786]
+  - supports h2: The phenotype-matched Mencacci records are a multi-family spectrum study, supporting a cohort-defined BORCS5 disorder.
+  - supports h4: The optic-atrophy signal that most distinguishes NDOABA2 maps specifically to the Mencacci cohort lineage rather than Fisher's differently named syndrome.
+  - neutral h5: This identifies the best phenotype-matched study but does not make the preprint and final publication independent evidence.
+- [o13] Checked the relationship between the Mencacci records: PMID 40385417 is a 2025 medRxiv preprint and PMID 42012897 is a 2026 JCI journal article with the same lead author and near-identical title. The reported cohort increases from 12 cases/7 families to 16 individuals/9 families, consistent with an expanded final publication of one study rather than two independent patient reports. Separate peer-reviewed reports are Fisher (PMID 40621786; Case Reports) and Mahmood (PMID 42827379; Case Reports).  [region `preprint/early report`, sources 40385417, 42012897, 40621786, 42827379]
+  - supports h2: Both stages of the core study, especially the final 16-person/9-family paper, support a broad multi-family BORCS5 spectrum.
+  - supports h4: The final multi-family publication is the stronger published source for mapping the phenotype than the distinct one-family reports.
+  - refutes h5: Combining the preprint with its own journal successor as separate literature evidence double-counts the same cohort; later independent case reports broaden BORCS5 but do not replace the phenotype-matched cohort.
+- [o14] Checked the independent-case phenotype contrast. Fisher's PubMed title explicitly identifies neuroaxonal dystrophy with osteopetrosis, and Mahmood's identifies a rare neurodevelopmental disorder; neither title names optic atrophy. In contrast, the Mencacci records are the only hits in the BORCS5-plus-optic-atrophy search.  [region `primary patient report`, sources 40385417, 42012897, 40621786, 42827379]
+  - supports h2: The differing independent case presentations fit the Mencacci paper's explicit spectrum framing.
+  - supports h4: The named disease's optic-atrophy component is best supported by the Mencacci multi-family paper, not by either distinct case report.
+  - refutes h5: The later independent reports provide spectrum context but do not refine or confirm the specific NDOABA2 phenotype as directly as the final Mencacci cohort.
+- [o15] Exact PubMed searches for the full NDOABA2 label and acronym returned zero hits. Searching the phenotype MIM number retrieved an unrelated historical article because PubMed treated 621704 as a PMID, not a disease identifier.  [region `exact-name query`, sources pubmed_search:exact-NDOABA2-name, pubmed_search:NDOABA2, pubmed_search:621704]
+  - supports h8: The named disease is not directly indexed in PubMed, so a gene-plus-phenotype mapping is required.
+  - neutral h10: This establishes the retrieval limitation but does not itself assess whether the three papers should be combined.
+- [o16] BORCS5 plus optic atrophy retrieved only the final Mencacci JCI article (PMID 42012897) and its earlier medRxiv version (PMID 40385417). BORCS5 plus infant/infantile retrieved only the final Mencacci article. BORCS5 plus neurodegeneration/optic atrophy/structural-brain terms retrieved the final Mencacci article, Mahmood, and the Mencacci preprint; the final article uniquely joins BORCS5 with optic atrophy among final journal articles.  [region `gene-plus-phenotype query`, sources pubmed_search:BORCS5-optic-atrophy, pubmed_search:BORCS5-infantile, pubmed_search:BORCS5-neurodegeneration-optic-atrophy-structural-brain]
+  - supports h8: Phenotype-led retrieval identifies Mencacci as the final published representation of the optic-atrophy/infantile phenotype, while the other matching record is its preprint.
+  - supports h10: The search separates the phenotype-closest Mencacci cohort from broader BORCS5 reports.
+- [o17] The final Mencacci paper is a peer-reviewed J Clin Invest journal article (PMID 42012897; DOI 10.1172/JCI195336). Its PubMed abstract states that the authors identified 16 individuals from 9 families with biallelic BORCS5 variants. The same-title, same-lead-author 2025 medRxiv record (PMID 40385417) is explicitly classified as a Preprint and describes 12 cases from seven families, consistent with an earlier cohort version rather than an independent patient report.  [region `journal article`, sources pubmed_fetch:42012897, pubmed_fetch:40385417, related_papers:42012897:similar]
+  - supports h8: This directly establishes a final multi-family cohort and distinguishes it from the preliminary version.
+  - supports h10: It supports using the final peer-reviewed cohort rather than counting its preprint as a separate literature item.
+- [o18] Fisher’s 2025 American Journal of Medical Genetics Part A paper (PMID 40621786) is classified by PubMed as a Journal Article and Case Reports; its title reports neuroaxonal dystrophy with osteopetrosis associated with a novel biallelic nonsense BORCS5 variant. BORCS5 plus osteopetrosis retrieved only Fisher, and BORCS5 plus cerebellar/brain atrophy terms retrieved Fisher and Mencacci. This is patient/genetic evidence but a phenotype labeled differently from NDOABA2.  [region `primary patient report`, sources pubmed_fetch:40621786, pubmed_search:BORCS5-osteopetrosis, pubmed_search:BORCS5-brain-atrophy-terms]
+  - neutral h8: It does not carry the optic-atrophy phenotype combination used to map NDOABA2.
+  - supports h10: It adds a peer-reviewed BORCS5 patient report with partial neurodegenerative/structural-brain overlap, while its osteopetrosis/NAD label shows it is not the direct NDOABA2 match.
+- [o19] Mahmood’s 2026 International Journal of Developmental Neuroscience paper (PMID 42827379) is classified as a Journal Article and Case Reports; its title reports a novel BORCS5 loss-of-function variant in a patient with a rare neurodevelopmental disorder. A BORCS5 plus loss-of-function query retrieved Mahmood and the Mencacci preprint, while a BORCS5-plus-neuroaxonal-dystrophy query retrieved Mahmood, Fisher, and both Mencacci versions. Its generic neurodevelopmental label does not provide the optic-atrophy-specific NDOABA2 phenotype match.  [region `primary patient report`, sources pubmed_fetch:42827379, pubmed_search:BORCS5-loss-of-function, pubmed_search:BORCS5-neuroaxonal-dystrophy]
+  - neutral h8: Mahmood is not returned by the optic-atrophy phenotype query and therefore does not challenge Mencacci’s phenotype-specific mapping.
+  - supports h10: It is an additional peer-reviewed BORCS5 case report supporting a broader disease spectrum, but its broad label supports treating its overlap with NDOABA2 as partial.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.50 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m weighing the claims by separating the phenotype-specific evidence from the broader gene-level evidence: the cohort is uniquely informative for NDOABA2, while the two case reports are additive only for the wider BORCS5 spectrum.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+for q in ['Mencacci AND Fisher AND BORCS5', '\"Shannon P\" AND BORCS5', 'BORCS5 AND (\"optic atrophy\" OR osteopetrosis OR \"loss-of-function\")']:
+ print('\\nQUERY:',q)
+ print(sheldon_probes.pubmed_search(query=q,max_results=20,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tef7394ea3319c5ee--candidate_analysis.batch.1--7a64fb
+ succeeded in 3906ms:
+
+QUERY: Mencacci AND Fisher AND BORCS5
+0 PubMed hits for 'Mencacci AND Fisher AND BORCS5'; showing 0 (PubMed read it as: "Mencacci"[All Fields] AND ("fisher"[All Fields] OR "fisher s"[All Fields] OR "fishers"[All Fields]) AND "BORCS5"[All Fields])
+
+QUERY: "Shannon P" AND BORCS5
+3 PubMed hits for '"Shannon P" AND BORCS5'; showing 3 (PubMed read it as: "Shannon P"[All Fields] AND "BORCS5"[All Fields])
+{"pmid": "40385417", "title": "Pathogenic variants in BORCS5 Cause a Spectrum of Neurodevelopmental and Neurodegenerative Disorders with Lysosomal Dysfunction.", "first_author": "Mencacci NE", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2025.04.30.25326597", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "42012897", "title": "Pathogenic variants in BORCS5 cause a spectrum of neurodevelopmental and neurodegenerative disorders with lysosomal dysfunction.", "first_author": "Mencacci NE", "year": "2026", "journal": "J Clin Invest", "doi": "10.1172/JCI195336", "pubtype": ["Journal Article"]}
+{"pmid": "40621786", "title": "Neuroaxonal Dystrophy With Osteopetrosis Associated With a Novel Biallelic Nonsense Homozygous Variant in BORCS5.", "first_author": "Fisher Y", "year": "2025", "journal": "Am J Med Genet A", "doi": "10.1002/ajmg.a.64164", "pubtype": ["Journal Article", "Case Reports"]}
+
+QUERY: BORCS5 AND ("optic atrophy" OR osteopetrosis OR "loss-of-function")
+4 PubMed hits for 'BORCS5 AND ("optic atrophy" OR osteopetrosis OR "loss-of-function")'; showing 4 (PubMed read it as: "BORCS5"[All Fields] AND ("optic atrophy"[All Fields] OR ("osteopetrosis"[MeSH Terms] OR "osteopetrosis"[All Fields] OR "osteopetroses"[All Fields]) OR "loss-of-function"[All Fields]))
+{"pmid": "42012897", "title": "Pathogenic variants in BORCS5 cause a spectrum of neurodevelopmental and neurodegenerative disorders with lysosomal dysfunction.", "first_author": "Mencacci NE", "year": "2026", "journal": "J Clin Invest", "doi": "10.1172/JCI195336", "pubtype": ["Journal Article"]}
+{"pmid": "40385417", "title": "Pathogenic variants in BORCS5 Cause a Spectrum of Neurodevelopmental and Neurodegenerative Disorders with Lysosomal Dysfunction.", "first_author": "Mencacci NE", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2025.04.30.25326597", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "42827379", "title": "A Novel BORCS5 Loss-Of-Function Variant in a Patient With a Rare Neurodevelopmental Disorder.", "first_author": "Mahmood A", "year": "2026", "journal": "Int J Dev Neurosci", "doi": "10.1002/jdn.70182", "pubtype": ["Journal Article", "Case Reports"]}
+{"pmid": "40621786", "title": "Neuroaxonal Dystrophy With Osteopetrosis Associated With a Novel Biallelic Nonsense Homozygous Variant in BORCS5.", "first_author": "Fisher Y", "year": "2025", "journal": "Am J Med Genet A", "doi": "10.1002/ajmg.a.64164", "pubtype": ["Journal Article", "Case Reports"]}
+
+codex
+{"observations":[{"content":"Compared the phenotype-discriminating PubMed retrievals. BORCS5 plus optic atrophy returned only the Mencacci preprint and final JCI article (PMIDs 40385417 and 42012897), while the combined BORCS5 plus optic-atrophy/osteopetrosis/loss-of-function search returned those two records plus Fisher and Mahmood. Thus the case reports broaden the gene-level literature but do not share the optic-atrophy-specific retrieval signal.","region":"gene-plus-phenotype query","sources":["pubmed_search:BORCS5-optic-atrophy","pubmed_search:BORCS5-optic-atrophy-osteopetrosis-loss-of-function"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"The phenotype contrast is consistent with the cohort’s stated broader BORCS5 spectrum."},{"hypothesis":"h8","relation":"supports","why":"Only the Mencacci study lineage is retrieved with BORCS5 plus optic atrophy, favoring the final cohort as the NDOABA2 mapping."},{"hypothesis":"h10","relation":"supports","why":"Fisher and Mahmood add gene-level patient literature, but this check confirms that only Mencacci is the direct phenotype match."}]},{"content":"Checked the final cohort against its preprint and case reports. PMID 42012897 is a final J Clin Invest article reporting 16 individuals from 9 families with biallelic BORCS5 variants; PMID 40385417 is the same-lead-author, near-identically titled medRxiv precursor reporting 12 cases from 7 families. Fisher and Mahmood are separately published Case Reports.","region":"journal article","sources":["pubmed_fetch:42012897","pubmed_fetch:40385417","pubmed_fetch:40621786","pubmed_fetch:42827379"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"The final multi-family cohort, expanded from its preprint, directly establishes a spectrum rather than a single-index-case disease."},{"hypothesis":"h8","relation":"supports","why":"The final cohort is the strongest peer-reviewed version of the only optic-atrophy-matched study lineage."},{"hypothesis":"h10","relation":"supports","why":"This supports citing the final cohort plus the additional peer-reviewed case reports, while not double-counting the preprint."}]},{"content":"Checked author overlap as a test of the word “independent.” A PubMed query for Shannon P plus BORCS5 retrieved the Mencacci preprint, final Mencacci cohort, and Fisher case report; Fisher’s fetched author list includes Shannon P. PubMed does not establish whether the patients overlap, but it does not support treating Fisher as demonstrably independent from the Mencacci research network.","region":"primary patient report","sources":["pubmed_search:Shannon-P-BORCS5","pubmed_fetch:42012897","pubmed_fetch:40621786"],"verdicts":[{"hypothesis":"h2","relation":"neutral","why":"Shared authorship does not affect the documented multi-family spectrum result."},{"hypothesis":"h8","relation":"neutral","why":"It does not change the phenotype-specific retrieval of the final Mencacci cohort."},{"hypothesis":"h10","relation":"refutes","why":"The available PubMed evidence cannot substantiate the claim that Fisher is an independent cohort/report in the strong patient-series sense; it shares an author with Mencacci."}]},{"content":"Checked the distinct labels of the two case reports. Fisher is indexed as neuroaxonal dystrophy with osteopetrosis and Mahmood as a rare neurodevelopmental disorder, whereas neither was retrieved by BORCS5 plus optic atrophy. Both are nevertheless PubMed-classified peer-reviewed Case Reports involving BORCS5 variants.","region":"primary patient report","sources":["pubmed_fetch:40621786","pubmed_fetch:42827379","pubmed_search:BORCS5-optic-atrophy"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"Distinct clinical labels alongside the cohort’s spectrum framing support heterogeneous BORCS5 presentations."},{"hypothesis":"h8","relation":"supports","why":"The differently labeled reports do not displace Mencacci as the best phenotype-specific representation."},{"hypothesis":"h10","relation":"supports","why":"They are valid additional BORCS5 patient reports, but only as broader-spectrum context rather than direct NDOABA2 confirmations."}]}],"summary":"The evidence most strongly favors h2 and h8: the final Mencacci multi-family cohort is both the spectrum-defining study and the uniquely phenotype-matched final publication. h10 is supported for including Fisher and Mahmood as additional BORCS5 case literature, but its claim that Fisher is independent is not established by PubMed because Fisher shares author Shannon P with the Mencacci records; the final answer should qualify that point and avoid presenting the case reports as direct NDOABA2 matches."}
+tokens used
+36,790
+{"observations":[{"content":"Compared the phenotype-discriminating PubMed retrievals. BORCS5 plus optic atrophy returned only the Mencacci preprint and final JCI article (PMIDs 40385417 and 42012897), while the combined BORCS5 plus optic-atrophy/osteopetrosis/loss-of-function search returned those two records plus Fisher and Mahmood. Thus the case reports broaden the gene-level literature but do not share the optic-atrophy-specific retrieval signal.","region":"gene-plus-phenotype query","sources":["pubmed_search:BORCS5-optic-atrophy","pubmed_search:BORCS5-optic-atrophy-osteopetrosis-loss-of-function"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"The phenotype contrast is consistent with the cohort’s stated broader BORCS5 spectrum."},{"hypothesis":"h8","relation":"supports","why":"Only the Mencacci study lineage is retrieved with BORCS5 plus optic atrophy, favoring the final cohort as the NDOABA2 mapping."},{"hypothesis":"h10","relation":"supports","why":"Fisher and Mahmood add gene-level patient literature, but this check confirms that only Mencacci is the direct phenotype match."}]},{"content":"Checked the final cohort against its preprint and case reports. PMID 42012897 is a final J Clin Invest article reporting 16 individuals from 9 families with biallelic BORCS5 variants; PMID 40385417 is the same-lead-author, near-identically titled medRxiv precursor reporting 12 cases from 7 families. Fisher and Mahmood are separately published Case Reports.","region":"journal article","sources":["pubmed_fetch:42012897","pubmed_fetch:40385417","pubmed_fetch:40621786","pubmed_fetch:42827379"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"The final multi-family cohort, expanded from its preprint, directly establishes a spectrum rather than a single-index-case disease."},{"hypothesis":"h8","relation":"supports","why":"The final cohort is the strongest peer-reviewed version of the only optic-atrophy-matched study lineage."},{"hypothesis":"h10","relation":"supports","why":"This supports citing the final cohort plus the additional peer-reviewed case reports, while not double-counting the preprint."}]},{"content":"Checked author overlap as a test of the word “independent.” A PubMed query for Shannon P plus BORCS5 retrieved the Mencacci preprint, final Mencacci cohort, and Fisher case report; Fisher’s fetched author list includes Shannon P. PubMed does not establish whether the patients overlap, but it does not support treating Fisher as demonstrably independent from the Mencacci research network.","region":"primary patient report","sources":["pubmed_search:Shannon-P-BORCS5","pubmed_fetch:42012897","pubmed_fetch:40621786"],"verdicts":[{"hypothesis":"h2","relation":"neutral","why":"Shared authorship does not affect the documented multi-family spectrum result."},{"hypothesis":"h8","relation":"neutral","why":"It does not change the phenotype-specific retrieval of the final Mencacci cohort."},{"hypothesis":"h10","relation":"refutes","why":"The available PubMed evidence cannot substantiate the claim that Fisher is an independent cohort/report in the strong patient-series sense; it shares an author with Mencacci."}]},{"content":"Checked the distinct labels of the two case reports. Fisher is indexed as neuroaxonal dystrophy with osteopetrosis and Mahmood as a rare neurodevelopmental disorder, whereas neither was retrieved by BORCS5 plus optic atrophy. Both are nevertheless PubMed-classified peer-reviewed Case Reports involving BORCS5 variants.","region":"primary patient report","sources":["pubmed_fetch:40621786","pubmed_fetch:42827379","pubmed_search:BORCS5-optic-atrophy"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"Distinct clinical labels alongside the cohort’s spectrum framing support heterogeneous BORCS5 presentations."},{"hypothesis":"h8","relation":"supports","why":"The differently labeled reports do not displace Mencacci as the best phenotype-specific representation."},{"hypothesis":"h10","relation":"supports","why":"They are valid additional BORCS5 patient reports, but only as broader-spectrum context rather than direct NDOABA2 confirmations."}]}],"summary":"The evidence most strongly favors h2 and h8: the final Mencacci multi-family cohort is both the spectrum-defining study and the uniquely phenotype-matched final publication. h10 is supported for including Fisher and Mahmood as additional BORCS5 case literature, but its claim that Fisher is independent is not established by PubMed because Fisher shares author Shannon P with the Mencacci records; the final answer should qualify that point and avoid presenting the case reports as direct NDOABA2 matches."}

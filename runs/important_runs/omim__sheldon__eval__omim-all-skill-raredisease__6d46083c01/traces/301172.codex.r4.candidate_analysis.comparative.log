@@ -1,0 +1,211 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tc7cf8dbbb1fa8d73--candidate_analysis.batch.1--4fd8e4
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21bc5-8df4-7303-b2cd-f9398868c3e5
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: SYSTEMIC LUPUS ERYTHEMATOSUS 19
+Symbol: SLEB19
+Phenotype MIM number: 301172
+Gene: SAT1
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: rare-disease-genetics
+
+Use whichever part fits the stage you are in.
+
+**What the literature on a genetic disease consists of.** The papers that establish a gene-disease relationship are usually: the first report(s) of affected patients with variants in the gene, often in one or a few families; later case reports and cohort studies that confirm it and widen the phenotype; and functional or animal-model studies showing how the variants cause the disease. Look for each kind separately; a search tuned to one kind tends to miss the others.
+
+**Names vary.** A disease is often described before it has its current name, or only by its gene and main features ("biallelic variants in GENE cause ..."). Search by gene plus phenotype words, not only by the disease name. Genes have former symbols and aliases; include them. Variant notation (c. and p. changes) and terms for inheritance (de novo, biallelic, homozygous, compound heterozygous, dominant, X-linked) are useful search terms.
+
+**One gene can cause distinct disorders.** The same gene may cause different conditions depending on inheritance, the kind of variant (loss or gain of function) or the part of the protein affected. Numbered or lettered series of a disease name often mark such differences. Work out early which disorder the task concerns: its inheritance, its typical onset and its main features. Then judge every paper by whether it reports that disorder, not merely the same gene.
+
+**New diseases have short literatures.** A recently described disorder may rest on one or two papers. Make sure the founding paper is found, then check for later reports before concluding there are none.
+
+**Observation regions**
+
+10 of 10 regions (FULL: a new region needs a merge first)
+- axis `literature type`  [3 regions, 11 observations]
+  - `founding_patient_report`: Primary human case/family reports that identify affected patients and SAT1 variants as the cause of the disease.  [7 observations]
+  - `mechanistic_followup`: Functional, cellular, or animal studies that explain how SAT1 variants or SAT1 pathway disruption could drive lupus phenotypes.  [2 observations]
+  - `review_and_commentary`: Reviews, editorials, and commentaries that mention SAT1-related lupus but do not report new patients or experiments.  [2 observations]
+- axis `search angle`  [3 regions, 3 observations]
+  - `gene_and_phenotype_queries`: PubMed searches combining SAT1 or aliases with disease names, lupus phenotype terms, inheritance terms, and variant language to capture papers that do not use the current disease name.  [3 observations]
+  - `citation_graph_followup`: PubMed cited-by, references, and similar-article trails starting from the founding SAT1 paper to find later patient reports, reviews, and mechanistic follow-up.  [0 observations]
+  - `alias_and_variant_searches`: PubMed searches using SAT1 aliases, inheritance terms, phenotype words, and variant notation to find papers that do not use the current disease name.  [0 observations]
+- axis `general`  [2 regions, 6 observations]
+  - `replication_and_followup`:   [4 observations]
+  - `phenotype_expansion`:   [2 observations]
+- axis `citation trail`  [1 regions, 1 observations]
+  - `post_founding_citations`: PubMed cited-by, references, and similar-article trails starting from the founding SAT1 paper to find later clinical or mechanistic literature.  [1 observations]
+- axis `paper type`  [1 regions, 0 observations]
+  - `indexed_record_check`: PubMed fetch of candidate papers to verify whether they are human patient reports, reviews, or mechanistic experiments.  [0 observations]
+
+**Hypotheses**
+
+- [h1] X-linked loss-of-function variants in SAT1 are the published genetic cause of systemic lupus erythematosus 19 (SLEB19, MIM 301172) in childhood-onset affected patients.  (tested, region `loss_of_function_X_linked`)
+  - rationale: The disease name and symbol indicate a monogenic lupus subtype tied to SAT1; a primary case series would be expected to report affected siblings/families with deleterious SAT1 variants and lupus phenotypes.
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: Checked PubMed by gene+disease, genetic terminology, date-limited follow-up, and citation/similar-paper links. PMID 35977808 is the founding human genetic report; no independent post-2022 SAT1 patient report was retrieved (the other direct hit was a review).
+- [h4] The published genetic cause of SLEB19 is a primary human case report of X-linked childhood-onset systemic lupus erythematosus with loss-of-function SAT1 variants in affected patients.  (tested, region `patient_causal_report`)
+  - rationale: This is the most direct interpretation of the disease symbol and prior retrievals; if true, the literature should center on a founding patient/family report rather than multiple unrelated mechanistic papers.
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: Verified the primary human report (PMID 35977808): its title explicitly reports loss-of-function SAT1 variants causing X-linked childhood-onset SLE, and its abstract begins by describing families with multiple siblings affected by childhood-onset SLE. MeSH includes Humans, Child, Genetic Diseases X-Linked, and SLE. No contradictory SAT1-lupus patient publication was retrieved.
+- [h5] Independent post-founding clinical literature on SAT1-related SLEB19 is sparse, with at most a review or citation follow-up and little or no additional patient series beyond the founding report.  (tested, region `replication_and_followup`)
+  - rationale: The current search results suggest the disease may rest on a single foundational paper, so a separate replication/follow-up literature may be limited and worth distinguishing from the founding report.
+  - evidence: 6 supporting, 0 refuting
+  - local test notes: Checked direct gene/phenotype, alias, inheritance/variant, gene-indexed MeSH, date-limited, and citation-follow-up angles. Direct SAT1/SLE searches consistently returned the 2022 founding paper and a 2023 review (PMID 37438615), not an independent SAT1 patient series. The founding paper has later citations, including broad SLE reviews and cohorts, but these retrievals did not identify additional SAT1-affected patients.
+- [h7] Later PubMed literature on SAT1-related SLEB19 consists mainly of reviews/commentaries and does not add new SAT1 patient families beyond the founding report.  (tested, region `review_and_overview`)
+  - rationale: This is a distinct answer type from the founding causal report: it tests whether the literature has meaningful clinical follow-up or only secondary summaries. It competes with the possibility of phenotype-expanding case series.
+  - evidence: 5 supporting, 0 refuting
+  - local test notes: Confirmed the founding human genetic report (PMID 35977808) and searched later SAT1/SLE literature and its PubMed citation graph. The directly SAT1-relevant later hit was a 2023 review (PMID 37438615); no later primary SAT1 patient-family report was retrieved.
+- [h10] The only published human patient literature establishing SLEB19 is a founding childhood-onset X-linked lupus report with loss-of-function SAT1 variants, rather than a larger replicated patient series.  (tested, region `founding_report`)
+  - rationale: This focuses on the existence and nature of the causal human report, separating patient genetics from mechanism and from later replication.
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: Verified the founding paper: Xu et al., 2022, Ann Rheum Dis, PMID 35977808, “Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.” Its PubMed record is indexed for Humans, Child, SLE, and X-linked genetic disease. Targeted SAT1/lupus and alias searches found no second SAT1 patient report or replicated series.
+- [h11] Later SAT1-related SLEB19 literature is sparse and consists mainly of review/commentary rather than additional SAT1-affected patient families.  (tested, unplaced)
+  - rationale: This tests the follow-up literature independently of the founding report, asking whether later papers add new patients or mostly summarize the original finding.
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: Checked focused post-founding SAT1/SLE searches, the cited-by trail, and relevant childhood-onset lupus cohort records. The only directly SAT1/SLE later hit was the SLE genetics review by Vinuesa et al., 2023 (PMID 37438615); no additional SAT1-affected family report was retrieved. Later citations sampled were reviews or unrelated functional/genetic papers, not SAT1-lupus patient series.
+
+**Observations so far**
+
+- [o1] Xu et al., Annals of the Rheumatic Diseases (2022), is a primary research article titled “Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.” Its PubMed record is indexed for Humans, Child, Systemic Lupus Erythematosus, Genetic Diseases, X-Linked, and SAT1 enzymatic function. This directly establishes the requested SAT1-associated childhood-onset X-linked lupus literature.  [region `founding_patient_report`, sources PMID:35977808]
+  - supports h1: The title and PubMed indexing directly match loss-of-function SAT1, X-linked inheritance, childhood-onset SLE, and human patients.
+  - neutral h2: This confirms the disease association but the retrieved record excerpt does not by itself establish the specific cGAS mechanism.
+- [o2] A targeted post-2022 PubMed search for SAT1 in the title/abstract with lupus/systemic lupus erythematosus retrieved only Xu et al. (2022) and a 2023 review (PMID 37438615), not an additional independent SAT1 patient series. Citation-following retrieved reviews and unrelated papers among visible results, rather than a clear confirmatory patient report.  [region `founding_patient_report`, sources PMID:35977808, PMID:37438615]
+  - neutral h1: This does not challenge the founding causal report, but it does not provide independent patient-level replication.
+  - neutral h2: The search concerns clinical follow-up, not the proposed biochemical mechanism.
+- [o3] Zhao et al., Immunity (2023), is an experimental paper titled “Polyamine metabolism controls B-to-Z DNA transition to orchestrate DNA sensor cGAS activity.” PubMed indexes it for polyamines, spermine, spermidine, B-form DNA, Z-form DNA, cGAS-related nucleotidyltransferase activity, and innate immunity; the SAT1/cGAS-focused query retrieves it. It is not indexed for humans or systemic lupus and therefore is pathway evidence rather than a SLEB19 patient report.  [region `mechanistic_followup`, sources PMID:37848037]
+  - neutral h1: It neither supplies nor contradicts the human SAT1 patient genetic association.
+  - supports h2: It supports the proposed polyamine-to-cGAS innate-immune pathway and the distinction between mechanistic experimental evidence and disease-establishing patient literature.
+- [o4] I ran a three-way PubMed title/abstract search requiring SAT1 (or its enzyme name), cGAS/STING, and lupus/SLE; it returned zero records. In contrast, the broader SAT1+cGAS search previously retrieved PMID 37848037, an innate-immunity/polyamine experiment not indexed for SLE or humans. Thus the retrieved evidence separates a general pathway paper from a published SAT1–SLEB19 cGAS mechanism.  [region `mechanistic_followup`, sources PMID:37848037]
+  - neutral h1: A negative cGAS/SLE co-mention search does not challenge the directly documented SAT1 patient association.
+  - refutes h2: The proposed specific SLEB19 cGAS-linked mechanism was not retrieved; the supporting cGAS paper is general pathway evidence rather than SAT1-lupus evidence.
+- [o5] I separately searched SAT1 plus interferon plus lupus/autoimmunity in PubMed title/abstract fields. The sole retrieved record was the founding Xu et al. patient/genetic paper (PMID 35977808). This places SAT1 loss-of-function, lupus, and interferon-related language together in the disease paper, whereas the cGAS/STING+lupus search returned no record.  [region `founding_patient_report`, sources PMID:35977808]
+  - supports h1: The only direct SAT1–lupus–interferon record is the primary human report already matching X-linked childhood-onset SLE.
+  - refutes h2: The retrieved disease-specific signal is interferon-related, not a published cGAS/STING co-mention, so it does not support cGAS as the primary established mechanism.
+- [o6] The primary report is Xu et al., 2022, “Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.” Its PubMed record classifies it as a journal research article; the abstract opens with families containing multiple siblings with childhood-onset SLE, and its MeSH terms include Humans, Child, SLE, and Genetic Diseases X-Linked.  [region `founding_patient_report`, sources 35977808]
+  - supports h4: This is direct primary human-family evidence for the stated SAT1 loss-of-function, X-linked childhood-onset SLE claim.
+  - neutral h5: It establishes the founding report but does not by itself determine the size of subsequent literature.
+- [o7] Gene-and-phenotype searches using SAT1, SSAT, and full enzyme-name aliases with lupus, autoimmune, childhood-onset, juvenile-onset, inheritance, and variant terms retrieved the Xu 2022 paper as the only direct SAT1/SLE research report. The only other direct SAT1/SLE hit was a 2023 review.  [region `gene_and_phenotype_queries`, sources 35977808, 37438615]
+  - supports h4: The focused searches independently recover the exact proposed causal-report description and did not reveal a competing causal framing.
+  - supports h5: Across multiple naming and phenotype angles, no independent SAT1 patient series was retrieved; the additional direct result is a review.
+- [o8] A gene-indexed SLE MeSH search likewise returned exactly two records: the Xu primary article and the Vinuesa 2023 review. A broader post-2022 SAT1 gene query returned many SAT1 papers, predominantly on unrelated cancer, metabolism, and other biology, rather than additional lupus patient reports.  [region `replication_and_followup`, sources 35977808, 37438615]
+  - neutral h4: This check concerns later literature rather than the primary report’s patient-level causality.
+  - supports h5: The gene-indexed SLE result set contains one causal report plus one review, while broader SAT1 publication volume is unrelated to SLE.
+- [o9] The Xu paper’s cited-by retrieval contains later SLE-oriented reviews and clinical/genetic papers, including 2025 reviews and a 2024 early-onset SLE genetic study. Fetching the two later primary early-onset/childhood-onset cohort records showed they concern monogenic SLE broadly and do not identify SAT1 in their returned title, MeSH metadata, or displayed abstract content. Thus later citation activity is not evidence of an independent SAT1 case series.  [region `replication_and_followup`, sources 35977808, 38739464, 36379578, 42281945, 41410901]
+  - neutral h4: Later broad SLE literature neither contradicts nor independently verifies the founding SAT1 patient report.
+  - supports h5: Citation follow-up finds review/general-cohort engagement but no retrieved additional SAT1-specific patient series.
+- [o10] I checked the primary PubMed record for Xu et al. (2022). It is a human journal research article titled “Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus”; its abstract describes families with multiple siblings affected by childhood-onset SLE, and MeSH includes Humans, Child, SLE, and X-linked genetic diseases.  [region `founding_patient_report`, sources 35977808]
+  - supports h1: The primary record directly matches SAT1 loss of function, X-linked inheritance, childhood onset, and affected human patients.
+  - supports h4: It specifically documents the predicted founding primary human family report rather than only pathway evidence.
+  - neutral h5: A founding report alone does not establish how much independent follow-up literature exists.
+- [o11] I ran a date-restricted post-founding PubMed query for SAT1 in title/abstract plus lupus/SLE from 2023 through 2026. It returned one record only: Vinuesa et al. 2023, which PubMed classifies as a Review, not a patient report. This agrees with the prior direct gene/phenotype and gene-indexed searches, which found Xu 2022 plus this review but no additional SAT1-specific patient series.  [region `replication_and_followup`, sources 37438615, 35977808]
+  - neutral h1: The lack of later reports does not weaken the directly established causal association in the founding paper.
+  - neutral h4: This follow-up search does not alter the evidence that the Xu paper is a primary causal patient report.
+  - supports h5: The post-2022 SAT1–lupus result is a review only, with no retrieved independent SAT1 patient series.
+- [o12] SAT1/SLE title-abstract searches, including SAT1 aliases (spermidine/spermine N1-acetyltransferase and SSAT), retrieved exactly two disease-relevant records: Xu et al. 2022, a primary report titled “Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus,” and Vinuesa et al. 2023, a Review. A SLEB19/full disease-name search returned zero records.  [region `gene_and_phenotype_queries`, sources pubmed_search:SAT1[tiab] AND (lupus[tiab] OR SLE[tiab] OR "systemic lupus erythematosus"[tiab]), pubmed_search:(SAT1[tiab] OR "spermidine/spermine N1-acetyltransferase"[tiab] OR SSAT[tiab]) AND ("systemic lupus erythematosus"[tiab] OR "childhood-onset lupus"[tiab] OR "juvenile lupus"[tiab] OR "early onset lupus"[tiab]), pubmed_search:"SYSTEMIC LUPUS ERYTHEMATOSUS 19"[tiab] OR SLEB19[tiab]]
+  - refutes h8: A search designed to find gene-and-phenotype reports outside the SLEB19 label found no additional SAT1 patient paper.
+  - supports h7: The only later directly SAT1-relevant hit was indexed as a Review, while the sole primary hit was the 2022 founding report.
+- [o13] PubMed fetch confirms that Xu et al. 2022 (PMID 35977808) is a human, child, X-linked genetic-disease paper indexed for systemic lupus erythematosus; its title explicitly attributes childhood-onset X-linked SLE to SAT1 loss-of-function variants. This is the founding causal patient report.  [region `founding_patient_report`, sources pubmed_fetch:35977808]
+  - neutral h8: It establishes the baseline SAT1 disease cohort but supplies no later broad-cohort replication.
+  - supports h7: It identifies the primary report against which later literature was assessed.
+- [o14] Broad early-onset/monogenic SLE studies were retrieved and checked (Misztal et al. 2023; Sener et al. 2024; Sayadi et al. 2025). Their fetched PubMed records describe sequencing/genetic analyses of childhood or early-onset SLE, but none was returned by SAT1/alias-plus-lupus searches and none is a SAT1 patient report.  [region `phenotype_expansion`, sources pubmed_search:("monogenic lupus"[tiab] OR "childhood-onset systemic lupus erythematosus"[tiab] OR "early-onset systemic lupus erythematosus"[tiab]) AND (sequencing[tiab] OR exome[tiab] OR genome[tiab]), pubmed_fetch:36379578,38739464,39933823]
+  - refutes h8: The relevant broad-cohort route was checked without identifying an additional SAT1-affected participant or family.
+  - neutral h7: These are broader lupus genetics studies, not later SAT1-specific literature.
+- [o15] The founding paper’s PubMed cited-by graph contained later overview/review citations, including Natoli et al. 2025 (Review). The directly SAT1-relevant later search result, Vinuesa et al. 2023, is also indexed as Review; neither is a new SAT1 patient-family report.  [region `review_and_commentary`, sources related_papers:35977808:cited_by, pubmed_fetch:37438615,41410901, pubmed_search:SAT1[gene] AND "Lupus Erythematosus, Systemic"[mh]]
+  - neutral h8: Reviews do not test for additional patients in broad cohorts.
+  - supports h7: The identified later SAT1-relevant literature is secondary review/overview material rather than a new patient report.
+- [o16] I directly tested the three candidate broad early-onset/childhood SLE cohorts for SAT1 or either major alias in their PubMed title/abstract fields. All three intersections returned zero hits: Misztal et al. 2023 (PMID 36379578), Sener et al. 2024 (PMID 38739464), and Sayadi et al. 2025 (PMID 39933823). Thus these broad cohorts cannot be counted as reported SAT1-patient replication from the available PubMed metadata.  [region `phenotype_expansion`, sources pubmed_search:36379578[pmid] AND (SAT1[tiab] OR "spermidine/spermine N1-acetyltransferase"[tiab] OR SSAT[tiab]), pubmed_search:38739464[pmid] AND (SAT1[tiab] OR "spermidine/spermine N1-acetyltransferase"[tiab] OR SSAT[tiab]), pubmed_search:39933823[pmid] AND (SAT1[tiab] OR "spermidine/spermine N1-acetyltransferase"[tiab] OR SSAT[tiab])]
+  - supports h5: The specific broad cohorts most plausibly able to supply follow-up do not mention SAT1, consistent with sparse independent clinical follow-up.
+  - supports h7: This removes the tested broad-cohort alternative to the review-only pattern; no additional SAT1 patient report was identified.
+  - refutes h8: The proposed location for additional SAT1 patients was tested directly in three broad cohorts and yielded no SAT1/alias mention.
+- [o17] Across the prior direct SAT1/SLE and SAT1-alias/SLE searches, the only primary disease-specific record was Xu et al. 2022 (PMID 35977808); the only later direct record was the 2023 Review by Vinuesa et al. (PMID 37438615). This differs from h8's prediction of hidden cohort replication and matches h5/h7's sparse-follow-up prediction.  [region `replication_and_followup`, sources pubmed_search:SAT1[tiab] AND (lupus[tiab] OR SLE[tiab] OR "systemic lupus erythematosus"[tiab]), pubmed_search:(SAT1[tiab] OR "spermidine/spermine N1-acetyltransferase"[tiab] OR SSAT[tiab]) AND ("systemic lupus erythematosus"[tiab] OR "childhood-onset lupus"[tiab] OR "juvenile lupus"[tiab] OR "early onset lupus"[tiab]), pubmed_fetch:35977808,37438615]
+  - supports h5: The direct disease literature consists of one founding primary report plus a later review, with no retrieved independent patient series.
+  - supports h7: The only retrieved post-founding SAT1/SLE item is a Review rather than a new patient-family report.
+  - refutes h8: Gene-and-phenotype searching did not uncover a SAT1 patient report embedded in broad SLE literature.
+- [o18] The primary record PMID 35977808 is titled “Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus” (Xu et al., 2022). PubMed indexes it as a human, childhood, SLE, X-linked genetic-disease study, directly establishing the reported SAT1–childhood-onset SLE relationship.  [region `founding_patient_report`, sources PMID:35977808]
+  - supports h10: This is a human childhood-onset X-linked SLE report explicitly attributing disease to SAT1 loss-of-function variants.
+  - neutral h11: It establishes the baseline founding report but does not itself assess later literature.
+- [o19] Two independent focused PubMed searches—SAT1/spermidine-spermine N1-acetyltransferase plus lupus terms, and SAT1/SSAT1/diamine N-acetyltransferase plus lupus/SLE terms—returned only PMID 35977808 and the 2023 SLE genetics review PMID 37438615. The current numbered disease name/SLEB19 query returned no records.  [region `gene_and_phenotype_queries`, sources PMID:35977808, PMID:37438615]
+  - supports h10: The focused gene-and-phenotype retrieval did not identify a second SAT1 patient series.
+  - supports h11: The only later direct SAT1/SLE retrieval was a review, consistent with sparse follow-up patient literature.
+- [o20] The later direct SAT1/SLE hit, Vinuesa et al. 2023 (PMID 37438615), is indexed by PubMed as a Review, “Genetics of SLE: mechanistic insights from monogenic disease and disease-associated variants,” rather than a patient report.  [region `review_and_commentary`, sources PMID:37438615]
+  - neutral h10: A review does not alter the evidence for the nature of the founding patient report.
+  - supports h11: It is later literature that summarizes SLE genetics rather than contributing a new SAT1-affected family.
+- [o21] The cited-by trail from the founding paper contained later reviews (including juvenile-SLE and precision-medicine reviews) and unrelated functional/genetic articles among the retrieved records. Fetching PMIDs 42281945, 41410901, 42293750, 41088181, and 40654372 found no SAT1-associated lupus patient family report. Relevant childhood-onset lupus cohort papers PMID 36379578 and PMID 38739464 likewise did not emerge in the direct SAT1/SLE searches as SAT1 reports.  [region `post_founding_citations`, sources PMID:35977808, PMID:42281945, PMID:41410901, PMID:42293750, PMID:41088181, PMID:40654372, PMID:36379578, PMID:38739464]
+  - supports h10: Citation and cohort checks supplied no evidence of a larger replicated SAT1 patient series.
+  - supports h11: The checked follow-up material was chiefly review, unrelated work, or non-SAT1 lupus cohorts rather than new SAT1 families.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.31 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m weighing the shared evidence directly: the key distinction is whether the later record set contains a replicated SAT1 patient report or only secondary/general lupus literature.
+codex
+{"observations":[{"content":"PubMed record checking identifies Xu et al. 2022 (PMID 35977808) as the sole retrieved primary SAT1/SLE paper: its title explicitly states that loss-of-function SAT1 variants cause X-linked childhood-onset SLE, and its indexed terms include Humans, Child, SLE, and X-linked genetic disease. This directly favors the primary-patient-report claims over any account requiring a different causal-paper type.","region":"indexed_record_check","sources":["PMID:35977808"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The record directly matches X-linked SAT1 loss of function in childhood-onset human SLE."},{"hypothesis":"h4","relation":"supports","why":"It is a primary human causal report with the specified clinical and genetic framing."},{"hypothesis":"h10","relation":"supports","why":"It establishes the proposed founding patient literature."}]},{"content":"Across direct SAT1/SLE, SAT1-alias/SLE, date-limited post-2022, and SLEB19-name searches, the only later direct SAT1/SLE retrieval was Vinuesa et al. 2023 (PMID 37438615), indexed as a Review. The founding paper's cited-by check and fetched early-onset SLE cohort records (PMIDs 36379578 and 38739464) did not yield an additional SAT1-affected patient family; sampled later citations were reviews or unrelated studies.","region":"citation_graph_followup","sources":["PMID:35977808","PMID:37438615","PMID:36379578","PMID:38739464","PMID:42281945","PMID:41410901","PMID:42293750","PMID:41088181","PMID:40654372"],"verdicts":[{"hypothesis":"h5","relation":"supports","why":"The checked follow-up routes found review/general-cohort literature but no independent SAT1 patient series."},{"hypothesis":"h7","relation":"supports","why":"The only direct later SAT1/SLE record is a review, and sampled citations did not add SAT1 families."},{"hypothesis":"h10","relation":"supports","why":"No larger replicated SAT1 patient series was found in the direct, cohort, or citation checks."},{"hypothesis":"h11","relation":"supports","why":"The later directly relevant literature is sparse and secondary rather than new SAT1 patient-family reporting."}]}],"summary":"The evidence converges on one disease-establishing paper—Xu et al., 2022, PMID 35977808—and no retrieved independent SAT1 patient replication. The later directly relevant PubMed item is the 2023 review PMID 37438615; broader early-onset lupus cohorts and sampled citations do not establish additional SAT1-affected patients."}
+tokens used
+35,087
+{"observations":[{"content":"PubMed record checking identifies Xu et al. 2022 (PMID 35977808) as the sole retrieved primary SAT1/SLE paper: its title explicitly states that loss-of-function SAT1 variants cause X-linked childhood-onset SLE, and its indexed terms include Humans, Child, SLE, and X-linked genetic disease. This directly favors the primary-patient-report claims over any account requiring a different causal-paper type.","region":"indexed_record_check","sources":["PMID:35977808"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The record directly matches X-linked SAT1 loss of function in childhood-onset human SLE."},{"hypothesis":"h4","relation":"supports","why":"It is a primary human causal report with the specified clinical and genetic framing."},{"hypothesis":"h10","relation":"supports","why":"It establishes the proposed founding patient literature."}]},{"content":"Across direct SAT1/SLE, SAT1-alias/SLE, date-limited post-2022, and SLEB19-name searches, the only later direct SAT1/SLE retrieval was Vinuesa et al. 2023 (PMID 37438615), indexed as a Review. The founding paper's cited-by check and fetched early-onset SLE cohort records (PMIDs 36379578 and 38739464) did not yield an additional SAT1-affected patient family; sampled later citations were reviews or unrelated studies.","region":"citation_graph_followup","sources":["PMID:35977808","PMID:37438615","PMID:36379578","PMID:38739464","PMID:42281945","PMID:41410901","PMID:42293750","PMID:41088181","PMID:40654372"],"verdicts":[{"hypothesis":"h5","relation":"supports","why":"The checked follow-up routes found review/general-cohort literature but no independent SAT1 patient series."},{"hypothesis":"h7","relation":"supports","why":"The only direct later SAT1/SLE record is a review, and sampled citations did not add SAT1 families."},{"hypothesis":"h10","relation":"supports","why":"No larger replicated SAT1 patient series was found in the direct, cohort, or citation checks."},{"hypothesis":"h11","relation":"supports","why":"The later directly relevant literature is sparse and secondary rather than new SAT1 patient-family reporting."}]}],"summary":"The evidence converges on one disease-establishing paper—Xu et al., 2022, PMID 35977808—and no retrieved independent SAT1 patient replication. The later directly relevant PubMed item is the 2023 review PMID 37438615; broader early-onset lupus cohorts and sampled citations do not establish additional SAT1-affected patients."}

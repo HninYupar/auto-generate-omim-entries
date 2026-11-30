@@ -1,0 +1,69 @@
+{
+  "id": "r69",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "ATG12[tiab] AND (\"case report\"[pt] OR \"case reports\"[tiab] OR cohort[tiab] OR \"case series\"[tiab]) NOT 41895291[pmid]",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "5 PubMed hits for 'ATG12[tiab] AND (\"case report\"[pt] OR \"case reports\"[tiab] OR cohort[tiab] OR \"case series\"[tiab]) NOT 41895291[pmid]'; showing 5 (PubMed read it as: (\"ATG12\"[Title/Abstract] AND (\"case reports\"[Title/Abstract] OR \"cohort\"[Title/Abstract] OR \"case series\"[Title/Abstract])) NOT 41895291[UID])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "34892984",
+      "title": "Electroacupuncture altered expression of microRNAs in Stat5 knockout obese mice.",
+      "first_author": "Hong H",
+      "year": "2022",
+      "journal": "Acupunct Med",
+      "doi": "10.1177/09645284211056345",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42819086",
+      "title": "Scoparone-Induced Phase Separation of ZDHHC12 Drives Ferroptosis via ATG12 S-palmitoylation and Ferritinophagy in Liver Fibrosis.",
+      "first_author": "Wei Y",
+      "year": "2026",
+      "journal": "Research (Wash D C)",
+      "doi": "10.34133/research.1450",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37268273",
+      "title": "SNRPD1 inhibition suppresses the proliferation of hepatocellular carcinoma and promotes autophagy through the PI3K/AKT/mTOR/4EBP1 pathway.",
+      "first_author": "Wang H",
+      "year": "2023",
+      "journal": "Arch Biochem Biophys",
+      "doi": "10.1016/j.abb.2023.109661",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "42744597",
+      "title": "Aquaporin 3 Promoter Polymorphisms Reduce Gene Expression and Associate Altered Autophagy-Related Gene Signatures With Atopic Dermatitis Susceptibility.",
+      "first_author": "Lim YYE",
+      "year": "2026",
+      "journal": "Exp Dermatol",
+      "doi": "10.1111/exd.70358",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "27725863",
+      "title": "Prognostic value of autophagy related proteins ULK1, Beclin 1, ATG3, ATG5, ATG7, ATG9, ATG10, ATG12, LC3B and p62/SQSTM1 in gastric cancer.",
+      "first_author": "Cao QH",
+      "year": "2016",
+      "journal": "Am J Transl Res",
+      "doi": "",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

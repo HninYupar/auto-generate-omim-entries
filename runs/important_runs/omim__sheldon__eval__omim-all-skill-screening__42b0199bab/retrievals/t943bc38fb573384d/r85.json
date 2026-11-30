@@ -1,0 +1,283 @@
+{
+  "id": "r85",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "34313536",
+      "31844253",
+      "34904929",
+      "39409157",
+      "42886282",
+      "42642022",
+      "26812546",
+      "42353819"
+    ]
+  },
+  "summary": "fetched 8 of 8 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "34313536",
+      "title": "ATG7 safeguards human neural integrity.",
+      "authors": [
+        "Collier JJ",
+        "Ol\u00e1hov\u00e1 M",
+        "McWilliams TG",
+        "Taylor RW"
+      ],
+      "year": "2021",
+      "journal": "Autophagy",
+      "doi": "10.1080/15548627.2021.1953267",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Autophagy",
+        "Autophagy-Related Protein 5",
+        "Autophagy-Related Protein 7",
+        "Fibroblasts",
+        "Humans",
+        "Mice",
+        "Nervous System",
+        "Proteins"
+      ],
+      "abstract": "ATG7 drives macroautophagy, hereafter \"autophagy\", by generating ATG12-ATG5 conjugates and lipidating Atg8 homologs including LC3. A pioneering body of work has defined the requirement of ATG7 for survival in mice and shown that neural-specific atg7 deletion causes neurodegeneration, but it has not been ascertained whether human life is compatible with ATG7 dysfunction. Recently, we defined the importance of ATG7 in human physiology by identifying twelve patients from five families harboring pathogenic, biallelic ATG7 variants causing a neurodevelopmental disorder. Patient fibroblasts show undetectable or severely diminished ATG7 protein levels, and biochemical assessment via autophagic flux and long-lived protein degradation assays demonstrated that attenuated autophagy underpins the pathology. Confirming the pathogenicity of patient variants, mouse cells expressing mutated ATG7 are unable to rescue LC3/Atg8 lipidation to wild-type levels. Our work defines mutated ATG7 as an important cause of human neurological disease and expands our understanding of autophagy in longevity and human health. We demonstrated that in certain circumstances, human survival with relatively mild phenotypes is possible even with undetectable levels of a nonredundant core autophagy protein."
+    },
+    {
+      "pmid": "31844253",
+      "title": "ATG12 deficiency leads to tumor cell oncosis owing to diminished mitochondrial biogenesis and reduced cellular bioenergetics.",
+      "authors": [
+        "Liu H",
+        "He Z",
+        "Germi\u010d N",
+        "Ademi H",
+        "Frange\u017e \u017d",
+        "Felser A",
+        "et al."
+      ],
+      "year": "2020",
+      "journal": "Cell death and differentiation",
+      "doi": "10.1038/s41418-019-0476-5",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Autophagy-Related Protein 12",
+        "Cell Line, Tumor",
+        "Energy Metabolism",
+        "Glycolysis",
+        "Humans",
+        "Mice",
+        "Mice, Inbred NOD",
+        "Mice, SCID",
+        "Mitochondria",
+        "Neoplasms"
+      ],
+      "abstract": "In contrast to the \"Warburg effect\" or aerobic glycolysis earlier generalized as a phenomenon in cancer cells, more and more recent evidence indicates that functional mitochondria are pivotal for ensuring the energy supply of cancer cells. Here, we report that cancer cells with reduced autophagy-related protein 12 (ATG12) expression undergo an oncotic cell death, a phenotype distinct from that seen in ATG5-deficient cells described before. In addition, using untargeted metabolomics with ATG12-deficient cancer cells, we observed a global reduction in cellular bioenergetic pathways, such as \u03b2-oxidation (FAO), glycolysis, and tricarboxylic acid cycle activity, as well as a decrease in mitochondrial respiration as monitored with Seahorse experiments. Analyzing the biogenesis of mitochondria by quantifying mitochondrial DNA content together with several mitochondrion-localizing proteins indicated a reduction in mitochondrial biogenesis in ATG12-deficient cancer cells, which also showed reduced hexokinase II expression and the upregulation of uncoupling protein 2. ATG12, which we observed in normal cells to be partially localized in mitochondria, is upregulated in multiple types of solid tumors in comparison with normal tissues. Strikingly, mouse xenografts of ATG12-deficient cells grew significantly slower as compared with vector control cells. Collectively, our work has revealed a previously unreported role for ATG12 in regulating mitochondrial biogenesis and cellular energy metabolism and points up an essential role for mitochondria as a failsafe mechanism in the growth and survival of glycolysis-dependent cancer cells. Inducing oncosis by imposing an ATG12 deficiency in solid tumors might represent an anticancer therapy preferable to conventional caspase-dependent apoptosis that often leads to undesirable consequences, such as incomplete cancer cell killing and a silencing of the host immune system."
+    },
+    {
+      "pmid": "34904929",
+      "title": "ATG12 deficiency results in intracellular glutamine depletion, abrogation of tumor hypoxia and a favorable prognosis in cancer.",
+      "authors": [
+        "Keulers TG",
+        "Koch A",
+        "van Gisbergen MW",
+        "Barbeau LMO",
+        "Zonneveld MI",
+        "de Jong MC",
+        "et al."
+      ],
+      "year": "2022",
+      "journal": "Autophagy",
+      "doi": "10.1080/15548627.2021.2008690",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Autophagy",
+        "Autophagy-Related Protein 12",
+        "Fibroblasts",
+        "Glutamine",
+        "Head and Neck Neoplasms",
+        "Humans",
+        "Mice",
+        "Squamous Cell Carcinoma of Head and Neck",
+        "Tumor Hypoxia",
+        "Tumor Microenvironment",
+        "Vascular Endothelial Growth Factor A"
+      ],
+      "abstract": "Hypoxia is a common feature of solid tumors and is associated with increased tumor progression, resistance to therapy and increased metastasis. Hence, tumor hypoxia is a prognostic factor independent of treatment modality. To survive hypoxia, cells activate macroautophagy/autophagy. Paradoxically, in several cancer types, mutations or loss of essential autophagy genes have been reported that are associated with earlier onset of tumor growth. However, to our knowledge, the phenotypic and therapeutic consequences of autophagy deficiency have remained unexplored. In this study, we determined autophagy-defects in head and neck squamous cell carcinoma (HNSCC) and observed that expression of ATG12 (autophagy related 12) was lost in 25%-40% of HNSCC. In line, ATG12 loss is associated with absence of hypoxia, as determined by pimonidazole immunohistochemistry. Hence, ATG12 loss is associated with improved prognosis after therapy in two independent HNSCC cohorts and 7 additional cancer types. In vivo, ATG12 targeting resulted in decreased hypoxia tolerance, increased necrosis and sensitivity of the tumor to therapy, but in vitro ATG12-deficient cells displayed enhanced survival in nutrient-rich culture medium. Besides oxygen, delivery of glucose was hampered in hypoxic regions in vivo, which increases the reliance of cells on other carbon sources (e.g., L-glutamine). We observed decreased intracellular L-glutamine levels in ATG12-deficient cells during hypoxia and increased cell killing after L-glutamine depletion, indicating a central role for ATG12 in maintaining L-glutamine homeostasis. Our results demonstrate that ATG12low tumors represent a phenotypically different subtype that, due to the lowered hypoxia tolerance, display a favorable outcome after therapy.Abbreviations: ARCON:accelerated radiotherapy with carbogen and nicotinamide; ATG: autophagy related; BrdUrd: bromodeoxyuridine; CA9/CAIX: carbonic anhydrase 9; HIF1A/HIF1\u03b1: hypoxia inducible factor 1 subunit alpha; HNSCC: head and neck squamous cell carcinoma; HPV: human papilloma virus; HR: hazard ratio; MAP1LC3B/LC3B: microtubule associated protein 1 light chain 3 beta; MEF: mouse embryonic fibroblast; mRNA: messenger ribonucleic acid; PCR: polymerase chain reaction; SLC2A1/GLUT1: solute carrier family 2 member 1; TCGA: the Cancer Genome Atlas; TME: tumor microenvironment; UTR: untranslated region; VEGF: vascular endothelial growth factor."
+    },
+    {
+      "pmid": "39409157",
+      "title": "Functional Relationships between L1CAM, LC3, ATG12, and A\u03b2.",
+      "authors": [
+        "Loers G",
+        "Bork U",
+        "Schachner M"
+      ],
+      "year": "2024",
+      "journal": "International journal of molecular sciences",
+      "doi": "10.3390/ijms251910829",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Microtubule-Associated Proteins",
+        "Humans",
+        "Amyloid beta-Peptides",
+        "Autophagy",
+        "Animals",
+        "Autophagy-Related Protein 12",
+        "Neural Cell Adhesion Molecule L1",
+        "Alzheimer Disease",
+        "Mice",
+        "Sequestosome-1 Protein",
+        "Protein Binding"
+      ],
+      "abstract": "Abnormal protein accumulations in the brain are linked to aging and the pathogenesis of dementia of various types, including Alzheimer's disease. These accumulations can be reduced by cell indigenous mechanisms. Among these is autophagy, whereby proteins are transferred to lysosomes for degradation. Autophagic dysfunction hampers the elimination of pathogenic protein aggregations that contribute to cell death. We had observed that the adhesion molecule L1 interacts with microtubule-associated protein 1 light-chain 3 (LC3), which is needed for autophagy substrate selection. L1 increases cell survival in an LC3-dependent manner via its extracellular LC3 interacting region (LIR). L1 also interacts with A\u03b2 and reduces the A\u03b2 plaque load in an AD model mouse. Based on these results, we investigated whether L1 could contribute to autophagy of aggregated A\u03b2 and its clearance. We here show that L1 interacts with autophagy-related protein 12 (ATG12) via its LIR domain, whereas interaction with ubiquitin-binding protein p62/SQSTM1 does not depend on LIR. A\u03b2, bound to L1, is carried to the autophagosome leading to A\u03b2 elimination. Showing that the mitophagy-related L1-70 fragment is ubiquitinated, we expect that the p62/SQSTM1 pathway also contributes to A\u03b2 elimination. We propose that enhancing L1 functions may contribute to therapy in humans."
+    },
+    {
+      "pmid": "42886282",
+      "title": "Rewiring autophagy to target cutaneous wound healing: investigation of molecular mechanisms to therapeutic interventions.",
+      "authors": [
+        "Nayak K",
+        "Banerjee I",
+        "Nazerulla F",
+        "Valame A",
+        "Paul MK",
+        "Bhutia SK",
+        "et al."
+      ],
+      "year": "2026",
+      "journal": "Molecular biology reports",
+      "doi": "10.1007/s11033-026-12938-w",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh": [
+        "Humans",
+        "Autophagy",
+        "Wound Healing",
+        "Animals",
+        "Signal Transduction",
+        "Skin",
+        "Inflammation",
+        "TOR Serine-Threonine Kinases"
+      ],
+      "abstract": "Rewiring of pathways regulating inflammation, metabolism, and regeneration must occur in a coordinated fashion during wound healing; however, this orchestration gets disrupted in chronic and diabetic wounds. Autophagy is a conserved lysosome-dependent pathway that controls the integration of nutrient homeostasis, adaptation to stresses, immune regulation, and cell remodelling during wound repair. Here we summarize the pivotal role of autophagy in the different crucial steps of wound healing. An open wound often attracts pathogens, leading to infection and inflammation. During this inflammation stage, autophagy mediates signalling from the pattern recognition receptors, generates cytokines, manoeuvres the defence against infection, and polarizes macrophage. During proliferation stage, autophagy promotes keratinocyte migration, fibroblast function, endothelial cell survival, angiogenesis, while minimizing oxidative injury and apoptosis. During the remodelling stage, autophagy participates in the remodelling of the extracellular matrix, collagen maturation, and scar formation. However, these processes are context-dependent; while insufficient autophagy prevents adaptation and regeneration, we see excessive autophagy may contribute to pathological conditions associated with chronic wounds. The analysis also considers new therapeutic approaches including mTOR and AMPK inhibitors, phytochemicals, exosomes from mesenchymal stem cells, and the use of biomaterials for the delivery of drugs. Although they improve re-epithelization, vascularization, and matrix organization in preclinical models, the clinical application of these approaches is hampered by the lack of specificity of the pathway, poor stability and penetrability of drugs, off-target effects, and a lack of clinical trials in humans."
+    },
+    {
+      "pmid": "42642022",
+      "title": "A Contemporary Pathomechanistic Nosology of Inherited Lysosomal Disorders.",
+      "authors": [
+        "McCarron EP",
+        "Blau N",
+        "Eden ER",
+        "Platt FM",
+        "Aerts JM",
+        "Jones SA",
+        "et al."
+      ],
+      "year": "2026",
+      "journal": "Journal of inherited metabolic disease",
+      "doi": "10.1002/jimd.70245",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh": [
+        "Humans",
+        "Lysosomal Storage Diseases",
+        "Lysosomes",
+        "Autophagy",
+        "Phenotype"
+      ],
+      "abstract": "Lysosomal disorders (LDs) have traditionally been defined by intra-lysosomal substrate accumulation resulting from deficiencies of lysosomal enzymes or associated proteins. Advances in lysosomal biology have demonstrated that lysosomes function as central regulators of cellular signalling, membrane trafficking, autophagy, nutrient sensing, organelle communication and cellular homeostasis, expanding the spectrum of inherited disorders associated with lysosomal dysfunction beyond classical storage phenotypes. We developed a contemporary pathomechanistic nosology of inherited LDs through expert curation and targeted review of databases and published literature. Disorders were included when pathogenic variants resulted in lysosomal dysfunction as a major disease mechanism through defects affecting lysosomal degradation, membrane function, intracellular trafficking, biogenesis, autophagy-lysosome pathways or lysosome-related organelles. A total of 108 inherited lysosomal disorders caused by defects in 102 genes were identified and organised into 11 major disease categories. Neurologic and eye involvement were the most frequently affected organ-system categories, occurring in 80.6% and 68.5% of disorders, respectively. Digestive (including hepatosplenomegaly), dysmorphic, skeletal and haematological involvement occurred in 48.1%, 45.4%, 40.7% and 38.9% of disorders, respectively. Distinct phenotypic signatures were observed across disease categories despite substantial mechanistic overlap involving impaired autophagy, vesicular trafficking, lysosomal stress and altered organelle homeostasis. This proposed nosology extends disease classification beyond substrate accumulation alone and provides a biologically informed framework for disease classification, genomic interpretation, biomarker development, patient stratification and the development of mechanism-based therapies."
+    },
+    {
+      "pmid": "26812546",
+      "title": "Mutation in ATG5 reduces autophagy and leads to ataxia with developmental delay.",
+      "authors": [
+        "Kim M",
+        "Sandford E",
+        "Gatica D",
+        "Qiu Y",
+        "Liu X",
+        "Zheng Y",
+        "et al."
+      ],
+      "year": "2016",
+      "journal": "eLife",
+      "doi": "10.7554/eLife.12245",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Ataxia",
+        "Autophagy",
+        "Autophagy-Related Protein 12",
+        "Autophagy-Related Protein 5",
+        "Child",
+        "Child, Preschool",
+        "Developmental Disabilities",
+        "Drosophila",
+        "Humans",
+        "Intellectual Disability",
+        "Male",
+        "Mutation",
+        "Saccharomyces cerevisiae",
+        "Siblings",
+        "Turkey"
+      ],
+      "abstract": "Autophagy is required for the homeostasis of cellular material and is proposed to be involved in many aspects of health. Defects in the autophagy pathway have been observed in neurodegenerative disorders; however, no genetically-inherited pathogenic mutations in any of the core autophagy-related (ATG) genes have been reported in human patients to date. We identified a homozygous missense mutation, changing a conserved amino acid, in ATG5 in two siblings with congenital ataxia, mental retardation, and developmental delay. The subjects' cells display a decrease in autophagy flux and defects in conjugation of ATG12 to ATG5. The homologous mutation in yeast demonstrates a 30-50% reduction of induced autophagy. Flies in which Atg5 is substituted with the mutant human ATG5 exhibit severe movement disorder, in contrast to flies expressing the wild-type human protein. Our results demonstrate the critical role of autophagy in preventing neurological diseases and maintaining neuronal health."
+    },
+    {
+      "pmid": "42353819",
+      "title": "Biallelic ATG9B Variants Define a Novel Autophagy-Related Neurodevelopmental Disorder with Cerebellar Ataxia.",
+      "authors": [
+        "K\u0131l\u0131\u00e7 S",
+        "Esmen K",
+        "M\u00e9reaux JL",
+        "Oto AM",
+        "Kose TB",
+        "Sever-Bahcekapili M",
+        "et al."
+      ],
+      "year": "2026",
+      "journal": "Genes",
+      "doi": "10.3390/genes17060660",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Humans",
+        "Animals",
+        "Autophagy-Related Proteins",
+        "Female",
+        "Mice",
+        "Autophagy",
+        "Male",
+        "Cerebellar Ataxia",
+        "Pedigree",
+        "Neurodevelopmental Disorders",
+        "Child",
+        "Alleles",
+        "Child, Preschool",
+        "Consanguinity"
+      ],
+      "abstract": "BACKGROUND/OBJECTIVES: Autophagy is a highly conserved eukaryotic cellular process whose dysfunction results in human pathologies including cancer and neurodegenerative disease. First identified in yeast, ATG genes are central players in autophagy. Mutations in core autophagy genes ATG5 and ATG7 have been previously reported to cause rare genetic disorders with autosomal recessive inheritance.\nMETHODS: Here we report, for the first time, variants in human ATG9B gene as causative factors for a rare neurodevelopmental disease with autosomal recessive inheritance. Three distinct mutations were detected in three independent families with consanguinity, five patients affected in total.\nRESULTS: The first variant is an 11-nucleotide deletion resulting in a frameshift. A premature stop codon is added and the C-terminal cytosolic domain of ATG9B protein is truncated. The second one is a point mutation that changes a critical amino acid in the transmembrane domain. The third variant is a 2-nucleotide deletion causing a different truncation product. Patients presented with diverse neurodevelopmental anomalies including intellectual disability, behavioral abnormalities, congenital cerebellar ataxia, mild cerebellar atrophy, and microcephaly. Since human ATG9B is expressed specifically in the placenta, we hypothesized that the disease pathology originates during placental development. To characterize the effects of the first frameshift mutation and gain insight into the specific functions of ATG9B in a physiological setting, we used mammalian cells and a knock-in mouse model. Truncated ATG9B was not stable when expressed in cells. It was localized to perinuclear vesicles like the WT protein, but not to peripheral vesicles. Homozygous knock-in mice were viable, fertile, and displayed no gross phenotypical abnormalities. Histomorphometry analysis of the placenta layers did not reveal a significant difference between mutant and control embryos. The assessments of neurobehavioral tests were similar in wild-type and homozygous knock-in mice. However, knock-in mice had a reduced fear memory trend, which is an amygdala-involved response.\nCONCLUSIONS: In this study, we describe a new rare disease linked to ATG9, including cerebellar ataxia and atrophy, as described for ATG5 and ATG7."
+    }
+  ]
+}

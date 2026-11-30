@@ -1,0 +1,86 @@
+{
+  "id": "r9",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "ATG12[tiab] AND (cerebellar hypoplasia[tiab] OR ataxia[tiab] OR microcephaly[tiab])",
+    "max_results": 100,
+    "sort": "pub date"
+  },
+  "summary": "6 PubMed hits for 'ATG12[tiab] AND (cerebellar hypoplasia[tiab] OR ataxia[tiab] OR microcephaly[tiab])'; showing 6 (PubMed read it as: \"ATG12\"[Title/Abstract] AND (\"cerebellar hypoplasia\"[Title/Abstract] OR \"ataxia\"[Title/Abstract] OR \"microcephaly\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "38900277",
+      "title": "Endosome mediated nucleocytoplasmic trafficking and endomembrane allocation is crucial to polyglutamine toxicity.",
+      "first_author": "Nan Y",
+      "year": "2024",
+      "journal": "Cell Biol Toxicol",
+      "doi": "10.1007/s10565-024-09891-4",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "26812546",
+      "title": "Mutation in ATG5 reduces autophagy and leads to ataxia with developmental delay.",
+      "first_author": "Kim M",
+      "year": "2016",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.12245",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41895291",
+      "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.",
+      "first_author": "Lambton J",
+      "year": "2026",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2026.03.002",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "22356768",
+      "title": "Phospho-\u0394Np63\u03b1-dependent regulation of autophagic signaling through transcription and micro-RNA modulation.",
+      "first_author": "Huang Y",
+      "year": "2012",
+      "journal": "Cell Cycle",
+      "doi": "10.4161/cc.11.6.19670",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "24859968",
+      "title": "The autophagy/lysosome pathway is impaired in SCA7 patients and SCA7 knock-in mice.",
+      "first_author": "Alves S",
+      "year": "2014",
+      "journal": "Acta Neuropathol",
+      "doi": "10.1007/s00401-014-1289-8",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25259530",
+      "title": "Trehalose improves human fibroblast deficits in a new CHIP-mutation related ataxia.",
+      "first_author": "Casarejos MJ",
+      "year": "2014",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0106931",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

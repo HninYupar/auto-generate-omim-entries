@@ -1,0 +1,36 @@
+{
+  "id": "r52",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"transforming acidic coiled-coil containing protein 3\"[tiab] OR \"transforming acidic coiled-coil protein 3\"[tiab] OR \"TACC 3\"[tiab]) AND (oocyte[tiab] OR infertility[tiab] OR embryo[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for '(\"transforming acidic coiled-coil containing protein 3\"[tiab] OR \"transforming acidic coiled-coil protein 3\"[tiab] OR \"TACC 3\"[tiab]) AND (oocyte[tiab] OR infertility[tiab] OR embryo[tiab])'; showing 2 (PubMed read it as: (\"transforming acidic coiled-coil containing protein 3\"[Title/Abstract] OR \"transforming acidic coiled-coil protein 3\"[Title/Abstract] OR \"TACC 3\"[Title/Abstract]) AND (\"oocyte\"[Title/Abstract] OR \"infertility\"[Title/Abstract] OR \"embryo\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40903356",
+      "title": "The mechanisms of MTOCs maturation in human and mouse oocytes.",
+      "first_author": "Gu H",
+      "year": "2025",
+      "journal": "Sci Bull (Beijing)",
+      "doi": "10.1016/j.scib.2025.08.012",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17044029",
+      "title": "Proteomic profiling of murine oocyte maturation.",
+      "first_author": "Vitale AM",
+      "year": "2007",
+      "journal": "Mol Reprod Dev",
+      "doi": "10.1002/mrd.20648",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "r43",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "ATG12[gene] AND (\"Case Reports\"[pt] OR \"Pedigree\"[mh] OR \"Genetic Association Studies\"[mh])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "6 PubMed hits for 'ATG12[gene] AND (\"Case Reports\"[pt] OR \"Pedigree\"[mh] OR \"Genetic Association Studies\"[mh])'; showing 6 (PubMed read it as: \"ATG12\"[All Fields] AND (\"Case Reports\"[Publication Type] OR \"Pedigree\"[MeSH Terms] OR \"Genetic Association Studies\"[MeSH Terms]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "25241929",
+      "title": "PICALM modulates autophagy activity and tau accumulation.",
+      "first_author": "Moreau K",
+      "year": "2014",
+      "journal": "Nat Commun",
+      "doi": "10.1038/ncomms5998",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "43043088",
+      "title": "Mendelian Randomization Identifies NPC1 as a Genetically Supported Protective Factor in Preeclampsia.",
+      "first_author": "Song M",
+      "year": "2026",
+      "journal": "Immun Inflamm Dis",
+      "doi": "10.1002/iid3.70612",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41895291",
+      "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.",
+      "first_author": "Lambton J",
+      "year": "2026",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2026.03.002",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "27096233",
+      "title": "A Prospective Pharmacogenomic Study of Crohn's Disease Patients during Routine Therapy with Anti-TNF-\u03b1 Drug Adalimumab: Contribution of ATG5, NFKB1, and CRP Genes to Pharmacodynamic Variability.",
+      "first_author": "De\u017eelak M",
+      "year": "2016",
+      "journal": "OMICS",
+      "doi": "10.1089/omi.2016.0005",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41977248",
+      "title": "Autophagy-Mitophagy Pathway-Linked Genetic Variants Associate with Systemic Inflammation and Interact with Dietary Factors in Asian and European Cohorts.",
+      "first_author": "Choi Y",
+      "year": "2026",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms27073062",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42744597",
+      "title": "Aquaporin 3 Promoter Polymorphisms Reduce Gene Expression and Associate Altered Autophagy-Related Gene Signatures With Atopic Dermatitis Susceptibility.",
+      "first_author": "Lim YYE",
+      "year": "2026",
+      "journal": "Exp Dermatol",
+      "doi": "10.1111/exd.70358",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "NEURODEVELOPMENTAL DISORDER, X-LINKED, WITH POOR OR ABSENT SPEECH AND BEHAVIORAL ABNORMALITIES",
+        "symbol": "NEDXSB",
+        "phenotype_mim_number": "301164",
+        "gene": "IQSEC2"
+      },
+      "output": [
+        {
+          "pmid": "31415821",
+          "title": "Genotype-phenotype correlation: inheritance and variant-type infer pathogenicity in IQSEC2 gene."
+        },
+        {
+          "pmid": "40427528",
+          "title": "Structural and functional analysis of the human IQSEC2 S1474Qfs*133 mutation."
+        },
+        {
+          "pmid": "34666607",
+          "title": "Housing of A350V IQSEC2 pups at 37 C ambient temperature prevents seizures and permits the development of social vocalizations in adulthood."
+        },
+        {
+          "pmid": "34484768",
+          "title": "Reduction in seizure burden in a child with a A350V IQSEC2 mutation using heat therapy with a Jacuzzi."
+        },
+        {
+          "pmid": "30206421",
+          "title": "IQSEC2-related encephalopathy in males and females: a comparative study including 37 novel patients."
+        },
+        {
+          "pmid": "38200111",
+          "title": "C-terminal truncations in IQSEC2: implications for synaptic localization, guanine nucleotide exchange factor activity, and neurological manifestations."
+        },
+        {
+          "pmid": "30666632",
+          "title": "Deep phenotyping of 14 new patients with IQSEC2 variants, including monozygotic twins of discordant phenotype."
+        },
+        {
+          "pmid": "30842726",
+          "title": "An IQSEC2 mutation associated with intellectual disability and autism results in decreased surface AMPA receptors."
+        },
+        {
+          "pmid": "23674175",
+          "title": "Expanding the phenotype of IQSEC2 mutations: truncating mutations in severe intellectual disability."
+        },
+        {
+          "pmid": "27665735",
+          "title": "The molecular and phenotypic spectrum of IQSEC2-related epilepsy."
+        },
+        {
+          "pmid": "29026562",
+          "title": "Developmental progression of intellectual disability, autism, and epilepsy in a child with an IQSEC2 gene mutation."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/301164"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "r120",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(PSMF1[tiab] OR PI31[tiab]) AND (perinatal[tiab] OR neonatal[tiab] OR lethality[tiab] OR fetal[tiab])",
+    "max_results": 100,
+    "sort": "pub date"
+  },
+  "summary": "5 PubMed hits for '(PSMF1[tiab] OR PI31[tiab]) AND (perinatal[tiab] OR neonatal[tiab] OR lethality[tiab] OR fetal[tiab])'; showing 5 (PubMed read it as: (\"PSMF1\"[Title/Abstract] OR \"PI31\"[Title/Abstract]) AND (\"perinatal\"[Title/Abstract] OR \"neonatal\"[Title/Abstract] OR \"lethality\"[Title/Abstract] OR \"fetal\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33009551",
+      "title": "Genome-Wide Association Analysis of Neonatal White Matter Microstructure.",
+      "first_author": "Zhang J",
+      "year": "2021",
+      "journal": "Cereb Cortex",
+      "doi": "10.1093/cercor/bhaa266",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "39148840",
+      "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from early-onset Parkinson's disease to perinatal lethality and disrupt mitochondrial function.",
+      "first_author": "Magrinelli F",
+      "year": "2025",
+      "journal": "medRxiv",
+      "doi": "10.1101/2024.06.19.24308302",
+      "pubtype": [
+        "Journal Article",
+        "Preprint"
+      ]
+    },
+    {
+      "pmid": "41986367",
+      "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.",
+      "first_author": "Magrinelli F",
+      "year": "2026",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-026-71351-w",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "25332237",
+      "title": "N-terminal \u03b17 deletion of the proteasome 20S core particle substitutes for yeast PI31 function.",
+      "first_author": "Yashiroda H",
+      "year": "2015",
+      "journal": "Mol Cell Biol",
+      "doi": "10.1128/MCB.00582-14",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "21529711",
+      "title": "A conserved F box regulatory complex controls proteasome activity in Drosophila.",
+      "first_author": "Bader M",
+      "year": "2011",
+      "journal": "Cell",
+      "doi": "10.1016/j.cell.2011.03.021",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

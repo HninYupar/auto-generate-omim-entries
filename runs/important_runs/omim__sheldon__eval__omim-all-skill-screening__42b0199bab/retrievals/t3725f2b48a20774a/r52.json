@@ -1,0 +1,44 @@
+{
+  "id": "r52",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "33445191"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33445191",
+      "title": "Two Missense CACNA1A Variants in a Single Family with Variable Neurobehavioral, Cerebellar, Epileptic, and Oculomotor Features.",
+      "authors": [
+        "Ko PY",
+        "Glass IA",
+        "Crandall S",
+        "Weiss A",
+        "Dorschner MO",
+        "Kelly JP",
+        "et al."
+      ],
+      "year": "2021",
+      "journal": "Neuropediatrics",
+      "doi": "10.1055/s-0040-1721686",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "mesh": [
+        "Anticonvulsants",
+        "Ataxia",
+        "Calcium Channels",
+        "Cerebellar Ataxia",
+        "Epilepsy",
+        "Humans",
+        "Mutation, Missense",
+        "Calcium Channels, N-Type"
+      ],
+      "abstract": "We describe two novel missense variants in CACNA1A segregating in a family with variable severity of ataxia/oculomotor dysfunction, neurobehavioral impairments, and epilepsy. The most severe outcome occurred in a compound heterozygous proband, which could represent variable expression of the paternal allele or biallelic modulation of calcium channel function. Acetazolamide and lamotrigine were effective for seizure control."
+    }
+  ]
+}

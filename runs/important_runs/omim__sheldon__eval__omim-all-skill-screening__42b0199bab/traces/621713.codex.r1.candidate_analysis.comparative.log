@@ -1,0 +1,226 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--fc0be4
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21bba-4d39-7fc1-9741-448e0201b891
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: OOCYTE/ZYGOTE/EMBRYO MATURATION ARREST 27
+Symbol: OZEMA27
+Phenotype MIM number: 621713
+Gene: TACC3
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**Write the criteria first.** Before judging any paper, state the inclusion criteria from the task in your own words: what a paper must report to count, and what does not count. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Judge each candidate on what it reports.** Read the title and abstract, and the record when they are unclear. Decide include, exclude or unsure, and note one line of why, tied to a criterion. Topic words alone are not enough: a paper that mentions the topic but reports something else is excluded; a paper that reports it under different wording is included. A paper that covers several topics is included if it reports the one the task asks about.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason. Resolve each unsure one by looking at it again rather than leaving it out by default.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a verified paper because it seems minor, and do not add one that was not verified.
+
+**Observation regions**
+
+2 of 10 regions (room for more)
+- axis `evidence type`  [1 regions, 2 observations]
+  - `pubmed record`: Titles, abstracts, MeSH terms, and publication types from PubMed records used to screen candidate papers.  [2 observations]
+- axis `citation network`  [1 regions, 1 observations]
+  - `related papers`: Cited-by and reference links from a seed paper to locate earlier and later reports on the same disorder.  [1 observations]
+
+**Hypotheses**
+
+- [h3] No PubMed-indexed paper located by direct TACC3/OZEMA27/maturation-arrest searches establishes TACC3 as the genetic cause of human OZEMA27.  (tested, region `human gene discovery`)
+  - rationale: Targeted searches retrieved mechanistic TACC3 work and papers on other genes, but no human TACC3 patient/genetic-causation report.
+  - refines h1
+  - local test notes: Criteria fixed: include only papers reporting human OZEMA27/TACC3 patients or directly establishing TACC3 causality; exclude reviews, animal/cell mechanistic studies, and papers on other genes. Screened direct disease, gene-plus-phenotype, gene-plus-variant, and gene-plus-arrest searches; fetched the principal candidates. Inclusion list: none.
+- [h4] No additional PubMed paper located describes independent TACC3-associated OZEMA27 patients or qualifying functional follow-up.  (tested, region `follow-up patient reports`)
+  - rationale: The TACC3 seed paper's related-paper network and targeted searches yielded TACC3 mechanistic studies and other-gene patient reports, not TACC3-associated OZEMA27 follow-up.
+  - refines h2
+  - local test notes: Checked cited-by, similar-paper, and focused patient/variant/embryo-arrest searches. Relevant-looking records were screened individually; none met the fixed inclusion criteria. Inclusion list remains empty.
+
+**Observations so far**
+
+- [o1] Direct TACC3 plus oocyte/zygote/embryo/infertility/maturation searching retrieved PMID 36395215, whose title, abstract, and MeSH describe mechanistic acentrosomal spindle assembly work in human oocytes, not patient variants or a TACC3 genetic diagnosis. Exact OZEMA27 searching returned no records; the disease-name search returned PMID 39871066, a NOBOX clinical study rather than TACC3.  [region `pubmed record`, sources 36395215, 39871066]
+  - refutes h1: The direct phenotype/gene search did not identify a human TACC3 genetic-causation report; its principal TACC3 hit is non-genetic mechanistic work.
+  - refutes h2: No direct OZEMA27/TACC3 follow-up record was retrieved.
+- [o2] Focused searches for TACC3 with maturation arrest, oocyte variants/patients/infertility, and embryo/developmental arrest retrieved PMID 36395215 plus a review (PMID 39030352), a TUBB8 patient/functional paper (PMID 39834092), and a DLGAP5 patient paper (PMID 40796344). The fetched titles, publication types, and abstracts identify these as a review or reports on genes other than TACC3; DLGAP5 merely reports interaction with TACC3.  [region `pubmed record`, sources 36395215, 39030352, 39834092, 40796344]
+  - refutes h1: The variant- and arrest-focused searches produced no qualifying TACC3 patient/genetic-causation paper.
+  - refutes h2: The apparent functional/patient follow-up candidates concern TUBB8 or DLGAP5, not TACC3-associated OZEMA27.
+- [o3] The citation network from the human-oocyte TACC3 seed (PMID 36395215) returned 55 cited-by links and 93 similar papers, including TACC3 spindle studies such as PMID 24003142 and mouse meiosis work PMID 38413710, but no qualifying TACC3/OZEMA27 human patient report. PMID 36395215 had no returned reference links.  [region `related papers`, sources 36395215, 24003142, 38413710]
+  - refutes h1: Related literature supports a spindle-function role for TACC3 but does not supply the required human genetic discovery report.
+  - refutes h2: Citation-following found mechanistic TACC3 literature, not independent OZEMA27 patients or disease-specific follow-up.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.87 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m checking the two claims separately: one search branch targets the initial human gene-discovery signature (patients plus sequencing/variants), while the other targets later TACC3 follow-up and citation links. The inclusion criterion remains unchanged: a paper must report human OZEMA27/TACC3 patients or establish TACC3 causality.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+queries=[
+ ('discovery_signature','(\"oocyte maturation arrest\"[tiab] OR \"zygote maturation arrest\"[tiab] OR \"embryo maturation arrest\"[tiab] OR \"early embryonic arrest\"[tiab]) AND (\"whole exome sequencing\"[tiab] OR \"exome sequencing\"[tiab] OR biallelic[tiab] OR \"pathogenic variant\"[tiab])'),
+ ('tacc3_followup','TACC3[tiab] AND (\"case report\"[tiab] OR cohort[tiab] OR patient*[tiab] OR infertil*[tiab] OR oocyte*[tiab] OR zygote*[tiab] OR embryo*[tiab]) NOT (cancer[tiab] OR tumor[tiab] OR glioma[tiab])'),
+ ('tacc3_meiosis','TACC3[tiab] AND (meiosis[tiab] OR meiotic[tiab] OR spindle[tiab]) AND (human[tiab] OR oocyte*[tiab])')]
+for label,q in queries:
+ print('\\n###',label)
+ print(s.pubmed_search(query=q,max_results=100,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--fc0be4
+ succeeded in 3838ms:
+
+### discovery_signature
+84 PubMed hits for '("oocyte maturation arrest"[tiab] OR "zygote maturation arrest"[tiab] OR "embryo maturation arrest"[tiab] OR "early embryonic arrest"[tiab]) AND ("whole exome sequencing"[tiab] OR "exome sequencing"[tiab] OR biallelic[tiab] OR "pathogenic variant"[tiab])'; showing 84 (PubMed read it as: ("oocyte maturation arrest"[Title/Abstract] OR "embryo maturation arrest"[Title/Abstract] OR "early embryonic arrest"[Title/Abstract]) AND ("whole exome sequencing"[Title/Abstract] OR "exome sequencing"[Title/Abstract] OR "biallelic"[Title/Abstract] OR "pathogenic variant"[Title/Abstract]))
+{"pmid": "37758324", "title": "Genetic mechanisms of fertilization failure and early embryonic arrest: a comprehensive review.", "first_author": "Wei Y", "year": "2024", "journal": "Hum Reprod Update", "doi": "10.1093/humupd/dmad026", "pubtype": ["Review", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41005306", "title": "Genetic landscape of human oocyte/embryo defects.", "first_author": "Chen B", "year": "2026", "journal": "Cell Genom", "doi": "10.1016/j.xgen.2025.101012", "pubtype": ["Journal Article"]}
+{"pmid": "39471219", "title": "COX15 deficiency causes oocyte ferroptosis.", "first_author": "Zhang Z", "year": "2024", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.2406174121", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39741299", "title": "PATL2 mutations affect human oocyte maternal mRNA homeostasis and protein interactions in cell cycle regulation.", "first_author": "Zhang YL", "year": "2024", "journal": "Cell Biosci", "doi": "10.1186/s13578-024-01341-2", "pubtype": ["Journal Article"]}
+{"pmid": "37052235", "title": "Bi-allelic pathogenic variants in PABPC1L cause oocyte maturation arrest and female infertility.", "first_author": "Wang W", "year": "2023", "journal": "EMBO Mol Med", "doi": "10.15252/emmm.202217177", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+### tacc3_followup
+53 PubMed hits for 'TACC3[tiab] AND ("case report"[tiab] OR cohort[tiab] OR patient*[tiab] OR infertil*[tiab] OR oocyte*[tiab] OR zygote*[tiab] OR embryo*[tiab]) NOT (cancer[tiab] OR tumor[tiab] OR glioma[tiab])'; showing 53 (PubMed read it as: ("TACC3"[Title/Abstract] AND ("case report"[Title/Abstract] OR "cohort"[Title/Abstract] OR "patient*"[Title/Abstract] OR "infertil*"[Title/Abstract] OR "oocyte*"[Title/Abstract] OR "zygote*"[Title/Abstract] OR "embryo*"[Title/Abstract])) NOT ("cancer"[Title/Abstract] OR "tumor"[Title/Abstract] OR "glioma"[Title/Abstract]))
+{"pmid": "36395215", "title": "The mechanism of acentrosomal spindle assembly in human oocytes.", "first_author": "Wu T", "year": "2022", "journal": "Science", "doi": "10.1126/science.abq7361", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36674642", "title": "PAK1 Is Involved in the Spindle Assembly during the First Meiotic Division in Porcine Oocytes.", "first_author": "Peng L", "year": "2023", "journal": "Int J Mol Sci", "doi": "10.3390/ijms24021123", "pubtype": ["Journal Article"]}
+{"pmid": "33901174", "title": "Aurora kinase A is essential for meiosis in mouse oocytes.", "first_author": "Blengini CS", "year": "2021", "journal": "PLoS Genet", "doi": "10.1371/journal.pgen.1009327", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "30067876", "title": "HSP90 Inhibition Drives Degradation of FGFR2 Fusion Proteins: Implications for Treatment of Cholangiocarcinoma.", "first_author": "Lamberti D", "year": "2019", "journal": "Hepatology", "doi": "10.1002/hep.30127", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37346931", "title": "Identification of an 85-kb Heterozygous 4p Microdeletion With Full Genome Analysis in Autosomal Dominant Charcot-Marie-Tooth Disease.", "first_author": "Hsueh HW", "year": "2023", "journal": "Neurol Genet", "doi": "10.1212/NXG.0000000000200078", "pubtype": ["Journal Article"]}
+
+### tacc3_meiosis
+40 PubMed hits for 'TACC3[tiab] AND (meiosis[tiab] OR meiotic[tiab] OR spindle[tiab]) AND (human[tiab] OR oocyte*[tiab])'; showing 40 (PubMed read it as: "TACC3"[Title/Abstract] AND ("meiosis"[Title/Abstract] OR "meiotic"[Title/Abstract] OR "spindle"[Title/Abstract]) AND ("human"[Title/Abstract] OR "oocyte*"[Title/Abstract]))
+{"pmid": "36395215", "title": "The mechanism of acentrosomal spindle assembly in human oocytes.", "first_author": "Wu T", "year": "2022", "journal": "Science", "doi": "10.1126/science.abq7361", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36739938", "title": "Cobalt chloride exposure disturbs spindle assembly and decreases mouse oocyte development potential.", "first_author": "Zhao SC", "year": "2023", "journal": "Toxicology", "doi": "10.1016/j.tox.2023.153450", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "18833336", "title": "Meiotic regulation of TPX2 protein levels governs cell cycle progression in mouse oocytes.", "first_author": "Brunet S", "year": "2008", "journal": "PLoS One", "doi": "10.1371/journal.pone.0003338", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33901174", "title": "Aurora kinase A is essential for meiosis in mouse oocytes.", "first_author": "Blengini CS", "year": "2021", "journal": "PLoS Genet", "doi": "10.1371/journal.pgen.1009327", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36674642", "title": "PAK1 Is Involved in the Spindle Assembly during the First Meiotic Division in Porcine Oocytes.", "first_author": "Peng L", "year": "2023", "journal": "Int J Mol Sci", "doi": "10.3390/ijms24021123", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+for p in ['41005306','37758324','39471219','39741299','37052235','36674642','30067876','37346931']:
+ print('\\n### FETCH',p)
+ print(s.pubmed_fetch(pmids=[p]))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--fc0be4
+ succeeded in 5977ms:
+
+### FETCH 41005306
+fetched 1 of 1 PMIDs
+{"pmid": "41005306", "title": "Genetic landscape of human oocyte/embryo defects.", "authors": ["Chen B", "Wang W", "Shi J", "Sun X", "Guan Y", "Hao G", "et al."], "year": "2026", "journal": "Cell genomics", "doi": "10.1016/j.xgen.2025.101012", "pubtype": ["Journal Article"], "mesh": ["Humans", "Oocytes", "Female", "Fertilization in Vitro", "Exome Sequencing", "Case-Control Studies", "Sperm Injections, Intracytoplasmic", "Embryo, Mammalian", "Adult", "Male"], "abstract": "Oocyte/embryo defects can result in oocyte maturation arrest, fertilization failure, embryonic arrest, and infertility as well as recurrent in vitro fertilization (IVF) or intracytoplasmic sperm injection (ICSI) failures. However, the genetic determinants of human oocyte/embryo defects remain largely unknown, and the overa
+
+### FETCH 37758324
+fetched 1 of 1 PMIDs
+{"pmid": "37758324", "title": "Genetic mechanisms of fertilization failure and early embryonic arrest: a comprehensive review.", "authors": ["Wei Y", "Wang J", "Qu R", "Zhang W", "Tan Y", "Sha Y", "et al."], "year": "2024", "journal": "Human reproduction update", "doi": "10.1093/humupd/dmad026", "pubtype": ["Review", "Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Pregnancy", "Female", "Animals", "Humans", "Actins", "Fertilization", "Infertility", "Mutation", "Chromosome Aberrations"], "abstract": "BACKGROUND: Infertility and pregnancy loss are longstanding problems. Successful fertilization and high-quality embryos are prerequisites for an ongoing pregnancy. Studies have proven that every stage in the human reproductive process is regulated by multiple genes and any prob
+
+### FETCH 39471219
+fetched 1 of 1 PMIDs
+{"pmid": "39471219", "title": "COX15 deficiency causes oocyte ferroptosis.", "authors": ["Zhang Z", "Yu R", "Shi Q", "Wu ZJ", "Li Q", "Mu J", "et al."], "year": "2024", "journal": "Proceedings of the National Academy of Sciences of the United States of America", "doi": "10.1073/pnas.2406174121", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Oocytes", "Female", "Ferroptosis", "Mitochondria", "Infertility, Female", "HeLa Cells", "Reactive Oxygen Species", "Mitochondrial Proteins", "Saccharomyces cerevisiae", "Adult", "Exome Sequencing"], "abstract": "Mitochondria play diverse roles in mammalian physiology. The architecture, activity, and physiological functions of mitochondria in oocytes are largely different from those in somatic cells, but the mito
+
+### FETCH 39741299
+fetched 1 of 1 PMIDs
+{"pmid": "39741299", "title": "PATL2 mutations affect human oocyte maternal mRNA homeostasis and protein interactions in cell cycle regulation.", "authors": ["Zhang YL", "Hu Z", "Jiang H", "Jin J", "Zhou Y", "Lai M", "et al."], "year": "2024", "journal": "Cell & bioscience", "doi": "10.1186/s13578-024-01341-2", "pubtype": ["Journal Article"], "mesh": [], "abstract": "BACKGROUND: Oocyte maturation defect (OMD) and early embryonic arrest result in female infertility. Previous studies have linked biallelic mutations in the PATL2 gene to OMD, yet the underlying mechanism remains largely unknown.\nRESULTS: This study uncovers three novel mutations (c.1201G\u2009>\u2009T, c.1284delA and c.1613\u2009+\u20092_1613\u2009+\u20093insGT) and three reported mutations (c.1204\u00a0C\u2009>\u2009T, c.127
+
+### FETCH 37052235
+fetched 1 of 1 PMIDs
+{"pmid": "37052235", "title": "Bi-allelic pathogenic variants in PABPC1L cause oocyte maturation arrest and female infertility.", "authors": ["Wang W", "Guo J", "Shi J", "Li Q", "Chen B", "Pan Z", "et al."], "year": "2023", "journal": "EMBO molecular medicine", "doi": "10.15252/emmm.202217177", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Female", "Humans", "Mice", "Animals", "Infertility, Female", "Oocytes", "Homozygote", "RNA, Messenger"], "abstract": "Oocyte maturation arrest is one of the important causes of female infertility, but the genetic factors remain largely unknown. PABPC1L, a predominant poly(A)-binding protein in Xenopus, mouse, and human oocytes and early embryos prior to zygotic genome activation, plays a key role in translational activatio
+
+### FETCH 36674642
+fetched 1 of 1 PMIDs
+{"pmid": "36674642", "title": "PAK1 Is Involved in the Spindle Assembly during the First Meiotic Division in Porcine Oocytes.", "authors": ["Peng L", "He Y", "Wang W", "Chu Y", "Lin Q", "Rui R", "et al."], "year": "2023", "journal": "International journal of molecular sciences", "doi": "10.3390/ijms24021123", "pubtype": ["Journal Article"], "mesh": ["Swine", "Animals", "p21-Activated Kinases", "Spindle Apparatus", "Oocytes", "Cell Cycle Proteins", "Meiosis"], "abstract": "P21-activated kinase 1 (PAK1), as a member of the PAK family, has been implicated in various functions during somatic mitosis; however, less is known about its role during oocyte meiosis. Herein, we highlight the indispensable role of PAK1 in regulating spindle assembly and cell cycle progression during the first meiotic 
+
+### FETCH 30067876
+fetched 1 of 1 PMIDs
+{"pmid": "30067876", "title": "HSP90 Inhibition Drives Degradation of FGFR2 Fusion Proteins: Implications for Treatment of Cholangiocarcinoma.", "authors": ["Lamberti D", "Cristinziano G", "Porru M", "Leonetti C", "Egan JB", "Shi CX", "et al."], "year": "2019", "journal": "Hepatology (Baltimore, Md.)", "doi": "10.1002/hep.30127", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Animals", "Bile Duct Neoplasms", "Cells, Cultured", "Cholangiocarcinoma", "Drug Combinations", "Female", "HSP90 Heat-Shock Proteins", "Humans", "Mice", "Microtubule-Associated Proteins", "Phenylurea Compounds", "Pyrimidines", "Receptor, Fibroblast Growth Factor, Type 2", "Triazoles"], "abstract": "About 15% of intrahepatic cholangiocarcinomas (ICCs) express constitutively active fibrobla
+
+### FETCH 37346931
+fetched 1 of 1 PMIDs
+{"pmid": "37346931", "title": "Identification of an 85-kb Heterozygous 4p Microdeletion With Full Genome Analysis in Autosomal Dominant Charcot-Marie-Tooth Disease.", "authors": ["Hsueh HW", "Kao HJ", "Chao CC", "Hsueh SJ", "Huang YN", "Lin WJ", "et al."], "year": "2023", "journal": "Neurology. Genetics", "doi": "10.1212/NXG.0000000000200078", "pubtype": ["Journal Article"], "mesh": [], "abstract": "BACKGROUND AND OBJECTIVES: Charcot-Marie-Tooth disease (CMT) is a syndrome of a hereditary neurodegenerative condition affecting the peripheral nervous system and is a single gene disorder. Deep phenotyping coupled with advanced genetic techniques is critical in discovering new genetic defects of rare genetic disorders such as CMT.\nMETHODS: We applied multidisciplinary investigations to examin
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+for q in ['41005306[uid] AND TACC3[all fields]','41005306[uid] AND TACC3[tiab]','41005306[uid] AND \"maturation arrest\"[tiab]','41005306[uid] AND 621713[all fields]']:
+ print('\\n###',q)
+ print(s.pubmed_search(query=q,max_results=10,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--fc0be4
+ succeeded in 4111ms:
+
+### 41005306[uid] AND TACC3[all fields]
+0 PubMed hits for '41005306[uid] AND TACC3[all fields]'; showing 0 (PubMed read it as: 41005306[UID] AND "TACC3"[All Fields])
+
+### 41005306[uid] AND TACC3[tiab]
+0 PubMed hits for '41005306[uid] AND TACC3[tiab]'; showing 0 (PubMed read it as: 41005306[UID] AND "TACC3"[Title/Abstract])
+
+### 41005306[uid] AND "maturation arrest"[tiab]
+1 PubMed hits for '41005306[uid] AND "maturation arrest"[tiab]'; showing 1 (PubMed read it as: 41005306[UID] AND "maturation arrest"[Title/Abstract])
+{"pmid": "41005306", "title": "Genetic landscape of human oocyte/embryo defects.", "first_author": "Chen B", "year": "2026", "journal": "Cell Genom", "doi": "10.1016/j.xgen.2025.101012", "pubtype": ["Journal Article"]}
+
+### 41005306[uid] AND 621713[all fields]
+0 PubMed hits for '41005306[uid] AND 621713[all fields]'; showing 0 (PubMed read it as: 41005306[UID] AND "621713"[All Fields])
+
+codex
+{"observations":[{"content":"A broad human oocyte/embryo genetic-discovery signature search retrieved PMID 41005306, a 2026 exome-sequencing study, alongside established reports for COX15, PATL2, and PABPC1L. PubMed intersection checks showed PMID 41005306 matches “maturation arrest” but not TACC3 in All Fields or title/abstract, and does not contain 621713. Thus this broad discovery candidate is not a hidden TACC3/OZEMA27 report.","region":"pubmed record","sources":["41005306","39471219","39741299","37052235"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"A search designed to find human gene-discovery papers found genuine discovery-style records but no TACC3-linked one."},{"hypothesis":"h4","relation":"neutral","why":"This checks the primary discovery literature more directly than whether later independent TACC3 follow-up exists."}]},{"content":"A TACC3 follow-up-focused query excluding cancer retrieved PMID 36395215 plus porcine-oocyte (PMID 36674642), mouse-oocyte (PMID 33901174), cancer, and Charcot-Marie-Tooth records. Fetching the nonhuman oocyte candidate confirmed its MeSH term is Swine and its abstract concerns PAK1, not human TACC3 patients; the TACC3 human-oocyte hit remains the non-genetic mechanistic study.","region":"pubmed record","sources":["36395215","36674642","33901174","30067876","37346931"],"verdicts":[{"hypothesis":"h3","relation":"neutral","why":"The query is aimed at follow-up literature rather than the existence of an initial genetic discovery."},{"hypothesis":"h4","relation":"supports","why":"The dedicated patient/cohort/infertility follow-up search produced no independent human TACC3/OZEMA27 patient or qualifying disease-specific functional report."}]},{"content":"The TACC3 meiosis/spindle plus human/oocyte search retrieved PMID 36395215 as its only human-oocyte TACC3 candidate; its other leading results were mouse or porcine studies. This contrasts with the broad discovery-signature search, which did retrieve multiple human maturation-arrest gene papers, showing the absence is specific to TACC3 rather than an inability to retrieve this disease area.","region":"pubmed record","sources":["36395215","36674642","33901174","41005306","37052235"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The contrast supports the conclusion that no indexed human TACC3 genetic-causation paper was located, while comparable disease-gene papers are retrievable."},{"hypothesis":"h4","relation":"supports","why":"The TACC3-focused functional follow-up search yielded only the previously screened mechanistic human-oocyte study and nonhuman studies."}]}],"summary":"The comparison favors both negative claims on distinct evidence branches: h3 is supported by a discovery-signature search that finds other human maturation-arrest genes but no TACC3 intersection; h4 is supported by a dedicated TACC3 follow-up search that yields only the existing mechanistic study or unrelated/nonhuman papers. No included paper was identified."}
+tokens used
+38,084
+{"observations":[{"content":"A broad human oocyte/embryo genetic-discovery signature search retrieved PMID 41005306, a 2026 exome-sequencing study, alongside established reports for COX15, PATL2, and PABPC1L. PubMed intersection checks showed PMID 41005306 matches “maturation arrest” but not TACC3 in All Fields or title/abstract, and does not contain 621713. Thus this broad discovery candidate is not a hidden TACC3/OZEMA27 report.","region":"pubmed record","sources":["41005306","39471219","39741299","37052235"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"A search designed to find human gene-discovery papers found genuine discovery-style records but no TACC3-linked one."},{"hypothesis":"h4","relation":"neutral","why":"This checks the primary discovery literature more directly than whether later independent TACC3 follow-up exists."}]},{"content":"A TACC3 follow-up-focused query excluding cancer retrieved PMID 36395215 plus porcine-oocyte (PMID 36674642), mouse-oocyte (PMID 33901174), cancer, and Charcot-Marie-Tooth records. Fetching the nonhuman oocyte candidate confirmed its MeSH term is Swine and its abstract concerns PAK1, not human TACC3 patients; the TACC3 human-oocyte hit remains the non-genetic mechanistic study.","region":"pubmed record","sources":["36395215","36674642","33901174","30067876","37346931"],"verdicts":[{"hypothesis":"h3","relation":"neutral","why":"The query is aimed at follow-up literature rather than the existence of an initial genetic discovery."},{"hypothesis":"h4","relation":"supports","why":"The dedicated patient/cohort/infertility follow-up search produced no independent human TACC3/OZEMA27 patient or qualifying disease-specific functional report."}]},{"content":"The TACC3 meiosis/spindle plus human/oocyte search retrieved PMID 36395215 as its only human-oocyte TACC3 candidate; its other leading results were mouse or porcine studies. This contrasts with the broad discovery-signature search, which did retrieve multiple human maturation-arrest gene papers, showing the absence is specific to TACC3 rather than an inability to retrieve this disease area.","region":"pubmed record","sources":["36395215","36674642","33901174","41005306","37052235"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The contrast supports the conclusion that no indexed human TACC3 genetic-causation paper was located, while comparable disease-gene papers are retrievable."},{"hypothesis":"h4","relation":"supports","why":"The TACC3-focused functional follow-up search yielded only the previously screened mechanistic human-oocyte study and nonhuman studies."}]}],"summary":"The comparison favors both negative claims on distinct evidence branches: h3 is supported by a discovery-signature search that finds other human maturation-arrest genes but no TACC3 intersection; h4 is supported by a dedicated TACC3 follow-up search that yields only the existing mechanistic study or unrelated/nonhuman papers. No included paper was identified."}

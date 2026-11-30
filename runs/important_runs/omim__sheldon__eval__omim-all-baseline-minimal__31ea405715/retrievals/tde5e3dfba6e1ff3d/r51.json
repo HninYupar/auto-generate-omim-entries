@@ -1,0 +1,38 @@
+{
+  "id": "r51",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "((42128181[pmid] OR 38691318[pmid]) AND (\"systemic lupus erythematosus\"[tiab] OR \"hypoactive T cells\"[tiab] OR cytotoxic[tiab]))",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for '((42128181[pmid] OR 38691318[pmid]) AND (\"systemic lupus erythematosus\"[tiab] OR \"hypoactive T cells\"[tiab] OR cytotoxic[tiab]))'; showing 2 (PubMed read it as: (42128181[UID] OR 38691318[UID]) AND (\"systemic lupus erythematosus\"[Title/Abstract] OR \"cytotoxic\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "38691318",
+      "title": "SIT1 identifies circulating hypoactive T cells with elevated cytotoxic molecule secretion in systemic lupus erythematosus patients.",
+      "first_author": "Hasimu A",
+      "year": "2024",
+      "journal": "Immunol Res",
+      "doi": "10.1007/s12026-024-09481-w",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "42128181",
+      "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.",
+      "first_author": "Chen P",
+      "year": "2026",
+      "journal": "J Allergy Clin Immunol",
+      "doi": "10.1016/j.jaci.2026.03.030",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

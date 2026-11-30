@@ -1,0 +1,24 @@
+{
+  "id": "r60",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"cerebellar hypoplasia\"[tiab] OR \"cerebellar atrophy\"[tiab]) AND (ATG12[tiab] OR \"autophagy-related protein 12\"[tiab])",
+    "max_results": 100,
+    "sort": "pub date"
+  },
+  "summary": "1 PubMed hits for '(\"cerebellar hypoplasia\"[tiab] OR \"cerebellar atrophy\"[tiab]) AND (ATG12[tiab] OR \"autophagy-related protein 12\"[tiab])'; showing 1 (PubMed read it as: (\"cerebellar hypoplasia\"[Title/Abstract] OR \"cerebellar atrophy\"[Title/Abstract]) AND (\"ATG12\"[Title/Abstract] OR \"autophagy-related protein 12\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41895291",
+      "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.",
+      "first_author": "Lambton J",
+      "year": "2026",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2026.03.002",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

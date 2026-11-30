@@ -1,0 +1,24 @@
+{
+  "id": "r100",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "42649079[pmid] AND PSMF1[tiab] AND (cohort[tiab] OR patient*[tiab] OR case*[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "1 PubMed hits for '42649079[pmid] AND PSMF1[tiab] AND (cohort[tiab] OR patient*[tiab] OR case*[tiab])'; showing 1 (PubMed read it as: 42649079[UID] AND \"PSMF1\"[Title/Abstract] AND (\"cohort\"[Title/Abstract] OR \"patient*\"[Title/Abstract] OR \"case*\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42649079",
+      "title": "PSMF1 Variants in a German Parkinson's Disease Cohort.",
+      "first_author": "Gabbert C",
+      "year": "2026",
+      "journal": "Mov Disord",
+      "doi": "10.1002/mds.70473",
+      "pubtype": [
+        "Letter"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tef7394ea3319c5ee--candidate_analysis.batch.1--579c52
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21abf-d705-7b73-9751-fa865165efeb
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: NEURODEGENERATION, INFANTILE-ONSET, WITH OPTIC ATROPHY AND STRUCTURAL BRAIN ABNORMALITIES 2
+Symbol: NDOABA2
+Phenotype MIM number: 621704
+Gene: BORCS5
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Hypotheses under test**
+
+### h1
+
+- [h1] A peer-reviewed single-family or single-patient report first implicated biallelic BORCS5 variants as the cause of the rare neurodegenerative/optic-atrophy syndrome.  (pending, region `single-case pathogenicity`)
+  - rationale: Rare Mendelian disorders are often first reported as individual case reports; BORCS5 hits include a case report and a broader series, so a focused report may be the earliest disease-causing paper.
+
+### h2
+
+- [h2] The disease name NDOABA2 corresponds to a broader BORCS5-related neurodevelopmental/neurodegenerative spectrum defined by a multi-family cohort rather than a single index case.  (pending, region `series/spectrum definition`)
+  - rationale: Search results show a later larger cohort paper describing many individuals with BORCS5 variants and spectrum language, suggesting the named disorder may be part of a broader series rather than a lone case.
+
+**Observation regions** (kinds of evidence)
+
+2 of 10 regions (room for more)
+- axis `literature source`  [2 regions, 0 observations]
+  - `primary patient report`: Peer-reviewed case report or cohort paper describing affected individuals, their variants, and phenotype.  [0 observations]
+  - `preprint/early report`: Non-final or preprint literature that may contain the first cohort description or gene-disease link before journal publication.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.99 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll verify the BORCS5 patient literature directly in PubMed, including primary reports and any earlier preprint-like records surfaced through PubMed.
+exec
+/bin/zsh -lc "rg --files -g 'sheldon_probes.py' -g 'AGENTS.md' -g 'README*' && sed -n '1,240p' sheldon_probes.py" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tef7394ea3319c5ee--candidate_analysis.batch.1--579c52
+ succeeded in 0ms:
+sheldon_probes.py
+"""The harness's probes, callable from this workspace.
+
+Each function forwards to the running sheldon process and returns the probe's
+result as text. They are the same probe objects every other method is offered —
+the same per-task budgets, the same recorded retrievals — so a call here counts
+exactly as it would anywhere else.
+
+    python3 sheldon_probes.py <name> '<json arguments>'
+"""
+
+import json
+import sys
+import urllib.request
+
+URL = 'http://127.0.0.1:57200/mcp'
+TIMEOUT = 600.0
+
+
+def call(name, **arguments):
+    """Invoke a probe by name. Returns its result as a string."""
+    request = {
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": name, "arguments": arguments},
+    }
+    body = json.dumps(request).encode()
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    with urllib.request.urlopen(
+        urllib.request.Request(URL, data=body, headers=headers), timeout=TIMEOUT
+    ) as response:
+        payload = json.load(response)
+    if "error" in payload:
+        return "probe error: " + json.dumps(payload["error"])
+    content = (payload.get("result") or {}).get("content") or []
+    return "\n".join(part.get("text", "") for part in content)
+
+
+def pubmed_fetch(pmids=None):
+    """Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms and variants for further searches."""
+    arguments = {k: v for k, v in dict(pmids=pmids).items() if v is not None}
+    return call("pubmed_fetch", **arguments)
+
+def pubmed_search(query=None, max_results=None, sort=None):
+    """Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary the angle (disease name, synonyms, gene symbol, phenotype terms, variant notation) to find reports that do not use the current name."""
+    arguments = {k: v for k, v in dict(query=query, max_results=max_results, sort=sort).items() if v is not None}
+    return call("pubmed_search", **arguments)
+
+def related_papers(pmid=None, relation=None, max_results=None):
+    """Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID, title, year, journal."""
+    arguments = {k: v for k, v in dict(pmid=pmid, relation=relation, max_results=max_results).items() if v is not None}
+    return call("related_papers", **arguments)
+
+
+if __name__ == "__main__":
+    name = sys.argv[1]
+    arguments = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+    print(call(name, **arguments))
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_search(query='BORCS5[tiab] OR BORCS5[gene]', max_results=50, sort='pub date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tef7394ea3319c5ee--candidate_analysis.batch.1--579c52
+ succeeded in 646ms:
+11 PubMed hits for 'BORCS5[tiab] OR BORCS5[gene]'; showing 11 (PubMed read it as: "BORCS5"[Title/Abstract] OR "BORCS5"[All Fields])
+{"pmid": "36717601", "title": "BORC complex specific components and Kinesin-1 mediate autophagy evasion by the autophagy-resistant Mycobacterium tuberculosis Beijing strain.", "first_author": "Tunganuntarat J", "year": "2023", "journal": "Sci Rep", "doi": "10.1038/s41598-023-28983-5", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40336248", "title": "Whole-genome resequencing reveals genetic differentiation and selection signatures among wild, local and commercial duck populations.", "first_author": "Huang Z", "year": "2025", "journal": "Anim Biosci", "doi": "10.5713/ab.24.0643", "pubtype": ["Journal Article"]}
+{"pmid": "42012897", "title": "Pathogenic variants in BORCS5 cause a spectrum of neurodevelopmental and neurodegenerative disorders with lysosomal dysfunction.", "first_author": "Mencacci NE", "year": "2026", "journal": "J Clin Invest", "doi": "10.1172/JCI195336", "pubtype": ["Journal Article"]}
+{"pmid": "34032881", "title": "Integrative omics provide biological and clinical insights into acute respiratory distress syndrome.", "first_author": "Du M", "year": "2021", "journal": "Intensive Care Med", "doi": "10.1007/s00134-021-06410-5", "pubtype": ["Journal Article", "Meta-Analysis", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40385417", "title": "Pathogenic variants in BORCS5 Cause a Spectrum of Neurodevelopmental and Neurodegenerative Disorders with Lysosomal Dysfunction.", "first_author": "Mencacci NE", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2025.04.30.25326597", "pubtype": ["Journal Article", "Preprint"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_fetch(pmids=['42012897','40385417']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tef7394ea3319c5ee--candidate_analysis.batch.1--579c52
+ succeeded in 584ms:
+fetched 2 of 2 PMIDs
+{"pmid": "42012897", "title": "Pathogenic variants in BORCS5 cause a spectrum of neurodevelopmental and neurodegenerative disorders with lysosomal dysfunction.", "authors": ["Mencacci NE", "Minakaki G", "Maroofian R", "De Pace R", "Paimboeuf A", "Branco Fonseca T", "et al."], "year": "2026", "journal": "The Journal of clinical investigation", "doi": "10.1172/JCI195336", "pubtype": ["Journal Article"], "mesh": ["Humans", "Animals", "Female", "Zebrafish", "Lysosomes", "Male", "Neurodegenerative Diseases", "Neurodevelopmental Disorders", "Child, Preschool", "Child", "Infant", "Zebrafish Proteins", "Adult"], "abstract": "BORCS5 encodes a subunit of the BLOC-One-Related Complex (BORC), which is known to promote anterograde movement and fusion of lysosomes. We identified 16 individuals from 9 fa
+{"pmid": "40385417", "title": "Pathogenic variants in BORCS5 Cause a Spectrum of Neurodevelopmental and Neurodegenerative Disorders with Lysosomal Dysfunction.", "authors": ["Mencacci NE", "Minakaki G", "Maroofian R", "De Pace R", "Paimboeuf A", "Shannon P", "et al."], "year": "2025", "journal": "medRxiv : the preprint server for health sciences", "doi": "10.1101/2025.04.30.25326597", "pubtype": ["Journal Article", "Preprint"], "mesh": [], "abstract": "BORCS5 encodes a subunit of the BLOC-one-related complex (BORC), which is known to mediate the kinesin-dependent anterograde movement of lysosomes. Using whole-exome sequencing, we identified 12 cases from seven families carrying bi-allelic BORCS5 variants, including four loss-of-function and two missense variants. Carriers of homozygous los
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+queries=[
+ '\"Neurodegeneration, infantile-onset, with optic atrophy and structural brain abnormalities 2\"',
+ 'NDOABA2[tiab] OR 621704[tiab]',
+ '(\"C17orf59\"[tiab] OR \"C17orf59\"[gene] OR \"BORCS5\"[tiab]) AND (optic[tiab] OR neurodegener*[tiab] OR neurodevelopment*[tiab])',
+ 'BORCS5 AND (case report[pt] OR \"case report\"[tiab])'
+]
+for q in queries:
+ print('QUERY',q)
+ print(sheldon_probes.pubmed_search(query=q,max_results=50,sort='pub date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tef7394ea3319c5ee--candidate_analysis.batch.1--579c52
+ succeeded in 3555ms:
+QUERY "Neurodegeneration, infantile-onset, with optic atrophy and structural brain abnormalities 2"
+0 PubMed hits for '"Neurodegeneration, infantile-onset, with optic atrophy and structural brain abnormalities 2"'; showing 0 (PubMed read it as: ("nerve degeneration"[MeSH Terms] OR ("nerve"[All Fields] AND "degeneration"[All Fields]) OR "nerve degeneration"[All Fields] OR "neurodegeneration"[All Fields] OR "neurodegenerating"[All Fields] OR "neurodegenerations"[All Fields]) AND "infantile onset"[All Fields] AND ("optic atrophy"[MeSH Terms] OR ("optic"[All Fields] AND "atrophy"[All Fields]) OR "optic atrophy"[All Fields]) AND ("structural"[All Fields] OR "structurally"[All Fields] OR "structurals"[All Fields] OR "structuration"[All Fields] OR "structurations"[All Fields] OR "structure"[All Fields] OR "structure s"[All Fields] OR "structured"[All Fields] OR "structures"[All Fields] OR "structuring"[All Fields]) AND ("brain"[MeSH Terms] OR "brain"[All Fields] OR "brains"[All Fields] OR "brain s"[All Fields]) AND ("abnormal"[All Fields] OR "abnormalities"[MeSH Subheading] OR "abnormalities"[All Fields] OR "congenital abnormalities"[MeSH Terms] OR ("congenital"[All Fields] AND "abnormalities"[All Fields]) OR "congenital abnormalities"[All Fields] OR "abnormality"[All Fields] OR "abnormally"[All Fields] OR "abnormals"[All Fields] OR "abnormities"[All Fields] OR "abnormity"[All Fields]) AND "2"[All Fields])
+QUERY NDOABA2[tiab] OR 621704[tiab]
+1 PubMed hits for 'NDOABA2[tiab] OR 621704[tiab]'; showing 1 (PubMed read it as: "621704"[Title/Abstract])
+{"pmid": "42174126", "title": "Assessing the stability and adaptability of wheat genotypes in well-watered and rainfed conditions using AMMI, BLUP, GGE biplot and MTSI approaches.", "first_author": "Abdi N", "year": "2026", "journal": "Sci Rep", "doi": "10.1038/s41598-026-54262-0", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+QUERY ("C17orf59"[tiab] OR "C17orf59"[gene] OR "BORCS5"[tiab]) AND (optic[tiab] OR neurodegener*[tiab] OR neurodevelopment*[tiab])
+3 PubMed hits for '("C17orf59"[tiab] OR "C17orf59"[gene] OR "BORCS5"[tiab]) AND (optic[tiab] OR neurodegener*[tiab] OR neurodevelopment*[tiab])'; showing 3 (PubMed read it as: ("C17orf59"[Title/Abstract] OR "C17orf59"[All Fields] OR "BORCS5"[Title/Abstract]) AND ("optic"[Title/Abstract] OR "neurodegener*"[Title/Abstract] OR "neurodevelopment*"[Title/Abstract]))
+{"pmid": "40385417", "title": "Pathogenic variants in BORCS5 Cause a Spectrum of Neurodevelopmental and Neurodegenerative Disorders with Lysosomal Dysfunction.", "first_author": "Mencacci NE", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2025.04.30.25326597", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "42827379", "title": "A Novel BORCS5 Loss-Of-Function Variant in a Patient With a Rare Neurodevelopmental Disorder.", "first_author": "Mahmood A", "year": "2026", "journal": "Int J Dev Neurosci", "doi": "10.1002/jdn.70182", "pubtype": ["Journal Article", "Case Reports"]}
+{"pmid": "42012897", "title": "Pathogenic variants in BORCS5 cause a spectrum of neurodevelopmental and neurodegenerative disorders with lysosomal dysfunction.", "first_author": "Mencacci NE", "year": "2026", "journal": "J Clin Invest", "doi": "10.1172/JCI195336", "pubtype": ["Journal Article"]}
+QUERY BORCS5 AND (case report[pt] OR "case report"[tiab])
+0 PubMed hits for 'BORCS5 AND (case report[pt] OR "case report"[tiab])'; showing 0 (PubMed read it as: "BORCS5"[All Fields] AND "case report"[Title/Abstract])
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_fetch(pmids=['42827379']))
+print(sheldon_probes.related_papers(pmid='42012897',relation='references',max_results=50))
+print(sheldon_probes.related_papers(pmid='42012897',relation='cited_by',max_results=50))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tef7394ea3319c5ee--candidate_analysis.batch.1--579c52
+ succeeded in 3210ms:
+fetched 1 of 1 PMIDs
+{"pmid": "42827379", "title": "A Novel BORCS5 Loss-Of-Function Variant in a Patient With a Rare Neurodevelopmental Disorder.", "authors": ["Mahmood A", "Shah AA", "Zaman G", "Masroof S", "Waqas A", "Umair M"], "year": "2026", "journal": "International journal of developmental neuroscience : the official journal of the International Society for Developmental Neuroscience", "doi": "10.1002/jdn.70182", "pubtype": ["Journal Article", "Case Reports"], "mesh": ["Humans", "Loss of Function Mutation", "Models, Molecular", "Neurodevelopmental Disorders", "Pedigree"], "abstract": "BACKGROUND: The BORCS5 is an important and critical component of the BLOC-one-related complex (BORC), involved in kinesin-dependent anterograde lysosomal transport. Aberrations in the octameric protein complex encompass le
+57 'references' links for PMID 42012897; showing 50
+{"pmid": "40209002", "title": "Commander complex regulates lysosomal function and is implicated in Parkinson's disease risk.", "first_author": "Minakaki G", "year": "2025", "journal": "Science", "doi": "10.1126/science.adq6650", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "40040844", "title": "Biallelic variants in GTF3C3 encoding a subunit of the TFIIIC2 complex are associated with neurodevelopmental phenotypes in humans and zebrafish.", "first_author": "Abdel-Hamid MS", "year": "2025", "journal": "Brain Commun", "doi": "10.1093/braincomms/fcaf055", "pubtype": ["Journal Article"]}
+{"pmid": "38600167", "title": "Messenger RNA transport on lysosomal vesicles maintains axonal mitochondrial homeostasis and prevents axonal degeneration.", "first_author": "De Pace R", "year": "2024", "journal": "Nat Neurosci", "doi": "10.1038/s41593-024-01619-1", "pubtype": ["Journal Article", "Research Support, N.I.H., Intramural"]}
+{"pmid": "38128568", "title": "Biallelic BORCS8 variants cause an infantile-onset neurodegenerative disorder with altered lysosome dynamics.", "first_author": "De Pace R", "year": "2024", "journal": "Brain", "doi": "10.1093/brain/awad427", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37213076", "title": "Inhibition of endolysosome fusion increases exosome secretion.", "first_author": "Shelke GV", "year": "2023", "journal": "J Cell Biol", "doi": "10.1083/jcb.202209084", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Intramural"]}
+2 'cited_by' links for PMID 42012897; showing 2
+{"pmid": "41887224", "title": "BLOC1S1 variants cause lysosomal and autophagic defects resulting in a hypomyelinating leukodystrophy with epileptic encephalopathy.", "first_author": "De Pace R", "year": "2026", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2026.02.024", "pubtype": ["Journal Article"]}
+{"pmid": "41465155", "title": "WES-Based Screening of a Swedish Patient Series with Parkinson's Disease.", "first_author": "Kafantari E", "year": "2025", "journal": "Genes (Basel)", "doi": "10.3390/genes16121482", "pubtype": ["Journal Article"]}
+
+codex
+The PubMed record set contains both a 2025 medRxiv cohort preprint and its 2026 JCI peer-reviewed expansion, plus a separate 2026 single-patient case report. I’m now checking their patient counts and citation relationships to distinguish origin from follow-up reporting.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+for pmid in ['42827379','40385417']:
+ print('REFS',pmid)
+ print(sheldon_probes.related_papers(pmid=pmid,relation='references',max_results=100))
+ print('SIMILAR',pmid)
+ print(sheldon_probes.related_papers(pmid=pmid,relation='similar',max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tef7394ea3319c5ee--candidate_analysis.batch.1--579c52
+ succeeded in 9314ms:
+REFS 42827379
+0 'references' links for PMID 42827379; showing 0
+SIMILAR 42827379
+99 'similar' links for PMID 42827379; showing 30
+{"pmid": "40385417", "title": "Pathogenic variants in BORCS5 Cause a Spectrum of Neurodevelopmental and Neurodegenerative Disorders with Lysosomal Dysfunction.", "first_author": "Mencacci NE", "year": "2025", "journal": "medRxiv", "doi": "10.1101/2025.04.30.25326597", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "42012897", "title": "Pathogenic variants in BORCS5 cause a spectrum of neurodevelopmental and neurodegenerative disorders with lysosomal dysfunction.", "first_author": "Mencacci NE", "year": "2026", "journal": "J Clin Invest", "doi": "10.1172/JCI195336", "pubtype": ["Journal Article"]}
+{"pmid": "41451491", "title": "[Report of a Chinese pedigree affected with Neurodevelopmental disorder with absent language and variable seizures due to variant of WASF1 gene and a literature review].", "first_author": "Xiu Y", "year": "2025", "journal": "Zhonghua Yi Xue Yi Chuan Xue Za Zhi", "doi": "10.3760/cma.j.cn511374-20241119-00604", "pubtype": ["Journal Article", "Review", "Case Reports", "English Abstract"]}
+{"pmid": "35873758", "title": "Identification of a Novel Nonsense Mutation in PLA2G6 and Prenatal Diagnosis in a Chinese Family With Infantile Neuroaxonal Dystrophy.", "first_author": "Zou Y", "year": "2022", "journal": "Front Neurol", "doi": "10.3389/fneur.2022.904027", "pubtype": ["Journal Article"]}
+{"pmid": "40633195", "title": "Biallelic novel CCDC186 loss-of-function variant disrupting the gene function causes neurodevelopmental phenotype and review of the literature.", "first_author": "Gezdirici A", "year": "2025", "journal": "Brain Dev", "doi": "10.1016/j.braindev.2025.104393", "pubtype": ["Journal Article", "Review", "Case Reports"]}
+REFS 40385417
+55 'references' links for PMID 40385417; showing 50
+{"pmid": "40040844", "title": "Biallelic variants in GTF3C3 encoding a subunit of the TFIIIC2 complex are associated with neurodevelopmental phenotypes in humans and zebrafish.", "first_author": "Abdel-Hamid MS", "year": "2025", "journal": "Brain Commun", "doi": "10.1093/braincomms/fcaf055", "pubtype": ["Journal Article"]}
+{"pmid": "39467044", "title": "Emerging Molecular-Genetic Families in Dystonia: Endosome-Autophagosome-Lysosome and Integrated Stress Response Pathways.", "first_author": "Calakos N", "year": "2025", "journal": "Mov Disord", "doi": "10.1002/mds.30037", "pubtype": ["Journal Article", "Review", "Research Support, N.I.H., Extramural"]}
+{"pmid": "38600167", "title": "Messenger RNA transport on lysosomal vesicles maintains axonal mitochondrial homeostasis and prevents axonal degeneration.", "first_author": "De Pace R", "year": "2024", "journal": "Nat Neurosci", "doi": "10.1038/s41593-024-01619-1", "pubtype": ["Journal Article", "Research Support, N.I.H., Intramural"]}
+{"pmid": "38128568", "title": "Biallelic BORCS8 variants cause an infantile-onset neurodegenerative disorder with altered lysosome dynamics.", "first_author": "De Pace R", "year": "2024", "journal": "Brain", "doi": "10.1093/brain/awad427", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37213076", "title": "Inhibition of endolysosome fusion increases exosome secretion.", "first_author": "Shelke GV", "year": "2023", "journal": "J Cell Biol", "doi": "10.1083/jcb.202209084", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Intramural"]}
+SIMILAR 40385417
+99 'similar' links for PMID 40385417; showing 30
+{"pmid": "42012897", "title": "Pathogenic variants in BORCS5 cause a spectrum of neurodevelopmental and neurodegenerative disorders with lysosomal dysfunction.", "first_author": "Mencacci NE", "year": "2026", "journal": "J Clin Invest", "doi": "10.1172/JCI195336", "pubtype": ["Journal Article"]}
+{"pmid": "42827379", "title": "A Novel BORCS5 Loss-Of-Function Variant in a Patient With a Rare Neurodevelopmental Disorder.", "first_author": "Mahmood A", "year": "2026", "journal": "Int J Dev Neurosci", "doi": "10.1002/jdn.70182", "pubtype": ["Journal Article", "Case Reports"]}
+{"pmid": "35675510", "title": "Phenotypic and genetic spectrum of ATP6V1A encephalopathy: a disorder of lysosomal homeostasis.", "first_author": "Guerrini R", "year": "2022", "journal": "Brain", "doi": "10.1093/brain/awac145", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38128568", "title": "Biallelic BORCS8 variants cause an infantile-onset neurodegenerative disorder with altered lysosome dynamics.", "first_author": "De Pace R", "year": "2024", "journal": "Brain", "doi": "10.1093/brain/awad427", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41887224", "title": "BLOC1S1 variants cause lysosomal and autophagic defects resulting in a hypomyelinating leukodystrophy with epileptic encephalopathy.", "first_author": "De Pace R", "year": "2026", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2026.02.024", "pubtype": ["Journal Article"]}
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked PubMed gene-, phenotype-, case-report-, and citation-based retrievals. A peer-reviewed single-patient BORCS5 case report exists (Mahmood et al., 2026; PMID 42827379), but the earlier Mencacci multi-family work establishes biallelic BORCS5 disease causality: first as a 2025 preprint and then as a 2026 peer-reviewed JCI article. The claim that a single-case/family peer-reviewed report was first is contradicted. Done.","hypothesis":"h1","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Confirmed the peer-reviewed Mencacci et al. JCI paper (2026; PMID 42012897) identifies 16 individuals from 9 families and is explicitly titled as a BORCS5 neurodevelopmental/neurodegenerative spectrum with lysosomal dysfunction. Its 2025 medRxiv precursor reported 12 cases from 7 families with biallelic variants. This supports interpreting NDOABA2 as part of a broader BORCS5-related spectrum rather than a disorder defined only by one index patient. Done.","hypothesis":"h2","done":true}],"observations":[{"content":"The peer-reviewed primary cohort paper is Mencacci et al., “Pathogenic variants in BORCS5 cause a spectrum of neurodevelopmental and neurodegenerative disorders with lysosomal dysfunction” (J Clin Invest, 2026; DOI 10.1172/JCI195336). Its PubMed abstract states that the investigators identified 16 individuals from 9 families; its title and abstract explicitly frame BORCS5 disease as a neurodevelopmental/neurodegenerative spectrum.","region":"primary patient report","sources":["PMID:42012897"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"A multi-family primary study, rather than a single-family or single-patient paper, establishes the reported biallelic BORCS5 disease association."},{"hypothesis":"h2","relation":"supports","why":"The paper’s 16 affected individuals from 9 families and explicit spectrum framing directly support a broader BORCS5-related disorder."}]},{"content":"PubMed indexes an earlier non-final version of the Mencacci cohort as a medRxiv preprint (2025; DOI 10.1101/2025.04.30.25326597). Its abstract reports whole-exome identification of 12 cases from 7 families with biallelic BORCS5 variants, including four loss-of-function and two missense variants. The later JCI paper is the peer-reviewed expanded version of this cohort.","region":"preprint/early report","sources":["PMID:40385417","PMID:42012897"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"The early disease-link report was already a multi-family cohort, not a focused single-case origin report."},{"hypothesis":"h2","relation":"supports","why":"Both the initial 12-case/7-family preprint and peer-reviewed 16-person/9-family expansion define a cohort-based spectrum."}]},{"content":"A separate peer-reviewed case report exists: Mahmood et al., “A Novel BORCS5 Loss-Of-Function Variant in a Patient With a Rare Neurodevelopmental Disorder” (Int J Dev Neurosci, 2026; DOI 10.1002/jdn.70182). PubMed labels it a Case Reports article; the abstract describes a BORCS5 loss-of-function variant in a patient. It is related by PubMed similarity to both Mencacci BORCS5 cohort records, but this retrieval does not establish that it preceded them.","region":"primary patient report","sources":["PMID:42827379","PMID:40385417","PMID:42012897"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"It supplies the predicted type of peer-reviewed single-patient BORCS5 report."},{"hypothesis":"h1","relation":"refutes","why":"It cannot be the first causal report in light of the earlier 2025 multi-family preprint and the already established 2026 cohort publication."},{"hypothesis":"h2","relation":"neutral","why":"A later individual case is compatible with, but does not itself define or disprove, the multi-family spectrum."}]}]}
+tokens used
+22,411
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked PubMed gene-, phenotype-, case-report-, and citation-based retrievals. A peer-reviewed single-patient BORCS5 case report exists (Mahmood et al., 2026; PMID 42827379), but the earlier Mencacci multi-family work establishes biallelic BORCS5 disease causality: first as a 2025 preprint and then as a 2026 peer-reviewed JCI article. The claim that a single-case/family peer-reviewed report was first is contradicted. Done.","hypothesis":"h1","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Confirmed the peer-reviewed Mencacci et al. JCI paper (2026; PMID 42012897) identifies 16 individuals from 9 families and is explicitly titled as a BORCS5 neurodevelopmental/neurodegenerative spectrum with lysosomal dysfunction. Its 2025 medRxiv precursor reported 12 cases from 7 families with biallelic variants. This supports interpreting NDOABA2 as part of a broader BORCS5-related spectrum rather than a disorder defined only by one index patient. Done.","hypothesis":"h2","done":true}],"observations":[{"content":"The peer-reviewed primary cohort paper is Mencacci et al., “Pathogenic variants in BORCS5 cause a spectrum of neurodevelopmental and neurodegenerative disorders with lysosomal dysfunction” (J Clin Invest, 2026; DOI 10.1172/JCI195336). Its PubMed abstract states that the investigators identified 16 individuals from 9 families; its title and abstract explicitly frame BORCS5 disease as a neurodevelopmental/neurodegenerative spectrum.","region":"primary patient report","sources":["PMID:42012897"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"A multi-family primary study, rather than a single-family or single-patient paper, establishes the reported biallelic BORCS5 disease association."},{"hypothesis":"h2","relation":"supports","why":"The paper’s 16 affected individuals from 9 families and explicit spectrum framing directly support a broader BORCS5-related disorder."}]},{"content":"PubMed indexes an earlier non-final version of the Mencacci cohort as a medRxiv preprint (2025; DOI 10.1101/2025.04.30.25326597). Its abstract reports whole-exome identification of 12 cases from 7 families with biallelic BORCS5 variants, including four loss-of-function and two missense variants. The later JCI paper is the peer-reviewed expanded version of this cohort.","region":"preprint/early report","sources":["PMID:40385417","PMID:42012897"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"The early disease-link report was already a multi-family cohort, not a focused single-case origin report."},{"hypothesis":"h2","relation":"supports","why":"Both the initial 12-case/7-family preprint and peer-reviewed 16-person/9-family expansion define a cohort-based spectrum."}]},{"content":"A separate peer-reviewed case report exists: Mahmood et al., “A Novel BORCS5 Loss-Of-Function Variant in a Patient With a Rare Neurodevelopmental Disorder” (Int J Dev Neurosci, 2026; DOI 10.1002/jdn.70182). PubMed labels it a Case Reports article; the abstract describes a BORCS5 loss-of-function variant in a patient. It is related by PubMed similarity to both Mencacci BORCS5 cohort records, but this retrieval does not establish that it preceded them.","region":"primary patient report","sources":["PMID:42827379","PMID:40385417","PMID:42012897"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"It supplies the predicted type of peer-reviewed single-patient BORCS5 report."},{"hypothesis":"h1","relation":"refutes","why":"It cannot be the first causal report in light of the earlier 2025 multi-family preprint and the already established 2026 cohort publication."},{"hypothesis":"h2","relation":"neutral","why":"A later individual case is compatible with, but does not itself define or disprove, the multi-family spectrum."}]}]}

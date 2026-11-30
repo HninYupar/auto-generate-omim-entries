@@ -1,0 +1,49 @@
+{
+  "id": "r66",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "ERIC1[tiab] AND (infertility[tiab] OR oocyte*[tiab] OR embryo*[tiab] OR reproduction[tiab])",
+    "max_results": 50,
+    "sort": "date"
+  },
+  "summary": "3 PubMed hits for 'ERIC1[tiab] AND (infertility[tiab] OR oocyte*[tiab] OR embryo*[tiab] OR reproduction[tiab])'; showing 3 (PubMed read it as: \"ERIC1\"[Title/Abstract] AND (\"infertility\"[Title/Abstract] OR \"oocyte*\"[Title/Abstract] OR \"embryo*\"[Title/Abstract] OR \"reproduction\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "1560678",
+      "title": "Expression of the neural cell adhesion molecule (NCAM) on the haemopoietic cell line Nalm-16.",
+      "first_author": "Patel K",
+      "year": "1992",
+      "journal": "Leuk Res",
+      "doi": "10.1016/0145-2126(92)90069-j",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "1891065",
+      "title": "Expression of alternative isoforms of the neural cell adhesion molecule (NCAM) on normal brain and a variety of brain tumours.",
+      "first_author": "Frost G",
+      "year": "1991",
+      "journal": "Neuropathol Appl Neurobiol",
+      "doi": "10.1111/j.1365-2990.1991.tb00716.x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "12389629",
+      "title": "AINT/ERIC/TACC: an expanding family of proteins with C-terminal coiled coil domains.",
+      "first_author": "Lappin TR",
+      "year": "2002",
+      "journal": "Leuk Lymphoma",
+      "doi": "10.1080/1042819022386644",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    }
+  ]
+}

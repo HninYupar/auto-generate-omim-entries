@@ -1,0 +1,208 @@
+{
+  "id": "r33",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "42128181",
+      "38691318",
+      "36675674",
+      "34780812",
+      "41033605",
+      "35972918"
+    ]
+  },
+  "summary": "fetched 6 of 6 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42128181",
+      "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.",
+      "authors": [
+        "Chen P",
+        "Le KM",
+        "Li W",
+        "Hinrichsen F",
+        "Liu X",
+        "Braathen RS",
+        "et al."
+      ],
+      "year": "2026",
+      "journal": "The Journal of allergy and clinical immunology",
+      "doi": "10.1016/j.jaci.2026.03.030",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Humans",
+        "Adaptor Proteins, Signal Transducing",
+        "Homozygote",
+        "Immunologic Deficiency Syndromes",
+        "Loss of Function Mutation",
+        "Receptors, Antigen, T-Cell",
+        "Severe Combined Immunodeficiency",
+        "Signal Transduction"
+      ],
+      "abstract": "BACKGROUND: The transmembrane adaptor protein SIT1 (signaling threshold-regulating transmembrane adaptor 1) is a negative regulator of T-cell receptor (TCR) signaling, but its role in human immunity remains poorly characterized.\nOBJECTIVE: We sought to investigate the molecular consequences of a biallelic loss-of-function SIT1 variant in a patient with combined immune deficiency and recurrent lymphoma.\nMETHODS: Exome sequencing identified the putative disease-causing variant. Immunophenotyping and functional assays were performed on patient-derived lymphocytes and CRISPR-Cas9-mediated SIT1 knockout (KO) T cells from healthy donors. Transcriptomics, proteomics, and super-resolution imaging were used to characterize SIT1 deficiency.\nRESULTS: The c.236+2T>G variant caused exon 2 skipping and complete SIT1 loss. Patient/KO T cells revealed skewed T-cell subsets, increased activation and proliferation, and impaired CD8+ cytotoxicity. Transcriptomic analysis demonstrated that SIT1 KO upregulated cytokine signaling, metabolic reprogramming, and cell cycle hallmarks. Proteomic analysis confirmed SIT1's association with Src and receptor tyrosine kinases and suggested a novel role for SIT1 in intracellular vesicle trafficking. Imaging revealed SIT1 localized to plasma membrane and TCR microclusters, colocalizing with endolysosomal compartments and linker for activation of T cells. Patient T cells exhibited impaired immune synapse maturation and vesicle accumulation on TCR stimulation. Population data link this rare SIT1 variant to lymphoid malignancy and reduced risk of autoimmunity.\nCONCLUSIONS: We report the first patient with biallelic loss-of-function SIT1 variant, establishing SIT1 as a critical regulator of T-cell activation, proliferation, and synapse organization, implicating SIT1 deficiency as a novel cause of combined immunodeficiency, predisposing to lymphoid malignancy."
+    },
+    {
+      "pmid": "38691318",
+      "title": "SIT1 identifies circulating hypoactive T cells with elevated cytotoxic molecule secretion in systemic lupus erythematosus patients.",
+      "authors": [
+        "Hasimu A",
+        "Bahabayi A",
+        "Xiong Z",
+        "Li Q",
+        "Zhang Z",
+        "Zeng X",
+        "et al."
+      ],
+      "year": "2024",
+      "journal": "Immunologic research",
+      "doi": "10.1007/s12026-024-09481-w",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adult",
+        "Female",
+        "Humans",
+        "Male",
+        "Middle Aged",
+        "CD4-Positive T-Lymphocytes",
+        "CD8-Positive T-Lymphocytes",
+        "Cytotoxicity, Immunologic",
+        "Flow Cytometry",
+        "Granzymes",
+        "Interferon-gamma",
+        "Lupus Erythematosus, Systemic",
+        "Lymphocyte Activation",
+        "Perforin",
+        "T-Lymphocyte Subsets",
+        "Membrane Glycoproteins",
+        "Adaptor Proteins, Signal Transducing"
+      ],
+      "abstract": "This study aims to elucidate the expression and functionality of SIT1 in circulating CD8/CD4\u2009+\u2009T cells in humans and to delineate its significance in systemic lupus erythematosus (SLE) patients. We employed multiparametric flow cytometry to investigate the expression of SIT1 in circulating CD8/CD4\u2009+\u2009T cells and their respective subsets, comparing healthy controls (HCs) with SLE patients. Furthermore, we assessed the levels of granzyme B, perforin, IL-17, and IFN-\u03b3 in SIT1-related CD8/CD4\u2009+\u2009T cells from both HCs and SLE patients, both before and after PMA stimulation. Clinically, we conducted receiver operating characteristic curve analysis and correlation analysis to evaluate the clinical relevance of SIT1-related CD8/CD4\u2009+\u2009T cells in SLE patients. SIT1 exhibited higher expression in CD4\u2009+\u2009T cells, with SIT1\u2009-\u2009T cells demonstrating elevated levels of granzyme B, perforin, and IFN-\u03b3 compared to SIT1\u2009+\u2009T cells. PMA-stimulated T cells exhibited reduced SIT1 expression compared to unstimulated T cells. SLE patients displayed increased SIT1\u2009+\u2009proportions in CD8\u2009+\u2009T cells and decreased SIT1\u2009+\u2009CD4 + T cell numbers. Additionally, SIT1\u2009+\u2009cells in SLE patients exhibited significantly higher levels of granzyme B and perforin compared to HCs. SIT1\u2009+\u2009cells demonstrated significant associations with clinical indicators in SLE patients, with indicators related to SIT1 proving valuable in the diagnosis of SLE patients. SIT1 is inversely correlated with T cell activation. In SLE patients, SIT1 expression is altered in T cells concomitant with an augmented secretion of cytotoxic molecules. This upregulation may contribute to the pathogenesis of SLE and enhance its diagnostic potential."
+    },
+    {
+      "pmid": "36675674",
+      "title": "Discovery and Validation of a SIT1-Related Prognostic Signature Associated with Immune Infiltration in Cutaneous Melanoma.",
+      "authors": [
+        "Jia M",
+        "Liu C",
+        "Liu Y",
+        "Bao Z",
+        "Jiang Y",
+        "Sun X"
+      ],
+      "year": "2022",
+      "journal": "Journal of personalized medicine",
+      "doi": "10.3390/jpm13010013",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [],
+      "abstract": "Signaling threshold regulating transmembrane adaptor 1 (SIT1) encodes a disulfide-linked homodimeric lymphocyte-specific glycoprotein involved in immune cell activation. However, the relationship between SIT1 and the prognosis of skin cutaneous melanoma (SKCM) and tumor-infiltrating lymphocytes remains elusive. Here, we first compared the differences in SIT1 expression levels between SKCM tissues and adjacent normal tissues. Next, we found that the immune cell infiltration levels and signature pattern of immune infiltration were positively associated with the SIT1 gene mRNA levels. TCGA_SKCM RNA-seq data unveiled that the SIT1 upregulated several immune-associated signaling pathways in GSEA analysis. The high expression of SIT1 was closely related to improved survival in patients with SKCM. A pathway enrichment analysis of SIT1-associated immunomodulators indicated the involvement of the NF-\u03baB signaling pathways. Based on SIT1-associated immunomodulators, we built a 13-gene signature by LASSO Cox regression which served as an independent prognostic factor for the survival of melanoma patients. By using the signature risk score, we achieved a good prediction result for the immunotherapy response and survival of SKCM patients. Our findings provided evidence for SIT1's implication in tumor immunity and survival of SKCM patients. The nominated immune signature is a promising predictive model for prognosis and immunotherapy sensitivity in SKCM patients."
+    },
+    {
+      "pmid": "34780812",
+      "title": "Signal-transducing adaptor protein-1 and protein-2 in hematopoiesis and diseases.",
+      "authors": [
+        "Ichii M",
+        "Oritani K",
+        "Toda J",
+        "Hosen N",
+        "Matsuda T",
+        "Kanakura Y"
+      ],
+      "year": "2022",
+      "journal": "Experimental hematology",
+      "doi": "10.1016/j.exphem.2021.11.002",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ],
+      "mesh": [
+        "Adaptor Proteins, Signal Transducing",
+        "Animals",
+        "Bone Marrow",
+        "Hematologic Neoplasms",
+        "Hematopoiesis",
+        "Humans",
+        "Phosphoproteins",
+        "Signal Transduction"
+      ],
+      "abstract": "Inflammatory and immune signals are involved in stressed hematopoiesis under myeloablation, infection, chronic inflammation, and aging. These signals also affect malignant pathogenesis, and the dysregulated immune environment which causes the resistance to treatment. On activation, various types of protein tyrosine kinases in the cytoplasm mediate the cascade, leading to the transcription of target genes in the nucleus. Adaptor molecules are commonly defined as proteins that lack enzymatic activity, DNA-binding or receptor functions and possess protein-protein or protein-lipid interaction domains. By binding to specific domains of signaling molecules, adaptor proteins adjust the signaling responses after the ligation of receptors of soluble factors, including cytokines, chemokines, and growth factors, as well as pattern recognition receptors such as toll-like receptors. The signal-transducing adaptor protein (STAP) family regulates various intracellular signaling pathways. These proteins have a pleckstrin homology domain in the N-terminal region and an SRC-homology 2-like domain in the central region, representing typical binding structures as adapter proteins. Following the elucidation of the effects of STAPs on terminally differentiated immune cells, such as macrophages, T cells, mast cells, and basophils, recent findings have indicated the critical roles of STAP-2 in B-cell progenitor cells in marrow under hematopoietic stress and STAP-1 and -2 in BCR-ABL-transduced leukemogenesis. In this review, we focus on the role of STAPs in the bone marrow."
+    },
+    {
+      "pmid": "41033605",
+      "title": "Identification of Distinct Subtypes in Immune Tolerance after Hematopoietic Cell Transplantation Using the Prospective ABLE1.0 Pediatric Study Cohort.",
+      "authors": [
+        "Ng B",
+        "Harris AC",
+        "Abdossamadi S",
+        "Lauener MP",
+        "Aubert G",
+        "Bajwa R",
+        "et al."
+      ],
+      "year": "2026",
+      "journal": "Transplantation and cellular therapy",
+      "doi": "10.1016/j.jtct.2025.09.034",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Humans",
+        "Hematopoietic Stem Cell Transplantation",
+        "Child",
+        "Graft vs Host Disease",
+        "Male",
+        "Female",
+        "Prospective Studies",
+        "Child, Preschool",
+        "Adolescent",
+        "Immune Tolerance",
+        "Infant",
+        "Cohort Studies"
+      ],
+      "abstract": "The lack of immune tolerance after hematopoietic cell transplantation (HCT) can result in chronic graft-versus-host disease (cGvHD), which is the primary nonrelapse limitation of successful HCT. To date, immune tolerance has been considered a single biological entity, but we hypothesized that post-HCT immune tolerance could develop through multiple pathways. Using the ABLE network database, which comprises measurements of 75 cell populations, 10 cytokines and chemokines, lymphocyte population telomere length, KRECs and TRECs, and 132 metabolites from the largest pediatric cGvHD cohort (n\u202f=\u202f241), we applied clustering analysis to patients with primary immune tolerance (PIT; no acute GvHD [aGvHD] or cGvHD) and patients with secondary immune tolerance (SIT; previous aGvHD and no cGvHD) to test whether subtypes could be identified. The evaluation of PIT identified 3 subtypes. PIT-1, associated with postpubertal age, lower thymic output, and increased ST2 compared to PIT-2 and PIT-3, is effector memory T cell-predominant. PIT-2, associated with prepubertal age, normal thymic output, increased B cell development, and longer lymphocyte telomeres, has a na\u00efve T cell-predominant pattern. PIT-3, associated with postpuberty, higher thymic output, and malignancy, is dominated by increased PD1+ regulatory T cells and helper T cells and decreased long-chain acylcarnitine. We partially replicated these PIT subtypes using metabolomic data from a separate pediatric cohort of the Children's Oncology Group trial ASCT0031 (n\u202f=\u202f24 PIT patients). Previously resolved aGvHD had a minimal impact on the overall patterns of SIT-1 and SIT-2 compared to PIT-1 and PIT-2, except for time delays in the expansion of some immune cells. PIT-3 and SIT-3 were dominated by late increases in phosphatidylcholines (lysophosphatidylcholine precursors) and long-chain lysophosphatidylcholines (LYSOC20:4 and LYSOC16:2), respectively. This is the first time that distinct biological patterns of immune reconstitution after HCT are identified, which on validation and potentially could aid the development of future strategies for tolerance induction."
+    },
+    {
+      "pmid": "35972918",
+      "title": "Multiomic Signatures of Chronic Beryllium Disease Bronchoalveolar Lavage Cells Relate to T-Cell Function and Innate Immunity.",
+      "authors": [
+        "Li L",
+        "Konigsberg IR",
+        "Bhargava M",
+        "Liu S",
+        "MacPhail K",
+        "Mayer A",
+        "et al."
+      ],
+      "year": "2022",
+      "journal": "American journal of respiratory cell and molecular biology",
+      "doi": "10.1165/rcmb.2022-0077OC",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Humans",
+        "Berylliosis",
+        "T-Lymphocytes",
+        "Bronchoalveolar Lavage",
+        "Bronchoalveolar Lavage Fluid",
+        "Immunity, Innate",
+        "RNA",
+        "Chronic Disease",
+        "Alkanesulfonic Acids"
+      ],
+      "abstract": "Chronic beryllium disease (CBD) is a Th1 granulomatous lung disease preceded by sensitization to beryllium (BeS). We profiled the methylome, transcriptome, and selected proteins in the lung to identify molecular signatures and networks associated with BeS and CBD. BAL cell DNA and RNA were profiled using microarrays from CBD (n\u2009=\u200930), BeS (n\u2009=\u200930), and control subjects (n\u2009=\u200912). BAL fluid proteins were measured using Olink Immune Response Panel proteins from CBD (n\u2009=\u200922) and BeS (n\u2009=\u200922) subjects. Linear models identified features associated with CBD, adjusting for covariation and batch effects. Multiomic integration methods identified correlated features between datasets. We identified 1,546 differentially expressed genes in CBD versus control subjects and 204 in CBD versus BeS. Of the 101 shared transcripts, 24 have significant cis relationships between gene expression and DNA methylation, assessed using expression quantitative trait methylation analysis, including genes not previously identified in CBD. A multiomic model of top DNA methylation and gene expression features demonstrated that the first component separated CBD from other samples and the second component separated control subjects from remaining samples. The top features on component one were enriched for T-lymphocyte function, and the top features on component two were enriched for innate immune signaling. We identified six differentially abundant proteins in CBD versus BeS, with two (SIT1 and SH2D1A) selected as important RNA features in the multiomic model. Our integrated analysis of DNA methylation, gene expression, and proteins in the lung identified multiomic signatures of CBD that differentiated it from BeS and control subjects."
+    }
+  ]
+}

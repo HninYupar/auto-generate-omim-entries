@@ -1,0 +1,337 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t943bc38fb573384d--candidate_analysis.batch.1--b55917
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21baa-a931-7ba2-a174-ab1bb665a488
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: NEURODEVELOPMENTAL DISORDER WITH SEIZURES AND CEREBELLAR HYPOPLASIA
+Symbol: NEDSCH
+Phenotype MIM number: 621710
+Gene: ATG12
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: literature-search
+
+Use whichever part fits the stage you are in: plan searches when exploring, run them when testing, judge coverage when comparing and deciding.
+
+**Build queries from concepts.** Split the topic into its two or three core concepts (for example: the condition, the cause, the population). For each concept list every way it is written: current and former names, abbreviations, spelling variants, broader and narrower terms, and the database's controlled vocabulary. Join synonyms within a concept with OR and join concepts with AND. Use field tags to control precision: title/abstract for free text, subject headings for indexed concepts, and fields such as gene or author where the database has them.
+
+**Adjust by result count.** A query that returns nothing or a handful is too narrow: drop a concept, widen a term, or remove a field tag. A query that returns hundreds is too broad: add a concept or restrict to title/abstract. Do not conclude that literature is absent from one failed query; reformulate at least twice from a different angle.
+
+**Chase citations from every key paper.** Once a paper is clearly on topic, use it as a seed: look at papers related to it, papers that cite it, and papers it cites. Relevant work often uses different vocabulary from the query that found the seed, and this is how it is found. Repeat from each new key paper.
+
+**Search more than one way.** Combine at least: the topic's names; its defining features described in plain words; and citation chasing. Sort by date at least once so recent papers are not buried under older, highly ranked ones.
+
+**Stop at saturation, not at the first good result.** Keep a running list of the relevant papers found. Stop when two or three new searches from different angles add nothing to the list.
+
+**Hypotheses under test**
+
+### h8
+
+- [h8] The disease will be recovered more reliably by phenotype-plus-gene and bi-allelic variant wording than by the current NEDSCH disease label because the label is not used consistently in PubMed indexing.  (pending, region `nomenclature_mismatch`)
+  - rationale: Exact label searches were negative, but multiple phenotype-plus-gene searches returned the ATG12 report; this predicts nomenclature mismatch rather than absence of literature.
+
+### h9
+
+- [h9] The ATG12 disease literature is sparse and embedded in broader autophagy-gene discussion, so citation chasing will mostly recover reviews and related ATG5/ATG7/ATG9B papers rather than additional ATG12 case reports.  (pending, region `broader_autophagy_context`)
+  - rationale: The citation graph from the primary paper already returned reviews and similar autophagy-gene disorders, suggesting the surrounding literature context is broader than the disease label itself.
+
+**Observation regions** (kinds of evidence)
+
+9 of 10 regions (room for more)
+- axis `evidence_source`  [5 regions, 11 observations]
+  - `primary_case_reports`: Original human studies reporting affected patients, family pedigrees, and variants in ATG12.  [4 observations]
+  - `citation_graph`: Papers found by related-article and citation chasing from the primary ATG12 paper, including later syntheses or follow-up human reports.  [2 observations]
+  - `name_and_label_searches`: Search results using the disease name, acronym, phenotype label, and naming variants in titles/abstracts or indexed terms.  [1 observations]
+  - `gene_and_variant_queries`: Search results using ATG12 plus variant/genetic language such as bi-allelic, homozygous, compound heterozygous, pathogenic, pedigree, patient, or family.  [2 observations]
+  - `citation_graph_expansion`: Papers found by cited-by, references, and similar-article chasing from the primary ATG12 paper and any newly found on-topic paper.  [2 observations]
+- axis `evidence_type`  [1 regions, 4 observations]
+  - `phenotype_mentions`: Papers mentioning seizures, cerebellar hypoplasia, developmental delay, ataxia, or neurodevelopmental disorder in connection with ATG12.  [4 observations]
+- axis `search_strategy`  [2 regions, 0 observations]
+  - `exact_label_searches`: PubMed queries using the disease name, acronym, and close wording in title/abstract or fielded searches.  [0 observations]
+  - `gene_phenotype_variant_searches`: PubMed queries combining ATG12 with phenotype terms, patient/family terms, and bi-allelic or variant language.  [0 observations]
+- axis `citation_tracking`  [1 regions, 0 observations]
+  - `citation_graph_followup`: Related-article, cited-by, and reference chasing starting from the primary ATG12 paper and any newly recovered on-topic paper.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.58 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll run complementary PubMed label, phenotype/gene/variant, and citation-graph searches, then verify the key papers’ abstracts before judging both claims.
+exec
+/bin/zsh -lc "rg --files -g 'sheldon_probes.py' -g 'AGENTS.md' -g '*.py' | head -40 && sed -n '1,240p' sheldon_probes.py" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t943bc38fb573384d--candidate_analysis.batch.1--b55917
+ succeeded in 0ms:
+sheldon_probes.py
+"""The harness's probes, callable from this workspace.
+
+Each function forwards to the running sheldon process and returns the probe's
+result as text. They are the same probe objects every other method is offered —
+the same per-task budgets, the same recorded retrievals — so a call here counts
+exactly as it would anywhere else.
+
+    python3 sheldon_probes.py <name> '<json arguments>'
+"""
+
+import json
+import sys
+import urllib.request
+
+URL = 'http://127.0.0.1:51714/mcp'
+TIMEOUT = 600.0
+
+
+def call(name, **arguments):
+    """Invoke a probe by name. Returns its result as a string."""
+    request = {
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": name, "arguments": arguments},
+    }
+    body = json.dumps(request).encode()
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    with urllib.request.urlopen(
+        urllib.request.Request(URL, data=body, headers=headers), timeout=TIMEOUT
+    ) as response:
+        payload = json.load(response)
+    if "error" in payload:
+        return "probe error: " + json.dumps(payload["error"])
+    content = (payload.get("result") or {}).get("content") or []
+    return "\n".join(part.get("text", "") for part in content)
+
+
+def pubmed_fetch(pmids=None):
+    """Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms and variants for further searches."""
+    arguments = {k: v for k, v in dict(pmids=pmids).items() if v is not None}
+    return call("pubmed_fetch", **arguments)
+
+def pubmed_search(query=None, max_results=None, sort=None):
+    """Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary the angle (disease name, synonyms, gene symbol, phenotype terms, variant notation) to find reports that do not use the current name."""
+    arguments = {k: v for k, v in dict(query=query, max_results=max_results, sort=sort).items() if v is not None}
+    return call("pubmed_search", **arguments)
+
+def related_papers(pmid=None, relation=None, max_results=None):
+    """Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID, title, year, journal."""
+    arguments = {k: v for k, v in dict(pmid=pmid, relation=relation, max_results=max_results).items() if v is not None}
+    return call("related_papers", **arguments)
+
+
+if __name__ == "__main__":
+    name = sys.argv[1]
+    arguments = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+    print(call(name, **arguments))
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries = [
+ ('label_exact','(\"NEURODEVELOPMENTAL DISORDER WITH SEIZURES AND CEREBELLAR HYPOPLASIA\"[tiab] OR NEDSCH[tiab])'),
+ ('label_variant','((neurodevelopmental disorder[tiab] AND seizure*[tiab] AND cerebellar hypoplasia[tiab]) OR (developmental delay[tiab] AND seizure*[tiab] AND cerebellar hypoplasia[tiab])) AND ATG12[tiab]'),
+ ('gene_variant','ATG12[tiab] AND (biallelic[tiab] OR \"bi-allelic\"[tiab] OR homozygous[tiab] OR \"compound heterozygous\"[tiab] OR mutation*[tiab] OR variant*[tiab])'),
+ ('gene_patient','ATG12[tiab] AND (patient*[tiab] OR famil*[tiab] OR pedigree[tiab] OR child*[tiab])')]
+for n,q in queries:
+ print('\\n###',n)
+ print(s.pubmed_search(query=q,max_results=30,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t943bc38fb573384d--candidate_analysis.batch.1--b55917
+ succeeded in 4930ms:
+
+### label_exact
+0 PubMed hits for '("NEURODEVELOPMENTAL DISORDER WITH SEIZURES AND CEREBELLAR HYPOPLASIA"[tiab] OR NEDSCH[tiab])'; showing 0 (PubMed read it as: ("NEURODEVELOPMENTAL DISORDER WITH SEIZURES AND CEREBELLAR HYPOPLASIA"[tiab] OR NEDSCH[tiab]))
+
+### label_variant
+1 PubMed hits for '((neurodevelopmental disorder[tiab] AND seizure*[tiab] AND cerebellar hypoplasia[tiab]) OR (developmental delay[tiab] AND seizure*[tiab] AND cerebellar hypoplasia[tiab])) AND ATG12[tiab]'; showing 1 (PubMed read it as: (("neurodevelopmental disorder"[Title/Abstract] AND "seizure*"[Title/Abstract] AND "cerebellar hypoplasia"[Title/Abstract]) OR ("developmental delay"[Title/Abstract] AND "seizure*"[Title/Abstract] AND "cerebellar hypoplasia"[Title/Abstract])) AND "ATG12"[Title/Abstract])
+{"pmid": "41895291", "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.", "first_author": "Lambton J", "year": "2026", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2026.03.002", "pubtype": ["Journal Article"]}
+
+### gene_variant
+80 PubMed hits for 'ATG12[tiab] AND (biallelic[tiab] OR "bi-allelic"[tiab] OR homozygous[tiab] OR "compound heterozygous"[tiab] OR mutation*[tiab] OR variant*[tiab])'; showing 30 (PubMed read it as: "ATG12"[Title/Abstract] AND ("biallelic"[Title/Abstract] OR "bi-allelic"[Title/Abstract] OR "homozygous"[Title/Abstract] OR "compound heterozygous"[Title/Abstract] OR "mutation*"[Title/Abstract] OR "variant*"[Title/Abstract]))
+{"pmid": "32401642", "title": "Autophagy in the physiological endometrium and cancer.", "first_author": "Devis-Jauregui L", "year": "2021", "journal": "Autophagy", "doi": "10.1080/15548627.2020.1752548", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "36588386", "title": "The nucleoprotein of influenza A virus inhibits the innate immune response by inducing mitophagy.", "first_author": "Zhang B", "year": "2023", "journal": "Autophagy", "doi": "10.1080/15548627.2022.2162798", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "34313536", "title": "ATG7 safeguards human neural integrity.", "first_author": "Collier JJ", "year": "2021", "journal": "Autophagy", "doi": "10.1080/15548627.2021.1953267", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39472694", "title": "Gene-based burden tests of rare germline variants identify six cancer susceptibility genes.", "first_author": "Ivarsdottir EV", "year": "2024", "journal": "Nat Genet", "doi": "10.1038/s41588-024-01966-6", "pubtype": ["Journal Article"]}
+{"pmid": "34505572", "title": "Structural basis for membrane recruitment of ATG16L1 by WIPI2 in autophagy.", "first_author": "Strong LM", "year": "2021", "journal": "Elife", "doi": "10.7554/eLife.70372", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S."]}
+
+### gene_patient
+255 PubMed hits for 'ATG12[tiab] AND (patient*[tiab] OR famil*[tiab] OR pedigree[tiab] OR child*[tiab])'; showing 30 (PubMed read it as: "ATG12"[Title/Abstract] AND ("patient*"[Title/Abstract] OR "famil*"[Title/Abstract] OR "pedigree"[Title/Abstract] OR "child*"[Title/Abstract]))
+{"pmid": "39087410", "title": "ZDHHC7-mediated S-palmitoylation of ATG16L1 facilitates LC3 lipidation and autophagosome formation.", "first_author": "Wei F", "year": "2024", "journal": "Autophagy", "doi": "10.1080/15548627.2024.2386915", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "32401642", "title": "Autophagy in the physiological endometrium and cancer.", "first_author": "Devis-Jauregui L", "year": "2021", "journal": "Autophagy", "doi": "10.1080/15548627.2020.1752548", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "37872727", "title": "ATG12-ATG5-TECPR1: an alternative E3-like complex utilized during the cellular response to lysosomal membrane damage.", "first_author": "Corkery DP", "year": "2024", "journal": "Autophagy", "doi": "10.1080/15548627.2023.2267414", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "30335591", "title": "Trehalose induces autophagy via lysosomal-mediated TFEB activation in models of motoneuron degeneration.", "first_author": "Rusmini P", "year": "2019", "journal": "Autophagy", "doi": "10.1080/15548627.2018.1535292", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37409525", "title": "TECPR1 is activated by damage-induced sphingomyelin exposure to mediate noncanonical\u00a0autophagy.", "first_author": "Kaur N", "year": "2023", "journal": "EMBO J", "doi": "10.15252/embj.2022113105", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print('### FETCH PRIMARY')
+print(s.pubmed_fetch(pmids=['41895291']))
+for rel in ['references','cited_by','similar']:
+ print('\\n###',rel)
+ print(s.related_papers(pmid='41895291',relation=rel,max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t943bc38fb573384d--candidate_analysis.batch.1--b55917
+ succeeded in 6711ms:
+### FETCH PRIMARY
+fetched 1 of 1 PMIDs
+{"pmid": "41895291", "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.", "authors": ["Lambton J", "Asano S", "Huang Y", "Suomi F", "Eguchi T", "Petree C", "et al."], "year": "2026", "journal": "American journal of human genetics", "doi": "10.1016/j.ajhg.2026.03.002", "pubtype": ["Journal Article"], "mesh": ["Humans", "Autophagy", "Autophagy-Related Protein 12", "Female", "Zebrafish", "Male", "Animals", "HeLa Cells", "Alleles", "Pedigree", "Child", "Child, Preschool", "Neurodevelopmental Disorders", "Autophagy-Related Protein 5", "Fibroblasts", "Adolescent", "Autophagy-Related Protein 7", "Phenotype"], "abstract": "Autophagy is an essential developmental and homeostatic process, defined by the endolysosomal degradation of intracellular components 
+
+### references
+55 'references' links for PMID 41895291; showing 30
+{"pmid": "40245862", "title": "Bi-allelic pathogenic variants in TRMT1 disrupt tRNA modification and induce a neurodevelopmental disorder.", "first_author": "Efthymiou S", "year": "2025", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2025.03.015", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "40103232", "title": "Optimizing gRNA selection for high-penetrance F0 CRISPR screening for interrogating disease gene function.", "first_author": "Lin SJ", "year": "2025", "journal": "Nucleic Acids Res", "doi": "10.1093/nar/gkaf180", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "39864255", "title": "Autophagic flux measurement: Cargo degradation versus generation of degradation products.", "first_author": "Mizushima N", "year": "2025", "journal": "Curr Opin Cell Biol", "doi": "10.1016/j.ceb.2025.102463", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "39367235", "title": "Longitudinal autophagy profiling of the mammalian brain reveals sustained mitophagy throughout healthy aging.", "first_author": "Rappe A", "year": "2024", "journal": "EMBO J", "doi": "10.1038/s44318-024-00241-y", "pubtype": ["Journal Article"]}
+{"pmid": "37951597", "title": "Bi-allelic ACBD6 variants lead to a neurodevelopmental syndrome with progressive and complex movement disorders.", "first_author": "Kaiyrzhanov R", "year": "2024", "journal": "Brain", "doi": "10.1093/brain/awad380", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+
+### cited_by
+2 'cited_by' links for PMID 41895291; showing 2
+{"pmid": "42886282", "title": "Rewiring autophagy to target cutaneous wound healing: investigation of molecular mechanisms to therapeutic interventions.", "first_author": "Nayak K", "year": "2026", "journal": "Mol Biol Rep", "doi": "10.1007/s11033-026-12938-w", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42642022", "title": "A Contemporary Pathomechanistic Nosology of Inherited Lysosomal Disorders.", "first_author": "McCarron EP", "year": "2026", "journal": "J Inherit Metab Dis", "doi": "10.1002/jimd.70245", "pubtype": ["Journal Article", "Review"]}
+
+### similar
+99 'similar' links for PMID 41895291; showing 30
+{"pmid": "34161705", "title": "Developmental Consequences of Defective ATG7-Mediated Autophagy in Humans.", "first_author": "Collier JJ", "year": "2021", "journal": "N Engl J Med", "doi": "10.1056/NEJMoa1915722", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "34313536", "title": "ATG7 safeguards human neural integrity.", "first_author": "Collier JJ", "year": "2021", "journal": "Autophagy", "doi": "10.1080/15548627.2021.1953267", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40930097", "title": "Bi-allelic deleterious variants in SNAPIN, which encodes a retrograde dynein adaptor, cause a prenatal-onset neurodevelopmental disorder.", "first_author": "Yousaf H", "year": "2025", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2025.08.015", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "42353819", "title": "Biallelic ATG9B Variants Define a Novel Autophagy-Related Neurodevelopmental Disorder with Cerebellar Ataxia.", "first_author": "K\u0131l\u0131\u00e7 S", "year": "2026", "journal": "Genes (Basel)", "doi": "10.3390/genes17060660", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41643666", "title": "Bi-allelic loss-of-function variants in JKAMP cause a neurodevelopmental syndrome associated with dysregulation of GPR37 trafficking.", "first_author": "Chacon-Millan P", "year": "2026", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2026.01.008", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries=[
+ ('biallelic_gene','(ATG12[tiab] OR \"Autophagy-Related Protein 12\"[tiab]) AND (biallelic[tiab] OR \"bi-allelic\"[tiab])'),
+ ('features_gene','ATG12[tiab] AND (seizure*[tiab] OR epilepsy[tiab] OR cerebell*[tiab] OR ataxia[tiab] OR \"developmental delay\"[tiab])'),
+ ('title_words','\"ATG12\"[tiab] AND \"neurodevelopmental disorder\"[tiab]')]
+for n,q in queries:
+ print('\\n###',n); print(s.pubmed_search(query=q,max_results=50,sort='date'))
+print('\\n### fetch citations and key similars')
+print(s.pubmed_fetch(pmids=['42886282','42642022','34161705','42353819']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t943bc38fb573384d--candidate_analysis.batch.1--b55917
+ succeeded in 10138ms:
+
+### biallelic_gene
+2 PubMed hits for '(ATG12[tiab] OR "Autophagy-Related Protein 12"[tiab]) AND (biallelic[tiab] OR "bi-allelic"[tiab])'; showing 2 (PubMed read it as: ("ATG12"[Title/Abstract] OR "Autophagy-Related Protein 12"[Title/Abstract]) AND ("biallelic"[Title/Abstract] OR "bi-allelic"[Title/Abstract]))
+{"pmid": "34313536", "title": "ATG7 safeguards human neural integrity.", "first_author": "Collier JJ", "year": "2021", "journal": "Autophagy", "doi": "10.1080/15548627.2021.1953267", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41895291", "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.", "first_author": "Lambton J", "year": "2026", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2026.03.002", "pubtype": ["Journal Article"]}
+
+### features_gene
+17 PubMed hits for 'ATG12[tiab] AND (seizure*[tiab] OR epilepsy[tiab] OR cerebell*[tiab] OR ataxia[tiab] OR "developmental delay"[tiab])'; showing 17 (PubMed read it as: "ATG12"[Title/Abstract] AND ("seizure*"[Title/Abstract] OR "epilepsy"[Title/Abstract] OR "cerebell*"[Title/Abstract] OR "ataxia"[Title/Abstract] OR "developmental delay"[Title/Abstract]))
+{"pmid": "38900277", "title": "Endosome mediated nucleocytoplasmic trafficking and endomembrane allocation is crucial to polyglutamine toxicity.", "first_author": "Nan Y", "year": "2024", "journal": "Cell Biol Toxicol", "doi": "10.1007/s10565-024-09891-4", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "25259530", "title": "Trehalose improves human fibroblast deficits in a new CHIP-mutation related ataxia.", "first_author": "Casarejos MJ", "year": "2014", "journal": "PLoS One", "doi": "10.1371/journal.pone.0106931", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35660069", "title": "Caffeine modulates apoptosis, oxidative stress, and inflammation damage induced by tramadol in cerebellum of male rats.", "first_author": "Raoofi A", "year": "2022", "journal": "J Chem Neuroanat", "doi": "10.1016/j.jchemneu.2022.102116", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "17223264", "title": "Kainic acid induces early and transient autophagic stress in mouse hippocampus.", "first_author": "Shacka JJ", "year": "2007", "journal": "Neurosci Lett", "doi": "10.1016/j.neulet.2006.12.025", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "26812546", "title": "Mutation in ATG5 reduces autophagy and leads to ataxia with developmental delay.", "first_author": "Kim M", "year": "2016", "journal": "Elife", "doi": "10.7554/eLife.12245", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+
+### title_words
+2 PubMed hits for '"ATG12"[tiab] AND "neurodevelopmental disorder"[tiab]'; showing 2 (PubMed read it as: "ATG12"[Title/Abstract] AND "neurodevelopmental disorder"[Title/Abstract])
+{"pmid": "34313536", "title": "ATG7 safeguards human neural integrity.", "first_author": "Collier JJ", "year": "2021", "journal": "Autophagy", "doi": "10.1080/15548627.2021.1953267", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41895291", "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.", "first_author": "Lambton J", "year": "2026", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2026.03.002", "pubtype": ["Journal Article"]}
+
+### fetch citations and key similars
+fetched 4 of 4 PMIDs
+{"pmid": "42886282", "title": "Rewiring autophagy to target cutaneous wound healing: investigation of molecular mechanisms to therapeutic interventions.", "authors": ["Nayak K", "Banerjee I", "Nazerulla F", "Valame A", "Paul MK", "Bhutia SK", "et al."], "year": "2026", "journal": "Molecular biology reports", "doi": "10.1007/s11033-026-12938-w", "pubtype": ["Journal Article", "Review"], "mesh": ["Humans", "Autophagy", "Wound Healing", "Animals", "Signal Transduction", "Skin", "Inflammation", "TOR Serine-Threonine Kinases"], "abstract": "Rewiring of pathways regulating inflammation, metabolism, and regeneration must occur in a coordinated fashion during wound healing; however, this orchestration gets disrupted in chronic and diabetic wounds. Autophagy is a conserved lysosome-dependent pathwa
+{"pmid": "42642022", "title": "A Contemporary Pathomechanistic Nosology of Inherited Lysosomal Disorders.", "authors": ["McCarron EP", "Blau N", "Eden ER", "Platt FM", "Aerts JM", "Jones SA", "et al."], "year": "2026", "journal": "Journal of inherited metabolic disease", "doi": "10.1002/jimd.70245", "pubtype": ["Journal Article", "Review"], "mesh": ["Humans", "Lysosomal Storage Diseases", "Lysosomes", "Autophagy", "Phenotype"], "abstract": "Lysosomal disorders (LDs) have traditionally been defined by intra-lysosomal substrate accumulation resulting from deficiencies of lysosomal enzymes or associated proteins. Advances in lysosomal biology have demonstrated that lysosomes function as central regulators of cellular signalling, membrane trafficking, autophagy, nutrient sensing, organelle com
+{"pmid": "34161705", "title": "Developmental Consequences of Defective ATG7-Mediated Autophagy in Humans.", "authors": ["Collier JJ", "Guissart C", "Ol\u00e1hov\u00e1 M", "Sasorith S", "Piron-Prunier F", "Suomi F", "et al."], "year": "2021", "journal": "The New England journal of medicine", "doi": "10.1056/NEJMoa1915722", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Abnormalities, Multiple", "Adolescent", "Adult", "Ataxia", "Autophagy", "Autophagy-Related Protein 7", "Cells, Cultured", "Cerebellum", "Computer Simulation", "Developmental Disabilities", "Face", "Female", "Fibroblasts", "Genes, Recessive", "Humans", "Infant", "Male", "Muscle, Skeletal", "Mutation, Missense", "Nervous System Malformations", "Pedigree", "Phenotype"], "abstract": "BACKGROUND: Aut
+{"pmid": "42353819", "title": "Biallelic ATG9B Variants Define a Novel Autophagy-Related Neurodevelopmental Disorder with Cerebellar Ataxia.", "authors": ["K\u0131l\u0131\u00e7 S", "Esmen K", "M\u00e9reaux JL", "Oto AM", "Kose TB", "Sever-Bahcekapili M", "et al."], "year": "2026", "journal": "Genes", "doi": "10.3390/genes17060660", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Animals", "Autophagy-Related Proteins", "Female", "Mice", "Autophagy", "Male", "Cerebellar Ataxia", "Pedigree", "Neurodevelopmental Disorders", "Child", "Alleles", "Child, Preschool", "Consanguinity"], "abstract": "BACKGROUND/OBJECTIVES: Autophagy is a highly conserved eukaryotic cellular process whose dysfunction results in human pathologies including cancer and neurodegener
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries=[
+ ('gene_field','ATG12[gene] AND (Humans[mh] OR human*[tiab])'),
+ ('author','Lambton J[au] AND ATG12[tiab]'),
+ ('phenotype_biallelic','(seizure*[tiab] OR epilepsy[tiab] OR \"cerebellar hypoplasia\"[tiab]) AND (biallelic[tiab] OR \"bi-allelic\"[tiab]) AND ATG12[tiab]')]
+for n,q in queries:
+ print('\\n###',n); print(s.pubmed_search(query=q,max_results=50,sort='date'))
+print('\\n### fetch cross-gene search hits')
+print(s.pubmed_fetch(pmids=['34313536','26812546']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t943bc38fb573384d--candidate_analysis.batch.1--b55917
+ succeeded in 4582ms:
+
+### gene_field
+762 PubMed hits for 'ATG12[gene] AND (Humans[mh] OR human*[tiab])'; showing 50 (PubMed read it as: "ATG12"[All Fields] AND ("humans"[MeSH Terms] OR "human*"[Title/Abstract]))
+{"pmid": "39087410", "title": "ZDHHC7-mediated S-palmitoylation of ATG16L1 facilitates LC3 lipidation and autophagosome formation.", "first_author": "Wei F", "year": "2024", "journal": "Autophagy", "doi": "10.1080/15548627.2024.2386915", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "21175768", "title": "Autophagy basics.", "first_author": "Tanida I", "year": "2011", "journal": "Microbiol Immunol", "doi": "10.1111/j.1348-0421.2010.00271.x", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "37409525", "title": "TECPR1 is activated by damage-induced sphingomyelin exposure to mediate noncanonical\u00a0autophagy.", "first_author": "Kaur N", "year": "2023", "journal": "EMBO J", "doi": "10.15252/embj.2022113105", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "25747593", "title": "Mechanisms of Autophagy.", "first_author": "Noda NN", "year": "2015", "journal": "Annu Rev Biophys", "doi": "10.1146/annurev-biophys-060414-034248", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "21068544", "title": "ATG12-ATG3 and mitochondria.", "first_author": "Radoshevich L", "year": "2011", "journal": "Autophagy", "doi": "10.4161/auto.7.1.13998", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+
+### author
+1 PubMed hits for 'Lambton J[au] AND ATG12[tiab]'; showing 1 (PubMed read it as: lambton j[Author] AND "ATG12"[Title/Abstract])
+{"pmid": "41895291", "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.", "first_author": "Lambton J", "year": "2026", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2026.03.002", "pubtype": ["Journal Article"]}
+
+### phenotype_biallelic
+1 PubMed hits for '(seizure*[tiab] OR epilepsy[tiab] OR "cerebellar hypoplasia"[tiab]) AND (biallelic[tiab] OR "bi-allelic"[tiab]) AND ATG12[tiab]'; showing 1 (PubMed read it as: ("seizure*"[Title/Abstract] OR "epilepsy"[Title/Abstract] OR "cerebellar hypoplasia"[Title/Abstract]) AND ("biallelic"[Title/Abstract] OR "bi-allelic"[Title/Abstract]) AND "ATG12"[Title/Abstract])
+{"pmid": "41895291", "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.", "first_author": "Lambton J", "year": "2026", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2026.03.002", "pubtype": ["Journal Article"]}
+
+### fetch cross-gene search hits
+fetched 2 of 2 PMIDs
+{"pmid": "34313536", "title": "ATG7 safeguards human neural integrity.", "authors": ["Collier JJ", "Ol\u00e1hov\u00e1 M", "McWilliams TG", "Taylor RW"], "year": "2021", "journal": "Autophagy", "doi": "10.1080/15548627.2021.1953267", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Animals", "Autophagy", "Autophagy-Related Protein 5", "Autophagy-Related Protein 7", "Fibroblasts", "Humans", "Mice", "Nervous System", "Proteins"], "abstract": "ATG7 drives macroautophagy, hereafter \"autophagy\", by generating ATG12-ATG5 conjugates and lipidating Atg8 homologs including LC3. A pioneering body of work has defined the requirement of ATG7 for survival in mice and shown that neural-specific atg7 deletion causes neurodegeneration, but it has not been ascertained whether 
+{"pmid": "26812546", "title": "Mutation in ATG5 reduces autophagy and leads to ataxia with developmental delay.", "authors": ["Kim M", "Sandford E", "Gatica D", "Qiu Y", "Liu X", "Zheng Y", "et al."], "year": "2016", "journal": "eLife", "doi": "10.7554/eLife.12245", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Animals", "Ataxia", "Autophagy", "Autophagy-Related Protein 12", "Autophagy-Related Protein 5", "Child", "Child, Preschool", "Developmental Disabilities", "Drosophila", "Humans", "Intellectual Disability", "Male", "Mutation", "Saccharomyces cerevisiae", "Siblings", "Turkey"], "abstract": "Autophagy is required for the homeostasis of cellular material and is proposed to be involved in many aspects of health. Defe
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Compared exact-label, phenotype-plus-gene, bi-allelic, and author searches. The label/acronym returned no PubMed records, while phenotype-plus-gene and bi-allelic ATG12 searches consistently recovered the verified primary report (PMID:41895291).","hypothesis":"h8","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Citation chasing from the verified ATG12 primary paper found only two citing papers, both reviews, and similar/referenced results dominated by other autophagy genes (ATG7, ATG5, ATG9B). Multiple alternative searches added no second ATG12 patient report.","hypothesis":"h9","done":true}],"observations":[{"content":"The exact current disease-name/acronym PubMed title/abstract search returned zero records: (\"NEURODEVELOPMENTAL DISORDER WITH SEIZURES AND CEREBELLAR HYPOPLASIA\"[tiab] OR NEDSCH[tiab]).","region":"exact_label_searches","sources":["PubMed query: exact label/acronym"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"The current label and acronym are absent from PubMed title/abstract retrieval despite a directly relevant ATG12 paper being indexed."},{"hypothesis":"h9","relation":"neutral","why":"This tests nomenclature, not the composition of the citation literature."}]},{"content":"A phenotype-plus-gene search combining ATG12 with neurodevelopmental disorder/developmental delay, seizures, and cerebellar hypoplasia returned one record: Lambton et al., “Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder” (2026, PMID:41895291).","region":"gene_phenotype_variant_searches","sources":["PMID:41895291","PubMed query: phenotype-plus-gene"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"The phenotype-plus-gene wording recovered the disease-establishing paper where the exact disease label did not."},{"hypothesis":"h9","relation":"supports","why":"The focused query produced only the single ATG12 disease report, consistent with sparse direct literature."}]},{"content":"The focused bi-allelic ATG12 search returned two results: the ATG12 primary report (PMID:41895291) and an ATG7 discussion paper (PMID:34313536), whose abstract describes ATG7 and mentions ATG12-ATG5 conjugates rather than an ATG12 patient disorder. The seizure/epilepsy/cerebellar-plus-bi-allelic ATG12 query returned only PMID:41895291.","region":"gene_and_variant_queries","sources":["PMID:41895291","PMID:34313536","PubMed query: bi-allelic ATG12","PubMed query: phenotype-plus-bi-allelic ATG12"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"Bi-allelic and phenotype wording isolates the relevant ATG12 report more effectively than the disease label."},{"hypothesis":"h9","relation":"supports","why":"The near-match is an ATG7/autophagy-context paper, while the highly specific search finds no additional ATG12 case report."}]},{"content":"PubMed metadata for PMID:41895291 identifies it as a 2026 American Journal of Human Genetics article with MeSH terms including Humans, Autophagy-Related Protein 12, Pedigree, Child, Neurodevelopmental Disorders, Phenotype, ATG5, and ATG7; its title explicitly states that bi-allelic ATG12 variants cause a neurodevelopmental disorder.","region":"primary_case_reports","sources":["PMID:41895291"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"This verifies that the phenotype/gene-retrieved record is a human genetic disease report rather than a mechanistic-only ATG12 study."},{"hypothesis":"h9","relation":"supports","why":"It establishes one direct ATG12 case-report seed amid an autophagy-gene context."}]},{"content":"Citation chasing from PMID:41895291 found two citing records, both reviews: a wound-healing/autophagy review (PMID:42886282) and a lysosomal-disorder nosology review (PMID:42642022). Neither title or indexed focus identifies an additional ATG12 patient series.","region":"citation_graph_followup","sources":["PMID:41895291","PMID:42886282","PMID:42642022"],"verdicts":[{"hypothesis":"h8","relation":"neutral","why":"Cited-by results do not directly compare disease-label and phenotype/gene retrieval."},{"hypothesis":"h9","relation":"supports","why":"All currently indexed citations are broad reviews rather than follow-up ATG12 patient reports."}]},{"content":"Similar-article and broader phenotype searches centered on neighboring autophagy-gene disorders: ATG7 human neurodevelopmental disease (PMID:34161705), ATG5 ataxia/developmental delay (PMID:26812546), and ATG9B neurodevelopmental disorder with cerebellar ataxia (PMID:42353819). Fetching PMID:34313536 confirmed it is an ATG7 article, and PMID:26812546 is an ATG5 patient report, not ATG12 disease literature.","region":"citation_graph_expansion","sources":["PMID:34161705","PMID:34313536","PMID:26812546","PMID:42353819","PMID:41895291"],"verdicts":[{"hypothesis":"h8","relation":"neutral","why":"These records characterize neighboring-gene context rather than label inconsistency for ATG12."},{"hypothesis":"h9","relation":"supports","why":"Citation/similarity expansion primarily recovers related autophagy-gene disease literature, not additional ATG12 cases."}]}]}
+tokens used
+25,864
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Compared exact-label, phenotype-plus-gene, bi-allelic, and author searches. The label/acronym returned no PubMed records, while phenotype-plus-gene and bi-allelic ATG12 searches consistently recovered the verified primary report (PMID:41895291).","hypothesis":"h8","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Citation chasing from the verified ATG12 primary paper found only two citing papers, both reviews, and similar/referenced results dominated by other autophagy genes (ATG7, ATG5, ATG9B). Multiple alternative searches added no second ATG12 patient report.","hypothesis":"h9","done":true}],"observations":[{"content":"The exact current disease-name/acronym PubMed title/abstract search returned zero records: (\"NEURODEVELOPMENTAL DISORDER WITH SEIZURES AND CEREBELLAR HYPOPLASIA\"[tiab] OR NEDSCH[tiab]).","region":"exact_label_searches","sources":["PubMed query: exact label/acronym"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"The current label and acronym are absent from PubMed title/abstract retrieval despite a directly relevant ATG12 paper being indexed."},{"hypothesis":"h9","relation":"neutral","why":"This tests nomenclature, not the composition of the citation literature."}]},{"content":"A phenotype-plus-gene search combining ATG12 with neurodevelopmental disorder/developmental delay, seizures, and cerebellar hypoplasia returned one record: Lambton et al., “Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder” (2026, PMID:41895291).","region":"gene_phenotype_variant_searches","sources":["PMID:41895291","PubMed query: phenotype-plus-gene"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"The phenotype-plus-gene wording recovered the disease-establishing paper where the exact disease label did not."},{"hypothesis":"h9","relation":"supports","why":"The focused query produced only the single ATG12 disease report, consistent with sparse direct literature."}]},{"content":"The focused bi-allelic ATG12 search returned two results: the ATG12 primary report (PMID:41895291) and an ATG7 discussion paper (PMID:34313536), whose abstract describes ATG7 and mentions ATG12-ATG5 conjugates rather than an ATG12 patient disorder. The seizure/epilepsy/cerebellar-plus-bi-allelic ATG12 query returned only PMID:41895291.","region":"gene_and_variant_queries","sources":["PMID:41895291","PMID:34313536","PubMed query: bi-allelic ATG12","PubMed query: phenotype-plus-bi-allelic ATG12"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"Bi-allelic and phenotype wording isolates the relevant ATG12 report more effectively than the disease label."},{"hypothesis":"h9","relation":"supports","why":"The near-match is an ATG7/autophagy-context paper, while the highly specific search finds no additional ATG12 case report."}]},{"content":"PubMed metadata for PMID:41895291 identifies it as a 2026 American Journal of Human Genetics article with MeSH terms including Humans, Autophagy-Related Protein 12, Pedigree, Child, Neurodevelopmental Disorders, Phenotype, ATG5, and ATG7; its title explicitly states that bi-allelic ATG12 variants cause a neurodevelopmental disorder.","region":"primary_case_reports","sources":["PMID:41895291"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"This verifies that the phenotype/gene-retrieved record is a human genetic disease report rather than a mechanistic-only ATG12 study."},{"hypothesis":"h9","relation":"supports","why":"It establishes one direct ATG12 case-report seed amid an autophagy-gene context."}]},{"content":"Citation chasing from PMID:41895291 found two citing records, both reviews: a wound-healing/autophagy review (PMID:42886282) and a lysosomal-disorder nosology review (PMID:42642022). Neither title or indexed focus identifies an additional ATG12 patient series.","region":"citation_graph_followup","sources":["PMID:41895291","PMID:42886282","PMID:42642022"],"verdicts":[{"hypothesis":"h8","relation":"neutral","why":"Cited-by results do not directly compare disease-label and phenotype/gene retrieval."},{"hypothesis":"h9","relation":"supports","why":"All currently indexed citations are broad reviews rather than follow-up ATG12 patient reports."}]},{"content":"Similar-article and broader phenotype searches centered on neighboring autophagy-gene disorders: ATG7 human neurodevelopmental disease (PMID:34161705), ATG5 ataxia/developmental delay (PMID:26812546), and ATG9B neurodevelopmental disorder with cerebellar ataxia (PMID:42353819). Fetching PMID:34313536 confirmed it is an ATG7 article, and PMID:26812546 is an ATG5 patient report, not ATG12 disease literature.","region":"citation_graph_expansion","sources":["PMID:34161705","PMID:34313536","PMID:26812546","PMID:42353819","PMID:41895291"],"verdicts":[{"hypothesis":"h8","relation":"neutral","why":"These records characterize neighboring-gene context rather than label inconsistency for ATG12."},{"hypothesis":"h9","relation":"supports","why":"Citation/similarity expansion primarily recovers related autophagy-gene disease literature, not additional ATG12 cases."}]}]}

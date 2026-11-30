@@ -1,0 +1,34 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "SPINOCEREBELLAR ATAXIA 52",
+        "symbol": "SCA52",
+        "phenotype_mim_number": "621535",
+        "gene": "RAB3A"
+      },
+      "output": [
+        {
+          "pmid": "40166812",
+          "title": "Heterozygous RAB3A variants cause cerebellar ataxia by a partial loss-of-function mechanism."
+        },
+        {
+          "pmid": "41492970",
+          "title": "An R83W mutation in Rab3A causes autosomal-dominant cerebellar ataxia."
+        },
+        {
+          "pmid": "40570027",
+          "title": "Expanding the clinical spectrum of RAB3A: from cerebellar ataxia to spastic paraplegia."
+        },
+        {
+          "pmid": "41092193",
+          "title": "RAB3A variants in ataxia and other neurodegenerative disorders."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621535"
+  }
+}

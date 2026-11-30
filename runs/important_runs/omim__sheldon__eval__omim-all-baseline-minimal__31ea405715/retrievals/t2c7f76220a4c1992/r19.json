@@ -1,0 +1,27 @@
+{
+  "id": "r19",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"GNAI2\"[tiab]) AND (\"case report\"[pt] OR \"case reports\"[pt])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "1 PubMed hits for '(\"GNAI2\"[tiab]) AND (\"case report\"[pt] OR \"case reports\"[pt])'; showing 1 (PubMed read it as: \"GNAI2\"[Title/Abstract] AND \"case reports\"[Publication Type])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "11158006",
+      "title": "Study of the multiple endocrine neoplasia type 1, growth hormone-releasing hormone receptor, Gs alpha, and Gi2 alpha genes in isolated familial acromegaly.",
+      "first_author": "Jorge BH",
+      "year": "2001",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/jcem.86.2.7218",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    }
+  ]
+}

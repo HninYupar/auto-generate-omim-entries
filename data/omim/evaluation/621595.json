@@ -1,0 +1,50 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "CARDIOMYOPATHY, DILATED, 2N",
+        "symbol": "CMD2N",
+        "phenotype_mim_number": "621595",
+        "gene": "NRAP"
+      },
+      "output": [
+        {
+          "pmid": "32870709",
+          "title": "Categorized genetic analysis in childhood-onset cardiomyopathy."
+        },
+        {
+          "pmid": "41033658",
+          "title": "Reduced penetrance and variable expression of dilated cardiomyopathy associated with homozygous truncating variants in NRAP gene."
+        },
+        {
+          "pmid": "33534821",
+          "title": "Biallelic loss-of-function in NRAP is a cause of recessive dilated cardiomyopathy."
+        },
+        {
+          "pmid": "36672924",
+          "title": "Genetic insights from consanguineous cardiomyopathy families."
+        },
+        {
+          "pmid": "28600779",
+          "title": "The landscape of genetic diseases in Saudi Arabia based on the first 1000 diagnostic panels and exomes."
+        },
+        {
+          "pmid": "28611399",
+          "title": "Homozygous truncating mutation in NRAP gene identified by whole exome sequencing in a patient with dilated cardiomyopathy."
+        },
+        {
+          "pmid": "30384889",
+          "title": "Genetic basis of severe childhood-onset cardiomyopathies."
+        },
+        {
+          "pmid": "36815016",
+          "title": "A novel loss-of-function mutation in NRAP is associated with left ventricular non-compaction cardiomyopathy."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621595"
+  }
+}

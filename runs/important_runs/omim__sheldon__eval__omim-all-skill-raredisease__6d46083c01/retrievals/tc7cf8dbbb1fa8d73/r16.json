@@ -1,0 +1,12 @@
+{
+  "id": "r16",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(SAT1[tiab] OR \"spermidine/spermine N1-acetyltransferase\"[tiab]) AND (cGAS[tiab] OR STING[tiab]) AND (lupus[tiab] OR \"systemic lupus erythematosus\"[tiab])",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "0 PubMed hits for '(SAT1[tiab] OR \"spermidine/spermine N1-acetyltransferase\"[tiab]) AND (cGAS[tiab] OR STING[tiab]) AND (lupus[tiab] OR \"systemic lupus erythematosus\"[tiab])'; showing 0 (PubMed read it as: (\"SAT1\"[Title/Abstract] OR \"spermidine/spermine N1-acetyltransferase\"[Title/Abstract]) AND (\"cGAS\"[Title/Abstract] OR \"STING\"[Title/Abstract]) AND (\"lupus\"[Title/Abstract] OR \"systemic lupus erythematosus\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": []
+}

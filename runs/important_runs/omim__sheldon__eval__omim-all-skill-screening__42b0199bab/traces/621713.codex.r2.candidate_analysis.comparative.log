@@ -1,0 +1,191 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--76d935
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21bbc-3027-7132-9f69-d7d782b0b544
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: OOCYTE/ZYGOTE/EMBRYO MATURATION ARREST 27
+Symbol: OZEMA27
+Phenotype MIM number: 621713
+Gene: TACC3
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**Write the criteria first.** Before judging any paper, state the inclusion criteria from the task in your own words: what a paper must report to count, and what does not count. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Judge each candidate on what it reports.** Read the title and abstract, and the record when they are unclear. Decide include, exclude or unsure, and note one line of why, tied to a criterion. Topic words alone are not enough: a paper that mentions the topic but reports something else is excluded; a paper that reports it under different wording is included. A paper that covers several topics is included if it reports the one the task asks about.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason. Resolve each unsure one by looking at it again rather than leaving it out by default.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a verified paper because it seems minor, and do not add one that was not verified.
+
+**Observation regions**
+
+4 of 10 regions (room for more)
+- axis `evidence type`  [1 regions, 7 observations]
+  - `pubmed record`: Titles, abstracts, MeSH terms, and publication types from PubMed records used to screen candidate papers.  [7 observations]
+- axis `citation network`  [1 regions, 2 observations]
+  - `related papers`: Cited-by and reference links from a seed paper to locate earlier and later reports on the same disorder.  [2 observations]
+- axis `search angle`  [1 regions, 1 observations]
+  - `nonstandard nomenclature`: Searches using variant notation, phenotype synonyms, and unlabeled human genetics terms to capture papers that do not name OZEMA27 directly.  [1 observations]
+- axis `paper role`  [1 regions, 1 observations]
+  - `cohort genetics`: Human infertility/POI/oocyte-arrest cohort or exome studies that may report TACC3 as a candidate gene among multiple genes.  [1 observations]
+
+**Hypotheses**
+
+- [h3] No PubMed-indexed paper located by direct TACC3/OZEMA27/maturation-arrest searches establishes TACC3 as the genetic cause of human OZEMA27.  (tested, region `human gene discovery`)
+  - rationale: Targeted searches retrieved mechanistic TACC3 work and papers on other genes, but no human TACC3 patient/genetic-causation report.
+  - refines h1
+  - evidence: 2 supporting, 0 refuting
+  - local test notes: Criteria fixed: include only papers reporting human OZEMA27/TACC3 patients or directly establishing TACC3 causality; exclude reviews, animal/cell mechanistic studies, and papers on other genes. Screened direct disease, gene-plus-phenotype, gene-plus-variant, and gene-plus-arrest searches; fetched the principal candidates. Inclusion list: none.
+- [h4] No additional PubMed paper located describes independent TACC3-associated OZEMA27 patients or qualifying functional follow-up.  (tested, region `follow-up patient reports`)
+  - rationale: The TACC3 seed paper's related-paper network and targeted searches yielded TACC3 mechanistic studies and other-gene patient reports, not TACC3-associated OZEMA27 follow-up.
+  - refines h2
+  - evidence: 2 supporting, 0 refuting
+  - local test notes: Checked cited-by, similar-paper, and focused patient/variant/embryo-arrest searches. Relevant-looking records were screened individually; none met the fixed inclusion criteria. Inclusion list remains empty.
+- [h5] A PubMed-indexed human genetics paper reports patients or families with oocyte/zygote/embryo maturation arrest and identifies TACC3 as the causal gene, but the paper uses nonstandard phenotype wording or variant notation rather than OZEMA27.  (tested, region `nonstandard nomenclature`)
+  - rationale: The exact disease name may be absent from older or broader infertility literature; the causal report could be indexed under generic maturation arrest, infertility, or exome/variant descriptions.
+  - evidence: 0 supporting, 3 refuting
+  - local test notes: Fixed screening found no included paper. Screened direct TACC3-plus-arrest/infertility records and broader cohort candidates: PMID 36395215 is mechanistic human-oocyte work, PMID 39030352 is a review, PMID 40796344 reports DLGAP5 (with TACC3 only as an interacting protein), PMID 39834092 reports TUBB8, and PMID 17044029 is murine. No PubMed record verified human TACC3-variant patients with the requested phenotype. Done for this one-iteration search.
+- [h6] A broader cohort genetics paper on female infertility, POI, or oocyte/embryo arrest includes TACC3 as a candidate gene while still reporting affected human patients/families relevant to OZEMA27.  (tested, region `cohort genetics`)
+  - rationale: Some gene-discovery papers list multiple candidate genes from a cohort and may be the source of the disease-gene assignment even if they do not focus solely on TACC3.
+  - evidence: 0 supporting, 3 refuting
+  - local test notes: Screened the cohort-genetics route. PMID 41005306 is a human exome/case-control study of oocyte/embryo defects, but its PubMed record has no TACC3 term even in an PMID-restricted All Fields search; it cannot be included under the fixed criterion. The only direct TACC3-plus-cohort/infertility hit was PMID 40796344, whose title/record assigns DLGAP5, not TACC3. Inclusion list remains empty.
+
+**Observations so far**
+
+- [o1] Direct TACC3 plus oocyte/zygote/embryo/infertility/maturation searching retrieved PMID 36395215, whose title, abstract, and MeSH describe mechanistic acentrosomal spindle assembly work in human oocytes, not patient variants or a TACC3 genetic diagnosis. Exact OZEMA27 searching returned no records; the disease-name search returned PMID 39871066, a NOBOX clinical study rather than TACC3.  [region `pubmed record`, sources 36395215, 39871066]
+  - refutes h1: The direct phenotype/gene search did not identify a human TACC3 genetic-causation report; its principal TACC3 hit is non-genetic mechanistic work.
+  - refutes h2: No direct OZEMA27/TACC3 follow-up record was retrieved.
+- [o2] Focused searches for TACC3 with maturation arrest, oocyte variants/patients/infertility, and embryo/developmental arrest retrieved PMID 36395215 plus a review (PMID 39030352), a TUBB8 patient/functional paper (PMID 39834092), and a DLGAP5 patient paper (PMID 40796344). The fetched titles, publication types, and abstracts identify these as a review or reports on genes other than TACC3; DLGAP5 merely reports interaction with TACC3.  [region `pubmed record`, sources 36395215, 39030352, 39834092, 40796344]
+  - refutes h1: The variant- and arrest-focused searches produced no qualifying TACC3 patient/genetic-causation paper.
+  - refutes h2: The apparent functional/patient follow-up candidates concern TUBB8 or DLGAP5, not TACC3-associated OZEMA27.
+- [o3] The citation network from the human-oocyte TACC3 seed (PMID 36395215) returned 55 cited-by links and 93 similar papers, including TACC3 spindle studies such as PMID 24003142 and mouse meiosis work PMID 38413710, but no qualifying TACC3/OZEMA27 human patient report. PMID 36395215 had no returned reference links.  [region `related papers`, sources 36395215, 24003142, 38413710]
+  - refutes h1: Related literature supports a spindle-function role for TACC3 but does not supply the required human genetic discovery report.
+  - refutes h2: Citation-following found mechanistic TACC3 literature, not independent OZEMA27 patients or disease-specific follow-up.
+- [o4] A broad human oocyte/embryo genetic-discovery signature search retrieved PMID 41005306, a 2026 exome-sequencing study, alongside established reports for COX15, PATL2, and PABPC1L. PubMed intersection checks showed PMID 41005306 matches “maturation arrest” but not TACC3 in All Fields or title/abstract, and does not contain 621713. Thus this broad discovery candidate is not a hidden TACC3/OZEMA27 report.  [region `pubmed record`, sources 41005306, 39471219, 39741299, 37052235]
+  - supports h3: A search designed to find human gene-discovery papers found genuine discovery-style records but no TACC3-linked one.
+  - neutral h4: This checks the primary discovery literature more directly than whether later independent TACC3 follow-up exists.
+- [o5] A TACC3 follow-up-focused query excluding cancer retrieved PMID 36395215 plus porcine-oocyte (PMID 36674642), mouse-oocyte (PMID 33901174), cancer, and Charcot-Marie-Tooth records. Fetching the nonhuman oocyte candidate confirmed its MeSH term is Swine and its abstract concerns PAK1, not human TACC3 patients; the TACC3 human-oocyte hit remains the non-genetic mechanistic study.  [region `pubmed record`, sources 36395215, 36674642, 33901174, 30067876, 37346931]
+  - neutral h3: The query is aimed at follow-up literature rather than the existence of an initial genetic discovery.
+  - supports h4: The dedicated patient/cohort/infertility follow-up search produced no independent human TACC3/OZEMA27 patient or qualifying disease-specific functional report.
+- [o6] The TACC3 meiosis/spindle plus human/oocyte search retrieved PMID 36395215 as its only human-oocyte TACC3 candidate; its other leading results were mouse or porcine studies. This contrasts with the broad discovery-signature search, which did retrieve multiple human maturation-arrest gene papers, showing the absence is specific to TACC3 rather than an inability to retrieve this disease area.  [region `pubmed record`, sources 36395215, 36674642, 33901174, 41005306, 37052235]
+  - supports h3: The contrast supports the conclusion that no indexed human TACC3 genetic-causation paper was located, while comparable disease-gene papers are retrievable.
+  - supports h4: The TACC3-focused functional follow-up search yielded only the previously screened mechanistic human-oocyte study and nonhuman studies.
+- [o7] Exact disease-name/number searching found no relevant OZEMA27 PubMed record. Expanded searches for TACC3 with maturation-arrest, zygote/embryo-arrest, infertility, phenotype synonyms, aliases, and genetic-variant language returned no paper whose title/abstract reported TACC3 variants in affected human patients or families.  [region `nonstandard nomenclature`, sources PMID:36395215, PMID:39030352, PMID:40796344, PMID:39834092, PMID:17044029]
+  - refutes h5: The expanded nonstandard-nomenclature search did not identify the predicted causal human TACC3 report.
+  - neutral h6: These searches primarily test a single-gene/nonstandard-label route rather than establish cohort membership.
+- [o8] PMID 36395215 studies acentrosomal spindle assembly in human oocytes and is relevant biological context for TACC3, but its PubMed record describes experimental human oocytes/cells, not affected patients, families, or pathogenic TACC3 variants. It is excluded.  [region `pubmed record`, sources PMID:36395215]
+  - neutral h5: It supports TACC3 reproductive biology but fails the patient-and-causal-variant inclusion criterion.
+  - neutral h6: It is not a patient cohort genetics report.
+- [o9] PMID 40796344 is a human infertility/exome study, but its title identifies biallelic DLGAP5 variants as causal; the abstract says TACC3 is an interacting protein. It reports relevant patients but does not assign their phenotype to TACC3, so it is excluded.  [region `pubmed record`, sources PMID:40796344]
+  - refutes h5: A close phenotype/genetics hit names another causal gene, not nonstandard TACC3 disease nomenclature.
+  - refutes h6: The direct TACC3-plus-cohort hit is a DLGAP5 patient report, not a cohort candidate assignment for TACC3.
+- [o10] PMID 41005306, 'Genetic landscape of human oocyte/embryo defects,' is a relevant human exome/case-control cohort and its abstract explicitly covers maturation arrest, fertilization failure, embryonic arrest, and IVF/ICSI failure. However, PMID-restricted PubMed searches for TACC3 and its full-name alias returned zero hits, so the PubMed record does not verify TACC3 as a cohort candidate. It is excluded under the fixed criterion.  [region `cohort genetics`, sources PMID:41005306]
+  - neutral h5: It is a broad cohort paper rather than evidence of a focused nonstandard-nomenclature TACC3 report.
+  - refutes h6: Although it supports the plausibility of the cohort route, PubMed metadata/abstract supplies no evidence that TACC3 is among its candidate genes.
+- [o11] Citation-network checks from the mechanistic TACC3 human-oocyte seed (PMID 36395215) yielded no reference links and later/similar papers focused on spindle biology or other genes. Citation checks from the broad cohort paper (PMID 41005306) yielded related DLGAP5 and other infertility papers, but no TACC3 patient/family report.  [region `related papers`, sources PMID:36395215, PMID:41005306, PMID:40639803, PMID:40796344]
+  - refutes h5: The available citation neighborhood did not expose a hidden earlier or later human TACC3 causal report.
+  - refutes h6: The cohort paper's related-paper network identified other disease genes, not TACC3 as a reported cohort candidate.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.58 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’ll keep the same inclusion rule: a paper must link TACC3 to affected human OZEMA27-relevant patients/families; mechanistic work, reviews, and reports assigning another gene do not count. I’m now making the discriminating comparison between a focused nonstandard TACC3 report and a broad cohort assignment.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries=[
+ ('focused_nonstandard','TACC3[tiab] AND (\"oocyte maturation arrest\"[tiab] OR \"early embryonic arrest\"[tiab] OR \"embryo developmental arrest\"[tiab] OR \"female infertility\"[tiab]) AND (variant*[tiab] OR mutation*[tiab] OR exome[tiab] OR patient*[tiab])'),
+ ('broad_cohort','TACC3[all] AND (cohort[tiab] OR \"case-control\"[tiab] OR \"whole-exome\"[tiab] OR \"exome sequencing\"[tiab]) AND (oocyte[tiab] OR embryo[tiab] OR infertility[tiab])'),
+ ('cohort_record_intersection','41005306[pmid] AND (TACC3[all] OR \"transforming acidic coiled-coil containing protein 3\"[all])')
+]
+for label, query in queries:
+ print('\\n###',label)
+ print(s.pubmed_search(query=query,max_results=100,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--76d935
+ succeeded in 1780ms:
+
+### focused_nonstandard
+3 PubMed hits for 'TACC3[tiab] AND ("oocyte maturation arrest"[tiab] OR "early embryonic arrest"[tiab] OR "embryo developmental arrest"[tiab] OR "female infertility"[tiab]) AND (variant*[tiab] OR mutation*[tiab] OR exome[tiab] OR patient*[tiab])'; showing 3 (PubMed read it as: "TACC3"[Title/Abstract] AND ("oocyte maturation arrest"[Title/Abstract] OR "early embryonic arrest"[Title/Abstract] OR "embryo developmental arrest"[Title/Abstract] OR "female infertility"[Title/Abstract]) AND ("variant*"[Title/Abstract] OR "mutation*"[Title/Abstract] OR "exome"[Title/Abstract] OR "patient*"[Title/Abstract]))
+{"pmid": "39030352", "title": "Predicting Infertility: How Genetic Variants in Oocyte Spindle Genes Affect Egg Quality.", "first_author": "Biswas L", "year": "2024", "journal": "Adv Anat Embryol Cell Biol", "doi": "10.1007/978-3-031-55163-5_1", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "39834092", "title": "Pathogenic variants of TUBB8 cause oocyte spindle defects by disrupting with EB1/CAKP5 interactions and potential treatment targeting microtubule acetylation through HDAC6 inhibition.", "first_author": "Luo H", "year": "2025", "journal": "Clin Transl Med", "doi": "10.1002/ctm2.70193", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40796344", "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.", "first_author": "Hu H", "year": "2025", "journal": "Hum Reprod", "doi": "10.1093/humrep/deaf158", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+### broad_cohort
+1 PubMed hits for 'TACC3[all] AND (cohort[tiab] OR "case-control"[tiab] OR "whole-exome"[tiab] OR "exome sequencing"[tiab]) AND (oocyte[tiab] OR embryo[tiab] OR infertility[tiab])'; showing 1 (PubMed read it as: "TACC3"[All Fields] AND ("cohort"[Title/Abstract] OR "case-control"[Title/Abstract] OR "whole-exome"[Title/Abstract] OR "exome sequencing"[Title/Abstract]) AND ("oocyte"[Title/Abstract] OR "embryo"[Title/Abstract] OR "infertility"[Title/Abstract]))
+{"pmid": "40796344", "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.", "first_author": "Hu H", "year": "2025", "journal": "Hum Reprod", "doi": "10.1093/humrep/deaf158", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+### cohort_record_intersection
+0 PubMed hits for '41005306[pmid] AND (TACC3[all] OR "transforming acidic coiled-coil containing protein 3"[all])'; showing 0 (PubMed read it as: 41005306[UID] AND ("TACC3"[All Fields] OR "transforming acidic coiled-coil containing protein 3"[All Fields]))
+
+codex
+{"observations":[{"content":"Checked the focused nonstandard-label query combining TACC3, maturation/embryo arrest or female infertility, and patient/variant/exome terms. Its three hits were a review (PMID 39030352), a TUBB8 report (PMID 39834092), and a DLGAP5 report (PMID 40796344); none reports TACC3-variant patients.","region":"nonstandard nomenclature","sources":["PMID:39030352","PMID:39834092","PMID:40796344"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The focused direct search found no human TACC3 genetic-causation report."},{"hypothesis":"h5","relation":"refutes","why":"The specific prediction of a nonstandardly named TACC3 patient report did not occur."},{"hypothesis":"h6","relation":"neutral","why":"This query tests a focused-report route rather than a broad cohort assignment."}]},{"content":"Checked the competing broad-cohort query combining TACC3, cohort/case-control/exome terms, and oocyte/embryo/infertility terms. It returned only PMID 40796344, which assigns the human phenotype to DLGAP5 and mentions TACC3 as an interacting protein. Separately, the broad relevant cohort PMID 41005306 had zero hits when intersected with TACC3 or its full-name alias in PubMed All Fields.","region":"cohort genetics","sources":["PMID:40796344","PMID:41005306"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The broad discovery route also fails to verify a PubMed-indexed TACC3 causal/cohort assignment."},{"hypothesis":"h5","relation":"neutral","why":"This checks the alternative cohort route, not phenotype nomenclature."},{"hypothesis":"h6","relation":"refutes","why":"Neither the direct cohort query nor the relevant broad-cohort record verifies TACC3 as a candidate gene."}]},{"content":"Compared the shared apparent hit across both routes: PMID 40796344 is a genuine human infertility/exome paper with early embryonic arrest, but its title and record identify biallelic DLGAP5 variants as causal. Thus its TACC3 mention is functional interaction evidence, not either a TACC3 patient diagnosis or a TACC3 cohort candidate assignment.","region":"pubmed record","sources":["PMID:40796344"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"A highly relevant phenotype/genetics record still assigns causality to another gene."},{"hypothesis":"h4","relation":"supports","why":"The closest apparent follow-up is not an independent TACC3-associated patient report or qualifying TACC3 disease follow-up."},{"hypothesis":"h5","relation":"refutes","why":"It does not identify TACC3 as causal despite being retrieved by the focused search."},{"hypothesis":"h6","relation":"refutes","why":"It is not a TACC3 candidate-gene cohort report."}]}],"summary":"The focused nonstandard-nomenclature route and the broad-cohort route converge on the same nonqualifying DLGAP5 paper, while the relevant broad cohort has no PubMed-record TACC3 intersection. This favors the absence claims h3 and h4 and weighs against both proposed hidden-report mechanisms h5 and h6. Inclusion list remains empty."}
+tokens used
+45,927
+{"observations":[{"content":"Checked the focused nonstandard-label query combining TACC3, maturation/embryo arrest or female infertility, and patient/variant/exome terms. Its three hits were a review (PMID 39030352), a TUBB8 report (PMID 39834092), and a DLGAP5 report (PMID 40796344); none reports TACC3-variant patients.","region":"nonstandard nomenclature","sources":["PMID:39030352","PMID:39834092","PMID:40796344"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The focused direct search found no human TACC3 genetic-causation report."},{"hypothesis":"h5","relation":"refutes","why":"The specific prediction of a nonstandardly named TACC3 patient report did not occur."},{"hypothesis":"h6","relation":"neutral","why":"This query tests a focused-report route rather than a broad cohort assignment."}]},{"content":"Checked the competing broad-cohort query combining TACC3, cohort/case-control/exome terms, and oocyte/embryo/infertility terms. It returned only PMID 40796344, which assigns the human phenotype to DLGAP5 and mentions TACC3 as an interacting protein. Separately, the broad relevant cohort PMID 41005306 had zero hits when intersected with TACC3 or its full-name alias in PubMed All Fields.","region":"cohort genetics","sources":["PMID:40796344","PMID:41005306"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The broad discovery route also fails to verify a PubMed-indexed TACC3 causal/cohort assignment."},{"hypothesis":"h5","relation":"neutral","why":"This checks the alternative cohort route, not phenotype nomenclature."},{"hypothesis":"h6","relation":"refutes","why":"Neither the direct cohort query nor the relevant broad-cohort record verifies TACC3 as a candidate gene."}]},{"content":"Compared the shared apparent hit across both routes: PMID 40796344 is a genuine human infertility/exome paper with early embryonic arrest, but its title and record identify biallelic DLGAP5 variants as causal. Thus its TACC3 mention is functional interaction evidence, not either a TACC3 patient diagnosis or a TACC3 cohort candidate assignment.","region":"pubmed record","sources":["PMID:40796344"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"A highly relevant phenotype/genetics record still assigns causality to another gene."},{"hypothesis":"h4","relation":"supports","why":"The closest apparent follow-up is not an independent TACC3-associated patient report or qualifying TACC3 disease follow-up."},{"hypothesis":"h5","relation":"refutes","why":"It does not identify TACC3 as causal despite being retrieved by the focused search."},{"hypothesis":"h6","relation":"refutes","why":"It is not a TACC3 candidate-gene cohort report."}]}],"summary":"The focused nonstandard-nomenclature route and the broad-cohort route converge on the same nonqualifying DLGAP5 paper, while the relevant broad cohort has no PubMed-record TACC3 intersection. This favors the absence claims h3 and h4 and weighs against both proposed hidden-report mechanisms h5 and h6. Inclusion list remains empty."}

@@ -1,0 +1,12 @@
+{
+  "id": "r101",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(PSMF1[tiab] OR PSMF1[gene]) AND (arthrogryposis[tiab] OR contracture*[tiab] OR neurogenic[tiab] OR \"congenital myopathy\"[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "0 PubMed hits for '(PSMF1[tiab] OR PSMF1[gene]) AND (arthrogryposis[tiab] OR contracture*[tiab] OR neurogenic[tiab] OR \"congenital myopathy\"[tiab])'; showing 0 (PubMed read it as: (\"PSMF1\"[Title/Abstract] OR \"PSMF1\"[All Fields]) AND (\"arthrogryposis\"[Title/Abstract] OR \"contracture*\"[Title/Abstract] OR \"neurogenic\"[Title/Abstract] OR \"congenital myopathy\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "r8",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(SIT1[tiab] OR SIT-1[tiab] OR SLP-2[tiab] OR SLP2[tiab]) AND (immunodeficiency[tiab] OR immunodeficient[tiab] OR \"combined immunodeficiency\"[tiab])",
+    "max_results": 50,
+    "sort": "date"
+  },
+  "summary": "2 PubMed hits for '(SIT1[tiab] OR SIT-1[tiab] OR SLP-2[tiab] OR SLP2[tiab]) AND (immunodeficiency[tiab] OR immunodeficient[tiab] OR \"combined immunodeficiency\"[tiab])'; showing 2 (PubMed read it as: (\"SIT1\"[Title/Abstract] OR \"SIT-1\"[Title/Abstract] OR \"SLP-2\"[Title/Abstract] OR \"SLP2\"[Title/Abstract]) AND (\"immunodeficiency\"[Title/Abstract] OR \"immunodeficient\"[Title/Abstract] OR \"combined immunodeficiency\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42128181",
+      "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.",
+      "first_author": "Chen P",
+      "year": "2026",
+      "journal": "J Allergy Clin Immunol",
+      "doi": "10.1016/j.jaci.2026.03.030",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "18940603",
+      "title": "Elucidation of Rab27 recruitment by its effectors: structure of Rab27a bound to Exophilin4/Slp2-a.",
+      "first_author": "Chavas LM",
+      "year": "2008",
+      "journal": "Structure",
+      "doi": "10.1016/j.str.2008.07.015",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

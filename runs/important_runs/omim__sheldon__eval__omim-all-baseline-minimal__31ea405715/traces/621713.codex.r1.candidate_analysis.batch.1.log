@@ -1,0 +1,330 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--2807f3
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21acf-be45-7561-b10f-107e0d2d02a1
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: OOCYTE/ZYGOTE/EMBRYO MATURATION ARREST 27
+Symbol: OZEMA27
+Phenotype MIM number: 621713
+Gene: TACC3
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Hypotheses under test**
+
+### h1
+
+- [h1] Published human cases with oocyte/zygote/embryo maturation arrest or related infertility phenotypes carry pathogenic TACC3 variants, establishing TACC3 as the causal gene for OZEMA27.  (pending, region `loss_of_function`)
+  - rationale: TACC3 is a spindle-associated gene and appears in oocyte/meiosis literature; if OZEMA27 has been published, the key evidence should be one or more family-based or case-based human studies linking TACC3 variants to the phenotype.
+
+### h2
+
+- [h2] TACC3 is only supported by functional/mechanistic literature in oocytes, while no peer-reviewed human disease case report has yet established it as the cause of OZEMA27.  (pending, region `indirect_or_noncausal_TACC3`)
+  - rationale: Searches may retrieve TACC3 oocyte biology papers without any human patient series; if so, the disease assignment may rely on experimental plausibility rather than published patient evidence.
+
+**Observation regions** (kinds of evidence)
+
+2 of 10 regions (room for more)
+- axis `literature type`  [2 regions, 0 observations]
+  - `human_case_reports`: Primary papers reporting patients/families with infertility, oocyte/zygote/embryo maturation arrest, or related phenotypes and a TACC3 variant.  [0 observations]
+  - `functional_or_mechanistic`: Experimental papers on TACC3 in oocyte spindle assembly, meiosis, or embryo development that could establish biological plausibility or prior gene candidacy.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.98 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll search PubMed broadly for human TACC3 infertility reports and separately for oocyte/meiotic functional studies, then verify the most relevant records from their PubMed abstracts.
+exec
+/bin/zsh -lc "sed -n '1,240p' sheldon_probes.py" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--2807f3
+ succeeded in 0ms:
+"""The harness's probes, callable from this workspace.
+
+Each function forwards to the running sheldon process and returns the probe's
+result as text. They are the same probe objects every other method is offered —
+the same per-task budgets, the same recorded retrievals — so a call here counts
+exactly as it would anywhere else.
+
+    python3 sheldon_probes.py <name> '<json arguments>'
+"""
+
+import json
+import sys
+import urllib.request
+
+URL = 'http://127.0.0.1:58777/mcp'
+TIMEOUT = 600.0
+
+
+def call(name, **arguments):
+    """Invoke a probe by name. Returns its result as a string."""
+    request = {
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": name, "arguments": arguments},
+    }
+    body = json.dumps(request).encode()
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    with urllib.request.urlopen(
+        urllib.request.Request(URL, data=body, headers=headers), timeout=TIMEOUT
+    ) as response:
+        payload = json.load(response)
+    if "error" in payload:
+        return "probe error: " + json.dumps(payload["error"])
+    content = (payload.get("result") or {}).get("content") or []
+    return "\n".join(part.get("text", "") for part in content)
+
+
+def pubmed_fetch(pmids=None):
+    """Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms and variants for further searches."""
+    arguments = {k: v for k, v in dict(pmids=pmids).items() if v is not None}
+    return call("pubmed_fetch", **arguments)
+
+def pubmed_search(query=None, max_results=None, sort=None):
+    """Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary the angle (disease name, synonyms, gene symbol, phenotype terms, variant notation) to find reports that do not use the current name."""
+    arguments = {k: v for k, v in dict(query=query, max_results=max_results, sort=sort).items() if v is not None}
+    return call("pubmed_search", **arguments)
+
+def related_papers(pmid=None, relation=None, max_results=None):
+    """Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID, title, year, journal."""
+    arguments = {k: v for k, v in dict(pmid=pmid, relation=relation, max_results=max_results).items() if v is not None}
+    return call("related_papers", **arguments)
+
+
+if __name__ == "__main__":
+    name = sys.argv[1]
+    arguments = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+    print(call(name, **arguments))
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries = [
+ ('A', 'TACC3[tiab] AND (infertility[tiab] OR infertile[tiab] OR oocyte[tiab] OR zygote[tiab] OR embryo[tiab] OR maturation[tiab])'),
+ ('B', '\"OOCYTE/ZYGOTE/EMBRYO MATURATION ARREST 27\" OR OZEMA27 OR \"621713\"'),
+ ('C', 'TACC3[tiab] AND (\"primary ovarian insufficiency\"[tiab] OR \"female infertility\"[tiab] OR \"oocyte maturation arrest\"[tiab] OR \"embryo arrest\"[tiab])'),
+ ('D', 'TACC3[tiab] AND (meiosis[tiab] OR meiotic[tiab] OR spindle[tiab] OR \"oocyte maturation\"[tiab])'),
+]
+for label,q in queries:
+ print('\\n###',label,q)
+ print(s.pubmed_search(query=q,max_results=50,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--2807f3
+ succeeded in 3186ms:
+
+### A TACC3[tiab] AND (infertility[tiab] OR infertile[tiab] OR oocyte[tiab] OR zygote[tiab] OR embryo[tiab] OR maturation[tiab])
+27 PubMed hits for 'TACC3[tiab] AND (infertility[tiab] OR infertile[tiab] OR oocyte[tiab] OR zygote[tiab] OR embryo[tiab] OR maturation[tiab])'; showing 27 (PubMed read it as: "TACC3"[Title/Abstract] AND ("infertility"[Title/Abstract] OR "infertile"[Title/Abstract] OR "oocyte"[Title/Abstract] OR "zygote"[Title/Abstract] OR "embryo"[Title/Abstract] OR "maturation"[Title/Abstract]))
+{"pmid": "36395215", "title": "The mechanism of acentrosomal spindle assembly in human oocytes.", "first_author": "Wu T", "year": "2022", "journal": "Science", "doi": "10.1126/science.abq7361", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38319231", "title": "Targeting TACC3 Induces Immunogenic Cell Death and Enhances T-DM1 Response in HER2-Positive Breast Cancer.", "first_author": "Gedik ME", "year": "2024", "journal": "Cancer Res", "doi": "10.1158/0008-5472.CAN-23-2812", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"]}
+{"pmid": "40796344", "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.", "first_author": "Hu H", "year": "2025", "journal": "Hum Reprod", "doi": "10.1093/humrep/deaf158", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "12389629", "title": "AINT/ERIC/TACC: an expanding family of proteins with C-terminal coiled coil domains.", "first_author": "Lappin TR", "year": "2002", "journal": "Leuk Lymphoma", "doi": "10.1080/1042819022386644", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "33901174", "title": "Aurora kinase A is essential for meiosis in mouse oocytes.", "first_author": "Blengini CS", "year": "2021", "journal": "PLoS Genet", "doi": "10.1371/journal.pgen.1009327", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+
+### B "OOCYTE/ZYGOTE/EMBRYO MATURATION ARREST 27" OR OZEMA27 OR "621713"
+9 PubMed hits for '"OOCYTE/ZYGOTE/EMBRYO MATURATION ARREST 27" OR OZEMA27 OR "621713"'; showing 9 (PubMed read it as: ("oocyte zygote embryo"[All Fields] AND ("maturate"[All Fields] OR "maturated"[All Fields] OR "maturating"[All Fields] OR "maturation"[All Fields] OR "maturational"[All Fields] OR "maturations"[All Fields] OR "maturative"[All Fields] OR "mature"[All Fields] OR "matured"[All Fields] OR "maturer"[All Fields] OR "maturers"[All Fields] OR "matures"[All Fields] OR "maturing"[All Fields] OR "maturities"[All Fields] OR "maturity"[All Fields]) AND ("arrestant"[All Fields] OR "arrestants"[All Fields] OR "arresting"[All Fields] OR "arrestment"[All Fields] OR "arrests"[All Fields] OR "heart arrest"[MeSH Terms] OR ("heart"[All Fields] AND "arrest"[All Fields]) OR "heart arrest"[All Fields] OR "arrest"[All Fields] OR "arrested"[All Fields]) AND "27"[All Fields]) OR "621713"[All Fields])
+{"pmid": "39871066", "title": "Oocyte/zygote/embryo maturation arrest: a clinical study expanding the phenotype of NOBOX variants.", "first_author": "Van Der Kelen A", "year": "2025", "journal": "J Assist Reprod Genet", "doi": "10.1007/s10815-025-03402-y", "pubtype": ["Journal Article"]}
+{"pmid": "12421111", "title": "Etanercept: an updated review of its use in rheumatoid arthritis, psoriatic arthritis and juvenile rheumatoid arthritis.", "first_author": "Culy CR", "year": "2002", "journal": "Drugs", "doi": "10.2165/00003495-200262170-00013", "pubtype": ["Comparative Study", "Journal Article", "Review"]}
+{"pmid": "33562489", "title": "Synthesis, Spectral Characterization and Biological Activities of Co(II) and Ni(II) Mixed Ligand Complexes.", "first_author": "Manimaran P", "year": "2021", "journal": "Molecules", "doi": "10.3390/molecules26040823", "pubtype": ["Journal Article"]}
+{"pmid": "39596780", "title": "Phytogenic Synthesis of Cuprous and Cupric Oxide Nanoparticles Using Black jack Leaf Extract: Antibacterial Effects and Their Computational Docking Insights.", "first_author": "Paramasivam S", "year": "2024", "journal": "Antibiotics (Basel)", "doi": "10.3390/antibiotics13111088", "pubtype": ["Journal Article"]}
+{"pmid": "25942090", "title": "A new chalcone structure of (E)-1-(4-Bromophenyl)-3-(napthalen-2-yl)prop-2-en-1-one: Synthesis, structural characterizations, quantum chemical investigations and biological evaluations.", "first_author": "Thanigaimani K", "year": "2015", "journal": "Spectrochim Acta A Mol Biomol Spectrosc", "doi": "10.1016/j.saa.2015.04.028", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+### C TACC3[tiab] AND ("primary ovarian insufficiency"[tiab] OR "female infertility"[tiab] OR "oocyte maturation arrest"[tiab] OR "embryo arrest"[tiab])
+4 PubMed hits for 'TACC3[tiab] AND ("primary ovarian insufficiency"[tiab] OR "female infertility"[tiab] OR "oocyte maturation arrest"[tiab] OR "embryo arrest"[tiab])'; showing 4 (PubMed read it as: "TACC3"[Title/Abstract] AND ("primary ovarian insufficiency"[Title/Abstract] OR "female infertility"[Title/Abstract] OR "oocyte maturation arrest"[Title/Abstract] OR "embryo arrest"[Title/Abstract]))
+{"pmid": "36395215", "title": "The mechanism of acentrosomal spindle assembly in human oocytes.", "first_author": "Wu T", "year": "2022", "journal": "Science", "doi": "10.1126/science.abq7361", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40796344", "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.", "first_author": "Hu H", "year": "2025", "journal": "Hum Reprod", "doi": "10.1093/humrep/deaf158", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39030352", "title": "Predicting Infertility: How Genetic Variants in Oocyte Spindle Genes Affect Egg Quality.", "first_author": "Biswas L", "year": "2024", "journal": "Adv Anat Embryol Cell Biol", "doi": "10.1007/978-3-031-55163-5_1", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "39834092", "title": "Pathogenic variants of TUBB8 cause oocyte spindle defects by disrupting with EB1/CAKP5 interactions and potential treatment targeting microtubule acetylation through HDAC6 inhibition.", "first_author": "Luo H", "year": "2025", "journal": "Clin Transl Med", "doi": "10.1002/ctm2.70193", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+### D TACC3[tiab] AND (meiosis[tiab] OR meiotic[tiab] OR spindle[tiab] OR "oocyte maturation"[tiab])
+105 PubMed hits for 'TACC3[tiab] AND (meiosis[tiab] OR meiotic[tiab] OR spindle[tiab] OR "oocyte maturation"[tiab])'; showing 50 (PubMed read it as: "TACC3"[Title/Abstract] AND ("meiosis"[Title/Abstract] OR "meiotic"[Title/Abstract] OR "spindle"[Title/Abstract] OR "oocyte maturation"[Title/Abstract]))
+{"pmid": "36395215", "title": "The mechanism of acentrosomal spindle assembly in human oocytes.", "first_author": "Wu T", "year": "2022", "journal": "Science", "doi": "10.1126/science.abq7361", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38319231", "title": "Targeting TACC3 Induces Immunogenic Cell Death and Enhances T-DM1 Response in HER2-Positive Breast Cancer.", "first_author": "Gedik ME", "year": "2024", "journal": "Cancer Res", "doi": "10.1158/0008-5472.CAN-23-2812", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"]}
+{"pmid": "38012214", "title": "Knockdown of TACC3 inhibits tumor cell proliferation and increases chemosensitivity in pancreatic cancer.", "first_author": "Shi S", "year": "2023", "journal": "Cell Death Dis", "doi": "10.1038/s41419-023-06313-x", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36864125", "title": "Targeting TACC3 represents a novel vulnerability in highly aggressive breast cancers with centrosome amplification.", "first_author": "Saatci O", "year": "2023", "journal": "Cell Death Differ", "doi": "10.1038/s41418-023-01140-1", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38197196", "title": "TACC3: a multi-functional protein promoting cancer cell survival and aggressiveness.", "first_author": "Saatci O", "year": "2023", "journal": "Cell Cycle", "doi": "10.1080/15384101.2024.2302243", "pubtype": ["Journal Article", "Review", "Research Support, N.I.H., Extramural"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries=[
+ ('E','(TACC3[tiab] OR \"transforming acidic coiled-coil-containing protein 3\"[tiab]) AND (variant*[tiab] OR mutation*[tiab] OR biallelic[tiab] OR homozyg*[tiab] OR pathogenic[tiab] OR patient*[tiab] OR famil*[tiab])'),
+ ('F','TACC3[gene] AND (\"Infertility, Female\"[mh] OR \"Oocytes\"[mh] OR \"Meiosis\"[mh] OR \"Embryo\"[mh])'),
+ ('G','TACC3[tiab] AND (\"human oocytes\"[tiab] OR \"human embryo\"[tiab] OR \"human zygote\"[tiab])'),
+ ('H','(\"TACC3\"[tiab] OR \"TACC 3\"[tiab]) AND (\"maturation arrest\"[tiab] OR infertility[tiab])'),
+]
+for lab,q in queries:
+ print('\\n###',lab); print(s.pubmed_search(query=q,max_results=100,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--2807f3
+ succeeded in 6191ms:
+
+### E
+285 PubMed hits for '(TACC3[tiab] OR "transforming acidic coiled-coil-containing protein 3"[tiab]) AND (variant*[tiab] OR mutation*[tiab] OR biallelic[tiab] OR homozyg*[tiab] OR pathogenic[tiab] OR patient*[tiab] OR famil*[tiab])'; showing 100 (PubMed read it as: ("TACC3"[Title/Abstract] OR "transforming acidic coiled-coil-containing protein 3"[Title/Abstract]) AND ("variant*"[Title/Abstract] OR "mutation*"[Title/Abstract] OR "biallelic"[Title/Abstract] OR "homozyg*"[Title/Abstract] OR "pathogenic"[Title/Abstract] OR "patient*"[Title/Abstract] OR "famil*"[Title/Abstract]))
+{"pmid": "24476821", "title": "Comprehensive molecular characterization of urothelial bladder carcinoma.", "first_author": "Cancer Genome Atlas Research Network", "year": "2014", "journal": "Nature", "doi": "10.1038/nature12965", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "38319231", "title": "Targeting TACC3 Induces Immunogenic Cell Death and Enhances T-DM1 Response in HER2-Positive Breast Cancer.", "first_author": "Gedik ME", "year": "2024", "journal": "Cancer Res", "doi": "10.1158/0008-5472.CAN-23-2812", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"]}
+{"pmid": "36216793", "title": "Human papillomavirus integration perspective in small cell cervical carcinoma.", "first_author": "Wang X", "year": "2022", "journal": "Nat Commun", "doi": "10.1038/s41467-022-33359-w", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40759029", "title": "Spatial Multiomics Defines a Shared Tumor Infiltrative Signature at the Resection Margin in High-Grade Gliomas.", "first_author": "Pai B", "year": "2025", "journal": "Cancer Res", "doi": "10.1158/0008-5472.CAN-24-4708", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "40866361", "title": "Transforming acidic coiled-coil-containing protein 3-mediated lipid metabolism reprogramming impairs CD8(+) T-cell cytotoxicity in hepatocellular carcinoma.", "first_author": "Li Y", "year": "2025", "journal": "Signal Transduct Target Ther", "doi": "10.1038/s41392-025-02367-9", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+### F
+30 PubMed hits for 'TACC3[gene] AND ("Infertility, Female"[mh] OR "Oocytes"[mh] OR "Meiosis"[mh] OR "Embryo"[mh])'; showing 30 (PubMed read it as: "TACC3"[All Fields] AND ("infertility, female"[MeSH Terms] OR "Oocytes"[MeSH Terms] OR "Meiosis"[MeSH Terms]))
+{"pmid": "36395215", "title": "The mechanism of acentrosomal spindle assembly in human oocytes.", "first_author": "Wu T", "year": "2022", "journal": "Science", "doi": "10.1126/science.abq7361", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "31249032", "title": "A liquid-like spindle domain promotes acentrosomal spindle assembly in mammalian oocytes.", "first_author": "So C", "year": "2019", "journal": "Science", "doi": "10.1126/science.aat9557", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "33901174", "title": "Aurora kinase A is essential for meiosis in mouse oocytes.", "first_author": "Blengini CS", "year": "2021", "journal": "PLoS Genet", "doi": "10.1371/journal.pgen.1009327", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36674642", "title": "PAK1 Is Involved in the Spindle Assembly during the First Meiotic Division in Porcine Oocytes.", "first_author": "Peng L", "year": "2023", "journal": "Int J Mol Sci", "doi": "10.3390/ijms24021123", "pubtype": ["Journal Article"]}
+{"pmid": "36739938", "title": "Cobalt chloride exposure disturbs spindle assembly and decreases mouse oocyte development potential.", "first_author": "Zhao SC", "year": "2023", "journal": "Toxicology", "doi": "10.1016/j.tox.2023.153450", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+### G
+2 PubMed hits for 'TACC3[tiab] AND ("human oocytes"[tiab] OR "human embryo"[tiab] OR "human zygote"[tiab])'; showing 2 (PubMed read it as: "TACC3"[Title/Abstract] AND ("human oocytes"[Title/Abstract] OR "human embryo"[Title/Abstract] OR "human zygote"[Title/Abstract]))
+{"pmid": "36395215", "title": "The mechanism of acentrosomal spindle assembly in human oocytes.", "first_author": "Wu T", "year": "2022", "journal": "Science", "doi": "10.1126/science.abq7361", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40796344", "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.", "first_author": "Hu H", "year": "2025", "journal": "Hum Reprod", "doi": "10.1093/humrep/deaf158", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+### H
+4 PubMed hits for '("TACC3"[tiab] OR "TACC 3"[tiab]) AND ("maturation arrest"[tiab] OR infertility[tiab])'; showing 4 (PubMed read it as: ("TACC3"[Title/Abstract] OR "TACC 3"[Title/Abstract]) AND ("maturation arrest"[Title/Abstract] OR "infertility"[Title/Abstract]))
+{"pmid": "36395215", "title": "The mechanism of acentrosomal spindle assembly in human oocytes.", "first_author": "Wu T", "year": "2022", "journal": "Science", "doi": "10.1126/science.abq7361", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40796344", "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.", "first_author": "Hu H", "year": "2025", "journal": "Hum Reprod", "doi": "10.1093/humrep/deaf158", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39030352", "title": "Predicting Infertility: How Genetic Variants in Oocyte Spindle Genes Affect Egg Quality.", "first_author": "Biswas L", "year": "2024", "journal": "Adv Anat Embryol Cell Biol", "doi": "10.1007/978-3-031-55163-5_1", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "39834092", "title": "Pathogenic variants of TUBB8 cause oocyte spindle defects by disrupting with EB1/CAKP5 interactions and potential treatment targeting microtubule acetylation through HDAC6 inhibition.", "first_author": "Luo H", "year": "2025", "journal": "Clin Transl Med", "doi": "10.1002/ctm2.70193", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['36395215','40796344','31249032','39030352']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--2807f3
+ succeeded in 362ms:
+fetched 4 of 4 PMIDs
+{"pmid": "36395215", "title": "The mechanism of acentrosomal spindle assembly in human oocytes.", "authors": ["Wu T", "Dong J", "Fu J", "Kuang Y", "Chen B", "Gu H", "et al."], "year": "2022", "journal": "Science (New York, N.Y.)", "doi": "10.1126/science.abq7361", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Chromosome Segregation", "Kinetochores", "Microtubule-Associated Proteins", "Microtubule-Organizing Center", "Oocytes", "Spindle Apparatus", "Cells, Cultured", "Phosphoproteins", "Cell Cycle Proteins", "Nerve Tissue Proteins"], "abstract": "Meiotic spindle assembly ensures proper chromosome segregation in oocytes. However, the mechanisms behind spindle assembly in human oocytes remain largely unknown. We used three-dimensional high-resolution 
+{"pmid": "40796344", "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.", "authors": ["Hu H", "Wan X", "Sun J", "Zhang S", "Guo J", "Zhang Y", "et al."], "year": "2025", "journal": "Human reproduction (Oxford, England)", "doi": "10.1093/humrep/deaf158", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Female", "Animals", "Mice", "Spindle Apparatus", "Embryonic Development", "Infertility, Female", "HeLa Cells", "Microtubule-Associated Proteins", "Exome Sequencing", "Oocytes", "Alleles"], "abstract": "STUDY QUESTION: What effects do DLGAP5 defects have on human early embryo development?\nSUMMARY ANSWER: DLGAP5 deficiency disrupts normal spindle assembly through its interaction with TACC3, leading to f
+{"pmid": "31249032", "title": "A liquid-like spindle domain promotes acentrosomal spindle assembly in mammalian oocytes.", "authors": ["So C", "Seres KB", "Steyer AM", "M\u00f6nnich E", "Clift D", "Pejkovska A", "et al."], "year": "2019", "journal": "Science (New York, N.Y.)", "doi": "10.1126/science.aat9557", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"], "mesh": ["Animals", "Aurora Kinase A", "Centrosome", "Clathrin Heavy Chains", "Female", "Fetal Proteins", "Meiosis", "Mice", "Mice, Inbred C57BL", "Microtubule-Associated Proteins", "Microtubules", "NIH 3T3 Cells", "Oocytes", "Spindle Apparatus"], "abstract": "Mammalian oocytes segregate chromosomes with a microtubule spindle that lacks centrosomes, but the mechanisms by which acentrosomal spindles are organized 
+{"pmid": "39030352", "title": "Predicting Infertility: How Genetic Variants in Oocyte Spindle Genes Affect Egg Quality.", "authors": ["Biswas L", "Schindler K"], "year": "2024", "journal": "Advances in anatomy, embryology, and cell biology", "doi": "10.1007/978-3-031-55163-5_1", "pubtype": ["Journal Article", "Review"], "mesh": ["Oocytes", "Humans", "Spindle Apparatus", "Female", "Meiosis", "Genetic Variation", "Infertility, Female", "Animals"], "abstract": "Successful reproduction relies on the union of a single chromosomally normal egg and sperm. Chromosomally normal eggs develop from precursor cells, called oocytes, that have undergone accurate chromosome segregation. The process of chromosome segregation is governed by the oocyte spindle, a unique cytoskeletal machine that splits chrom
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+for rel in ['references','cited_by','similar']:
+ print('\\n###',rel)
+ print(s.related_papers(pmid='36395215',relation=rel,max_results=100))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--2807f3
+ succeeded in 3533ms:
+
+### references
+0 'references' links for PMID 36395215; showing 0
+
+### cited_by
+55 'cited_by' links for PMID 36395215; showing 50
+{"pmid": "42939829", "title": "Salidroside May Attenuate Palmitic Acid-Induced Bovine Oocyte Impairment Associated with Mitochondrial and Antioxidant Restoration.", "first_author": "Guo SX", "year": "2026", "journal": "Antioxidants (Basel)", "doi": "10.3390/antiox15101254", "pubtype": ["Journal Article"]}
+{"pmid": "42761981", "title": "Divergent microtubule-organizing center strategies in mammalian gametogenesis.", "first_author": "Skinner MW", "year": "2026", "journal": "Trends Open", "doi": "10.1016/j.treopn.2025.12.002", "pubtype": ["Journal Article"]}
+{"pmid": "42427873", "title": "A variant in human leucine-rich repeat and coiled-coil domain-containing 1 (LRRCC1) elevates meiotic aneuploidy in oocytes.", "first_author": "Duke M", "year": "2026", "journal": "Res Sq", "doi": "10.21203/rs.3.rs-10131625/v1", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "42086779", "title": "Ypel5 preserves female fertility by regulating folliculogenesis and oocyte maturation.", "first_author": "Ding L", "year": "2026", "journal": "Cell Death Differ", "doi": "10.1038/s41418-026-01744-3", "pubtype": ["Journal Article"]}
+{"pmid": "41970960", "title": "Zfhx3 is required for proper spindle assembly and chromosome segregation during oocyte meiosis I in mice.", "first_author": "Huang C", "year": "2026", "journal": "Front Cell Dev Biol", "doi": "10.3389/fcell.2026.1811072", "pubtype": ["Journal Article"]}
+
+### similar
+93 'similar' links for PMID 36395215; showing 50
+{"pmid": "26045437", "title": "Human oocytes. Error-prone chromosome-mediated spindle assembly favors chromosome segregation defects in human oocytes.", "first_author": "Holubcov\u00e1 Z", "year": "2015", "journal": "Science", "doi": "10.1126/science.aaa9529", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "32461611", "title": "Prc1-rich kinetochores are required for error-free acentrosomal spindle bipolarization during meiosis I in mouse oocytes.", "first_author": "Yoshida S", "year": "2020", "journal": "Nat Commun", "doi": "10.1038/s41467-020-16488-y", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "20079731", "title": "NEDD1 is crucial for meiotic spindle stability and accurate chromosome segregation in mammalian oocytes.", "first_author": "Ma W", "year": "2010", "journal": "Dev Biol", "doi": "10.1016/j.ydbio.2010.01.009", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "24003142", "title": "Self-assembly and sorting of acentrosomal microtubules by TACC3 facilitate kinetochore capture during the mitotic spindle assembly.", "first_author": "Fu W", "year": "2013", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.1312382110", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38413710", "title": "Male meiotic spindle poles are stabilized by TACC3 and cKAP5/chTOG differently from female meiotic or somatic mitotic spindles in mice.", "first_author": "Simerly C", "year": "2024", "journal": "Sci Rep", "doi": "10.1038/s41598-024-55376-z", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries=[
+ ('I','TACC3[tiab] AND (biallelic[tiab] OR homozygous[tiab] OR compound heterozygous[tiab]) AND (oocyte[tiab] OR embryo[tiab] OR infertility[tiab])'),
+ ('J','TACC3[tiab] AND (\"loss of function\"[tiab] OR knockout[tiab] OR knockdown[tiab] OR depletion[tiab]) AND (oocyte[tiab] OR meiosis[tiab] OR meiotic[tiab])'),
+ ('K','TACC3[tiab] AND \"female infertility\"[tiab]'),
+ ('L','TACC3[tiab] AND \"oocyte maturation arrest\"[tiab]'),
+]
+for lab,q in queries:
+ print('\\n###',lab,q); print(s.pubmed_search(query=q,max_results=100,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--2807f3
+ succeeded in 2591ms:
+
+### I TACC3[tiab] AND (biallelic[tiab] OR homozygous[tiab] OR compound heterozygous[tiab]) AND (oocyte[tiab] OR embryo[tiab] OR infertility[tiab])
+2 PubMed hits for 'TACC3[tiab] AND (biallelic[tiab] OR homozygous[tiab] OR compound heterozygous[tiab]) AND (oocyte[tiab] OR embryo[tiab] OR infertility[tiab])'; showing 2 (PubMed read it as: "TACC3"[Title/Abstract] AND ("biallelic"[Title/Abstract] OR "homozygous"[Title/Abstract] OR "compound heterozygous"[Title/Abstract]) AND ("oocyte"[Title/Abstract] OR "embryo"[Title/Abstract] OR "infertility"[Title/Abstract]))
+{"pmid": "17359303", "title": "TACC3 is required for the proper mitosis of sclerotome mesenchymal cells during formation of the axial skeleton.", "first_author": "Yao R", "year": "2007", "journal": "Cancer Sci", "doi": "10.1111/j.1349-7006.2007.00433.x", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40796344", "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.", "first_author": "Hu H", "year": "2025", "journal": "Hum Reprod", "doi": "10.1093/humrep/deaf158", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+### J TACC3[tiab] AND ("loss of function"[tiab] OR knockout[tiab] OR knockdown[tiab] OR depletion[tiab]) AND (oocyte[tiab] OR meiosis[tiab] OR meiotic[tiab])
+7 PubMed hits for 'TACC3[tiab] AND ("loss of function"[tiab] OR knockout[tiab] OR knockdown[tiab] OR depletion[tiab]) AND (oocyte[tiab] OR meiosis[tiab] OR meiotic[tiab])'; showing 7 (PubMed read it as: "TACC3"[Title/Abstract] AND ("loss of function"[Title/Abstract] OR "knockout"[Title/Abstract] OR "knockdown"[Title/Abstract] OR "depletion"[Title/Abstract]) AND ("oocyte"[Title/Abstract] OR "meiosis"[Title/Abstract] OR "meiotic"[Title/Abstract]))
+{"pmid": "39834092", "title": "Pathogenic variants of TUBB8 cause oocyte spindle defects by disrupting with EB1/CAKP5 interactions and potential treatment targeting microtubule acetylation through HDAC6 inhibition.", "first_author": "Luo H", "year": "2025", "journal": "Clin Transl Med", "doi": "10.1002/ctm2.70193", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33901174", "title": "Aurora kinase A is essential for meiosis in mouse oocytes.", "first_author": "Blengini CS", "year": "2021", "journal": "PLoS Genet", "doi": "10.1371/journal.pgen.1009327", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35576634", "title": "TPX2 deficiency leads to spindle abnormity and meiotic impairment in porcine oocytes.", "first_author": "He Y", "year": "2022", "journal": "Theriogenology", "doi": "10.1016/j.theriogenology.2022.04.031", "pubtype": ["Journal Article"]}
+{"pmid": "34152366", "title": "Loss of acentriolar MTOCs disrupts spindle pole Aurora A and assembly of the liquid-like meiotic spindle domain in oocytes.", "first_author": "Wang X", "year": "2021", "journal": "J Cell Sci", "doi": "10.1242/jcs.256297", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S."]}
+{"pmid": "18833336", "title": "Meiotic regulation of TPX2 protein levels governs cell cycle progression in mouse oocytes.", "first_author": "Brunet S", "year": "2008", "journal": "PLoS One", "doi": "10.1371/journal.pone.0003338", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+### K TACC3[tiab] AND "female infertility"[tiab]
+2 PubMed hits for 'TACC3[tiab] AND "female infertility"[tiab]'; showing 2 (PubMed read it as: "TACC3"[Title/Abstract] AND "female infertility"[Title/Abstract])
+{"pmid": "40796344", "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.", "first_author": "Hu H", "year": "2025", "journal": "Hum Reprod", "doi": "10.1093/humrep/deaf158", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39834092", "title": "Pathogenic variants of TUBB8 cause oocyte spindle defects by disrupting with EB1/CAKP5 interactions and potential treatment targeting microtubule acetylation through HDAC6 inhibition.", "first_author": "Luo H", "year": "2025", "journal": "Clin Transl Med", "doi": "10.1002/ctm2.70193", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+### L TACC3[tiab] AND "oocyte maturation arrest"[tiab]
+3 PubMed hits for 'TACC3[tiab] AND "oocyte maturation arrest"[tiab]'; showing 3 (PubMed read it as: "TACC3"[Title/Abstract] AND "oocyte maturation arrest"[Title/Abstract])
+{"pmid": "36395215", "title": "The mechanism of acentrosomal spindle assembly in human oocytes.", "first_author": "Wu T", "year": "2022", "journal": "Science", "doi": "10.1126/science.abq7361", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39834092", "title": "Pathogenic variants of TUBB8 cause oocyte spindle defects by disrupting with EB1/CAKP5 interactions and potential treatment targeting microtubule acetylation through HDAC6 inhibition.", "first_author": "Luo H", "year": "2025", "journal": "Clin Transl Med", "doi": "10.1002/ctm2.70193", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39030352", "title": "Predicting Infertility: How Genetic Variants in Oocyte Spindle Genes Affect Egg Quality.", "first_author": "Biswas L", "year": "2024", "journal": "Adv Anat Embryol Cell Biol", "doi": "10.1007/978-3-031-55163-5_1", "pubtype": ["Journal Article", "Review"]}
+
+codex
+The targeted searches returned no TACC3 patient/family paper. The recurring hits are a mechanistic human-oocyte study and a DLGAP5 case series that mentions TACC3 as an interacting spindle factor, rather than identifying TACC3 variants in patients.
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Tested targeted PubMed searches for TACC3 with infertility, oocyte/zygote/embryo maturation arrest, pathogenic variants, biallelic/homozygous variants, and human oocytes/embryos. No primary human case/family paper identifying pathogenic TACC3 variants was retrieved; the only biallelic infertility-oriented result was a DLGAP5 paper. Done for this iteration.","hypothesis":"h1","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked the TACC3 infertility and oocyte literature. PMID 36395215 is a mechanistic study in human oocytes, while PMID 40796344 establishes DLGAP5—not TACC3—as the disease gene and describes its interaction with TACC3. The focused case-variant search returned no TACC3 patient report. Done for this iteration.","hypothesis":"h2","done":true}],"observations":[{"content":"Focused searches for TACC3 plus infertility/maturation arrest found no primary report of affected patients carrying TACC3 variants. In the especially discriminating search requiring TACC3, biallelic/homozygous/compound-heterozygous variants, and oocyte/embryo/infertility terms, the two hits were a 2007 mouse developmental study and a 2025 DLGAP5 human embryonic-arrest paper—not a TACC3 case report. Searches for TACC3 plus female infertility or oocyte maturation arrest likewise returned only mechanistic, review, or other-gene papers.","region":"human_case_reports","sources":["17359303","40796344","36395215","39030352","39834092"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"The claimed published human TACC3-variant cases were not found in multiple direct patient/variant phenotype searches; the sole human genetic hit assigns causality to DLGAP5."},{"hypothesis":"h2","relation":"supports","why":"The focused searches did not retrieve a peer-reviewed human TACC3 disease case report."}]},{"content":"Wu et al. (2022) is a primary mechanistic study explicitly on acentrosomal spindle assembly in human oocytes (Humans and Oocytes MeSH), not a patient genetic case report. The related literature includes mammalian/mouse spindle biology (So et al., 2019). These provide biological plausibility for spindle-associated TACC3 in oocyte biology but do not establish an OZEMA27 genetic diagnosis.","region":"functional_or_mechanistic","sources":["36395215","31249032"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"Mechanistic oocyte work is not evidence that pathogenic patient TACC3 variants establish the disease."},{"hypothesis":"h2","relation":"supports","why":"It supplies the functional/mechanistic literature predicted by h2."}]},{"content":"Hu et al. (2025) is a peer-reviewed human early embryonic-arrest case study, but its title and abstract identify biallelic DLGAP5 variants as causal. TACC3 appears as an interaction partner in the proposed spindle mechanism; it is not the reported patient gene.","region":"human_case_reports","sources":["40796344"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"This superficially relevant human infertility paper assigns the phenotype to DLGAP5 rather than TACC3."},{"hypothesis":"h2","relation":"supports","why":"It demonstrates why TACC3 can be retrieved in human embryonic-arrest searches without constituting a TACC3 disease report."}]}]}
+tokens used
+26,798
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Tested targeted PubMed searches for TACC3 with infertility, oocyte/zygote/embryo maturation arrest, pathogenic variants, biallelic/homozygous variants, and human oocytes/embryos. No primary human case/family paper identifying pathogenic TACC3 variants was retrieved; the only biallelic infertility-oriented result was a DLGAP5 paper. Done for this iteration.","hypothesis":"h1","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked the TACC3 infertility and oocyte literature. PMID 36395215 is a mechanistic study in human oocytes, while PMID 40796344 establishes DLGAP5—not TACC3—as the disease gene and describes its interaction with TACC3. The focused case-variant search returned no TACC3 patient report. Done for this iteration.","hypothesis":"h2","done":true}],"observations":[{"content":"Focused searches for TACC3 plus infertility/maturation arrest found no primary report of affected patients carrying TACC3 variants. In the especially discriminating search requiring TACC3, biallelic/homozygous/compound-heterozygous variants, and oocyte/embryo/infertility terms, the two hits were a 2007 mouse developmental study and a 2025 DLGAP5 human embryonic-arrest paper—not a TACC3 case report. Searches for TACC3 plus female infertility or oocyte maturation arrest likewise returned only mechanistic, review, or other-gene papers.","region":"human_case_reports","sources":["17359303","40796344","36395215","39030352","39834092"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"The claimed published human TACC3-variant cases were not found in multiple direct patient/variant phenotype searches; the sole human genetic hit assigns causality to DLGAP5."},{"hypothesis":"h2","relation":"supports","why":"The focused searches did not retrieve a peer-reviewed human TACC3 disease case report."}]},{"content":"Wu et al. (2022) is a primary mechanistic study explicitly on acentrosomal spindle assembly in human oocytes (Humans and Oocytes MeSH), not a patient genetic case report. The related literature includes mammalian/mouse spindle biology (So et al., 2019). These provide biological plausibility for spindle-associated TACC3 in oocyte biology but do not establish an OZEMA27 genetic diagnosis.","region":"functional_or_mechanistic","sources":["36395215","31249032"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"Mechanistic oocyte work is not evidence that pathogenic patient TACC3 variants establish the disease."},{"hypothesis":"h2","relation":"supports","why":"It supplies the functional/mechanistic literature predicted by h2."}]},{"content":"Hu et al. (2025) is a peer-reviewed human early embryonic-arrest case study, but its title and abstract identify biallelic DLGAP5 variants as causal. TACC3 appears as an interaction partner in the proposed spindle mechanism; it is not the reported patient gene.","region":"human_case_reports","sources":["40796344"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"This superficially relevant human infertility paper assigns the phenotype to DLGAP5 rather than TACC3."},{"hypothesis":"h2","relation":"supports","why":"It demonstrates why TACC3 can be retrieved in human embryonic-arrest searches without constituting a TACC3 disease report."}]}]}

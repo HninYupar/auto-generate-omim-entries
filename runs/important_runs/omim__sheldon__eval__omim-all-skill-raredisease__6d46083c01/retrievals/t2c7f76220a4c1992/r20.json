@@ -1,0 +1,25 @@
+{
+  "id": "r20",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(GNAI2[tiab] OR \"G alpha i2\"[tiab] OR \"G\u03b1i2\"[tiab]) AND (\"activating variant\"[tiab] OR \"activating mutation\"[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '(GNAI2[tiab] OR \"G alpha i2\"[tiab] OR \"G\u03b1i2\"[tiab]) AND (\"activating variant\"[tiab] OR \"activating mutation\"[tiab])'; showing 1 (PubMed read it as: (\"GNAI2\"[Title/Abstract] OR \"G alpha i2\"[Title/Abstract] OR \"Galphai2\"[Title/Abstract]) AND (\"activating variant\"[Title/Abstract] OR \"activating mutation\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "9626141",
+      "title": "Activating mutation of the stimulatory G protein (gsp) as a putative cause of ovarian and testicular human stromal Leydig cell tumors.",
+      "first_author": "Fragoso MC",
+      "year": "1998",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/jcem.83.6.4847",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

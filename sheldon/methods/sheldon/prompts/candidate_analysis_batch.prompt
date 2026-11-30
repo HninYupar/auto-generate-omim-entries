@@ -1,0 +1,63 @@
+{# Local, batched: one iteration of build -> evaluate -> learn for several hypotheses in one call (`candidate_analysis_batch: true`). One block, no system turn: this goes to a coding agent (codex) as a single prompt. Unscored benchmarks only. #}
+[user]
+You test {{ hypotheses | length }} hypotheses, each on its own. This is iteration {{ iteration }} of at most {{ max_iterations }}; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+{% if executable %}
+- For each hypothesis, build an artifact that expresses it, write it to that hypothesis's own artifact path, and run it. {{ executable }}
+{% endif %}
+- For each hypothesis, look for evidence that supports and that refutes it.{{ ' The observation regions below are kinds of evidence to look for, not tools.' if o_space | default(true) else '' }}
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with {{ 'its region, ' if o_space | default(true) else '' }}the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+{% if split | default(false) %}
+- When an observation refutes only part of a claim, say in the verdict's `why` which part it refutes and which part still stands.
+{% endif %}
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+{{ situation }}
+
+**Hypotheses under test**
+
+{% for h in hypotheses %}
+### {{ h.id }}
+
+{{ h.hypothesis }}
+{% if h.artifact_path and executable %}
+
+- Artifact path: `{{ h.artifact_path }}`
+{% endif %}
+{% if h.base_artifact and executable %}
+- Start from `{{ h.base_artifact }}`{% if h.base_from %} ({{ h.base_from }}){% endif %}: copy it to the artifact path and edit the copy; where it marks an editable region (for example between EVOLVE-BLOCK markers), change only what is inside that region.
+{% elif h.base_artifact %}
+- Best candidate on this line so far: `{{ h.base_artifact }}`{% if h.base_from %} ({{ h.base_from }}){% endif %}.
+{% endif %}
+{% if h.repair %}
+- Repair requested (keep the claim, fix how it is realized): {{ h.repair }}
+{% endif %}
+{% if h.previous %}
+- Previous iterations:
+{% for p in h.previous %}
+  - iteration {{ p.iteration }}: {{ p.file_path or "no artifact" }}; {{ p.notes }}
+{% endfor %}
+{% endif %}
+
+{% endfor %}
+{% if o_space | default(true) %}
+**Observation regions** (kinds of evidence)
+
+{{ o_regions }}
+{% endif %}

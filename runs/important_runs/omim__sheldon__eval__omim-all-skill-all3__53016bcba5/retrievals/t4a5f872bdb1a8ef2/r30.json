@@ -1,0 +1,83 @@
+{
+  "id": "r30",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "26086101",
+      "31327739"
+    ]
+  },
+  "summary": "fetched 2 of 2 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "26086101",
+      "title": "VCP and PSMF1: Antagonistic regulators of proteasome activity.",
+      "authors": [
+        "Clemen CS",
+        "Marko M",
+        "Strucksberg KH",
+        "Behrens J",
+        "Wittig I",
+        "G\u00e4rtner L",
+        "et al."
+      ],
+      "year": "2015",
+      "journal": "Biochemical and biophysical research communications",
+      "doi": "10.1016/j.bbrc.2015.06.086",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adenosine Triphosphatases",
+        "Biopolymers",
+        "Cell Cycle Proteins",
+        "Humans",
+        "Proteasome Endopeptidase Complex",
+        "Proteins",
+        "Valosin Containing Protein"
+      ],
+      "abstract": "Protein turnover and quality control by the proteasome is of paramount importance for cell homeostasis. Dysfunction of the proteasome is associated with aging processes and human diseases such as neurodegeneration, cardiomyopathy, and cancer. The regulation, i.e. activation and inhibition of this fundamentally important protein degradation system, is still widely unexplored. We demonstrate here that the evolutionarily highly conserved type II triple-A ATPase VCP and the proteasome inhibitor PSMF1/PI31 interact directly, and antagonistically regulate proteasomal activity. Our data provide novel insights into the regulation of proteasomal activity."
+    },
+    {
+      "pmid": "31327739",
+      "title": "PI31 Is an Adaptor Protein for Proteasome Transport in Axons and Required for Synaptic Development.",
+      "authors": [
+        "Liu K",
+        "Jones S",
+        "Minis A",
+        "Rodriguez J",
+        "Molina H",
+        "Steller H"
+      ],
+      "year": "2019",
+      "journal": "Developmental cell",
+      "doi": "10.1016/j.devcel.2019.06.009",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adaptor Proteins, Signal Transducing",
+        "Animals",
+        "Axonal Transport",
+        "Axons",
+        "Cytoplasm",
+        "Cytoplasmic Dyneins",
+        "Humans",
+        "Mice",
+        "Microtubules",
+        "Neurons",
+        "Proteasome Endopeptidase Complex",
+        "Proteins",
+        "Proteolysis",
+        "Proteostasis",
+        "Synapses",
+        "p38 Mitogen-Activated Protein Kinases"
+      ],
+      "abstract": "Protein degradation by the ubiquitin-proteasome system is critical for neuronal function. Neurons utilize microtubule-dependent molecular motors to allocate proteasomes to synapses, but how proteasomes are coupled to motors and how this is regulated to meet changing demand for protein breakdown remain largely unknown. We show that the conserved proteasome-binding protein PI31 serves as an adaptor to couple proteasomes with dynein light chain proteins (DYNLL1/2). The inactivation of PI31 inhibited proteasome motility in axons and disrupted synaptic proteostasis, structure, and function. Moreover, phosphorylation of PI31 by p38 MAPK enhanced binding to DYNLL1/2 and promoted the directional movement of proteasomes in axons, suggesting a mechanism to regulate loading of proteasomes onto motors. Inactivation of PI31 in mouse neurons attenuated proteasome movement in axons, indicating this process is conserved. Because mutations affecting PI31 activity are associated with human neurodegenerative diseases, impairment of PI31-mediated axonal transport of proteasomes may contribute to these disorders."
+    }
+  ]
+}

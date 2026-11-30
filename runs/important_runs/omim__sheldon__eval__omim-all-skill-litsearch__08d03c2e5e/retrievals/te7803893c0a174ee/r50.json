@@ -1,0 +1,85 @@
+{
+  "id": "r50",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "26789871",
+      "39834092"
+    ]
+  },
+  "summary": "fetched 2 of 2 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "26789871",
+      "title": "Mutations in TUBB8 and Human Oocyte Meiotic Arrest.",
+      "authors": [
+        "Feng R",
+        "Sang Q",
+        "Kuang Y",
+        "Sun X",
+        "Yan Z",
+        "Zhang S",
+        "et al."
+      ],
+      "year": "2016",
+      "journal": "The New England journal of medicine",
+      "doi": "10.1056/NEJMoa1510791",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adult",
+        "Animals",
+        "Female",
+        "Humans",
+        "Infertility, Female",
+        "Meiosis",
+        "Mice",
+        "Microtubules",
+        "Mutation",
+        "Oocytes",
+        "RNA",
+        "Spindle Apparatus",
+        "Tubulin"
+      ],
+      "abstract": "Background Human reproduction depends on the fusion of a mature oocyte with a sperm cell to form a fertilized egg. The genetic events that lead to the arrest of human oocyte maturation are unknown. Methods We sequenced the exomes of five members of a four-generation family, three of whom had infertility due to oocyte meiosis I arrest. We performed Sanger sequencing of a candidate gene, TUBB8, in DNA samples from these members, additional family members, and members of 23 other affected families. The expression of TUBB8 and all other \u03b2-tubulin isotypes was assessed in human oocytes, early embryos, sperm cells, and several somatic tissues by means of a quantitative reverse-transcriptase-polymerase-chain-reaction assay. We evaluated the effect of the TUBB8 mutations on the assembly of the heterodimer consisting of one \u03b1-tubulin polypeptide and one \u03b2-tubulin polypeptide (\u03b1/\u03b2-tubulin heterodimer) in vitro, on microtubule architecture in HeLa cells, on microtubule dynamics in yeast cells, and on spindle assembly in mouse and human oocytes. Results We identified seven mutations in the primate-specific gene TUBB8 that were responsible for oocyte meiosis I arrest in 7 of the 24 families. TUBB8 expression is unique to oocytes and the early embryo, in which this gene accounts for almost all the expressed \u03b2-tubulin. The mutations affect chaperone-dependent folding and assembly of the \u03b1/\u03b2-tubulin heterodimer, disrupt microtubule behavior on expression in cultured cells, alter microtubule dynamics in vivo, and cause catastrophic spindle-assembly defects and maturation arrest on expression in mouse and human oocytes. Conclusions TUBB8 mutations have dominant-negative effects that disrupt microtubule behavior and oocyte meiotic spindle assembly and maturation, causing female infertility. (Funded by the National Basic Research Program of China and others.)."
+    },
+    {
+      "pmid": "39834092",
+      "title": "Pathogenic variants of TUBB8 cause oocyte spindle defects by disrupting with EB1/CAKP5 interactions and potential treatment targeting microtubule acetylation through HDAC6 inhibition.",
+      "authors": [
+        "Luo H",
+        "Chen J",
+        "Li C",
+        "Wu T",
+        "Yin S",
+        "Yang G",
+        "et al."
+      ],
+      "year": "2025",
+      "journal": "Clinical and translational medicine",
+      "doi": "10.1002/ctm2.70193",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Tubulin",
+        "Histone Deacetylase 6",
+        "Animals",
+        "Mice",
+        "Oocytes",
+        "Humans",
+        "Acetylation",
+        "Female",
+        "Microtubules",
+        "Spindle Apparatus",
+        "Microtubule-Associated Proteins"
+      ],
+      "abstract": "BACKGROUND: Numerous pathogenic variants causing human oocyte maturation arrest have been reported on the primate-specific TUBB8 gene. The main etiology is the dramatic reduction of tubulin \u03b1/\u03b2 dimer, but still large numbers of variants remain unexplained.\nMETHODS: Using microinjection mRNA and genome engineering to reintroduce the conserved pathogenic missense variants into oocytes or in generating TUBB8 variant knock-in mouse models, we investigated that the human deleterious variants alter microtubule nucleation and spindle assembly during meiosis. Live-cell imaging and immunofluorescence were utilised to track the dynamic expression of microtubule plus end-tracking proteins in vivo and analysed microtubule nucleation or spindle assembly in vitro, respectively. Immunoprecipitation-mass spectrometry and ultramicro-quantitative proteomics were performed to identify the differential abundance proteins and affected interactome of TUBB8 protein.\nRESULTS: First, we observed a significant depletion of the EB1 signal upon microinjection of mutated TUBB8 mRNA (including R262Q, M300I, and D417N missense variants), indicating disruption of microtubule nucleation caused by these introduced TUBB8 missense variants. Mechanically, we demonstrated that the in vivo TUBB8-D417N missense variant diminished the affinity of EB1 and microtubules. It also harmed the interaction between microtubules and CKAP5/TACC3, which are crucial for initiating microtubule nucleation. Attenuated Ran-GTP pathway was also found in TUBB8-D417N oocytes, leading to disrupted spindle assembly. Stable microtubule was largely abolished on the spindle of TUBB8-D417N oocytes, reflected by reduced tubulin acetylation and accumulated HDAC6. More importantly, selective inhibition of HDAC6 by culturing TUBB8-D417N oocytes with Tubacin or Tubastatin A showed morphologically normal spindle and drastically recovered polar-body extrusion rate. These rescue results shed light on the strategy to treat meiotic defects in a certain group of TUBB8 mutated patients.\nCONCLUSION: Our study provides a comprehensive mechanism elucidating how TUBB8 missense variants cause oocyte maturation arrest and offers new therapeutic avenues for treating female infertility in the clinic."
+    }
+  ]
+}

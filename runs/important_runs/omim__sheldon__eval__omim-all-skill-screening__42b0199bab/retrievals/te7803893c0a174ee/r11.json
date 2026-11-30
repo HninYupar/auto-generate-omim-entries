@@ -1,0 +1,57 @@
+{
+  "id": "r11",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "33901174"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33901174",
+      "title": "Aurora kinase A is essential for meiosis in mouse oocytes.",
+      "authors": [
+        "Blengini CS",
+        "Ibrahimian P",
+        "Vaskovicova M",
+        "Drutovic D",
+        "Solc P",
+        "Schindler K"
+      ],
+      "year": "2021",
+      "journal": "PLoS genetics",
+      "doi": "10.1371/journal.pgen.1009327",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Aurora Kinase A",
+        "Aurora Kinase B",
+        "Aurora Kinase C",
+        "Cell Cycle Proteins",
+        "Cell Nucleus Division",
+        "Chromosome Segregation",
+        "Female",
+        "Fetal Proteins",
+        "Gene Expression Regulation, Developmental",
+        "Humans",
+        "Meiosis",
+        "Mice",
+        "Microtubule-Associated Proteins",
+        "Microtubule-Organizing Center",
+        "Oocytes",
+        "Protein Serine-Threonine Kinases",
+        "Proto-Oncogene Proteins",
+        "Spindle Apparatus",
+        "Spindle Poles",
+        "Polo-Like Kinase 1"
+      ],
+      "abstract": "The Aurora protein kinases are well-established regulators of spindle building and chromosome segregation in mitotic and meiotic cells. In mouse oocytes, there is significant Aurora kinase A (AURKA) compensatory abilities when the other Aurora kinase homologs are deleted. Whether the other homologs, AURKB or AURKC can compensate for loss of AURKA is not known. Using a conditional mouse oocyte knockout model, we demonstrate that this compensation is not reciprocal because female oocyte-specific knockout mice are sterile, and their oocytes fail to complete meiosis I. In determining AURKA-specific functions, we demonstrate that its first meiotic requirement is to activate Polo-like kinase 1 at acentriolar microtubule organizing centers (aMTOCs; meiotic spindle poles). This activation induces fragmentation of the aMTOCs, a step essential for building a bipolar spindle. We also show that AURKA is required for regulating localization of TACC3, another protein required for spindle building. We conclude that AURKA has multiple functions essential to completing MI that are distinct from AURKB and AURKC."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "r52",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"T cell receptor signaling\"[tiab] OR \"dysregulated T-cell receptor signaling\"[tiab]) AND (SIT1[tiab] OR \"signaling threshold-regulating transmembrane adaptor 1\"[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "1 PubMed hits for '(\"T cell receptor signaling\"[tiab] OR \"dysregulated T-cell receptor signaling\"[tiab]) AND (SIT1[tiab] OR \"signaling threshold-regulating transmembrane adaptor 1\"[tiab])'; showing 1 (PubMed read it as: \"T cell receptor signaling\"[Title/Abstract] AND (\"SIT1\"[Title/Abstract] OR \"signaling threshold-regulating transmembrane adaptor 1\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42128181",
+      "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.",
+      "first_author": "Chen P",
+      "year": "2026",
+      "journal": "J Allergy Clin Immunol",
+      "doi": "10.1016/j.jaci.2026.03.030",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

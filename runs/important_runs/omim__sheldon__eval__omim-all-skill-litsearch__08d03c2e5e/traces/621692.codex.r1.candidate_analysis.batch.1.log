@@ -1,0 +1,381 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t3725f2b48a20774a--candidate_analysis.batch.1--6f230d
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21ba0-617b-7e00-8231-bcadba5b1720
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: DEVELOPMENTAL AND EPILEPTIC ENCEPHALOPATHY 42B
+Symbol: DEE42B
+Phenotype MIM number: 621692
+Gene: CACNA1A
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: literature-search
+
+Use whichever part fits the stage you are in: plan searches when exploring, run them when testing, judge coverage when comparing and deciding.
+
+**Build queries from concepts.** Split the topic into its two or three core concepts (for example: the condition, the cause, the population). For each concept list every way it is written: current and former names, abbreviations, spelling variants, broader and narrower terms, and the database's controlled vocabulary. Join synonyms within a concept with OR and join concepts with AND. Use field tags to control precision: title/abstract for free text, subject headings for indexed concepts, and fields such as gene or author where the database has them.
+
+**Adjust by result count.** A query that returns nothing or a handful is too narrow: drop a concept, widen a term, or remove a field tag. A query that returns hundreds is too broad: add a concept or restrict to title/abstract. Do not conclude that literature is absent from one failed query; reformulate at least twice from a different angle.
+
+**Chase citations from every key paper.** Once a paper is clearly on topic, use it as a seed: look at papers related to it, papers that cite it, and papers it cites. Relevant work often uses different vocabulary from the query that found the seed, and this is how it is found. Repeat from each new key paper.
+
+**Search more than one way.** Combine at least: the topic's names; its defining features described in plain words; and citation chasing. Sort by date at least once so recent papers are not buried under older, highly ranked ones.
+
+**Stop at saturation, not at the first good result.** Keep a running list of the relevant papers found. Stop when two or three new searches from different angles add nothing to the list.
+
+**Hypotheses under test**
+
+### h1
+
+- [h1] Published patient-level reports exist that explicitly connect CACNA1A variants to developmental and epileptic encephalopathy / epileptic encephalopathy consistent with DEE42B.  (pending, region `direct-DEE42B-case-series`)
+  - rationale: PubMed searches surfaced a direct 2025 case report titled 'CACNA1A-associated epileptic encephalopathy triggered by minor trauma' and related case-series papers on CACNA1A-associated epilepsy/neurodevelopmental disorders, suggesting patient reports may directly support the disease entity.
+
+### h2
+
+- [h2] DEE42B literature is embedded within a broader CACNA1A phenotype literature, where papers on CACNA1A-associated epilepsy, neurodevelopmental disorders, and genotype-phenotype correlations establish the gene-disease relationship even when the exact DEE42B label is absent.  (pending, region `broader-CACNA1A-spectrum`)
+  - rationale: Searches returned multiple broader CACNA1A papers, including cohorts and literature reviews with epileptic encephalopathy or neurodevelopmental disorder terms, implying the disease may be documented under alternative phenotype names and in broader series rather than under the exact MIM label.
+
+**Observation regions** (kinds of evidence)
+
+2 of 10 regions (room for more)
+- axis `publication type / evidence level`  [1 regions, 0 observations]
+  - `primary-patient-reports`: Original articles, case reports, case series, and cohort studies describing individual patients or families.  [0 observations]
+- axis `citation network`  [1 regions, 0 observations]
+  - `seed-and-citation-chasing`: Papers discovered by querying similar articles, cited-by links, and references from key seed papers.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.99 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll run complementary PubMed searches, confirm candidate papers from their abstracts and publication types, then follow citation links from the strongest seeds to test both the direct-report and broader-spectrum claims.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_search(query='(CACNA1A[tiab] OR CACNA1A[gene]) AND (\"developmental and epileptic encephalopathy\"[tiab] OR \"epileptic encephalopathy\"[tiab])', max_results=30, sort='relevance'))
+print(sheldon_probes.pubmed_search(query='(CACNA1A[tiab] OR CACNA1A[gene]) AND (epilepsy[tiab] OR epileptic[tiab] OR seizure*[tiab]) AND (developmental[tiab] OR neurodevelopmental[tiab] OR encephalopathy[tiab])', max_results=50, sort='date'))
+print(sheldon_probes.pubmed_search(query='(\"developmental and epileptic encephalopathy 42B\"[tiab] OR DEE42B[tiab] OR \"epileptic encephalopathy 42\"[tiab])', max_results=20, sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t3725f2b48a20774a--candidate_analysis.batch.1--6f230d
+ succeeded in 2564ms:
+40 PubMed hits for '(CACNA1A[tiab] OR CACNA1A[gene]) AND ("developmental and epileptic encephalopathy"[tiab] OR "epileptic encephalopathy"[tiab])'; showing 30 (PubMed read it as: ("CACNA1A"[Title/Abstract] OR ("cacna1a protein human"[Supplementary Concept] OR "cacna1a protein human"[All Fields] OR "CACNA1A"[All Fields])) AND ("developmental and epileptic encephalopathy"[Title/Abstract] OR "epileptic encephalopathy"[Title/Abstract]))
+{"pmid": "23934111", "title": "De novo mutations in epileptic encephalopathies.", "first_author": "Epi4K Consortium", "year": "2013", "journal": "Nature", "doi": "10.1038/nature12439", "pubtype": ["Journal Article", "Research Support, American Recovery and Reinvestment Act", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39096015", "title": "Solving the Etiology of Developmental and Epileptic Encephalopathy with Spike-Wave Activation in Sleep (D/EE-SWAS).", "first_author": "Viswanathan S", "year": "2024", "journal": "Ann Neurol", "doi": "10.1002/ana.27041", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35041321", "title": "[Diversity of CACNA1A-related disorders].", "first_author": "Rudenskaya GE", "year": "2021", "journal": "Zh Nevrol Psikhiatr Im S S Korsakova", "doi": "10.17116/jnevro2021121121106", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "41370402", "title": "Characterization of the functional and clinical impacts of CACNA1A missense variants found in neurodevelopmental disorders.", "first_author": "Kurganov E", "year": "2025", "journal": "Sci Transl Med", "doi": "10.1126/scitranslmed.adr0024", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39513870", "title": "Voltage-Gated Ion Channel Compensatory Effect in DEE: Implications for Future Therapies.", "first_author": "Shabani K", "year": "2024", "journal": "Cells", "doi": "10.3390/cells13211763", "pubtype": ["Journal Article", "Review", "Research Support, Non-U.S. Gov't"]}
+114 PubMed hits for '(CACNA1A[tiab] OR CACNA1A[gene]) AND (epilepsy[tiab] OR epileptic[tiab] OR seizure*[tiab]) AND (developmental[tiab] OR neurodevelopmental[tiab] OR encephalopathy[tiab])'; showing 50 (PubMed read it as: ("CACNA1A"[Title/Abstract] OR ("cacna1a protein human"[Supplementary Concept] OR "cacna1a protein human"[All Fields] OR "CACNA1A"[All Fields])) AND ("epilepsy"[Title/Abstract] OR "epileptic"[Title/Abstract] OR "seizure*"[Title/Abstract]) AND ("developmental"[Title/Abstract] OR "neurodevelopmental"[Title/Abstract] OR "encephalopathy"[Title/Abstract]))
+{"pmid": "35722745", "title": "Clinical and genetic characterization of CACNA1A-related disease.", "first_author": "Lipman AR", "year": "2022", "journal": "Clin Genet", "doi": "10.1111/cge.14180", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "36592223", "title": "CACNA1A-Related Channelopathies: Clinical Manifestations and Treatment Options.", "first_author": "Indelicato E", "year": "2023", "journal": "Handb Exp Pharmacol", "doi": "10.1007/164_2022_625", "pubtype": ["Review", "Journal Article"]}
+{"pmid": "20301562", "title": "Familial Hemiplegic Migraine.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "23934111", "title": "De novo mutations in epileptic encephalopathies.", "first_author": "Epi4K Consortium", "year": "2013", "journal": "Nature", "doi": "10.1038/nature12439", "pubtype": ["Journal Article", "Research Support, American Recovery and Reinvestment Act", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "34102571", "title": "CACNA1A-associated epilepsy: Electroclinical findings and treatment response on seizures in 18 patients.", "first_author": "Le Roux M", "year": "2021", "journal": "Eur J Paediatr Neurol", "doi": "10.1016/j.ejpn.2021.05.010", "pubtype": ["Journal Article"]}
+3 PubMed hits for '("developmental and epileptic encephalopathy 42B"[tiab] OR DEE42B[tiab] OR "epileptic encephalopathy 42"[tiab])'; showing 3 (PubMed read it as: "epileptic encephalopathy 42"[Title/Abstract])
+{"pmid": "35041321", "title": "[Diversity of CACNA1A-related disorders].", "first_author": "Rudenskaya GE", "year": "2021", "journal": "Zh Nevrol Psikhiatr Im S S Korsakova", "doi": "10.17116/jnevro2021121121106", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "35497372", "title": "Two Children with Early-Onset Strokes and Intractable Epilepsy, Both with CACNA1A Mutations.", "first_author": "Bolte KN", "year": "2022", "journal": "Child Neurol Open", "doi": "10.1177/2329048X221094977", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "33565063", "title": "[Clinical manifestation and genetic analysis of a child with early infantile epileptic encephalopathy 42].", "first_author": "Ran Y", "year": "2021", "journal": "Zhonghua Yi Xue Yi Chuan Xue Za Zhi", "doi": "10.3760/cma.j.cn511374-20201022-00743", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_fetch(pmids=['33565063','35497372','35041321','34102571','35722745','41370402','23934111']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t3725f2b48a20774a--candidate_analysis.batch.1--6f230d
+ succeeded in 567ms:
+fetched 7 of 7 PMIDs
+{"pmid": "33565063", "title": "[Clinical manifestation and genetic analysis of a child with early infantile epileptic encephalopathy 42].", "authors": ["Ran Y", "Lyu Y", "Bai H", "Li C", "Li-Ling J"], "year": "2021", "journal": "Zhonghua yi xue yi chuan xue za zhi = Zhonghua yixue yichuanxue zazhi = Chinese journal of medical genetics", "doi": "10.3760/cma.j.cn511374-20201022-00743", "pubtype": ["Journal Article"], "mesh": ["Calcium Channels", "Genetic Testing", "Heterozygote", "Humans", "Infant", "Mutation", "Spasms, Infantile", "Exome Sequencing", "Calcium Channels, N-Type"], "abstract": "OBJECTIVE: To analyze the clinical phenotype and genetic characterization of a child with early infantile epileptic encephalopathy.\nMETHODS: The proband was subjected to history taking and was diagnose
+{"pmid": "35497372", "title": "Two Children with Early-Onset Strokes and Intractable Epilepsy, Both with CACNA1A Mutations.", "authors": ["Bolte KN", "Assaf M", "Zach T", "Peche S"], "year": "2022", "journal": "Child neurology open", "doi": "10.1177/2329048X221094977", "pubtype": ["Case Reports", "Journal Article"], "mesh": [], "abstract": "Background: Mutations in the CACNA1A gene have been associated phenotypically with Familial Hemiplegic Migraine Type 1, Episodic Ataxia Type 2, Idiopathic Generalized Epilepsy, and Developmental and Epileptic Encephalopathy 42. Only six cases have linked ischemic strokes to mutations in the CACNA1A gene. Summary of Cases: We describe two unrelated patients who were found to have different mutations of the CACNA1A gene, one being a novel mutation, as sho
+{"pmid": "35041321", "title": "[Diversity of CACNA1A-related disorders].", "authors": ["Rudenskaya GE", "Sermyagina IG", "Chukhrova AL", "Dadali EL", "Lozier ER", "Shchagina OA"], "year": "2021", "journal": "Zhurnal nevrologii i psikhiatrii imeni S.S. Korsakova", "doi": "10.17116/jnevro2021121121106", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Adult", "Calcium Channels", "Child", "Child, Preschool", "Female", "Humans", "Male", "Migraine with Aura", "Mutation", "Pedigree", "Calcium Channels, N-Type"], "abstract": "Four cases of autosomal dominant CNS disorders related to CACNA1A mutations and detected by massive parallel sequencing are reported: a non-familial case of episodic ataxia type 2 (EA2) with the previously reported mutation c.269_270insA (p.Tyr90Ter) in a 35-year-ol
+{"pmid": "34102571", "title": "CACNA1A-associated epilepsy: Electroclinical findings and treatment response on seizures in 18 patients.", "authors": ["Le Roux M", "Barth M", "Gueden S", "Desbordes de Cepoy P", "Aeby A", "Vilain C", "et al."], "year": "2021", "journal": "European journal of paediatric neurology : EJPN : official journal of the European Paediatric Neurology Society", "doi": "10.1016/j.ejpn.2021.05.010", "pubtype": ["Journal Article"], "mesh": ["Ataxia", "Calcium Channels", "Child, Preschool", "Epilepsy", "Female", "Humans", "Male", "Seizures", "Spinocerebellar Ataxias", "Calcium Channels, N-Type"], "abstract": "CACNA1A pathogenic mutations are involved in various neurological phenotypes including episodic ataxia (EA2), spinocerebellar ataxia (SCA6), and familial hemiplegic m
+{"pmid": "35722745", "title": "Clinical and genetic characterization of CACNA1A-related disease.", "authors": ["Lipman AR", "Fan X", "Shen Y", "Chung WK"], "year": "2022", "journal": "Clinical genetics", "doi": "10.1111/cge.14180", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"], "mesh": ["Ataxia", "Autism Spectrum Disorder", "Calcium Channels", "Humans", "Nystagmus, Pathologic", "Calcium Channels, N-Type"], "abstract": "Pathogenic variants in the CACNA1A gene have been associated with episodic ataxia type 2, familial hemiplegic migraine, and spinocerebellar ataxia 6. With increasing use of clinical genetic testing, associations have expanded to include developmental delay, epilepsy, paroxysmal dystonia, and neuropsychiatric disorders. We report 47 individuals with 3
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+for pmid in ['33565063','34102571','35722745','41370402','23934111']:
+ print('\\nPMID',pmid)
+ print(sheldon_probes.pubmed_fetch(pmids=[pmid]))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t3725f2b48a20774a--candidate_analysis.batch.1--6f230d
+ succeeded in 5870ms:
+
+PMID 33565063
+fetched 1 of 1 PMIDs
+{"pmid": "33565063", "title": "[Clinical manifestation and genetic analysis of a child with early infantile epileptic encephalopathy 42].", "authors": ["Ran Y", "Lyu Y", "Bai H", "Li C", "Li-Ling J"], "year": "2021", "journal": "Zhonghua yi xue yi chuan xue za zhi = Zhonghua yixue yichuanxue zazhi = Chinese journal of medical genetics", "doi": "10.3760/cma.j.cn511374-20201022-00743", "pubtype": ["Journal Article"], "mesh": ["Calcium Channels", "Genetic Testing", "Heterozygote", "Humans", "Infant", "Mutation", "Spasms, Infantile", "Exome Sequencing", "Calcium Channels, N-Type"], "abstract": "OBJECTIVE: To analyze the clinical phenotype and genetic characterization of a child with early infantile epileptic encephalopathy.\nMETHODS: The proband was subjected to history taking and was diagnose
+
+PMID 34102571
+fetched 1 of 1 PMIDs
+{"pmid": "34102571", "title": "CACNA1A-associated epilepsy: Electroclinical findings and treatment response on seizures in 18 patients.", "authors": ["Le Roux M", "Barth M", "Gueden S", "Desbordes de Cepoy P", "Aeby A", "Vilain C", "et al."], "year": "2021", "journal": "European journal of paediatric neurology : EJPN : official journal of the European Paediatric Neurology Society", "doi": "10.1016/j.ejpn.2021.05.010", "pubtype": ["Journal Article"], "mesh": ["Ataxia", "Calcium Channels", "Child, Preschool", "Epilepsy", "Female", "Humans", "Male", "Seizures", "Spinocerebellar Ataxias", "Calcium Channels, N-Type"], "abstract": "CACNA1A pathogenic mutations are involved in various neurological phenotypes including episodic ataxia (EA2), spinocerebellar ataxia (SCA6), and familial hemiplegic m
+
+PMID 35722745
+fetched 1 of 1 PMIDs
+{"pmid": "35722745", "title": "Clinical and genetic characterization of CACNA1A-related disease.", "authors": ["Lipman AR", "Fan X", "Shen Y", "Chung WK"], "year": "2022", "journal": "Clinical genetics", "doi": "10.1111/cge.14180", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"], "mesh": ["Ataxia", "Autism Spectrum Disorder", "Calcium Channels", "Humans", "Nystagmus, Pathologic", "Calcium Channels, N-Type"], "abstract": "Pathogenic variants in the CACNA1A gene have been associated with episodic ataxia type 2, familial hemiplegic migraine, and spinocerebellar ataxia 6. With increasing use of clinical genetic testing, associations have expanded to include developmental delay, epilepsy, paroxysmal dystonia, and neuropsychiatric disorders. We report 47 individuals with 3
+
+PMID 41370402
+fetched 1 of 1 PMIDs
+{"pmid": "41370402", "title": "Characterization of the functional and clinical impacts of CACNA1A missense variants found in neurodevelopmental disorders.", "authors": ["Kurganov E", "Cui L", "Budnik N", "Chen S", "Olivares E", "Baez-Nieto D", "et al."], "year": "2025", "journal": "Science translational medicine", "doi": "10.1126/scitranslmed.adr0024", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Mutation, Missense", "Neurodevelopmental Disorders", "Neurons", "Calcium Channels, N-Type", "Calcium Channels", "Induced Pluripotent Stem Cells"], "abstract": "CACNA1A encodes the \u03b11A subunit of the CaV2.1 voltage-gated calcium channel essential for neuronal excitability, neurotransmitter release, and calcium s
+
+PMID 23934111
+fetched 1 of 1 PMIDs
+{"pmid": "23934111", "title": "De novo mutations in epileptic encephalopathies.", "authors": ["Epi4K Consortium", "Epilepsy Phenome/Genome Project", "Allen AS", "Berkovic SF", "Cossette P", "Delanty N", "et al."], "year": "2013", "journal": "Nature", "doi": "10.1038/nature12439", "pubtype": ["Journal Article", "Research Support, American Recovery and Reinvestment Act", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Child Development Disorders, Pervasive", "Cohort Studies", "Exome", "Female", "Fragile X Messenger Ribonucleoprotein 1", "Genetic Predisposition to Disease", "Humans", "Infant", "Intellectual Disability", "Lennox Gastaut Syndrome", "Male", "Mutation", "Mutation Rate", "N-Acetylglucosaminyltransferases", "Probability", "Receptors, GABA-A", 
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+for pmid, relation in [('33565063','references'),('33565063','cited_by'),('33565063','similar'),('34102571','references'),('34102571','cited_by'),('35722745','references'),('35722745','cited_by')]:
+ print('\\n',pmid,relation)
+ print(sheldon_probes.related_papers(pmid=pmid, relation=relation, max_results=25))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t3725f2b48a20774a--candidate_analysis.batch.1--6f230d
+ succeeded in 20090ms:
+
+ 33565063 references
+0 'references' links for PMID 33565063; showing 0
+
+ 33565063 cited_by
+1 'cited_by' links for PMID 33565063; showing 1
+{"pmid": "34719423", "title": "D-bifunctional protein deficiency caused by HSD17B4 gene mutation in a neonate.", "first_author": "Yang SM", "year": "2021", "journal": "Zhongguo Dang Dai Er Ke Za Zhi", "doi": "10.7499/j.issn.1008-8830.2107158", "pubtype": ["Case Reports", "Journal Article"]}
+
+ 33565063 similar
+127 'similar' links for PMID 33565063; showing 25
+{"pmid": "29961512", "title": "Neonatal epileptic encephalopathy caused by de novo GNAO1 mutation misdiagnosed as atypical Rett syndrome: Cautions in interpretation of genomic test results.", "first_author": "Gerald B", "year": "2018", "journal": "Semin Pediatr Neurol", "doi": "10.1016/j.spen.2017.08.008", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "31369919", "title": "A de novo heterozygous missense BSCL2 variant in 2 siblings with intractable developmental and epileptic encephalopathy.", "first_author": "Fern\u00e1ndez-Marmiesse A", "year": "2019", "journal": "Seizure", "doi": "10.1016/j.seizure.2019.07.019", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "31672125", "title": "A de novo SCN8A heterozygous mutation in a child with epileptic encephalopathy: a case report.", "first_author": "Lin KM", "year": "2019", "journal": "BMC Pediatr", "doi": "10.1186/s12887-019-1796-9", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35806387", "title": "Homozygosity for a Novel DOCK7 Variant Due to Segmental Uniparental Isodisomy of Chromosome 1 Associated with Early Infantile Epileptic Encephalopathy (EIEE) and Cortical Visual Impairment.", "first_author": "Kivrak Pfiffner F", "year": "2022", "journal": "Int J Mol Sci", "doi": "10.3390/ijms23137382", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "35277149", "title": "CAD gene and early infantile epileptic encephalopathy-50; three Iranian deceased patients and a novel mutation: case report.", "first_author": "Yarahmadi SG", "year": "2022", "journal": "BMC Pediatr", "doi": "10.1186/s12887-022-03195-4", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+ 34102571 references
+0 'references' links for PMID 34102571; showing 0
+
+ 34102571 cited_by
+45 'cited_by' links for PMID 34102571; showing 25
+{"pmid": "42977736", "title": "Epilepsy: epidemiology, risk factors, classification, pathophysiology, clinical features, diagnosis and management.", "first_author": "Sha L", "year": "2026", "journal": "Signal Transduct Target Ther", "doi": "10.1038/s41392-026-03104-6", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42941401", "title": "Precision Therapeutics for Monogenic Epilepsies: From Molecular Mechanisms to Disease Modification in Developmental and Epileptic Encephalopathies and Neurodevelopmental Disorders with Epilepsy.", "first_author": "Samanta D", "year": "2026", "journal": "J Clin Med", "doi": "10.3390/jcm15207886", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42553611", "title": "A novel CACNA1E mutation (c.1256G > A) was identified in a Chinese patient with epilepsy and congenital heart disease.", "first_author": "Pan J", "year": "2026", "journal": "Front Med (Lausanne)", "doi": "10.3389/fmed.2026.1865188", "pubtype": ["Journal Article"]}
+{"pmid": "42523816", "title": "Moving in Tandem: Epilepsy-Dyskinesia Syndromes.", "first_author": "Widdess-Walsh P", "year": "2026", "journal": "Epilepsy Curr", "doi": "10.1177/15357597261471340", "pubtype": ["Journal Article"]}
+{"pmid": "42428507", "title": "Ethnopharmacological relevance of Chinese medicinal materials and natural products in epilepsy: a critical multi-target review integrating neurons, glia and inflammatory signaling.", "first_author": "Yan S", "year": "2026", "journal": "Front Pharmacol", "doi": "10.3389/fphar.2026.1819195", "pubtype": ["Journal Article", "Review"]}
+
+ 35722745 references
+27 'references' links for PMID 35722745; showing 25
+{"pmid": "37484202", "title": "Predicting functional effect of missense variants using graph attention neural networks.", "first_author": "Zhang H", "year": "2022", "journal": "Nat Mach Intell", "doi": "10.1038/s42256-022-00561-w", "pubtype": ["Journal Article"]}
+{"pmid": "34102571", "title": "CACNA1A-associated epilepsy: Electroclinical findings and treatment response on seizures in 18 patients.", "first_author": "Le Roux M", "year": "2021", "journal": "Eur J Paediatr Neurol", "doi": "10.1016/j.ejpn.2021.05.010", "pubtype": ["Journal Article"]}
+{"pmid": "33790770", "title": "R1352Q CACNA1A Variant in a Patient with Sporadic Hemiplegic Migraine, Ataxia, Seizures and Cerebral Oedema: A Case Report.", "first_author": "Stubberud A", "year": "2021", "journal": "Case Rep Neurol", "doi": "10.1159/000512275", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "33737904", "title": "From Genotype to Phenotype: Expanding the Clinical Spectrum of CACNA1A Variants in the Era of Next Generation Sequencing.", "first_author": "Indelicato E", "year": "2021", "journal": "Front Neurol", "doi": "10.3389/fneur.2021.639994", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "33349592", "title": "Clinical phenotypes of infantile onset CACNA1A-related disorder.", "first_author": "Gur-Hartman T", "year": "2021", "journal": "Eur J Paediatr Neurol", "doi": "10.1016/j.ejpn.2020.10.004", "pubtype": ["Journal Article", "Multicenter Study"]}
+
+ 35722745 cited_by
+38 'cited_by' links for PMID 35722745; showing 25
+{"pmid": "42884121", "title": "Precision Medicine in Epilepsy: Diagnostic Yield by Next-Generation Sequencing and Genotype-Phenotype Findings in a Romanian Cohort.", "first_author": "Butnariu LI", "year": "2026", "journal": "Int J Mol Sci", "doi": "10.3390/ijms27198878", "pubtype": ["Journal Article"]}
+{"pmid": "42633474", "title": "When Hemiplegic Migraine Defies Expectations: Diagnostic Complexity in a Rare Genetic Disorder.", "first_author": "Goossens A", "year": "2026", "journal": "Case Rep Neurol", "doi": "10.1159/000553486", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "42426153", "title": "Timothy syndrome and CACNA1C-Related Disorder: first international language and management guidelines consensus statement.", "first_author": "Underwood JFG", "year": "2026", "journal": "Eur J Hum Genet", "doi": "10.1038/s41431-026-02178-8", "pubtype": ["Journal Article", "Consensus Statement", "Review"]}
+{"pmid": "42409815", "title": "Whole-genome sequencing of 197 cases with Parkinson's disease reveals novel pathogenic variants in the Indian population.", "first_author": "Ali H", "year": "2026", "journal": "NPJ Parkinsons Dis", "doi": "10.1038/s41531-026-01462-0", "pubtype": ["Journal Article"]}
+{"pmid": "42388704", "title": "Novel advanced patient-derived in vitro models of pediatric movement disorders to develop personalized therapeutic strategies.", "first_author": "Yeadon S", "year": "2026", "journal": "Front Neurol", "doi": "10.3389/fneur.2026.1810863", "pubtype": ["Journal Article", "Review"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+queries=[
+ 'CACNA1A[tiab] AND (\"minor trauma\"[tiab] OR trauma[tiab])',
+ 'CACNA1A[tiab] AND (\"early infantile epileptic encephalopathy\"[tiab] OR EIEE[tiab])',
+ 'CACNA1A[tiab] AND (\"developmental epileptic encephalopathy\"[tiab] OR \"developmental and epileptic encephalopathy\"[tiab])',
+ 'CACNA1A[tiab] AND (infantile[tiab] OR infant[tiab]) AND (epilepsy[tiab] OR seizures[tiab])'
+]
+for q in queries:
+ print('\\nQUERY',q)
+ print(sheldon_probes.pubmed_search(query=q,max_results=50,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t3725f2b48a20774a--candidate_analysis.batch.1--6f230d
+ succeeded in 5814ms:
+
+QUERY CACNA1A[tiab] AND ("minor trauma"[tiab] OR trauma[tiab])
+23 PubMed hits for 'CACNA1A[tiab] AND ("minor trauma"[tiab] OR trauma[tiab])'; showing 23 (PubMed read it as: "CACNA1A"[Title/Abstract] AND ("minor trauma"[Title/Abstract] OR "trauma"[Title/Abstract]))
+{"pmid": "41033701", "title": "CACNA1A-associated epileptic encephalopathy triggered by minor trauma: importance of early diagnosis and appropriate treatment.", "first_author": "Wander A", "year": "2025", "journal": "BMJ Case Rep", "doi": "10.1136/bcr-2025-267245", "pubtype": ["Journal Article", "Case Reports"]}
+{"pmid": "34600502", "title": "Molecular epidemiology of hereditary ataxia in Finland.", "first_author": "Lipponen J", "year": "2021", "journal": "BMC Neurol", "doi": "10.1186/s12883-021-02409-z", "pubtype": ["Journal Article"]}
+{"pmid": "18400034", "title": "CACNA1A R1347Q: a frequent recurrent mutation in hemiplegic migraine.", "first_author": "Stam AH", "year": "2008", "journal": "Clin Genet", "doi": "10.1111/j.1399-0004.2008.00996.x", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "29384561", "title": "Ocular Dipping in a Patient With Hemiplegic Migraine.", "first_author": "Gray IN", "year": "2018", "journal": "J Pediatr Ophthalmol Strabismus", "doi": "10.3928/01913913-20171129-01", "pubtype": ["Case Reports", "Journal Article", "Video-Audio Media"]}
+{"pmid": "23985897", "title": "RNA expression profiling in brains of familial hemiplegic migraine type 1 knock-in mice.", "first_author": "de Vries B", "year": "2014", "journal": "Cephalalgia", "doi": "10.1177/0333102413502736", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+QUERY CACNA1A[tiab] AND ("early infantile epileptic encephalopathy"[tiab] OR EIEE[tiab])
+0 PubMed hits for 'CACNA1A[tiab] AND ("early infantile epileptic encephalopathy"[tiab] OR EIEE[tiab])'; showing 0 (PubMed read it as: "CACNA1A"[Title/Abstract] AND ("early infantile epileptic encephalopathy"[Title/Abstract] OR "EIEE"[Title/Abstract]))
+
+QUERY CACNA1A[tiab] AND ("developmental epileptic encephalopathy"[tiab] OR "developmental and epileptic encephalopathy"[tiab])
+17 PubMed hits for 'CACNA1A[tiab] AND ("developmental epileptic encephalopathy"[tiab] OR "developmental and epileptic encephalopathy"[tiab])'; showing 17 (PubMed read it as: "CACNA1A"[Title/Abstract] AND ("developmental epileptic encephalopathy"[Title/Abstract] OR "developmental and epileptic encephalopathy"[Title/Abstract]))
+{"pmid": "39096015", "title": "Solving the Etiology of Developmental and Epileptic Encephalopathy with Spike-Wave Activation in Sleep (D/EE-SWAS).", "first_author": "Viswanathan S", "year": "2024", "journal": "Ann Neurol", "doi": "10.1002/ana.27041", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35041321", "title": "[Diversity of CACNA1A-related disorders].", "first_author": "Rudenskaya GE", "year": "2021", "journal": "Zh Nevrol Psikhiatr Im S S Korsakova", "doi": "10.17116/jnevro2021121121106", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "41370402", "title": "Characterization of the functional and clinical impacts of CACNA1A missense variants found in neurodevelopmental disorders.", "first_author": "Kurganov E", "year": "2025", "journal": "Sci Transl Med", "doi": "10.1126/scitranslmed.adr0024", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41033701", "title": "CACNA1A-associated epileptic encephalopathy triggered by minor trauma: importance of early diagnosis and appropriate treatment.", "first_author": "Wander A", "year": "2025", "journal": "BMJ Case Rep", "doi": "10.1136/bcr-2025-267245", "pubtype": ["Journal Article", "Case Reports"]}
+{"pmid": "39513870", "title": "Voltage-Gated Ion Channel Compensatory Effect in DEE: Implications for Future Therapies.", "first_author": "Shabani K", "year": "2024", "journal": "Cells", "doi": "10.3390/cells13211763", "pubtype": ["Journal Article", "Review", "Research Support, Non-U.S. Gov't"]}
+
+QUERY CACNA1A[tiab] AND (infantile[tiab] OR infant[tiab]) AND (epilepsy[tiab] OR seizures[tiab])
+12 PubMed hits for 'CACNA1A[tiab] AND (infantile[tiab] OR infant[tiab]) AND (epilepsy[tiab] OR seizures[tiab])'; showing 12 (PubMed read it as: "CACNA1A"[Title/Abstract] AND ("infantile"[Title/Abstract] OR "infant"[Title/Abstract]) AND ("epilepsy"[Title/Abstract] OR "seizures"[Title/Abstract]))
+{"pmid": "23934111", "title": "De novo mutations in epileptic encephalopathies.", "first_author": "Epi4K Consortium", "year": "2013", "journal": "Nature", "doi": "10.1038/nature12439", "pubtype": ["Journal Article", "Research Support, American Recovery and Reinvestment Act", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38175838", "title": "Pearls & Oy-sters: CACNA1A-Related Paroxysmal Tonic Upgaze With Ataxia Responsive to Acetazolamide.", "first_author": "Lazar SM", "year": "2024", "journal": "Neurology", "doi": "10.1212/WNL.0000000000207992", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "25877686", "title": "Genomic analysis identifies candidate pathogenic variants in 9 of 18 patients with unexplained West syndrome.", "first_author": "Hino-Fukuyo N", "year": "2015", "journal": "Hum Genet", "doi": "10.1007/s00439-015-1553-6", "pubtype": ["Clinical Trial", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37165528", "title": "[Episodic ataxia type 2: a clinical, genetic and radiological study of 10 patients].", "first_author": "Alcal\u00e1-Torres J", "year": "2023", "journal": "Rev Neurol", "doi": "10.33588/rn.7610.2023117", "pubtype": ["English Abstract", "Journal Article"]}
+{"pmid": "33349592", "title": "Clinical phenotypes of infantile onset CACNA1A-related disorder.", "first_author": "Gur-Hartman T", "year": "2021", "journal": "Eur J Paediatr Neurol", "doi": "10.1016/j.ejpn.2020.10.004", "pubtype": ["Journal Article", "Multicenter Study"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+for pmid in ['41033701','33349592','39096015','41370402']:
+ print('\\nFETCH',pmid)
+ print(sheldon_probes.pubmed_fetch(pmids=[pmid]))
+for pmid, relation in [('41033701','references'),('41033701','similar'),('33349592','references'),('33349592','cited_by'),('41370402','references')]:
+ print('\\nNETWORK',pmid,relation)
+ print(sheldon_probes.related_papers(pmid=pmid,relation=relation,max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t3725f2b48a20774a--candidate_analysis.batch.1--6f230d
+ succeeded in 5637ms:
+
+FETCH 41033701
+fetched 1 of 1 PMIDs
+{"pmid": "41033701", "title": "CACNA1A-associated epileptic encephalopathy triggered by minor trauma: importance of early diagnosis and appropriate treatment.", "authors": ["Wander A", "A R", "Peer S", "Anuhya CB"], "year": "2025", "journal": "BMJ case reports", "doi": "10.1136/bcr-2025-267245", "pubtype": ["Journal Article", "Case Reports"], "mesh": ["Humans", "Female", "Anticonvulsants", "Calcium Channels", "Early Diagnosis", "Status Epilepticus", "Acetazolamide", "Child, Preschool", "Mutation", "Infant", "Flunarizine", "Calcium Channels, N-Type"], "abstract": "This case describes a female toddler who presented with status epilepticus, altered sensorium and hemiparesis after a trivial trauma, initially raising suspicion for acute ischaemic stroke. However, genetic analysis identified a n
+
+FETCH 33349592
+fetched 1 of 1 PMIDs
+{"pmid": "33349592", "title": "Clinical phenotypes of infantile onset CACNA1A-related disorder.", "authors": ["Gur-Hartman T", "Berkowitz O", "Yosovich K", "Roubertie A", "Zanni G", "Macaya A", "et al."], "year": "2021", "journal": "European journal of paediatric neurology : EJPN : official journal of the European Paediatric Neurology Society", "doi": "10.1016/j.ejpn.2020.10.004", "pubtype": ["Journal Article", "Multicenter Study"], "mesh": ["Calcium Channels", "Cerebellar Ataxia", "Child", "Cognition Disorders", "Dystonia", "Epilepsy", "Female", "Humans", "Infant", "Male", "Phenotype", "Retrospective Studies", "Calcium Channels, N-Type"], "abstract": "BACKGROUND: CACNA1A-related disorders present with persistent progressive and non-progressive cerebellar ataxia and paroxysmal events: epil
+
+FETCH 39096015
+fetched 1 of 1 PMIDs
+{"pmid": "39096015", "title": "Solving the Etiology of Developmental and Epileptic Encephalopathy with Spike-Wave Activation in Sleep (D/EE-SWAS).", "authors": ["Viswanathan S", "Oliver KL", "Regan BM", "Schneider AL", "Myers CT", "Mehaffey MG", "et al."], "year": "2024", "journal": "Annals of neurology", "doi": "10.1002/ana.27041", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Female", "Male", "Child, Preschool", "Child", "Infant", "Spasms, Infantile", "Adolescent", "Electroencephalography", "Sleep", "Cohort Studies", "Phenotype", "Adult", "Young Adult"], "abstract": "OBJECTIVE: To understand the etiological landscape and phenotypic differences between 2 developmental and epileptic encephalopathy (DEE) syndr
+
+FETCH 41370402
+fetched 1 of 1 PMIDs
+{"pmid": "41370402", "title": "Characterization of the functional and clinical impacts of CACNA1A missense variants found in neurodevelopmental disorders.", "authors": ["Kurganov E", "Cui L", "Budnik N", "Chen S", "Olivares E", "Baez-Nieto D", "et al."], "year": "2025", "journal": "Science translational medicine", "doi": "10.1126/scitranslmed.adr0024", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Mutation, Missense", "Neurodevelopmental Disorders", "Neurons", "Calcium Channels, N-Type", "Calcium Channels", "Induced Pluripotent Stem Cells"], "abstract": "CACNA1A encodes the \u03b11A subunit of the CaV2.1 voltage-gated calcium channel essential for neuronal excitability, neurotransmitter release, and calcium s
+
+NETWORK 41033701 references
+0 'references' links for PMID 41033701; showing 0
+
+NETWORK 41033701 similar
+99 'similar' links for PMID 41033701; showing 30
+{"pmid": "27212419", "title": "Dramatic Response After Lamotrigine in a Patient With Epileptic Encephalopathy and a De NovoCACNA1A Variant.", "first_author": "Byers HM", "year": "2016", "journal": "Pediatr Neurol", "doi": "10.1016/j.pediatrneurol.2016.03.012", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "34102571", "title": "CACNA1A-associated epilepsy: Electroclinical findings and treatment response on seizures in 18 patients.", "first_author": "Le Roux M", "year": "2021", "journal": "Eur J Paediatr Neurol", "doi": "10.1016/j.ejpn.2021.05.010", "pubtype": ["Journal Article"]}
+{"pmid": "34263451", "title": "Genotype-phenotype correlation of CACNA1A variants in children with epilepsy.", "first_author": "Niu X", "year": "2022", "journal": "Dev Med Child Neurol", "doi": "10.1111/dmcn.14985", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "16583725", "title": "CACNA1A mutation in a EA-2 patient responsive to acetazolamide and valproic acid.", "first_author": "Scoggan KA", "year": "2006", "journal": "Can J Neurol Sci", "doi": "10.1017/s0317167100004728", "pubtype": ["Case Reports", "Comparative Study", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "19786689", "title": "Child Neurology: Dravet syndrome: when to suspect the diagnosis.", "first_author": "Millichap JJ", "year": "2009", "journal": "Neurology", "doi": "10.1212/WNL.0b013e3181b9c880", "pubtype": ["Case Reports", "Journal Article"]}
+
+NETWORK 33349592 references
+0 'references' links for PMID 33349592; showing 0
+
+NETWORK 33349592 cited_by
+20 'cited_by' links for PMID 33349592; showing 20
+{"pmid": "42377810", "title": "Clinical and Radiological Variability in Episodic Ataxia Type 2: A Case Report and Review of the Literature.", "first_author": "Ortiz JF", "year": "2026", "journal": "Cerebellum", "doi": "10.1007/s12311-026-02044-9", "pubtype": ["Journal Article", "Case Reports", "Review"]}
+{"pmid": "40514452", "title": "CACNA1A loss-of-function affects neurogenesis in human iPSC-derived neural models.", "first_author": "Musante I", "year": "2025", "journal": "Cell Mol Life Sci", "doi": "10.1007/s00018-025-05740-7", "pubtype": ["Journal Article"]}
+{"pmid": "40111503", "title": "Phenotypic variability in cases with CACNA1A mutation.", "first_author": "Bozkaya-Yilmaz S", "year": "2025", "journal": "Eur J Pediatr", "doi": "10.1007/s00431-025-06062-3", "pubtype": ["Journal Article", "Multicenter Study"]}
+{"pmid": "40095113", "title": "Insights on the Shared Genetic Landscape of Neurodevelopmental and Movement Disorders.", "first_author": "Indelicato E", "year": "2025", "journal": "Curr Neurol Neurosci Rep", "doi": "10.1007/s11910-025-01414-w", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "39931922", "title": "Monogenic disorders associated with motor speech phenotypes in children and adolescents undergoing clinical exome sequencing.", "first_author": "Mitchel MW", "year": "2025", "journal": "Genet Med", "doi": "10.1016/j.gim.2025.101374", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+
+NETWORK 41370402 references
+0 'references' links for PMID 41370402; showing 0
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_fetch(pmids=['27212419','34263451','41033701','33349592','34102571','35722745']))
+print(sheldon_probes.related_papers(pmid='27212419',relation='cited_by',max_results=30))
+print(sheldon_probes.related_papers(pmid='27212419',relation='similar',max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t3725f2b48a20774a--candidate_analysis.batch.1--6f230d
+ succeeded in 3949ms:
+fetched 6 of 6 PMIDs
+{"pmid": "27212419", "title": "Dramatic Response After Lamotrigine in a Patient With Epileptic Encephalopathy and a De NovoCACNA1A Variant.", "authors": ["Byers HM", "Beatty CW", "Hahn SH", "Gospe SM"], "year": "2016", "journal": "Pediatric neurology", "doi": "10.1016/j.pediatrneurol.2016.03.012", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Anticonvulsants", "Calcium Channels", "Child", "Epilepsy", "Female", "Genetic Variation", "Humans", "Lamotrigine", "Triazines", "Calcium Channels, N-Type"], "abstract": "BACKGROUND: Channelopathies are a group of monogenic disorders that affect a single ion channel and can result in neurological disease. While a rare cause of epilepsy, channelopathies offer unique insight to the molecular basis of epilepsy and treatment opportunities. Calc
+{"pmid": "34263451", "title": "Genotype-phenotype correlation of CACNA1A variants in children with epilepsy.", "authors": ["Niu X", "Yang Y", "Chen Y", "Cheng M", "Liu M", "Ding C", "et al."], "year": "2022", "journal": "Developmental medicine and child neurology", "doi": "10.1111/dmcn.14985", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Calcium Channels", "Child", "Epilepsy", "Female", "Genetic Association Studies", "Genotype", "High-Throughput Nucleotide Sequencing", "Humans", "Infant", "Infant, Newborn", "Male", "Mutation", "Phenotype", "Seizures", "Calcium Channels, N-Type"], "abstract": "AIM: To explore the genotypes and phenotypes of CACNA1A variants in children with epilepsy.\nMETHOD: Eighteen children (six males, 12 females) with CACNA1A variants we
+{"pmid": "41033701", "title": "CACNA1A-associated epileptic encephalopathy triggered by minor trauma: importance of early diagnosis and appropriate treatment.", "authors": ["Wander A", "A R", "Peer S", "Anuhya CB"], "year": "2025", "journal": "BMJ case reports", "doi": "10.1136/bcr-2025-267245", "pubtype": ["Journal Article", "Case Reports"], "mesh": ["Humans", "Female", "Anticonvulsants", "Calcium Channels", "Early Diagnosis", "Status Epilepticus", "Acetazolamide", "Child, Preschool", "Mutation", "Infant", "Flunarizine", "Calcium Channels, N-Type"], "abstract": "This case describes a female toddler who presented with status epilepticus, altered sensorium and hemiparesis after a trivial trauma, initially raising suspicion for acute ischaemic stroke. However, genetic analysis identified a n
+{"pmid": "33349592", "title": "Clinical phenotypes of infantile onset CACNA1A-related disorder.", "authors": ["Gur-Hartman T", "Berkowitz O", "Yosovich K", "Roubertie A", "Zanni G", "Macaya A", "et al."], "year": "2021", "journal": "European journal of paediatric neurology : EJPN : official journal of the European Paediatric Neurology Society", "doi": "10.1016/j.ejpn.2020.10.004", "pubtype": ["Journal Article", "Multicenter Study"], "mesh": ["Calcium Channels", "Cerebellar Ataxia", "Child", "Cognition Disorders", "Dystonia", "Epilepsy", "Female", "Humans", "Infant", "Male", "Phenotype", "Retrospective Studies", "Calcium Channels, N-Type"], "abstract": "BACKGROUND: CACNA1A-related disorders present with persistent progressive and non-progressive cerebellar ataxia and paroxysmal events: epil
+{"pmid": "34102571", "title": "CACNA1A-associated epilepsy: Electroclinical findings and treatment response on seizures in 18 patients.", "authors": ["Le Roux M", "Barth M", "Gueden S", "Desbordes de Cepoy P", "Aeby A", "Vilain C", "et al."], "year": "2021", "journal": "European journal of paediatric neurology : EJPN : official journal of the European Paediatric Neurology Society", "doi": "10.1016/j.ejpn.2021.05.010", "pubtype": ["Journal Article"], "mesh": ["Ataxia", "Calcium Channels", "Child, Preschool", "Epilepsy", "Female", "Humans", "Male", "Seizures", "Spinocerebellar Ataxias", "Calcium Channels, N-Type"], "abstract": "CACNA1A pathogenic mutations are involved in various neurological phenotypes including episodic ataxia (EA2), spinocerebellar ataxia (SCA6), and familial hemiplegic m
+10 'cited_by' links for PMID 27212419; showing 10
+{"pmid": "40703772", "title": "Prolonged apnea in a boy with epilepsy and a novel gain-of-function missense CACNA1A variant indicating SUDEP risk.", "first_author": "Pelizzari S", "year": "2025", "journal": "Front Neurol", "doi": "10.3389/fneur.2025.1582548", "pubtype": ["Journal Article"]}
+{"pmid": "39555480", "title": "\"Living with\" CACNA1A-related hemiplegic migraine, a disease concept model.", "first_author": "Schaare D", "year": "2024", "journal": "Front Neurol", "doi": "10.3389/fneur.2024.1460187", "pubtype": ["Journal Article"]}
+{"pmid": "39474298", "title": "Epileptic Encephalopathy due to CACNA1A Variant: A Case Report and Diagnostic Challenges from Resource-Limited Settings.", "first_author": "Chipongo H", "year": "2024", "journal": "Case Rep Neurol", "doi": "10.1159/000540799", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "37822150", "title": "Voltage-gated calcium channels in genetic epilepsies.", "first_author": "Lauerer RJ", "year": "2024", "journal": "J Neurochem", "doi": "10.1111/jnc.15983", "pubtype": ["Journal Article", "Review", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37555011", "title": "The genotype-phenotype correlations of the CACNA1A-related neurodevelopmental disorders: a small case series and literature reviews.", "first_author": "Kessi M", "year": "2023", "journal": "Front Mol Neurosci", "doi": "10.3389/fnmol.2023.1222321", "pubtype": ["Journal Article"]}
+99 'similar' links for PMID 27212419; showing 30
+{"pmid": "20156848", "title": "Genetic and functional characterisation of the P/Q calcium channel in episodic ataxia with epilepsy.", "first_author": "Rajakulendran S", "year": "2010", "journal": "J Physiol", "doi": "10.1113/jphysiol.2009.186437", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "34727962", "title": "Clinical and molecular spectrum of P/Q type calcium channel Cav2.1 in epileptic patients.", "first_author": "Alehabib E", "year": "2021", "journal": "Orphanet J Rare Dis", "doi": "10.1186/s13023-021-02101-y", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "27250579", "title": "Biallelic CACNA1A mutations cause early onset epileptic encephalopathy with progressive cerebral, cerebellar, and optic nerve atrophy.", "first_author": "Reinson K", "year": "2016", "journal": "Am J Med Genet A", "doi": "10.1002/ajmg.a.37678", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33445191", "title": "Two Missense CACNA1A Variants in a Single Family with Variable Neurobehavioral, Cerebellar, Epileptic, and Oculomotor Features.", "first_author": "Ko PY", "year": "2021", "journal": "Neuropediatrics", "doi": "10.1055/s-0040-1721686", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "32692472", "title": "A novel CACNA1A variant in a child with early stroke and intractable epilepsy.", "first_author": "Gudenkauf FJ", "year": "2020", "journal": "Mol Genet Genomic Med", "doi": "10.1002/mgg3.1383", "pubtype": ["Case Reports", "Journal Article"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_fetch(pmids=['39474298','37555011','34727962','27250579','32692472','33565063']))
+print(sheldon_probes.related_papers(pmid='39474298',relation='similar',max_results=20))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t3725f2b48a20774a--candidate_analysis.batch.1--6f230d
+ succeeded in 4048ms:
+fetched 6 of 6 PMIDs
+{"pmid": "39474298", "title": "Epileptic Encephalopathy due to CACNA1A Variant: A Case Report and Diagnostic Challenges from Resource-Limited Settings.", "authors": ["Chipongo H", "Chaki S", "Mclarty R"], "year": "2024", "journal": "Case reports in neurology", "doi": "10.1159/000540799", "pubtype": ["Case Reports", "Journal Article"], "mesh": [], "abstract": "INTRODUCTION: Epilepsy is one of the most common neurological disorders present in sub-Saharan Africa and most of these cases are underdiagnosed due to a lack of resources. Epileptic encephalopathies are a broad spectrum of seizure disorders characterized by epileptic activity itself impairing cognitive and behavioral function more than what is expected from the underlying pathology alone. Epileptic encephalopathy resulting from the C
+{"pmid": "37555011", "title": "The genotype-phenotype correlations of the CACNA1A-related neurodevelopmental disorders: a small case series and literature reviews.", "authors": ["Kessi M", "Chen B", "Pang N", "Yang L", "Peng J", "He F", "et al."], "year": "2023", "journal": "Frontiers in molecular neuroscience", "doi": "10.3389/fnmol.2023.1222321", "pubtype": ["Journal Article"], "mesh": [], "abstract": "BACKGROUND: Genotype-phenotype correlations of the CACNA1A-related neurodevelopmental disorders such as global developmental delay (GDD)/intellectual disability (ID), epileptic encephalopathy (EE), and autism spectrum disorder (ASD) are unknown. We aimed to summarize genotype-phenotype correlations and potential treatment for CACNA1A-related neurodevelopmental disorders.\nMETHODS: Six chil
+{"pmid": "34727962", "title": "Clinical and molecular spectrum of P/Q type calcium channel Cav2.1 in epileptic patients.", "authors": ["Alehabib E", "Esmaeilizadeh Z", "Ranji-Burachaloo S", "Tafakhori A", "Darvish H", "Movafagh A"], "year": "2021", "journal": "Orphanet journal of rare diseases", "doi": "10.1186/s13023-021-02101-y", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Calcium Channels", "Calcium Channels, N-Type", "Calcium Channels, Q-Type", "Epilepsy", "Humans", "Retrospective Studies"], "abstract": "BACKGROUND: Epilepsy is a neurological disorder characterized by the potential to induce seizure and accompanied by cognitive, psychological, and social consequences. CACNA1A gene is a voltage-gated P/Q-type Cav2.1 channel that is broadly
+{"pmid": "27250579", "title": "Biallelic CACNA1A mutations cause early onset epileptic encephalopathy with progressive cerebral, cerebellar, and optic nerve atrophy.", "authors": ["Reinson K", "\u00d5iglane-Shlik E", "Talvik I", "Vaher U", "\u00d5unapuu A", "Ennok M", "et al."], "year": "2016", "journal": "American journal of medical genetics. Part A", "doi": "10.1002/ajmg.a.37678", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Alleles", "Brain Diseases", "Calcium Channels", "Cerebellum", "Electrocardiography", "Epilepsy", "Exome", "Female", "High-Throughput Nucleotide Sequencing", "Humans", "Infant", "Magnetic Resonance Imaging", "Male", "Malformations of Cortical Development", "Mutation", "Optic Atrophy", "Pedigree", "Siblings", "Calcium Ch
+{"pmid": "32692472", "title": "A novel CACNA1A variant in a child with early stroke and intractable epilepsy.", "authors": ["Gudenkauf FJ", "Azamian MS", "Hunter JV", "Nayak A", "Lalani SR"], "year": "2020", "journal": "Molecular genetics & genomic medicine", "doi": "10.1002/mgg3.1383", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Calcium Channels", "Child, Preschool", "Developmental Disabilities", "Epilepsy", "Female", "Humans", "Ischemic Stroke", "Mutation, Missense", "Calcium Channels, N-Type"], "abstract": "BACKGROUND: CACNA1A variants have been described in several disorders that encompass a wide range of neurologic phenotypes, including hemiplegic migraine, ataxia, cognitive delay, and epilepsy. To date, ischemic stroke caused by a CACNA1A variant has only been reported 
+99 'similar' links for PMID 39474298; showing 20
+{"pmid": "27212419", "title": "Dramatic Response After Lamotrigine in a Patient With Epileptic Encephalopathy and a De NovoCACNA1A Variant.", "first_author": "Byers HM", "year": "2016", "journal": "Pediatr Neurol", "doi": "10.1016/j.pediatrneurol.2016.03.012", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "38681799", "title": "Developing a pathway to clinical trials for CACNA1A-related epilepsies: A patient organization perspective.", "first_author": "Fox PM", "year": "2024", "journal": "Ther Adv Rare Dis", "doi": "10.1177/26330040241245725", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "38689878", "title": "AARS and CACNA1A mutations: diagnostic insights into a case report of uncommon epileptic encephalopathy phenotypes in two siblings.", "first_author": "Romero VI", "year": "2024", "journal": "Front Neurol", "doi": "10.3389/fneur.2024.1376643", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "26992889", "title": "Current understanding and neurobiology of epileptic encephalopathies.", "first_author": "Auvin S", "year": "2016", "journal": "Neurobiol Dis", "doi": "10.1016/j.nbd.2016.03.007", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "28799511", "title": "Treatment of Epileptic Encephalopathies.", "first_author": "Balestrini S", "year": "2017", "journal": "Curr Pharm Des", "doi": "10.2174/1381612823666170809115827", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Confirmed direct patient-level CACNA1A epileptic-encephalopathy reports: Ran et al. 2021 (PMID:33565063; child with EIEE42), Byers et al. 2016 (PMID:27212419; de novo CACNA1A variant), Chipongo et al. 2024 (PMID:39474298; case report), and Wander et al. 2025 (PMID:41033701; case report).","hypothesis":"h1","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Confirmed broader primary literature spanning CACNA1A epilepsy and neurodevelopmental phenotypes: 18-patient epilepsy cohort (PMID:34102571), 18-child genotype-phenotype study (PMID:34263451), infantile-onset multicenter study (PMID:33349592), 47-individual clinical/genetic series (PMID:35722745), and neurodevelopmental case series/literature review (PMID:37555011).","hypothesis":"h2","done":true}],"observations":[{"content":"Direct phenotype searches recovered explicit primary patient reports: Ran et al. is titled \"Clinical manifestation and genetic analysis of a child with early infantile epileptic encephalopathy 42\" (PMID:33565063); Wander et al. is a 2025 BMJ Case Reports article titled \"CACNA1A-associated epileptic encephalopathy\" (PMID:41033701); Byers et al. reports a patient with epileptic encephalopathy and a de novo CACNA1A variant (PMID:27212419); and Chipongo et al. is a CACNA1A epileptic-encephalopathy case report (PMID:39474298). PubMed classifies the latter three as Case Reports, and the Ran paper concerns a single proband.","region":"primary-patient-reports","sources":["PMID:33565063","PMID:41033701","PMID:27212419","PMID:39474298"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"Multiple original case reports explicitly join CACNA1A with epileptic encephalopathy; Ran additionally uses the EIEE42 label."},{"hypothesis":"h2","relation":"supports","why":"The papers use several phenotype names rather than one consistent DEE42B label."}]},{"content":"Broader original studies establish a substantial CACNA1A epilepsy/neurodevelopmental spectrum: Le Roux et al. report electroclinical findings and treatment response in 18 CACNA1A-associated epilepsy patients (PMID:34102571); Niu et al. study 18 children with CACNA1A variants and epilepsy (PMID:34263451); Gur-Hartman et al. is a multicenter infantile-onset CACNA1A study (PMID:33349592); Lipman et al. report 47 individuals and state that CACNA1A associations have expanded to developmental delay and epilepsy (PMID:35722745); Kessi et al. present six children plus a literature review addressing GDD/ID and epileptic encephalopathy (PMID:37555011).","region":"primary-patient-reports","sources":["PMID:34102571","PMID:34263451","PMID:33349592","PMID:35722745","PMID:37555011"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The epilepsy cohorts provide corroborating patient-level CACNA1A evidence, although their titles do not necessarily call all cases DEE42B."},{"hypothesis":"h2","relation":"supports","why":"Cohort, multicenter, and genotype-phenotype studies document the relationship under broader CACNA1A epilepsy and neurodevelopmental terminology."}]},{"content":"Citation chasing from the direct 2025 case report found Byers et al. (PMID:27212419), the 18-patient epilepsy cohort (PMID:34102571), and Niu et al.'s genotype-phenotype study (PMID:34263451) among similar papers. Chasing from Byers found the later direct 2024 CACNA1A epileptic-encephalopathy case report (PMID:39474298), Kessi et al.'s neurodevelopmental case series/review (PMID:37555011), and the biallelic early-onset epileptic-encephalopathy case report (PMID:27250579).","region":"seed-and-citation-chasing","sources":["PMID:41033701","PMID:27212419","PMID:39474298","PMID:34102571","PMID:34263451","PMID:37555011","PMID:27250579"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"Independent citation-network paths converge on several CACNA1A epileptic-encephalopathy patient reports."},{"hypothesis":"h2","relation":"supports","why":"The network links direct encephalopathy cases to broader epilepsy, genotype-phenotype, and neurodevelopmental-spectrum studies."}]},{"content":"Exact-name retrieval is incomplete: a CACNA1A plus \"early infantile epileptic encephalopathy\" title/abstract query returned zero hits, whereas the un-gene-tagged exact phenotype search recovered Ran et al. (PMID:33565063), and the broader developmental/epileptic-encephalopathy search recovered direct cases and spectrum studies. Thus exact DEE/EIEE wording and indexing alone miss relevant literature; this is a search-method limitation rather than evidence against the patient-report claim.","region":"primary-patient-reports","sources":["PMID:33565063","PMID:41033701","PMID:34102571","PMID:41370402"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"The zero result reflects field/indexing terminology, while separately confirmed direct patient reports establish existence."},{"hypothesis":"h2","relation":"supports","why":"It demonstrates why the literature must be retrieved through broader CACNA1A phenotype terms and citation chasing."}]}]}
+tokens used
+32,796
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Confirmed direct patient-level CACNA1A epileptic-encephalopathy reports: Ran et al. 2021 (PMID:33565063; child with EIEE42), Byers et al. 2016 (PMID:27212419; de novo CACNA1A variant), Chipongo et al. 2024 (PMID:39474298; case report), and Wander et al. 2025 (PMID:41033701; case report).","hypothesis":"h1","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Confirmed broader primary literature spanning CACNA1A epilepsy and neurodevelopmental phenotypes: 18-patient epilepsy cohort (PMID:34102571), 18-child genotype-phenotype study (PMID:34263451), infantile-onset multicenter study (PMID:33349592), 47-individual clinical/genetic series (PMID:35722745), and neurodevelopmental case series/literature review (PMID:37555011).","hypothesis":"h2","done":true}],"observations":[{"content":"Direct phenotype searches recovered explicit primary patient reports: Ran et al. is titled \"Clinical manifestation and genetic analysis of a child with early infantile epileptic encephalopathy 42\" (PMID:33565063); Wander et al. is a 2025 BMJ Case Reports article titled \"CACNA1A-associated epileptic encephalopathy\" (PMID:41033701); Byers et al. reports a patient with epileptic encephalopathy and a de novo CACNA1A variant (PMID:27212419); and Chipongo et al. is a CACNA1A epileptic-encephalopathy case report (PMID:39474298). PubMed classifies the latter three as Case Reports, and the Ran paper concerns a single proband.","region":"primary-patient-reports","sources":["PMID:33565063","PMID:41033701","PMID:27212419","PMID:39474298"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"Multiple original case reports explicitly join CACNA1A with epileptic encephalopathy; Ran additionally uses the EIEE42 label."},{"hypothesis":"h2","relation":"supports","why":"The papers use several phenotype names rather than one consistent DEE42B label."}]},{"content":"Broader original studies establish a substantial CACNA1A epilepsy/neurodevelopmental spectrum: Le Roux et al. report electroclinical findings and treatment response in 18 CACNA1A-associated epilepsy patients (PMID:34102571); Niu et al. study 18 children with CACNA1A variants and epilepsy (PMID:34263451); Gur-Hartman et al. is a multicenter infantile-onset CACNA1A study (PMID:33349592); Lipman et al. report 47 individuals and state that CACNA1A associations have expanded to developmental delay and epilepsy (PMID:35722745); Kessi et al. present six children plus a literature review addressing GDD/ID and epileptic encephalopathy (PMID:37555011).","region":"primary-patient-reports","sources":["PMID:34102571","PMID:34263451","PMID:33349592","PMID:35722745","PMID:37555011"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The epilepsy cohorts provide corroborating patient-level CACNA1A evidence, although their titles do not necessarily call all cases DEE42B."},{"hypothesis":"h2","relation":"supports","why":"Cohort, multicenter, and genotype-phenotype studies document the relationship under broader CACNA1A epilepsy and neurodevelopmental terminology."}]},{"content":"Citation chasing from the direct 2025 case report found Byers et al. (PMID:27212419), the 18-patient epilepsy cohort (PMID:34102571), and Niu et al.'s genotype-phenotype study (PMID:34263451) among similar papers. Chasing from Byers found the later direct 2024 CACNA1A epileptic-encephalopathy case report (PMID:39474298), Kessi et al.'s neurodevelopmental case series/review (PMID:37555011), and the biallelic early-onset epileptic-encephalopathy case report (PMID:27250579).","region":"seed-and-citation-chasing","sources":["PMID:41033701","PMID:27212419","PMID:39474298","PMID:34102571","PMID:34263451","PMID:37555011","PMID:27250579"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"Independent citation-network paths converge on several CACNA1A epileptic-encephalopathy patient reports."},{"hypothesis":"h2","relation":"supports","why":"The network links direct encephalopathy cases to broader epilepsy, genotype-phenotype, and neurodevelopmental-spectrum studies."}]},{"content":"Exact-name retrieval is incomplete: a CACNA1A plus \"early infantile epileptic encephalopathy\" title/abstract query returned zero hits, whereas the un-gene-tagged exact phenotype search recovered Ran et al. (PMID:33565063), and the broader developmental/epileptic-encephalopathy search recovered direct cases and spectrum studies. Thus exact DEE/EIEE wording and indexing alone miss relevant literature; this is a search-method limitation rather than evidence against the patient-report claim.","region":"primary-patient-reports","sources":["PMID:33565063","PMID:41033701","PMID:34102571","PMID:41370402"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"The zero result reflects field/indexing terminology, while separately confirmed direct patient reports establish existence."},{"hypothesis":"h2","relation":"supports","why":"It demonstrates why the literature must be retrieved through broader CACNA1A phenotype terms and citation chasing."}]}]}

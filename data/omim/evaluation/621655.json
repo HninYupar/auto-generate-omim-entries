@@ -1,0 +1,50 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "CONGENITAL FIBROSIS OF EXTRAOCULAR MUSCLES 3A, SYNDROMIC 1, WITH ANOSMIA AND DEVELOPMENTAL DELAY",
+        "symbol": "CFEOM3A1",
+        "phenotype_mim_number": "621655",
+        "gene": "TUBB3"
+      },
+      "output": [
+        {
+          "pmid": "25559402",
+          "title": "Expanding the phenotypic spectrum and variability of endocrine abnormalities associated with TUBB3 E410K syndrome."
+        },
+        {
+          "pmid": "23378218",
+          "title": "A novel syndrome caused by the E410K amino acid substitution in the neuronal beta-tubulin isotype 3."
+        },
+        {
+          "pmid": "32573066",
+          "title": "TUBB3 E410K syndrome: case report and review of the clinical spectrum of TUBB3 mutations."
+        },
+        {
+          "pmid": "30272120",
+          "title": "Altered white matter organization in the TUBB3 E410K syndrome."
+        },
+        {
+          "pmid": "36494820",
+          "title": "Clinical and genetic characteristics of Chinese patients with congenital cranial dysinnervation disorders."
+        },
+        {
+          "pmid": "34435630",
+          "title": "TUBB3 E410K syndrome with childhood-onset nonalcoholic steatohepatitis."
+        },
+        {
+          "pmid": "29289389",
+          "title": "TUBB3 E410K syndrome with osteoporosis and cough syncope in a patient previously diagnosed with atypical Moebius syndrome."
+        },
+        {
+          "pmid": "20074521",
+          "title": "Human TUBB3 mutations perturb microtubule dynamics, kinesin interactions, and axon guidance."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621655"
+  }
+}

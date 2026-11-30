@@ -1,0 +1,673 @@
+{
+  "id": "r58",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(GNAI2[tiab] AND (patient OR germline OR mutation OR variant)) AND (\"1900/01/01\"[dp] : \"2023/12/31\"[dp])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "55 PubMed hits for '(GNAI2[tiab] AND (patient OR germline OR mutation OR variant)) AND (\"1900/01/01\"[dp] : \"2023/12/31\"[dp])'; showing 55 (PubMed read it as: \"GNAI2\"[Title/Abstract] AND (\"patient s\"[All Fields] OR \"patients\"[MeSH Terms] OR \"patients\"[All Fields] OR \"patient\"[All Fields] OR \"patients s\"[All Fields] OR (\"germline\"[All Fields] OR \"germlines\"[All Fields]) OR (\"mutate\"[All Fields] OR \"mutated\"[All Fields] OR \"mutates\"[All Fields] OR \"mutating\"[All Fields] OR \"mutation\"[MeSH Terms] OR \"mutation\"[All Fields] OR \"mutations\"[All Fields] OR \"mutation s\"[All Fields] OR \"mutational\"[All Fields] OR \"mutator\"[All Fields] OR \"mutators\"[All Fields]) OR (\"variant\"[All Fields] OR \"variant s\"[All Fields] OR \"variants\"[All Fields])) AND 1900/01/01:2023/12/31[Date - Publication])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "34294713",
+      "title": "S-nitrosylation-mediated coupling of G-protein alpha-2 with CXCR5 induces Hippo/YAP-dependent diabetes-accelerated atherosclerosis.",
+      "first_author": "Chao ML",
+      "year": "2021",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-021-24736-y",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36868481",
+      "title": "Liquid biopsy-based protein biomarkers for risk prediction, early diagnosis, and prognostication of cholangiocarcinoma.",
+      "first_author": "Lapitz A",
+      "year": "2023",
+      "journal": "J Hepatol",
+      "doi": "10.1016/j.jhep.2023.02.027",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36201743",
+      "title": "Genetic subgroups inform on pathobiology in adult and pediatric Burkitt lymphoma.",
+      "first_author": "Thomas N",
+      "year": "2023",
+      "journal": "Blood",
+      "doi": "10.1182/blood.2022016534",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "31705548",
+      "title": "GNAI2 variants predict nonsteroidal anti-inflammatory drug hypersensitivity in a genome-wide study.",
+      "first_author": "Blanca M",
+      "year": "2020",
+      "journal": "Allergy",
+      "doi": "10.1111/all.14100",
+      "pubtype": [
+        "Letter",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "24423449",
+      "title": "Suppression of GNAI2 message in ovarian cancer.",
+      "first_author": "Raymond JR Jr",
+      "year": "2014",
+      "journal": "J Ovarian Res",
+      "doi": "10.1186/1757-2215-7-6",
+      "pubtype": [
+        "Journal Article",
+        "Meta-Analysis",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34322898",
+      "title": "Guanine Nucleotide-Binding Protein G(i) Subunit Alpha 2 Exacerbates NASH Progression by Regulating Peroxiredoxin 1-Related Inflammation and Lipophagy.",
+      "first_author": "Zhang Z",
+      "year": "2021",
+      "journal": "Hepatology",
+      "doi": "10.1002/hep.32078",
+      "pubtype": [
+        "Journal Article",
+        "Observational Study",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37241967",
+      "title": "Proteomic Signature of Extracellular Vesicles Associated with Colorectal Cancer.",
+      "first_author": "Soloveva N",
+      "year": "2023",
+      "journal": "Molecules",
+      "doi": "10.3390/molecules28104227",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "10833069",
+      "title": "Absence of GNAI2 codon 179 oncogene mutations in inflammatory bowel disease.",
+      "first_author": "Zhang WJ",
+      "year": "2000",
+      "journal": "Inflamm Bowel Dis",
+      "doi": "10.1097/00054725-200005000-00006",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37713293",
+      "title": "Extracellular Vesicles and Endocannabinoid Signaling in Patients with COVID-19.",
+      "first_author": "Brandes F",
+      "year": "2024",
+      "journal": "Cannabis Cannabinoid Res",
+      "doi": "10.1089/can.2023.0040",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34185889",
+      "title": "An epigenome-wide DNA methylation study of patients with COVID-19.",
+      "first_author": "Zhou S",
+      "year": "2021",
+      "journal": "Ann Hum Genet",
+      "doi": "10.1111/ahg.12440",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "30840837",
+      "title": "Guanine nucleotide-binding protein G(i)\u03b12 aggravates hepatic ischemia-reperfusion injury in mice by regulating MLK3 signaling.",
+      "first_author": "Sun Q",
+      "year": "2019",
+      "journal": "FASEB J",
+      "doi": "10.1096/fj.201802462R",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "24780745",
+      "title": "Aberrant miRNA profiles associated with chronic benzene poisoning.",
+      "first_author": "Bai W",
+      "year": "2014",
+      "journal": "Exp Mol Pathol",
+      "doi": "10.1016/j.yexmp.2014.04.011",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36443886",
+      "title": "Immunological and genomic characterization of Ibizan Hound dogs in an endemic Leishmania infantum region.",
+      "first_author": "\u00c1lvarez L",
+      "year": "2022",
+      "journal": "Parasit Vectors",
+      "doi": "10.1186/s13071-022-05504-3",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "33914258",
+      "title": "Genetic etiologies associated with infantile hydrocephalus in a Chinese infantile cohort.",
+      "first_author": "Mei HF",
+      "year": "2021",
+      "journal": "World J Pediatr",
+      "doi": "10.1007/s12519-021-00429-w",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "27811362",
+      "title": "MicroRNA-222-3p/GNAI2/AKT axis inhibits epithelial ovarian cancer cell growth and associates with good overall survival.",
+      "first_author": "Fu X",
+      "year": "2016",
+      "journal": "Oncotarget",
+      "doi": "10.18632/oncotarget.13017",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "33531622",
+      "title": "Increased functional coupling of the mu opioid receptor in the anterior insula of depressed individuals.",
+      "first_author": "Lutz PE",
+      "year": "2021",
+      "journal": "Neuropsychopharmacology",
+      "doi": "10.1038/s41386-021-00974-y",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "19282110",
+      "title": "GNAI2 and regulators of G protein signaling as a potential Noonan syndrome mechanism.",
+      "first_author": "Huang X",
+      "year": "2009",
+      "journal": "Med Hypotheses",
+      "doi": "10.1016/j.mehy.2009.01.040",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "26854024",
+      "title": "JAK-STAT and G-protein-coupled receptor signaling pathways are frequently altered in epitheliotropic intestinal T-cell lymphoma.",
+      "first_author": "Nairism\u00e4gi ML",
+      "year": "2016",
+      "journal": "Leukemia",
+      "doi": "10.1038/leu.2016.13",
+      "pubtype": [
+        "Journal Article",
+        "Multicenter Study",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35756599",
+      "title": "Identifying Novel Psoriatic Disease Drug Targets Using a Genetics-Based Priority Index Pipeline.",
+      "first_author": "Bui A",
+      "year": "2021",
+      "journal": "J Psoriasis Psoriatic Arthritis",
+      "doi": "10.1177/24755303211026023",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37537613",
+      "title": "Integration of single-cell sequencing and bulk expression data reveals chemokine signaling pathway in proliferating cells is associated with the survival outcome of osteosarcoma.",
+      "first_author": "Yu L",
+      "year": "2023",
+      "journal": "BMC Med Genomics",
+      "doi": "10.1186/s12920-023-01617-5",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38203204",
+      "title": "Establishment of the Myeloid TBX-Code Reveals Aberrant Expression of T-Box Gene TBX1 in Chronic Myeloid Leukemia.",
+      "first_author": "Nagel S",
+      "year": "2023",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms25010032",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36275898",
+      "title": "GNAI2 Is a Risk Factor for Gastric Cancer: Study of Tumor Microenvironment (TME) and Establishment of Immune Risk Score (IRS).",
+      "first_author": "Yu H",
+      "year": "2022",
+      "journal": "Oxid Med Cell Longev",
+      "doi": "10.1155/2022/1254367",
+      "pubtype": [
+        "Journal Article",
+        "Retracted Publication"
+      ]
+    },
+    {
+      "pmid": "30836096",
+      "title": "GNAI1 and GNAI3 Reduce Colitis-Associated Tumorigenesis in Mice by Blocking IL6 Signaling and Down-regulating Expression of GNAI2.",
+      "first_author": "Li ZW",
+      "year": "2019",
+      "journal": "Gastroenterology",
+      "doi": "10.1053/j.gastro.2019.02.040",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36671532",
+      "title": "Combination Analysis of Ferroptosis and Immune Status Predicts Patients Survival in Breast Invasive Ductal Carcinoma.",
+      "first_author": "Yang Y",
+      "year": "2023",
+      "journal": "Biomolecules",
+      "doi": "10.3390/biom13010147",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "22491060",
+      "title": "Genetic and epigenetic analysis of non-small cell lung cancer with NotI-microarrays.",
+      "first_author": "Dmitriev AA",
+      "year": "2012",
+      "journal": "Epigenetics",
+      "doi": "10.4161/epi.19801",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23699601",
+      "title": "Mutational and structural analysis of diffuse large B-cell lymphoma using whole-genome sequencing.",
+      "first_author": "Morin RD",
+      "year": "2013",
+      "journal": "Blood",
+      "doi": "10.1182/blood-2013-02-483727",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31036916",
+      "title": "Variant\u00a0recurrence in neurodevelopmental disorders: the use of publicly available genomic data identifies clinically relevant pathogenic missense variants.",
+      "first_author": "Lecoquierre F",
+      "year": "2019",
+      "journal": "Genet Med",
+      "doi": "10.1038/s41436-019-0518-x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "32856736",
+      "title": "miR-34a is upregulated in AIP-mutated somatotropinomas and promotes octreotide resistance.",
+      "first_author": "Bogner EM",
+      "year": "2020",
+      "journal": "Int J Cancer",
+      "doi": "10.1002/ijc.33268",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "19169048",
+      "title": "Non-functioning pituitary adenomas infrequently harbor G-protein gene mutations.",
+      "first_author": "Ruggeri RM",
+      "year": "2008",
+      "journal": "J Endocrinol Invest",
+      "doi": "10.1007/BF03345630",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "29968759",
+      "title": "Identification of pathways and genes associated with synovitis in osteoarthritis using bioinformatics analyses.",
+      "first_author": "Huang H",
+      "year": "2018",
+      "journal": "Sci Rep",
+      "doi": "10.1038/s41598-018-28280-6",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26588071",
+      "title": "Genome-Wide Association Study of Golden Retrievers Identifies Germ-Line Risk Factors Predisposing to Mast Cell Tumours.",
+      "first_author": "Arendt ML",
+      "year": "2015",
+      "journal": "PLoS Genet",
+      "doi": "10.1371/journal.pgen.1005647",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28420501",
+      "title": "Bioinformatics analysis of gene expression profiles in B cells of postmenopausal osteoporosis patients.",
+      "first_author": "Ma M",
+      "year": "2017",
+      "journal": "Taiwan J Obstet Gynecol",
+      "doi": "10.1016/j.tjog.2016.04.038",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "29619247",
+      "title": "Cardiac arrhythmia and neuroexcitability gene variants in resected brain tissue from patients with sudden unexpected death in epilepsy (SUDEP).",
+      "first_author": "Friedman D",
+      "year": "2018",
+      "journal": "NPJ Genom Med",
+      "doi": "10.1038/s41525-018-0048-5",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "25423558",
+      "title": "Molecular biomarkers for progression of intraductal papillary mucinous neoplasm of the pancreas.",
+      "first_author": "Kuboki Y",
+      "year": "2015",
+      "journal": "Pancreas",
+      "doi": "10.1097/MPA.0000000000000253",
+      "pubtype": [
+        "Comparative Study",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36613519",
+      "title": "Association between Downstream Taste Signaling Genes, Oral Microbiome, and Severe Early Childhood Caries.",
+      "first_author": "de Jesus VC",
+      "year": "2022",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms24010081",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26275051",
+      "title": "Microarray and Proteomic Analyses of Myeloproliferative Neoplasms with a Highlight on the mTOR Signaling Pathway.",
+      "first_author": "\u010coki\u0107 VP",
+      "year": "2015",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0135463",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17928396",
+      "title": "Resistance to diet-induced obesity and improved insulin sensitivity in mice with a regulator of G protein signaling-insensitive G184S Gnai2 allele.",
+      "first_author": "Huang X",
+      "year": "2008",
+      "journal": "Diabetes",
+      "doi": "10.2337/db07-0599",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23236180",
+      "title": "Development of the mammalian axial skeleton requires signaling through the G\u03b1(i) subfamily of heterotrimeric G proteins.",
+      "first_author": "Plummer NW",
+      "year": "2012",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.1219810110",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Intramural"
+      ]
+    },
+    {
+      "pmid": "21317923",
+      "title": "Molecular basis of a novel oncogenic mutation in GNAO1.",
+      "first_author": "Garcia-Marcos M",
+      "year": "2011",
+      "journal": "Oncogene",
+      "doi": "10.1038/onc.2010.645",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "9408748",
+      "title": "Human/mouse microcell hybrid based elimination test reduces the putative tumor suppressor region at 3p21.3 to 1.6 cM.",
+      "first_author": "Szeles A",
+      "year": "1997",
+      "journal": "Genes Chromosomes Cancer",
+      "doi": "",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33195827",
+      "title": "The relation between mitogen activated protein kinase (MAPK) pathway and different genes expression in patients with beta Thalassemia.",
+      "first_author": "Elghobashy YA",
+      "year": "2020",
+      "journal": "Biochem Biophys Rep",
+      "doi": "10.1016/j.bbrep.2020.100836",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "18925433",
+      "title": "Expression profiling identifies genes that predict recurrence of breast cancer after adjuvant CMF-based chemotherapy.",
+      "first_author": "Specht K",
+      "year": "2009",
+      "journal": "Breast Cancer Res Treat",
+      "doi": "10.1007/s10549-008-0207-y",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Validation Study"
+      ]
+    },
+    {
+      "pmid": "27787898",
+      "title": "Role of a heterotrimeric G-protein, Gi2, in the corticogenesis: possible involvement in periventricular nodular heterotopia and intellectual disability.",
+      "first_author": "Hamada N",
+      "year": "2017",
+      "journal": "J Neurochem",
+      "doi": "10.1111/jnc.13878",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35508682",
+      "title": "Predicting Novel Drug Candidates for Pancreatic Neuroendocrine Tumors via Gene Signature Comparison and Connectivity Mapping.",
+      "first_author": "Xiao Y",
+      "year": "2022",
+      "journal": "J Gastrointest Surg",
+      "doi": "10.1007/s11605-022-05337-6",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32064753",
+      "title": "Two miRNA prognostic signatures of head and neck squamous cell carcinoma: A bioinformatic analysis based on the TCGA dataset.",
+      "first_author": "Wu C",
+      "year": "2020",
+      "journal": "Cancer Med",
+      "doi": "10.1002/cam4.2915",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "8649831",
+      "title": "Distinct 3p21.3 deletions in lung cancer and identification of a new human semaphorin.",
+      "first_author": "Roche J",
+      "year": "1996",
+      "journal": "Oncogene",
+      "doi": "",
+      "pubtype": [
+        "Comparative Study",
+        "Journal Article",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "11947921",
+      "title": "Identification of candidate genes for Sj\u00f6gren's syndrome using MRL/lpr mouse model of Sj\u00f6gren's syndrome and cDNA microarray analysis.",
+      "first_author": "Azuma T",
+      "year": "2002",
+      "journal": "Immunol Lett",
+      "doi": "10.1016/s0165-2478(01)00344-3",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35879796",
+      "title": "RGS1 and related genes as potential targets for immunotherapy in cervical cancer: computational biology and experimental validation.",
+      "first_author": "Zhang S",
+      "year": "2022",
+      "journal": "J Transl Med",
+      "doi": "10.1186/s12967-022-03526-0",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25573302",
+      "title": "Variants in SELL, MRPS36P2, TP63, DDB2, CACNA1H, ADAM19, GNAI1, CDH13 and GABRG2 interact to confer risk of acne in Chinese population.",
+      "first_author": "Wang H",
+      "year": "2015",
+      "journal": "J Dermatol",
+      "doi": "10.1111/1346-8138.12754",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35990977",
+      "title": "Identification of key genes for hypertrophic cardiomyopathy using integrated network analysis of differential lncRNA and gene expression.",
+      "first_author": "Cao J",
+      "year": "2022",
+      "journal": "Front Cardiovasc Med",
+      "doi": "10.3389/fcvm.2022.946229",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24658464",
+      "title": "Genome-wide shRNA screen revealed integrated mitogenic signaling between dopamine receptor D2 (DRD2) and epidermal growth factor receptor (EGFR) in glioblastoma.",
+      "first_author": "Li J",
+      "year": "2014",
+      "journal": "Oncotarget",
+      "doi": "10.18632/oncotarget.1801",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "25291362",
+      "title": "Mutation analysis of inhibitory guanine nucleotide binding protein alpha (GNAI) loci in young and familial pituitary adenomas.",
+      "first_author": "Demir H",
+      "year": "2014",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0109897",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "8633026",
+      "title": "Human semaphorins A(V) and IV reside in the 3p21.3 small cell lung cancer deletion region and demonstrate distinct expression patterns.",
+      "first_author": "Sekido Y",
+      "year": "1996",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.93.9.4120",
+      "pubtype": [
+        "Comparative Study",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "11158006",
+      "title": "Study of the multiple endocrine neoplasia type 1, growth hormone-releasing hormone receptor, Gs alpha, and Gi2 alpha genes in isolated familial acromegaly.",
+      "first_author": "Jorge BH",
+      "year": "2001",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/jcem.86.2.7218",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "25410734",
+      "title": "Aberrant expression of miR-218 and miR-204 in human mesial temporal lobe epilepsy and hippocampal sclerosis-convergence on axonal guidance.",
+      "first_author": "Kaalund SS",
+      "year": "2014",
+      "journal": "Epilepsia",
+      "doi": "10.1111/epi.12839",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

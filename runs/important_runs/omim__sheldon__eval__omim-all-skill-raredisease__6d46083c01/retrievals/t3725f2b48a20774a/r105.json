@@ -1,0 +1,25 @@
+{
+  "id": "r105",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "Hayashida[au] AND CACNA1A[tiab] AND de novo[tiab]",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for 'Hayashida[au] AND CACNA1A[tiab] AND de novo[tiab]'; showing 1 (PubMed read it as: Hayashida[Author] AND \"CACNA1A\"[Title/Abstract] AND \"de novo\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "28927557",
+      "title": "CACNA1A-related early-onset encephalopathy with myoclonic epilepsy: A case report.",
+      "first_author": "Hayashida T",
+      "year": "2018",
+      "journal": "Brain Dev",
+      "doi": "10.1016/j.braindev.2017.08.006",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    }
+  ]
+}

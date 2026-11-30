@@ -1,0 +1,49 @@
+{
+  "id": "r8",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "27787898"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "27787898",
+      "title": "Role of a heterotrimeric G-protein, Gi2, in the corticogenesis: possible involvement in periventricular nodular heterotopia and intellectual disability.",
+      "authors": [
+        "Hamada N",
+        "Negishi Y",
+        "Mizuno M",
+        "Miya F",
+        "Hattori A",
+        "Okamoto N",
+        "et al."
+      ],
+      "year": "2017",
+      "journal": "Journal of neurochemistry",
+      "doi": "10.1111/jnc.13878",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Animals",
+        "Avoidance Learning",
+        "COS Cells",
+        "Cerebral Cortex",
+        "Chlorocebus aethiops",
+        "Female",
+        "GTP-Binding Protein alpha Subunit, Gi2",
+        "Humans",
+        "Intellectual Disability",
+        "Mice",
+        "Mice, Inbred ICR",
+        "Mice, Knockout",
+        "Periventricular Nodular Heterotopia",
+        "Pregnancy"
+      ],
+      "abstract": "We analyzed the role of a heterotrimeric G-protein, Gi2, in the development of the cerebral cortex. Acute knockdown of the \u03b1-subunit (G\u03b1i2) with in utero electroporation caused delayed radial migration of excitatory neurons during corticogenesis, perhaps because of impaired morphology. The migration phenotype was rescued by an RNAi-resistant version of G\u03b1i2. On the other hand, silencing of G\u03b1i2 did not affect axon elongation, dendritic arbor formation or neurogenesis at ventricular zone in\u00a0vivo. When behavior analyses were conducted with acute G\u03b1i2-knockdown mice, they showed defects in social interaction, novelty recognition and active avoidance learning as well as increased anxiety. Subsequently, using whole-exome sequencing analysis, we identified a de novo heterozygous missense mutation (c.680C>T; p.Ala227Val) in the GNAI2 gene encoding G\u03b1i2 in an individual with periventricular nodular heterotopia and intellectual disability. Collectively, the phenotypes in the knockdown experiments suggest a role of G\u03b1i2 in the brain development, and impairment of its function might cause defects in neuronal functions which lead to neurodevelopmental disorders."
+    }
+  ]
+}

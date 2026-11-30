@@ -1,0 +1,164 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tc7cf8dbbb1fa8d73--candidate_analysis.h3.1--f0da3f
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21bb2-b9f6-78e2-b6ea-b0c1ce9bf4b7
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: SYSTEMIC LUPUS ERYTHEMATOSUS 19
+Symbol: SLEB19
+Phenotype MIM number: 301172
+Gene: SAT1
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**Write the criteria first.** Before judging any paper, state the inclusion criteria from the task in your own words: what a paper must report to count, and what does not count. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Judge each candidate on what it reports.** Read the title and abstract, and the record when they are unclear. Decide include, exclude or unsure, and note one line of why, tied to a criterion. Topic words alone are not enough: a paper that mentions the topic but reports something else is excluded; a paper that reports it under different wording is included. A paper that covers several topics is included if it reports the one the task asks about.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason. Resolve each unsure one by looking at it again rather than leaving it out by default.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a verified paper because it seems minor, and do not add one that was not verified.
+
+**Observation regions**
+
+2 of 10 regions (room for more)
+- axis `PubMed evidence type for rare disease mapping`  [2 regions, 9 observations]
+  - `primary-patient-reports`: Original articles, case reports/series, or genetic studies that directly report affected patients/families and their variants.  [5 observations]
+  - `secondary-literature`: Reviews, commentaries, or narrative syntheses that mention the disease but do not add primary patient/genetic data.  [4 observations]
+
+**Hypotheses**
+
+- [h1] A single primary study established SAT1 loss-of-function as the genetic cause of SLEB19, and there are no separate PubMed-indexed primary patient reports specifically for this disease beyond that discovery paper.  (tested, region `single-founder-discovery`)
+  - rationale: Searches for SLEB19, SAT1, and systemic lupus erythematosus returned one clear original study (PMID 35977808) and only reviews or broader monogenic SLE papers otherwise; if true, the literature is concentrated in one discovery report.
+  - evidence: 5 supporting, 0 refuting
+  - local test notes: Inclusion criterion fixed before screening: include only PubMed-indexed papers that directly report SLEB19-affected patients/families with SAT1 variants or establish SAT1 as its cause; exclude reviews and studies without SAT1-related patient/genetic evidence. Included PMID 35977808 (Xu et al., 2022), a primary research article whose title and abstract identify SAT1 loss-of-function variants as causing X-linked childhood-onset SLE in affected families. Targeted SAT1/SLE searches, variant searches, and cited-by screening found no separate qualifying primary report.
+- [h3] The evidence base is a single discovery paper plus secondary synthesis, with no independent post-discovery primary case series; any apparent extra SAT1/lupus hits are reviews or mechanistic/non-SLE studies rather than patient reports.  (tested, region `broader-case-literature`)
+  - rationale: This combination hypothesis merges the founder-paper explanation with the observed absence of additional primary cases, and would be falsified by any PubMed-indexed paper that directly reports new SAT1-associated SLEB19 patients or families.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: Criteria fixed: include PubMed papers directly reporting SAT1-variant SLE patients/families or establishing SAT1 causality; exclude reviews and mechanistic/non-SLE work. Inclusion list: PMID 35977808 (Xu et al., 2022), which reports SAT1 loss-of-function variants causing X-linked childhood-onset SLE in affected families. Artifact limitation, not claim refutation: related_papers reported 20 citing links but displayed only five records; direct SAT1/SLE and SAT1-synonym searches nonetheless found no additional primary SLE report.
+
+**Observations so far**
+
+- [o1] Screening criterion: a paper counts only if it directly reports patients/families with SAT1-associated SLEB19 or establishes SAT1 as the genetic cause; reviews, mechanistic work, and unrelated SLE cohorts do not count. Under this criterion, PMID 35977808 is included: it is a primary journal article titled “Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus,” and its abstract begins by describing families with multiple siblings affected by childhood-onset SLE. It is the verified inclusion list.  [region `primary-patient-reports`, sources R1: pubmed_search SAT1[tiab] AND lupus/SLE, R2: pubmed_fetch 35977808]
+  - supports h1: This is a direct primary SAT1 loss-of-function/SLE patient-family discovery report.
+  - neutral h2: The discovery report itself does not establish a post-discovery expansion.
+- [o2] The targeted PubMed search SAT1 plus lupus/SLE returned only PMID 35977808 and PMID 37438615. Fetching PMID 37438615 identifies it as a 2023 Review, so it is excluded because it does not add primary patient/genetic data.  [region `secondary-literature`, sources R1: pubmed_search SAT1[tiab] AND lupus/SLE, R2: pubmed_fetch 37438615]
+  - supports h1: The only other directly retrieved SAT1/SLE record is secondary literature, consistent with one qualifying primary discovery paper.
+  - refutes h2: This post-discovery SAT1/SLE record is a review, not an additional primary patient/family report.
+- [o3] Broader searches for SAT1 with variants/deficiency, monogenic or early-onset lupus, patient/family terms, SAT1-related disease, and the SLEB19 label found no additional SAT1-related lupus patient report. The potentially relevant primary records checked—PMID 37848037 (polyamine/cGAS mechanism), PMID 36379578 (childhood monogenic-lupus sequencing), and PMID 38739464 (early-onset SLE mutations)—do not identify SAT1-associated SLE patients in their PubMed records; PMID 37848037 is mechanistic and the latter two are broader SLE cohorts. PMID 35977808's cited-by retrieval likewise did not return a qualifying follow-up SAT1 patient report among the records displayed.  [region `primary-patient-reports`, sources R3: related_papers 35977808 cited_by, R4: pubmed_search SAT1 variants/deficiency and monogenic-lupus queries, R5: pubmed_fetch 37848037,36379578,38739464, R6: pubmed_search SLEB19 and SAT1 patient/family queries]
+  - supports h1: Multiple complementary PubMed checks found no separate qualifying SAT1/SLEB19 primary patient publication.
+  - refutes h2: The searched post-discovery primary and citation candidates do not provide additional SAT1-related lupus patients, families, phenotype expansion, or genetic confirmation.
+- [o4] Using the fixed criterion (include only primary papers that report SAT1-associated SLEB19 patients/families or establish SAT1 causation), I ran a post-discovery PubMed search excluding PMID 35977808: SAT1/spermidine-spermine N1-acetyltransferase AND SLE/lupus. It returned only PMID 37438615, a Review, and PMID 38489184, an Alzheimer’s-disease polyamine article. Fetching both records confirmed neither reports SAT1-related lupus patients or variants; both are excluded.  [region `secondary-literature`, sources R7: pubmed_search post-discovery SAT1/spermidine-spermine N1-acetyltransferase AND SLE/lupus, R8: pubmed_fetch 37438615,38489184]
+  - supports h1: The direct post-discovery SAT1/SLE query yielded no additional qualifying primary patient/genetic paper.
+  - refutes h2: Neither retrieved post-discovery record reports additional SAT1-related lupus patients, families, phenotype, or genetics.
+- [o5] I also checked a broader post-discovery SAT1 query requiring patient/family or childhood wording plus variants/mutations/loss of function. It produced 29 records led by cancer/ferroptosis and other non-lupus topics, rather than a SAT1-lupus case report or confirmation cohort. This agrees with the earlier targeted SAT1/SLE search, citation check, and screening of broader SLE cohorts: PMID 35977808 remains the sole verified inclusion.  [region `primary-patient-reports`, sources R9: pubmed_search post-discovery SAT1 patient/family/childhood AND variant/mutation/loss-of-function, R1: pubmed_search SAT1 AND lupus/SLE, R3: related_papers 35977808 cited_by, R5: pubmed_fetch 37848037,36379578,38739464]
+  - supports h1: Across direct, broad, and citation-based checks, only PMID 35977808 satisfies the patient/genetic-causation criterion.
+  - refutes h2: The broader case-oriented search found no post-discovery SAT1-lupus patient or family report to support expansion.
+- [o6] Xu et al. is an original human genetic study explicitly titled 'Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus'; its abstract begins by describing families with multiple siblings affected by childhood-onset SLE. It meets the inclusion criterion and is the discovery/patient report.  [region `primary-patient-reports`, sources PMID:35977808]
+  - supports h3: This is the single direct SAT1-associated SLE patient/genetic-causality report identified.
+- [o7] The only other direct SAT1-and-lupus PubMed hit is a 2023 Review, 'Genetics of SLE: mechanistic insights from monogenic disease and disease-associated variants.' It is secondary synthesis and does not meet the criterion for a patient/genetic report.  [region `secondary-literature`, sources PMID:37438615]
+  - supports h3: It accounts for an apparent extra SAT1/lupus hit as secondary literature rather than an independent case series.
+- [o8] Broad title/abstract searches combining SAT1 or its aliases (SSAT/diamine N-acetyltransferase) with lupus, systemic autoimmunity, X-linked disease, variants, patients, or families returned no further SAT1-associated SLE patient report. A 2023 SAT1-related immunity hit concerns polyamine/cGAS mechanism and has innate-immunity/polyamine indexing, not SLE patients.  [region `primary-patient-reports`, sources PMID:37848037, PMID:35977808, PMID:37438615]
+  - supports h3: The expanded synonym and phenotype searches found no independent post-discovery SAT1-SLE case series; the plausible mechanistic hit is non-SLE.
+- [o9] Citing SLE papers checked from the discovery paper include a 2025 precision-medicine review-style article and a 2025 juvenile-SLE Review; neither is a SAT1 patient report.  [region `secondary-literature`, sources PMID:42281945, PMID:41410901, PMID:35977808]
+  - supports h3: Later citations inspected are synthesis/context literature, not independent SAT1-SLE patient evidence.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.67 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’ll keep the same criterion and compare the claims on their distinct parts: whether the discovery paper is the only qualifying primary report, and whether the apparent additional SAT1/lupus literature is secondary or mechanistic. I’ll use a fresh post-discovery, case-oriented PubMed query so the comparison does not rely solely on the incomplete citation display.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+q='((SAT1[tiab] OR SSAT[tiab] OR \"spermidine/spermine N1-acetyltransferase\"[tiab] OR \"diamine N-acetyltransferase\"[tiab]) AND (lupus[tiab] OR SLE[tiab] OR autoimmun*[tiab])) NOT 35977808[pmid]'
+print(s.pubmed_search(query=q,max_results=100,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tc7cf8dbbb1fa8d73--candidate_analysis.h3.1--f0da3f
+ succeeded in 2838ms:
+4 PubMed hits for '((SAT1[tiab] OR SSAT[tiab] OR "spermidine/spermine N1-acetyltransferase"[tiab] OR "diamine N-acetyltransferase"[tiab]) AND (lupus[tiab] OR SLE[tiab] OR autoimmun*[tiab])) NOT 35977808[pmid]'; showing 4 (PubMed read it as: (("SAT1"[Title/Abstract] OR "SSAT"[Title/Abstract] OR "spermidine/spermine N1-acetyltransferase"[Title/Abstract] OR "diamine N-acetyltransferase"[Title/Abstract]) AND ("lupus"[Title/Abstract] OR "SLE"[Title/Abstract] OR "autoimmun*"[Title/Abstract])) NOT 35977808[UID])
+{"pmid": "38489184", "title": "Polyamine Dysregulation and Nucleolar Disruption in Alzheimer's Disease.", "first_author": "Brooks WH", "year": "2024", "journal": "J Alzheimers Dis", "doi": "10.3233/JAD-231184", "pubtype": ["Journal Article"]}
+{"pmid": "31342587", "title": "CEST MRI with distribution-based analysis for assessment of early stage disease activity in a mouse model of multiple sclerosis: An initial study.", "first_author": "Liu T", "year": "2019", "journal": "NMR Biomed", "doi": "10.1002/nbm.4139", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41021591", "title": "Machine learning-based transcriptomic analysis identifies NAMPT and SAT1 as potential biomarkers and therapeutic targets in ferroptosis-associated rheumatoid arthritis.", "first_author": "Soorya Narayana Sasikumar D", "year": "2025", "journal": "PLoS One", "doi": "10.1371/journal.pone.0333556", "pubtype": ["Journal Article"]}
+{"pmid": "37438615", "title": "Genetics of SLE: mechanistic insights from monogenic disease and disease-associated variants.", "first_author": "Vinuesa CG", "year": "2023", "journal": "Nat Rev Nephrol", "doi": "10.1038/s41581-023-00732-x", "pubtype": ["Journal Article", "Review"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['38489184','31342587','41021591','37438615']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tc7cf8dbbb1fa8d73--candidate_analysis.h3.1--f0da3f
+ succeeded in 736ms:
+fetched 4 of 4 PMIDs
+{"pmid": "38489184", "title": "Polyamine Dysregulation and Nucleolar Disruption in Alzheimer's Disease.", "authors": ["Brooks WH"], "year": "2024", "journal": "Journal of Alzheimer's disease : JAD", "doi": "10.3233/JAD-231184", "pubtype": ["Journal Article"], "mesh": ["Humans", "Polyamines", "Alzheimer Disease", "Cell Nucleolus", "Autoimmune Diseases", "RNA"], "abstract": "A hypothesis of Alzheimer's disease etiology is proposed describing how cellular stress induces excessive polyamine synthesis and recycling which can disrupt nucleoli. Polyamines are essential in nucleolar functions, such as RNA folding and ribonucleoprotein assembly. Changes in the nucleolar pool of anionic RNA and cationic polyamines acting as counterions can cause significant nucleolar dynamics. Polyamine synthesis re
+{"pmid": "31342587", "title": "CEST MRI with distribution-based analysis for assessment of early stage disease activity in a mouse model of multiple sclerosis: An initial study.", "authors": ["Liu T", "Chen Y", "Thomas AM", "Song X"], "year": "2019", "journal": "NMR in biomedicine", "doi": "10.1002/nbm.4139", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Animals", "Brain", "Disease Models, Animal", "Encephalomyelitis, Autoimmune, Experimental", "Female", "Magnetic Resonance Imaging", "Mice, Inbred C57BL", "Multiple Sclerosis", "ROC Curve"], "abstract": "Imaging biomarkers that can detect pathological changes at an early stage of multiple sclerosis (MS) may allow earlier therapeutic intervention with an improved outcome. Using a mouse model of MS, termed as e
+{"pmid": "41021591", "title": "Machine learning-based transcriptomic analysis identifies NAMPT and SAT1 as potential biomarkers and therapeutic targets in ferroptosis-associated rheumatoid arthritis.", "authors": ["Soorya Narayana Sasikumar D", "Sundararajan V"], "year": "2025", "journal": "PloS one", "doi": "10.1371/journal.pone.0333556", "pubtype": ["Journal Article"], "mesh": ["Ferroptosis", "Humans", "Arthritis, Rheumatoid", "Machine Learning", "Gene Expression Profiling", "Nicotinamide Phosphoribosyltransferase", "Cytokines", "Protein Interaction Maps", "Biomarkers", "Gene Regulatory Networks", "Transcriptome", "Antigens, Surface", "Databases, Genetic"], "abstract": "BACKGROUND: Rheumatoid arthritis (RA) is an autoimmune disease with chronic presentation, involving symmetric joints an
+{"pmid": "37438615", "title": "Genetics of SLE: mechanistic insights from monogenic disease and disease-associated variants.", "authors": ["Vinuesa CG", "Shen N", "Ware T"], "year": "2023", "journal": "Nature reviews. Nephrology", "doi": "10.1038/s41581-023-00732-x", "pubtype": ["Journal Article", "Review"], "mesh": ["Animals", "Mice", "Genome-Wide Association Study", "Lupus Erythematosus, Systemic", "Autoimmunity", "Autoantibodies", "DNA", "Genetic Predisposition to Disease"], "abstract": "The past few years have provided important insights into the genetic architecture of systemic autoimmunity through aggregation of findings from genome-wide association studies (GWAS) and whole-exome or whole-genome sequencing studies. In the prototypic systemic autoimmune disease systemic lupus erythema
+
+codex
+{"observations":[{"content":"Using the fixed criterion—include only papers reporting SAT1-associated SLEB19 patients/families or establishing SAT1 causality—I ran a fresh post-discovery PubMed title/abstract search across SAT1 aliases plus lupus/SLE/autoimmunity, excluding PMID 35977808. It returned four records: PMID 37438615 (SLE genetics Review), PMID 38489184 (Alzheimer's/polyamine hypothesis), PMID 31342587 (mouse multiple-sclerosis MRI), and PMID 41021591 (rheumatoid-arthritis transcriptomic biomarkers). Fetching all four confirmed none reports SAT1-associated SLE patients, families, or causal variants; all are excluded.","region":"primary-patient-reports","sources":["R10: pubmed_search SAT1/SSAT aliases AND lupus/SLE/autoimmunity NOT PMID 35977808","R11: pubmed_fetch 37438615,38489184,31342587,41021591"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The fresh post-discovery case-oriented search found no separate qualifying primary SAT1-SLEB19 report."},{"hypothesis":"h2","relation":"refutes","why":"The retrieved post-discovery records do not supply the predicted independent SAT1-SLE patient or family expansion."},{"hypothesis":"h3","relation":"supports","why":"The apparent extra hits resolve into one review and non-SLE mechanistic, animal, or biomarker studies."}]},{"content":"The one post-discovery record directly about SLE genetics, PMID 37438615, is explicitly indexed as a Review and its abstract describes synthesis of GWAS and sequencing findings, rather than a new patient cohort. This distinguishes secondary synthesis from the sole included primary discovery paper, PMID 35977808.","region":"secondary-literature","sources":["R11: pubmed_fetch 37438615","R2: pubmed_fetch 35977808"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"It does not add a second qualifying primary patient/genetic report."},{"hypothesis":"h2","relation":"refutes","why":"The directly relevant post-discovery SLE record is secondary rather than an independent patient report."},{"hypothesis":"h3","relation":"supports","why":"It directly confirms the hypothesis's secondary-synthesis component."}]}],"summary":"Screening criterion remained fixed. The new broad post-discovery alias search and record-level checks support h1 and h3 and refute the competing expansion prediction in h2. The verified inclusion list remains solely PMID 35977808 (Xu et al., 2022)."}
+tokens used
+36,161
+{"observations":[{"content":"Using the fixed criterion—include only papers reporting SAT1-associated SLEB19 patients/families or establishing SAT1 causality—I ran a fresh post-discovery PubMed title/abstract search across SAT1 aliases plus lupus/SLE/autoimmunity, excluding PMID 35977808. It returned four records: PMID 37438615 (SLE genetics Review), PMID 38489184 (Alzheimer's/polyamine hypothesis), PMID 31342587 (mouse multiple-sclerosis MRI), and PMID 41021591 (rheumatoid-arthritis transcriptomic biomarkers). Fetching all four confirmed none reports SAT1-associated SLE patients, families, or causal variants; all are excluded.","region":"primary-patient-reports","sources":["R10: pubmed_search SAT1/SSAT aliases AND lupus/SLE/autoimmunity NOT PMID 35977808","R11: pubmed_fetch 37438615,38489184,31342587,41021591"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The fresh post-discovery case-oriented search found no separate qualifying primary SAT1-SLEB19 report."},{"hypothesis":"h2","relation":"refutes","why":"The retrieved post-discovery records do not supply the predicted independent SAT1-SLE patient or family expansion."},{"hypothesis":"h3","relation":"supports","why":"The apparent extra hits resolve into one review and non-SLE mechanistic, animal, or biomarker studies."}]},{"content":"The one post-discovery record directly about SLE genetics, PMID 37438615, is explicitly indexed as a Review and its abstract describes synthesis of GWAS and sequencing findings, rather than a new patient cohort. This distinguishes secondary synthesis from the sole included primary discovery paper, PMID 35977808.","region":"secondary-literature","sources":["R11: pubmed_fetch 37438615","R2: pubmed_fetch 35977808"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"It does not add a second qualifying primary patient/genetic report."},{"hypothesis":"h2","relation":"refutes","why":"The directly relevant post-discovery SLE record is secondary rather than an independent patient report."},{"hypothesis":"h3","relation":"supports","why":"It directly confirms the hypothesis's secondary-synthesis component."}]}],"summary":"Screening criterion remained fixed. The new broad post-discovery alias search and record-level checks support h1 and h3 and refute the competing expansion prediction in h2. The verified inclusion list remains solely PMID 35977808 (Xu et al., 2022)."}

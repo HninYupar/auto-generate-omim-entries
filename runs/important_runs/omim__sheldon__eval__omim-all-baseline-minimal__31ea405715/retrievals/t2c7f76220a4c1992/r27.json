@@ -1,0 +1,98 @@
+{
+  "id": "r27",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"GNAI2\"[tiab] OR \"G alpha i2\"[tiab] OR \"Gi2 alpha\"[tiab]) AND (\"immunodeficiency\"[tiab] OR \"anterior pituitary\"[tiab] OR \"midline malformation\"[tiab] OR \"skeletal defect\"[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "7 PubMed hits for '(\"GNAI2\"[tiab] OR \"G alpha i2\"[tiab] OR \"Gi2 alpha\"[tiab]) AND (\"immunodeficiency\"[tiab] OR \"anterior pituitary\"[tiab] OR \"midline malformation\"[tiab] OR \"skeletal defect\"[tiab])'; showing 7 (PubMed read it as: (\"GNAI2\"[Title/Abstract] OR \"G alpha i2\"[Title/Abstract] OR \"Gi2 alpha\"[Title/Abstract]) AND (\"immunodeficiency\"[Title/Abstract] OR \"anterior pituitary\"[Title/Abstract] OR \"midline malformation\"[Title/Abstract] OR \"skeletal defect\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40926810",
+      "title": "MAGIS syndrome: phenotypes, pathogenesis, and treatment.",
+      "first_author": "Lamborn IT",
+      "year": "2025",
+      "journal": "J Hum Immun",
+      "doi": "10.70962/jhi.20250065",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42920069",
+      "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.",
+      "first_author": "Giannakopoulos A",
+      "year": "2026",
+      "journal": "Hormones (Athens)",
+      "doi": "10.1007/s42000-026-00835-7",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "21856938",
+      "title": "G alpha i2 and ZAP-70 mediate RasGRP1 membrane localization and activation of SDF-1-induced T cell functions.",
+      "first_author": "Kremer KN",
+      "year": "2011",
+      "journal": "J Immunol",
+      "doi": "10.4049/jimmunol.1100206",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "7889619",
+      "title": "Gs alpha and Gi2 alpha mutations in clinically non-functioning pituitary tumours.",
+      "first_author": "Williamson EA",
+      "year": "1994",
+      "journal": "Clin Endocrinol (Oxf)",
+      "doi": "10.1111/j.1365-2265.1994.tb02798.x",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "8013366",
+      "title": "Expression of cone transducin, Gz alpha, and other G-protein alpha-subunit messenger ribonucleic acids in pancreatic islets.",
+      "first_author": "Zigman JM",
+      "year": "1994",
+      "journal": "Endocrinology",
+      "doi": "10.1210/endo.135.1.8013366",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "1363316",
+      "title": "[Pathophysiology and gene abnormalities of endocrine tumors].",
+      "first_author": "Saito S",
+      "year": "1992",
+      "journal": "Nihon Naibunpi Gakkai Zasshi",
+      "doi": "10.1507/endocrine1927.68.12_1225",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "25291362",
+      "title": "Mutation analysis of inhibitory guanine nucleotide binding protein alpha (GNAI) loci in young and familial pituitary adenomas.",
+      "first_author": "Demir H",
+      "year": "2014",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0109897",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "r73",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"oocyte/zygote/embryo maturation arrest\"[tiab] OR \"oocyte zygote embryo maturation arrest\"[tiab] OR OZEMA[tiab] OR \"oocyte maturation defect\"[tiab]) AND (TACC3[tiab] OR DLGAP5[tiab] OR TUBB8[tiab])",
+    "max_results": 50,
+    "sort": "date"
+  },
+  "summary": "6 PubMed hits for '(\"oocyte/zygote/embryo maturation arrest\"[tiab] OR \"oocyte zygote embryo maturation arrest\"[tiab] OR OZEMA[tiab] OR \"oocyte maturation defect\"[tiab]) AND (TACC3[tiab] OR DLGAP5[tiab] OR TUBB8[tiab])'; showing 6 (PubMed read it as: (\"oocyte/zygote/embryo maturation arrest\"[Title/Abstract] OR \"oocyte/zygote/embryo maturation arrest\"[Title/Abstract] OR \"OZEMA\"[Title/Abstract] OR \"oocyte maturation defect\"[Title/Abstract]) AND (\"TACC3\"[Title/Abstract] OR \"DLGAP5\"[Title/Abstract] OR \"TUBB8\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "32063091",
+      "title": "Oocyte maturation arrest produced by TUBB8 mutations: impact of genetic disorders in infertility treatment.",
+      "first_author": "Lanuza-L\u00f3pez MC",
+      "year": "2020",
+      "journal": "Gynecol Endocrinol",
+      "doi": "10.1080/09513590.2020.1725968",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36463079",
+      "title": "Genetic screening and analysis of TUBB8 variants in females seeking ART.",
+      "first_author": "Lin T",
+      "year": "2023",
+      "journal": "Reprod Biomed Online",
+      "doi": "10.1016/j.rbmo.2022.10.008",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42409946",
+      "title": "Gene panel analysis for oocyte/zygote/embryo maturation arrest in female infertility: a multicenter study in Japan.",
+      "first_author": "Sako Y",
+      "year": "2026",
+      "journal": "Sci Rep",
+      "doi": "10.1038/s41598-026-60724-2",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41762928",
+      "title": "TUBB8 variants in infertile Japanese women, including a novel homozygous nonsense variant causing zygote multinucleation.",
+      "first_author": "Sako Y",
+      "year": "2026",
+      "journal": "Reprod Biomed Online",
+      "doi": "10.1016/j.rbmo.2025.105372",
+      "pubtype": [
+        "Journal Article",
+        "Multicenter Study"
+      ]
+    },
+    {
+      "pmid": "32316999",
+      "title": "Rare homozygous mutation in TUBB8 associated with oocyte maturation defect-2 in a consanguineous mating family.",
+      "first_author": "Xing Q",
+      "year": "2020",
+      "journal": "J Ovarian Res",
+      "doi": "10.1186/s13048-020-00637-4",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35460069",
+      "title": "A recurrent ZP1 variant is responsible for oocyte maturation defect with degenerated oocytes in infertile females.",
+      "first_author": "Loeuillet C",
+      "year": "2022",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.14144",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

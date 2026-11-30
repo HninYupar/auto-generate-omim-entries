@@ -1,0 +1,24 @@
+{
+  "id": "r36",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"spermine acetyltransferase\"[tiab] OR \"spermidine/spermine N1-acetyltransferase\"[tiab]) AND (\"early-onset SLE\"[tiab] OR \"childhood onset SLE\"[tiab] OR lupus[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "1 PubMed hits for '(\"spermine acetyltransferase\"[tiab] OR \"spermidine/spermine N1-acetyltransferase\"[tiab]) AND (\"early-onset SLE\"[tiab] OR \"childhood onset SLE\"[tiab] OR lupus[tiab])'; showing 1 (PubMed read it as: (\"spermine acetyltransferase\"[Title/Abstract] OR \"spermidine/spermine N1-acetyltransferase\"[Title/Abstract]) AND (\"early-onset SLE\"[Title/Abstract] OR \"childhood onset SLE\"[Title/Abstract] OR \"lupus\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "38489184",
+      "title": "Polyamine Dysregulation and Nucleolar Disruption in Alzheimer's Disease.",
+      "first_author": "Brooks WH",
+      "year": "2024",
+      "journal": "J Alzheimers Dis",
+      "doi": "10.3233/JAD-231184",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

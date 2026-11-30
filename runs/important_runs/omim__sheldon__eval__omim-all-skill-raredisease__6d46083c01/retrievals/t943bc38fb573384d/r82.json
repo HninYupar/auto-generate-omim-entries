@@ -1,0 +1,407 @@
+{
+  "id": "r82",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(ATG12[tiab] OR APG12[tiab]) AND (variant*[tiab] OR mutation*[tiab] OR pathogenic[tiab]) NOT (ATG5[tiab] OR ATG7[tiab] OR ATG9[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "34 PubMed hits for '(ATG12[tiab] OR APG12[tiab]) AND (variant*[tiab] OR mutation*[tiab] OR pathogenic[tiab]) NOT (ATG5[tiab] OR ATG7[tiab] OR ATG9[tiab])'; showing 34 (PubMed read it as: ((\"ATG12\"[Title/Abstract] OR \"APG12\"[Title/Abstract]) AND (\"variant*\"[Title/Abstract] OR \"mutation*\"[Title/Abstract] OR \"pathogenic\"[Title/Abstract])) NOT (\"ATG5\"[Title/Abstract] OR \"ATG7\"[Title/Abstract] OR \"ATG9\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "39472694",
+      "title": "Gene-based burden tests of rare germline variants identify six cancer susceptibility genes.",
+      "first_author": "Ivarsdottir EV",
+      "year": "2024",
+      "journal": "Nat Genet",
+      "doi": "10.1038/s41588-024-01966-6",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35323018",
+      "title": "Involvement of Urm1, a Ubiquitin-Like Protein, in the Regulation of Oxidative Stress Response of Toxoplasma gondii.",
+      "first_author": "Tan Q",
+      "year": "2022",
+      "journal": "Microbiol Spectr",
+      "doi": "10.1128/spectrum.02394-21",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34445569",
+      "title": "Involvement of Oxidative and Endoplasmic Reticulum Stress in RDH12-Related Retinopathies.",
+      "first_author": "Sarkar H",
+      "year": "2021",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms22168863",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39227990",
+      "title": "The roles and mechanisms of endoplasmic reticulum stress-mediated autophagy in animal viral infections.",
+      "first_author": "Chen L",
+      "year": "2024",
+      "journal": "Vet Res",
+      "doi": "10.1186/s13567-024-01360-4",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "34709686",
+      "title": "miR-378-3p alleviates contusion spinal cord injury by negatively regulating ATG12.",
+      "first_author": "Zhang H",
+      "year": "2021",
+      "journal": "Int J Exp Pathol",
+      "doi": "10.1111/iep.12400",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40064211",
+      "title": "Transcriptomic signatures related to the immune priming of Ruditapes philippinarum in response to the re-infection of Vibrio anguillarum.",
+      "first_author": "Li S",
+      "year": "2025",
+      "journal": "Fish Shellfish Immunol",
+      "doi": "10.1016/j.fsi.2025.110263",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "15620219",
+      "title": "Cloning and analysis of human Apg16L.",
+      "first_author": "Zheng H",
+      "year": "2004",
+      "journal": "DNA Seq",
+      "doi": "10.1080/10425170400004104",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "23152054",
+      "title": "Autophagy as a new therapeutic target in Duchenne muscular dystrophy.",
+      "first_author": "De Palma C",
+      "year": "2012",
+      "journal": "Cell Death Dis",
+      "doi": "10.1038/cddis.2012.159",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39409157",
+      "title": "Functional Relationships between L1CAM, LC3, ATG12, and A\u03b2.",
+      "first_author": "Loers G",
+      "year": "2024",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms251910829",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39179205",
+      "title": "Invasion of human dental pulp fibroblasts by Porphyromonas gingivalis leads to autophagy via the phosphoinositide 3-kinase/Akt/mammalian target of rapamycin signaling pathway.",
+      "first_author": "Feng Y",
+      "year": "2024",
+      "journal": "J Oral Biosci",
+      "doi": "10.1016/j.job.2024.08.004",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "24817946",
+      "title": "Nrf2 induces cisplatin resistance through activation of autophagy in ovarian carcinoma.",
+      "first_author": "Bao LJ",
+      "year": "2014",
+      "journal": "Int J Clin Exp Pathol",
+      "doi": "",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34066497",
+      "title": "Functional Analysis of Autophagy-Related Gene ATG12 in Potato Dry Rot Fungus Fusarium oxysporum.",
+      "first_author": "Khalid AR",
+      "year": "2021",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms22094932",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32873769",
+      "title": "A Novel Risk Model Based on Autophagy Pathway Related Genes for Survival Prediction in Lung Adenocarcinoma.",
+      "first_author": "Zhang F",
+      "year": "2020",
+      "journal": "Med Sci Monit",
+      "doi": "10.12659/MSM.924710",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "12626495",
+      "title": "Macroautophagy is required for multicellular development of the social amoeba Dictyostelium discoideum.",
+      "first_author": "Otto GP",
+      "year": "2003",
+      "journal": "J Biol Chem",
+      "doi": "10.1074/jbc.M212467200",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "24527027",
+      "title": "Overexpression of FOXO3, MYD88, and GAPDH Identified by Suppression Subtractive Hybridization in Esophageal Cancer Is Associated with Autophagy.",
+      "first_author": "Soltany-Rezaee-Rad M",
+      "year": "2014",
+      "journal": "Gastroenterol Res Pract",
+      "doi": "10.1155/2014/185035",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "27118659",
+      "title": "Mutant p53 proteins counteract autophagic mechanism sensitizing cancer cells to mTOR inhibition.",
+      "first_author": "Cordani M",
+      "year": "2016",
+      "journal": "Mol Oncol",
+      "doi": "10.1016/j.molonc.2016.04.001",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "31311917",
+      "title": "Oncogenic KIT mutations induce STAT3-dependent autophagy to support cell proliferation in acute myeloid leukemia.",
+      "first_author": "Larrue C",
+      "year": "2019",
+      "journal": "Oncogenesis",
+      "doi": "10.1038/s41389-019-0148-9",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "38360329",
+      "title": "Exposure to polystyrene nanoplastics induces apoptosis, autophagy, histopathological damage, and intestinal microbiota dysbiosis of the Pacific whiteleg shrimp (Litopenaeus vannamei).",
+      "first_author": "Li Y",
+      "year": "2024",
+      "journal": "Sci Total Environ",
+      "doi": "10.1016/j.scitotenv.2024.170924",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "33354770",
+      "title": "FUS regulates autophagy by mediating the transcription of genes critical to the autophagosome formation.",
+      "first_author": "Arenas A",
+      "year": "2021",
+      "journal": "J Neurochem",
+      "doi": "10.1111/jnc.15281",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "42819086",
+      "title": "Scoparone-Induced Phase Separation of ZDHHC12 Drives Ferroptosis via ATG12 S-palmitoylation and Ferritinophagy in Liver Fibrosis.",
+      "first_author": "Wei Y",
+      "year": "2026",
+      "journal": "Research (Wash D C)",
+      "doi": "10.34133/research.1450",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36419779",
+      "title": "Protein kinase-like ER kinase (PERK) regulates autophagy of hemocytes in antiviral immunity of Pacific oyster Crassostrea gigas.",
+      "first_author": "Liu S",
+      "year": "2020",
+      "journal": "Fish Shellfish Immunol Rep",
+      "doi": "10.1016/j.fsirep.2020.100002",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "34904929",
+      "title": "ATG12 deficiency results in intracellular glutamine depletion, abrogation of tumor hypoxia and a favorable prognosis in cancer.",
+      "first_author": "Keulers TG",
+      "year": "2022",
+      "journal": "Autophagy",
+      "doi": "10.1080/15548627.2021.2008690",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41330173",
+      "title": "Integrated multi-omics and machine learning elucidate the pathogenic role of mitophagy in osteoarthritis and identify novel therapeutic strategies.",
+      "first_author": "Dong Q",
+      "year": "2026",
+      "journal": "Int Immunopharmacol",
+      "doi": "10.1016/j.intimp.2025.115916",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "33213785",
+      "title": "Roles of autophagy-related genes in conidiogenesis and blastospore formation, virulence, and stress response of Beauveria bassiana.",
+      "first_author": "Hou J",
+      "year": "2020",
+      "journal": "Fungal Biol",
+      "doi": "10.1016/j.funbio.2020.10.002",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33907824",
+      "title": "Circular RNA 0004904 promotes autophagy and regulates the fused in sarcoma/vascular endothelial growth factor axis in preeclampsia.",
+      "first_author": "Dai W",
+      "year": "2021",
+      "journal": "Int J Mol Med",
+      "doi": "10.3892/ijmm.2021.4944",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24954904",
+      "title": "WIPI2 links LC3 conjugation with PI3P, autophagosome formation, and pathogen clearance by recruiting Atg12-5-16L1.",
+      "first_author": "Dooley HC",
+      "year": "2014",
+      "journal": "Mol Cell",
+      "doi": "10.1016/j.molcel.2014.05.021",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "43067918",
+      "title": "Identification of miRNAs associated with fabry disease.",
+      "first_author": "Yildiz H",
+      "year": "2026",
+      "journal": "In Silico Pharmacol",
+      "doi": "10.1007/s40203-026-00800-7",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42911884",
+      "title": "miR-570 in cancer: context-dependent molecular functions, regulatory networks, biomarker potential, and therapeutic perspectives.",
+      "first_author": "Liu J",
+      "year": "2026",
+      "journal": "Biomarkers",
+      "doi": "10.1080/1354750X.2026.2754025",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "29454863",
+      "title": "Potentially Functional Variants of ATG16L2 Predict Radiation Pneumonitis and Outcomes in Patients with Non-Small Cell Lung Cancer after Definitive Radiotherapy.",
+      "first_author": "Wen J",
+      "year": "2018",
+      "journal": "J Thorac Oncol",
+      "doi": "10.1016/j.jtho.2018.01.028",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "36937391",
+      "title": "Identification of the mitophagy-related diagnostic biomarkers in hepatocellular carcinoma based on machine learning algorithm and construction of prognostic model.",
+      "first_author": "Tu DY",
+      "year": "2023",
+      "journal": "Front Oncol",
+      "doi": "10.3389/fonc.2023.1132559",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "30867818",
+      "title": "Interaction between p53 and Ras signaling controls cisplatin resistance via HDAC4- and HIF-1\u03b1-mediated regulation of apoptosis and autophagy.",
+      "first_author": "Zhang X",
+      "year": "2019",
+      "journal": "Theranostics",
+      "doi": "10.7150/thno.29673",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17457038",
+      "title": "Mitochondrial DNA deletions and chloramphenicol treatment stimulate the autophagic transcript ATG12.",
+      "first_author": "Prigione A",
+      "year": "2007",
+      "journal": "Autophagy",
+      "doi": "10.4161/auto.4239",
+      "pubtype": [
+        "Journal Article",
+        "Comment"
+      ]
+    },
+    {
+      "pmid": "34505572",
+      "title": "Structural basis for membrane recruitment of ATG16L1 by WIPI2 in autophagy.",
+      "first_author": "Strong LM",
+      "year": "2021",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.70372",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "30737168",
+      "title": "Methylomic correlates of autophagy activity in cystic fibrosis.",
+      "first_author": "Caution K",
+      "year": "2019",
+      "journal": "J Cyst Fibros",
+      "doi": "10.1016/j.jcf.2019.01.011",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "id": "r55",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "39159813",
+      "38691318",
+      "31405865",
+      "38951531",
+      "34969185"
+    ]
+  },
+  "summary": "fetched 5 of 5 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "39159813",
+      "title": "Cryo-EM structure of ACE2-SIT1 in complex with tiagabine.",
+      "authors": [
+        "Br\u00f6er A",
+        "Hu Z",
+        "Kuku\u0142owicz J",
+        "Yadav A",
+        "Zhang T",
+        "Dai L",
+        "et al."
+      ],
+      "year": "2024",
+      "journal": "The Journal of biological chemistry",
+      "doi": "10.1016/j.jbc.2024.107687",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Cryoelectron Microscopy",
+        "Angiotensin-Converting Enzyme 2",
+        "Animals",
+        "Humans",
+        "Xenopus laevis",
+        "Tiagabine",
+        "Oocytes",
+        "Binding Sites",
+        "Amino Acid Transport Systems, Neutral",
+        "Nipecotic Acids"
+      ],
+      "abstract": "The pharmacology of amino acid transporters in the SLC6 family is poorly developed compared to that of the neurotransmitter transporters. To identify new inhibitors of the proline transporter SIT1 (SLC6A20), its expression in Xenopus laevis oocytes was optimized. Trafficking of SIT1 was augmented by co-expression of angiotensin-converting enzyme 2 (ACE2) in oocytes but there was no strict requirement for co-expression of ACE2. A pharmacophore-guided screen identified tiagabine as a potent non-competitive inhibitor of SIT1. To understand its binding mode, we determined the cryo-electron microscopy (cryo-EM) structure of ACE2-SIT1 bound with tiagabine. The inhibitor binds close to the orthosteric proline binding site, but due to its size extends into the cytosolic vestibule. This causes the transporter to adopt an inward-open conformation, in which the intracellular gate is blocked. This study provides the first structural insight into inhibition of SIT1 and generates tools for a better understanding of the ACE2-SIT1 complex. These findings may have significance for SARS-CoV-2 binding to its receptor ACE2 in human lung alveolar cells where SIT1 and ACE2 are functionally expressed."
+    },
+    {
+      "pmid": "38691318",
+      "title": "SIT1 identifies circulating hypoactive T cells with elevated cytotoxic molecule secretion in systemic lupus erythematosus patients.",
+      "authors": [
+        "Hasimu A",
+        "Bahabayi A",
+        "Xiong Z",
+        "Li Q",
+        "Zhang Z",
+        "Zeng X",
+        "et al."
+      ],
+      "year": "2024",
+      "journal": "Immunologic research",
+      "doi": "10.1007/s12026-024-09481-w",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adult",
+        "Female",
+        "Humans",
+        "Male",
+        "Middle Aged",
+        "CD4-Positive T-Lymphocytes",
+        "CD8-Positive T-Lymphocytes",
+        "Cytotoxicity, Immunologic",
+        "Flow Cytometry",
+        "Granzymes",
+        "Interferon-gamma",
+        "Lupus Erythematosus, Systemic",
+        "Lymphocyte Activation",
+        "Perforin",
+        "T-Lymphocyte Subsets",
+        "Membrane Glycoproteins",
+        "Adaptor Proteins, Signal Transducing"
+      ],
+      "abstract": "This study aims to elucidate the expression and functionality of SIT1 in circulating CD8/CD4\u2009+\u2009T cells in humans and to delineate its significance in systemic lupus erythematosus (SLE) patients. We employed multiparametric flow cytometry to investigate the expression of SIT1 in circulating CD8/CD4\u2009+\u2009T cells and their respective subsets, comparing healthy controls (HCs) with SLE patients. Furthermore, we assessed the levels of granzyme B, perforin, IL-17, and IFN-\u03b3 in SIT1-related CD8/CD4\u2009+\u2009T cells from both HCs and SLE patients, both before and after PMA stimulation. Clinically, we conducted receiver operating characteristic curve analysis and correlation analysis to evaluate the clinical relevance of SIT1-related CD8/CD4\u2009+\u2009T cells in SLE patients. SIT1 exhibited higher expression in CD4\u2009+\u2009T cells, with SIT1\u2009-\u2009T cells demonstrating elevated levels of granzyme B, perforin, and IFN-\u03b3 compared to SIT1\u2009+\u2009T cells. PMA-stimulated T cells exhibited reduced SIT1 expression compared to unstimulated T cells. SLE patients displayed increased SIT1\u2009+\u2009proportions in CD8\u2009+\u2009T cells and decreased SIT1\u2009+\u2009CD4 + T cell numbers. Additionally, SIT1\u2009+\u2009cells in SLE patients exhibited significantly higher levels of granzyme B and perforin compared to HCs. SIT1\u2009+\u2009cells demonstrated significant associations with clinical indicators in SLE patients, with indicators related to SIT1 proving valuable in the diagnosis of SLE patients. SIT1 is inversely correlated with T cell activation. In SLE patients, SIT1 expression is altered in T cells concomitant with an augmented secretion of cytotoxic molecules. This upregulation may contribute to the pathogenesis of SLE and enhance its diagnostic potential."
+    },
+    {
+      "pmid": "31405865",
+      "title": "The Siderophore Transporter Sit1 Determines Susceptibility to the Antifungal VL-2397.",
+      "authors": [
+        "Dietl AM",
+        "Misslinger M",
+        "Aguiar MM",
+        "Ivashov V",
+        "Teis D",
+        "Pfister J",
+        "et al."
+      ],
+      "year": "2019",
+      "journal": "Antimicrobial agents and chemotherapy",
+      "doi": "10.1128/AAC.00807-19",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Antifungal Agents",
+        "Aspergillus fumigatus",
+        "Biological Transport",
+        "Candida glabrata",
+        "Coordination Complexes",
+        "Ferric Compounds",
+        "Ferrichrome",
+        "Fungal Proteins",
+        "Iron",
+        "Iron Chelating Agents",
+        "Membrane Transport Proteins",
+        "Peptides, Cyclic",
+        "Saccharomyces cerevisiae",
+        "Siderophores"
+      ],
+      "abstract": "VL-2397 (previously termed ASP2397) is an antifungal, aluminum-chelating cyclic hexapeptide with a structure analogous to that of ferrichrome-type siderophores, whereby replacement of aluminum by iron was shown to decrease the antifungal activity of this compound. Here, we found that inactivation of an importer for ferrichrome-type siderophores, termed Sit1, renders Aspergillus fumigatus resistant to VL-2397. Moreover, expression of the endogenous sit1 gene under the control of a xylose-inducible promoter (to uncouple sit1 expression from iron repression) combined with C-terminal tagging with a fluorescent protein demonstrated localization of Sit1 in the plasma membrane and xylose-dependent VL-2397 susceptibility. This underlines that Sit1-mediated uptake is essential for VL-2397 susceptibility. Under xylose-induced sit1 expression, VL-2397 also retained antifungal activity after replacing aluminum with iron, which demonstrates that VL-2397 bears antifungal activity independent of cellular aluminum importation. Analysis of sit1 expression indicated that the reduced antifungal activity of the iron-chelated VL-2397 is caused by downregulation of sit1 expression by the imported iron. Furthermore, we demonstrate that defects in iron homeostatic mechanisms modulate the activity of VL-2397. In contrast to A. fumigatus and Candida glabrata, Saccharomyces cerevisiae displays intrinsic resistance to VL-2397 antifungal activity. However, expression of sit1 from A. fumigatus, or its homologue from C. glabrata, resulted in susceptibility to VL-2397, which suggests that the intrinsic resistance of S. cerevisiae is based on lack of uptake and that A. fumigatus, C. glabrata, and S. cerevisiae share an intracellular target for VL-2397."
+    },
+    {
+      "pmid": "38951531",
+      "title": "Structure and function of the SIT1 proline transporter in complex with the COVID-19 receptor ACE2.",
+      "authors": [
+        "Li HZ",
+        "Pike ACW",
+        "Lotsaris I",
+        "Chi G",
+        "Hansen JS",
+        "Lee SC",
+        "et al."
+      ],
+      "year": "2024",
+      "journal": "Nature communications",
+      "doi": "10.1038/s41467-024-48921-x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Angiotensin-Converting Enzyme 2",
+        "Cryoelectron Microscopy",
+        "Proline",
+        "Humans",
+        "SARS-CoV-2",
+        "COVID-19",
+        "Amino Acid Transport Systems, Neutral",
+        "Models, Molecular"
+      ],
+      "abstract": "Proline is widely known as the only proteogenic amino acid with a secondary amine. In addition to its crucial role in protein structure, the secondary amino acid modulates neurotransmission and regulates the kinetics of signaling proteins. To understand the structural basis of proline import, we solved the structure of the proline transporter SIT1 in complex with the COVID-19 viral receptor ACE2 by cryo-electron microscopy. The structure of pipecolate-bound SIT1 reveals the specific sequence requirements for proline transport in the SLC6 family and how this protein excludes amino acids with extended side chains. By comparing apo and substrate-bound SIT1 states, we also identify the structural changes that link substrate release and opening of the cytoplasmic gate and provide an explanation for how a missense mutation in the transporter causes iminoglycinuria."
+    },
+    {
+      "pmid": "34969185",
+      "title": "SIT1 transporter as a potential novel target in treatment of COVID-19.",
+      "authors": [
+        "Semiz S"
+      ],
+      "year": "2021",
+      "journal": "Biomolecular concepts",
+      "doi": "10.1515/bmc-2021-0017",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "COVID-19",
+        "Diabetes Mellitus, Type 2",
+        "Glycine",
+        "Humans",
+        "Membrane Transport Proteins"
+      ],
+      "abstract": "Studies published earlier this year demonstrated the association of the solute carrier SLC6A20 gene with the risk and severity of COVID-19. The SLC6A20 protein product (Sodium-dependent Imino Transporter 1 (SIT1)) is involved in the transport of amino acids, including glycine. Here we summarized the results of recent studies demonstrating the interaction of SIT1 with the ACE2 receptor for SARS-CoV-2 as well as an observed association of SLC6A20 with the risk and traits of Type 2 diabetes (T2D). Recently, it was also proposed that SLC6A20 represents the novel regulator of glycine levels and that glycine has beneficial effects against the proinflammatory cytokine secretion induced by SARS-CoV-2 infection. Ivermectin, as a partial agonist of glycine-gated chloride channels, was also recently suggested to interfere with the COVID-19 cytokine storm by inducing the activation of glycine receptors. Furthermore, plasma glycine levels are found to be decreased in diabetic patients. Thus, further clinical trials are warranted to confirm the potential favorable effects of targeting the SIT1 transporter and glycine levels in the treatment of COVID-19, particularly for the severe case of disease associated with hyperglycemia, inflammation, and T2D. These findings suggest that SIT1 may potentially represent one of the missing pieces in the complex puzzle observed between these two pandemic diseases and the potential novel target for their efficient treatment."
+    }
+  ]
+}

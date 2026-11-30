@@ -1,0 +1,24 @@
+{
+  "id": "r7",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "ATG12[gene] AND \"Homo sapiens\"[orgn]",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for 'ATG12[gene] AND \"Homo sapiens\"[orgn]'; showing 1 (PubMed read it as: \"ATG12\"[All Fields] AND \"Homo sapiens\"[All Fields])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "31421242",
+      "title": "Grouper Atg12 negatively regulates the antiviral immune response against Singapore grouper iridovirus (SGIV) infection.",
+      "first_author": "Li C",
+      "year": "2019",
+      "journal": "Fish Shellfish Immunol",
+      "doi": "10.1016/j.fsi.2019.08.037",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

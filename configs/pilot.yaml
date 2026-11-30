@@ -1,0 +1,12 @@
+# Fast, cheap loop for iterating on prompts. Use this before any full sweep.
+extends: default.yaml
+effort: default      # no effort is sent; the model runs at its own default
+limit: 10
+max_rounds: 2
+max_usd: 0.25
+tag: pilot
+params:
+  finalize: ranked     # the closing call is asked from the hypotheses ranked best first
+  # No network jail on this benchmark: the agents' commands share this
+  # machine's network.
+  network_jail: false

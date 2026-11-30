@@ -1,0 +1,245 @@
+{
+  "id": "r74",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(SIT1[tiab] OR \"SIT-1\"[tiab]) AND (case report[pt] OR \"case report\"[tiab] OR family[tiab] OR pedigree[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "19 PubMed hits for '(SIT1[tiab] OR \"SIT-1\"[tiab]) AND (case report[pt] OR \"case report\"[tiab] OR family[tiab] OR pedigree[tiab])'; showing 19 (PubMed read it as: (\"SIT1\"[Title/Abstract] OR \"SIT-1\"[Title/Abstract]) AND (\"case report\"[Title/Abstract] OR \"family\"[Title/Abstract] OR \"pedigree\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "39159813",
+      "title": "Cryo-EM structure of ACE2-SIT1 in complex with tiagabine.",
+      "first_author": "Br\u00f6er A",
+      "year": "2024",
+      "journal": "J Biol Chem",
+      "doi": "10.1016/j.jbc.2024.107687",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38951531",
+      "title": "Structure and function of the SIT1 proline transporter in complex with the COVID-19 receptor ACE2.",
+      "first_author": "Li HZ",
+      "year": "2024",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-024-48921-x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "19184091",
+      "title": "Kidney amino acid transport.",
+      "first_author": "Verrey F",
+      "year": "2009",
+      "journal": "Pflugers Arch",
+      "doi": "10.1007/s00424-009-0638-2",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "24821847",
+      "title": "Congenital transmission of multidrug-resistant tuberculosis.",
+      "first_author": "Espiritu N",
+      "year": "2014",
+      "journal": "Am J Trop Med Hyg",
+      "doi": "10.4269/ajtmh.13-0002",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37996067",
+      "title": "Gene Duplication, Shifting Selection, and Dosage Balance of Silicon Transporter Proteins in Marine and Freshwater Diatoms.",
+      "first_author": "Bry\u0142ka K",
+      "year": "2023",
+      "journal": "Genome Biol Evol",
+      "doi": "10.1093/gbe/evad212",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "12196168",
+      "title": "The response to iron deprivation in Saccharomyces cerevisiae: expression of siderophore-based systems of iron uptake.",
+      "first_author": "Philpott CC",
+      "year": "2002",
+      "journal": "Biochem Soc Trans",
+      "doi": "10.1042/bst0300698",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "15632147",
+      "title": "Identification of mammalian proline transporter SIT1 (SLC6A20) with characteristics of classical system imino.",
+      "first_author": "Takanaga H",
+      "year": "2005",
+      "journal": "J Biol Chem",
+      "doi": "10.1074/jbc.M413027200",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "16622594",
+      "title": "Transport of L-proline, L-proline-containing peptides and related drugs at mammalian epithelial cell membranes.",
+      "first_author": "Brandsch M",
+      "year": "2006",
+      "journal": "Amino Acids",
+      "doi": "10.1007/s00726-006-0307-0",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "12960168",
+      "title": "The Snf1 protein kinase controls the induction of genes of the iron uptake pathway at the diauxic shift in Saccharomyces cerevisiae.",
+      "first_author": "Haurie V",
+      "year": "2003",
+      "journal": "J Biol Chem",
+      "doi": "10.1074/jbc.M307447200",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "30801981",
+      "title": "Clonality and genetic profiles of drug-resistant Mycobacterium tuberculosis in the Eastern Cape Province, South Africa.",
+      "first_author": "Bhembe NL",
+      "year": "2019",
+      "journal": "Microbiologyopen",
+      "doi": "10.1002/mbo3.449",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "21801364",
+      "title": "Characterization of the genetic diversity of Mycobacterium tuberculosis in S\u00e3o Paulo city, Brazil.",
+      "first_author": "Mendes NH",
+      "year": "2011",
+      "journal": "BMC Res Notes",
+      "doi": "10.1186/1756-0500-4-269",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "29233106",
+      "title": "Genetic diversity and distribution of Mycobacterium tuberculosis genotypes in Limpopo, South Africa.",
+      "first_author": "Maguga-Phasha NTC",
+      "year": "2017",
+      "journal": "BMC Infect Dis",
+      "doi": "10.1186/s12879-017-2881-z",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26679959",
+      "title": "Trends in molecular epidemiology of drug-resistant tuberculosis in Republic of Karelia, Russian Federation.",
+      "first_author": "Mokrousov I",
+      "year": "2015",
+      "journal": "BMC Microbiol",
+      "doi": "10.1186/s12866-015-0613-3",
+      "pubtype": [
+        "Comparative Study",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "22937008",
+      "title": "Clonal expansion of both modern and ancient genotypes of Mycobacterium tuberculosis in southern Taiwan.",
+      "first_author": "Chang JR",
+      "year": "2012",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0043018",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27183719",
+      "title": "[MOLECULAR CHARACTERISTICS OF THE MULTIDRUG-RESISTANT MYCOBACTERIUM TUBERCULOSIS STRAINS IN THE NORTHWEST RUSSIA].",
+      "first_author": "Vyazovaya AA",
+      "year": "2016",
+      "journal": "Mol Gen Mikrobiol Virusol",
+      "doi": "",
+      "pubtype": [
+        "English Abstract",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "29485959",
+      "title": "A Case Report of Penicillin-Tolerant Streptococcus mitis Endocarditis Chang-Hua Chen, MD, MSc, PhD.",
+      "first_author": "Chen CH",
+      "year": "2018",
+      "journal": "Heart Surg Forum",
+      "doi": "10.1532/hsf.1751",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "16174864",
+      "title": "Luminal kidney and intestine SLC6 amino acid transporters of B0AT-cluster and their tissue distribution in Mus musculus.",
+      "first_author": "Romeo E",
+      "year": "2006",
+      "journal": "Am J Physiol Renal Physiol",
+      "doi": "10.1152/ajprenal.00286.2005",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "9894919",
+      "title": "Characterization of a silicon transporter gene family in Cylindrotheca fusiformis: sequences, expression analysis, and identification of homologs in other diatoms.",
+      "first_author": "Hildebrand M",
+      "year": "1998",
+      "journal": "Mol Gen Genet",
+      "doi": "10.1007/s004380050920",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "28596961",
+      "title": "First Insight into the Molecular Epidemiology of Mycobacterium tuberculosis Isolates from the Minority Enclaves of Southwestern China.",
+      "first_author": "Chen L",
+      "year": "2017",
+      "journal": "Biomed Res Int",
+      "doi": "10.1155/2017/2505172",
+      "pubtype": [
+        "Clinical Trial",
+        "Journal Article"
+      ]
+    }
+  ]
+}

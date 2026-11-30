@@ -1,0 +1,34 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "CAMPTODACTYLY, IMPAIRED INTELLECTUAL DEVELOPMENT, AND FACIAL DYSMORPHISM SYNDROME",
+        "symbol": "CIDFS",
+        "phenotype_mim_number": "621722",
+        "gene": "FBRSL1"
+      },
+      "output": [
+        {
+          "pmid": "39062605",
+          "title": "De novo pathogenic variant in FBRSL1, non OMIM gene paralogue AUTS2, causes a novel recognizable syndromic manifestation with intellectual disability; an additional patient and review of the literature."
+        },
+        {
+          "pmid": "34805182",
+          "title": "Comparing a novel malformation syndrome caused by pathogenic variants in FBRSL1 to AUTS2 syndrome."
+        },
+        {
+          "pmid": "32424618",
+          "title": "De novo mutations in FBRSL1 cause a novel recognizable malformation and intellectual disability syndrome."
+        },
+        {
+          "pmid": "41232796",
+          "title": "De novo truncating variant in the FBRSL1 gene caused neurodevelopmental disorders, epilepsy, congenital heart disease, and facial dysmorphism."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621722"
+  }
+}

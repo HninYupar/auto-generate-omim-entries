@@ -1,0 +1,59 @@
+{
+  "id": "r1",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "SLEB19[tiab] OR \"systemic lupus erythematosus 19\"[tiab] OR \"SLE 19\"[tiab] OR \"lupus 19\"[tiab]",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "4 PubMed hits for 'SLEB19[tiab] OR \"systemic lupus erythematosus 19\"[tiab] OR \"SLE 19\"[tiab] OR \"lupus 19\"[tiab]'; showing 4 (PubMed read it as: \"lupus 19\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "31084537",
+      "title": "Rheumatology Care Using Telemedicine.",
+      "first_author": "Rezaian MM",
+      "year": "2020",
+      "journal": "Telemed J E Health",
+      "doi": "10.1089/tmj.2018.0256",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36575644",
+      "title": "Blood feeding patterns of the Culex pipiens complex in equestrian land uses and their implications for arboviral encephalitis risk in temperate Argentina.",
+      "first_author": "Cardo MV",
+      "year": "2023",
+      "journal": "Zoonoses Public Health",
+      "doi": "10.1111/zph.13021",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "10602442",
+      "title": "Systemic lupus erythematosus in Lebanon.",
+      "first_author": "Uthman I",
+      "year": "1999",
+      "journal": "Lupus",
+      "doi": "10.1191/096120399678841016",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "7923746",
+      "title": "Estrogen, progesterone, and testosterone: can they be used to treat autoimmune diseases?",
+      "first_author": "Van Vollenhoven RF",
+      "year": "1994",
+      "journal": "Cleve Clin J Med",
+      "doi": "10.3949/ccjm.61.4.276",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    }
+  ]
+}

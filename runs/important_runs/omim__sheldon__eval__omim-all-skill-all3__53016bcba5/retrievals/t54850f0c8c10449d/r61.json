@@ -1,0 +1,46 @@
+{
+  "id": "r61",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "38466799"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "38466799",
+      "title": "Study of an FBXO7 patient mutation reveals Fbxo7 and PI31 co-regulate proteasomes and mitochondria.",
+      "authors": [
+        "Al Rawi S",
+        "Simpson L",
+        "Agnarsd\u00f3ttir G",
+        "McDonald NQ",
+        "Chernuha V",
+        "Elpeleg O",
+        "et al."
+      ],
+      "year": "2024",
+      "journal": "The FEBS journal",
+      "doi": "10.1111/febs.17114",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Humans",
+        "F-Box Proteins",
+        "Proteasome Endopeptidase Complex",
+        "Mitochondria",
+        "Ubiquitination",
+        "Mutation, Missense",
+        "Mitophagy",
+        "Fibroblasts",
+        "Male",
+        "HEK293 Cells",
+        "Female"
+      ],
+      "abstract": "Mutations in FBXO7 have been discovered to be associated with an atypical parkinsonism. We report here a new homozygous missense mutation in a paediatric patient that causes an L250P substitution in the dimerisation domain of Fbxo7. This alteration selectively ablates the Fbxo7-PI31 interaction and causes a significant reduction in Fbxo7 and PI31 levels in patient cells. Consistent with their association with proteasomes, patient fibroblasts have reduced proteasome activity and proteasome subunits. We also show PI31 interacts with the MiD49/51 fission adaptor proteins, and unexpectedly, PI31 acts to facilitate SCFFbxo7-mediated ubiquitination of MiD49. The L250P mutation reduces the SCFFbxo7 ligase-mediated ubiquitination of a subset of its known substrates. Although MiD49/51 expression was reduced in patient cells, there was no effect on the mitochondrial network. However, patient cells show reduced levels of mitochondrial function and mitophagy, higher levels of ROS and are less viable under stress. Our study demonstrates that Fbxo7 and PI31 regulate proteasomes and mitochondria and reveals a new function for PI31 in enhancing the SCFFbxo7 E3 ubiquitin ligase activity."
+    }
+  ]
+}

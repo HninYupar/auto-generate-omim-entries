@@ -1,0 +1,25 @@
+{
+  "id": "r25",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "42920069[pmid] AND (\"9.5-year-old\"[tiab] OR patient*[tiab] OR \"case description\"[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '42920069[pmid] AND (\"9.5-year-old\"[tiab] OR patient*[tiab] OR \"case description\"[tiab])'; showing 1 (PubMed read it as: 42920069[UID] AND (\"9.5-year-old\"[Title/Abstract] OR \"patient*\"[Title/Abstract] OR \"case description\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42920069",
+      "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.",
+      "first_author": "Giannakopoulos A",
+      "year": "2026",
+      "journal": "Hormones (Athens)",
+      "doi": "10.1007/s42000-026-00835-7",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    }
+  ]
+}

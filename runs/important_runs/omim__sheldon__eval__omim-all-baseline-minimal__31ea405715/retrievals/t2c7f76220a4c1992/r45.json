@@ -1,0 +1,61 @@
+{
+  "id": "r45",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "GNAI2 AND (MAGIS OR \"growth retardation\" OR immunodysregulation)",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "4 PubMed hits for 'GNAI2 AND (MAGIS OR \"growth retardation\" OR immunodysregulation)'; showing 4 (PubMed read it as: (\"gnai2 protein human\"[Supplementary Concept] OR \"gnai2 protein human\"[All Fields] OR \"gnai2\"[All Fields]) AND (\"MAGIS\"[All Fields] OR \"growth retardation\"[All Fields] OR \"immunodysregulation\"[All Fields]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40926810",
+      "title": "MAGIS syndrome: phenotypes, pathogenesis, and treatment.",
+      "first_author": "Lamborn IT",
+      "year": "2025",
+      "journal": "J Hum Immun",
+      "doi": "10.70962/jhi.20250065",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42920069",
+      "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.",
+      "first_author": "Giannakopoulos A",
+      "year": "2026",
+      "journal": "Hormones (Athens)",
+      "doi": "10.1007/s42000-026-00835-7",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "9606722",
+      "title": "Inactivation of the G alpha i2 and G alpha o genes by homologous recombination.",
+      "first_author": "Jiang M",
+      "year": "1997",
+      "journal": "Recept Channels",
+      "doi": "",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "7663509",
+      "title": "Ulcerative colitis and adenocarcinoma of the colon in G alpha i2-deficient mice.",
+      "first_author": "Rudolph U",
+      "year": "1995",
+      "journal": "Nat Genet",
+      "doi": "10.1038/ng0695-143",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "r101",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "42649079[pmid] AND (pathogenic[tiab] OR caus*[tiab] OR recessive[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "0 PubMed hits for '42649079[pmid] AND (pathogenic[tiab] OR caus*[tiab] OR recessive[tiab])'; showing 0 (PubMed read it as: 42649079[UID] AND (\"pathogenic\"[Title/Abstract] OR \"caus*\"[Title/Abstract] OR \"recessive\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": []
+}

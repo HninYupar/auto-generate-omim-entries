@@ -1,0 +1,60 @@
+{
+  "id": "r54",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "ATG12[tiab] AND (\"developmental delay\"[tiab] OR \"developmental disorder\"[tiab] OR \"intellectual disability\"[tiab] OR seizure*[tiab] OR epilep*[tiab] OR cerebell*[tiab]) AND (variant*[tiab] OR mutation*[tiab] OR patient*[tiab])",
+    "max_results": 100,
+    "sort": "pub date"
+  },
+  "summary": "4 PubMed hits for 'ATG12[tiab] AND (\"developmental delay\"[tiab] OR \"developmental disorder\"[tiab] OR \"intellectual disability\"[tiab] OR seizure*[tiab] OR epilep*[tiab] OR cerebell*[tiab]) AND (variant*[tiab] OR mutation*[tiab] OR patient*[tiab])'; showing 4 (PubMed read it as: \"ATG12\"[Title/Abstract] AND (\"developmental delay\"[Title/Abstract] OR \"developmental disorder\"[Title/Abstract] OR \"intellectual disability\"[Title/Abstract] OR \"seizure*\"[Title/Abstract] OR \"epilep*\"[Title/Abstract] OR \"cerebell*\"[Title/Abstract]) AND (\"variant*\"[Title/Abstract] OR \"mutation*\"[Title/Abstract] OR \"patient*\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "29218765",
+      "title": "Deregulation of autophagy in postmortem brains of Machado-Joseph disease patients.",
+      "first_author": "Sittler A",
+      "year": "2018",
+      "journal": "Neuropathology",
+      "doi": "10.1111/neup.12433",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41895291",
+      "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.",
+      "first_author": "Lambton J",
+      "year": "2026",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2026.03.002",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26812546",
+      "title": "Mutation in ATG5 reduces autophagy and leads to ataxia with developmental delay.",
+      "first_author": "Kim M",
+      "year": "2016",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.12245",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "24859968",
+      "title": "The autophagy/lysosome pathway is impaired in SCA7 patients and SCA7 knock-in mice.",
+      "first_author": "Alves S",
+      "year": "2014",
+      "journal": "Acta Neuropathol",
+      "doi": "10.1007/s00401-014-1289-8",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

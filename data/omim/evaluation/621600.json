@@ -1,0 +1,38 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "PAGET DISEASE OF BONE 7, EARLY-ONSET",
+        "symbol": "PDB7",
+        "phenotype_mim_number": "621600",
+        "gene": "PFN1"
+      },
+      "output": [
+        {
+          "pmid": "36035996",
+          "title": "Update on the pathogenesis and genetics of Paget's disease of bone."
+        },
+        {
+          "pmid": "32392277",
+          "title": "Mutation of PFN1 gene in an early onset, polyostotic Paget-like disease."
+        },
+        {
+          "pmid": "31991009",
+          "title": "The loss of profilin 1 causes early onset Paget's disease of bone."
+        },
+        {
+          "pmid": "33599011",
+          "title": "Mutations in profilin 1 cause early-onset Paget's disease of bone with giant cell tumors."
+        },
+        {
+          "pmid": "40458045",
+          "title": "A missense mutation in close proximity of ALS-linked PFN1 mutations causes only early-onset Paget disease of bone."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621600"
+  }
+}

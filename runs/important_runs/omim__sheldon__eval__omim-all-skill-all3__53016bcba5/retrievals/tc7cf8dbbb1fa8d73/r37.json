@@ -1,0 +1,123 @@
+{
+  "id": "r37",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "32376874",
+      "35269518",
+      "41410901",
+      "42281945"
+    ]
+  },
+  "summary": "fetched 4 of 4 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "32376874",
+      "title": "Chemical activation of SAT1 corrects diet-induced metabolic syndrome.",
+      "authors": [
+        "Castoldi F",
+        "Hyv\u00f6nen MT",
+        "Durand S",
+        "Aprahamian F",
+        "Sauvat A",
+        "Malik SA",
+        "et al."
+      ],
+      "year": "2020",
+      "journal": "Cell death and differentiation",
+      "doi": "10.1038/s41418-020-0550-z",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Acetyltransferases",
+        "Animals",
+        "Chelating Agents",
+        "Diet, High-Fat",
+        "Male",
+        "Mice",
+        "Mice, Inbred C57BL",
+        "Mice, Knockout",
+        "Obesity",
+        "Trientine",
+        "Diamine N-Acetyltransferase"
+      ],
+      "abstract": "The pharmacological targeting of polyamine metabolism is currently under the spotlight for its potential in the prevention and treatment of several age-associated disorders. Here, we report the finding that triethylenetetramine dihydrochloride (TETA), a copper-chelator agent that can be safely administered to patients for the long-term treatment of Wilson disease, exerts therapeutic benefits in animals challenged with hypercaloric dietary regimens. TETA reduced obesity induced by high-fat diet, excessive sucrose intake, or leptin deficiency, as it reduced glucose intolerance and hepatosteatosis,\u00a0but induced autophagy. Mechanistically, these effects did not involve the depletion of copper from plasma or internal organs. Rather, the TETA effects\u00a0relied on the activation of an energy-consuming polyamine catabolism, secondary to the stabilization of spermidine/spermine N1-acetyltransferase-1 (SAT1) by TETA, resulting in enhanced enzymatic activity of\u00a0SAT. All the positive\u00a0effects of TETA on high-fat diet-induced metabolic syndrome\u00a0were lost in SAT1-deficient\u00a0mice.\u00a0Altogether, these results suggest novel health-promoting effects of TETA that might be taken advantage of for the prevention or treatment of obesity."
+    },
+    {
+      "pmid": "35269518",
+      "title": "Polyamine Immunometabolism: Central Regulators of Inflammation, Cancer and Autoimmunity.",
+      "authors": [
+        "Chia TY",
+        "Zolp A",
+        "Miska J"
+      ],
+      "year": "2022",
+      "journal": "Cells",
+      "doi": "10.3390/cells11050896",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Review"
+      ],
+      "mesh": [
+        "Animals",
+        "Autoimmunity",
+        "Immunotherapy",
+        "Inflammation",
+        "Mammals",
+        "Neoplasms",
+        "Polyamines"
+      ],
+      "abstract": "Polyamines are ubiquitous, amine-rich molecules with diverse processes in biology. Recent work has highlighted that polyamines exert profound roles on the mammalian immune system, particularly inflammation and cancer. The mechanisms by which they control immunity are still being described. In the context of inflammation and autoimmunity, polyamine levels inversely correlate to autoimmune phenotypes, with lower polyamine levels associated with higher inflammatory responses. Conversely, in the context of cancer, polyamines and polyamine biosynthetic genes positively correlate with the severity of malignancy. Blockade of polyamine metabolism in cancer results in reduced tumor growth, and the effects appear to be mediated by an increase in T-cell infiltration and a pro-inflammatory phenotype of macrophages. These studies suggest that polyamine depletion leads to inflammation and that polyamine enrichment potentiates myeloid cell immune suppression. Indeed, combinatorial treatment with polyamine blockade and immunotherapy has shown efficacy in pre-clinical models of cancer. Considering the efficacy of immunotherapies is linked to autoimmune sequelae in humans, termed immune-adverse related events (iAREs), this suggests that polyamine levels may govern the inflammatory response to immunotherapies. This review proposes that polyamine metabolism acts to balance autoimmune inflammation and anti-tumor immunity and that polyamine levels can be used to monitor immune responses and responsiveness to immunotherapy."
+    },
+    {
+      "pmid": "41410901",
+      "title": "Juvenile-onset Systemic Lupus Erythematosus: Recent Advances in Pathogenesis and Treatment.",
+      "authors": [
+        "Natoli V",
+        "Charras A",
+        "Smith EM",
+        "Hedrich CM"
+      ],
+      "year": "2025",
+      "journal": "Current rheumatology reports",
+      "doi": "10.1007/s11926-025-01207-7",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh": [
+        "Humans",
+        "Lupus Erythematosus, Systemic",
+        "Child",
+        "Antibodies, Monoclonal, Humanized",
+        "Immunosuppressive Agents"
+      ],
+      "abstract": "PURPOSE OF REVIEW: This review summarizes recent advances in understanding the pathogenesis and therapeutic landscape of juvenile-onset systemic lupus erythematosus (jSLE), with a focus on how emerging genetic and immunologic insights inform patient stratification, targeted treatments, and Treat-to-Target (T2T) approaches in pediatric care.\nRECENT FINDINGS: Studies of (ultra-)rare gene variants (e.g., affecting TLR7, UNC93B1, PLD4, PTPN2, BACH2) aided in understanding key pathogenic pathways, and allowed linking these to associated clinical phenotypes. Multi-ancestral genomic studies and cumulative genetic metrics are refining links between patient ancestry, disease expression, genetic burden and variability, supporting personalized management. The therapeutic armamentarium has expanded with the approval of the first two biologic agents for SLE, belimumab and anifrolumab, alongside emerging molecular therapies such as protein kinase inhibitors (including JAK inhibitors), and new approaches to lupus nephritis induction using multitarget regimens that combine standard therapy with belimumab or calcineurin inhibitors. Early experience with CD19-directed CAR-T cells promises remarkable efficacy with sustained drug-free remission and good short-term safety in refractory SLE, although long-term outcomes remain under evaluation. Pediatric T2T strategies have been adapted to jSLE, and achievement of these targets are associate with improved disease control and reduced long-term damage. Recent findings confirm that converging genetic variants and immune pathway dysregulation underlie the heterogeneity of jSLE, supporting precision management. Advances in biologic and cellular therapies, together with paediatric T2T strategies, promise to improve outcomes. Future priorities include integrating genomic stratification into clinical practice and conducting dedicated pediatric trials of novel targeted therapies."
+    },
+    {
+      "pmid": "42281945",
+      "title": "Towards precision medicine for systemic lupus erythematosus and neuropsychiatric manifestations.",
+      "authors": [
+        "de Aquino BM",
+        "Mazzola TN",
+        "Julio PR",
+        "Silva RM",
+        "Sepresse SR",
+        "Niewold TB",
+        "et al."
+      ],
+      "year": "2025",
+      "journal": "Expert review of precision medicine and drug development",
+      "doi": "10.1080/23808993.2025.2560307",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [],
+      "abstract": "INTRODUCTION: Systemic lupus erythematosus (SLE) is a multisystem disease with a heterogenous pathophysiological mechanisms that lead to a variety of clinical, immunological, and neuropsychiatric manifestations.\nAREAS COVERED: In this review, we will summarize the current understanding of molecular pathways involved in SLE and neuropsychiatric manifestations, focusing on genetic and epigenetic mechanisms and the implications of these findings in differences observed in treatment response.\nEXPERT OPINION: Great progress has been made in understanding the heterogeneity in SLE, which may help direct therapy. However, neuropsychiatric manifestations still are a challenge in clinical practice, and future studies are needed to identify relevant diagnostic and prognostic biomarkers."
+    }
+  ]
+}

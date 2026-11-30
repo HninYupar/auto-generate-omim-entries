@@ -1,0 +1,49 @@
+{
+  "id": "r4",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"systemic lupus erythematosus\"[tiab] OR SLE[tiab]) AND (SAT1[tiab] OR \"spermidine/spermine N1-acetyltransferase\"[tiab] OR \"spermidine/spermine N(1)-acetyltransferase\"[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "3 PubMed hits for '(\"systemic lupus erythematosus\"[tiab] OR SLE[tiab]) AND (SAT1[tiab] OR \"spermidine/spermine N1-acetyltransferase\"[tiab] OR \"spermidine/spermine N(1)-acetyltransferase\"[tiab])'; showing 3 (PubMed read it as: (\"systemic lupus erythematosus\"[Title/Abstract] OR \"SLE\"[Title/Abstract]) AND (\"SAT1\"[Title/Abstract] OR \"spermidine/spermine N1-acetyltransferase\"[Title/Abstract] OR \"spermidine spermine n 1 acetyltransferase\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35977808",
+      "title": "Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.",
+      "first_author": "Xu L",
+      "year": "2022",
+      "journal": "Ann Rheum Dis",
+      "doi": "10.1136/ard-2022-222795",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "37438615",
+      "title": "Genetics of SLE: mechanistic insights from monogenic disease and disease-associated variants.",
+      "first_author": "Vinuesa CG",
+      "year": "2023",
+      "journal": "Nat Rev Nephrol",
+      "doi": "10.1038/s41581-023-00732-x",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "12445518",
+      "title": "Systemic lupus erythematosus and related autoimmune diseases are antigen-driven, epigenetic diseases.",
+      "first_author": "Brooks WH",
+      "year": "2002",
+      "journal": "Med Hypotheses",
+      "doi": "10.1016/s0306-9877(02)00322-5",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "r56",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"MAGIS syndrome\" OR (GNAI2 AND \"anterior pituitary\")) AND (noncoding OR \"non-GNAI2\" OR locus OR CNV OR deletion)",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "0 PubMed hits for '(\"MAGIS syndrome\" OR (GNAI2 AND \"anterior pituitary\")) AND (noncoding OR \"non-GNAI2\" OR locus OR CNV OR deletion)'; showing 0 (PubMed read it as: (\"MAGIS syndrome\"[All Fields] OR ((\"gnai2 protein human\"[Supplementary Concept] OR \"gnai2 protein human\"[All Fields] OR \"gnai2\"[All Fields]) AND \"anterior pituitary\"[All Fields])) AND (\"noncode\"[All Fields] OR \"noncoding\"[All Fields] OR (\"locus\"[Journal] OR \"locus juiz fora braz\"[Journal] OR \"locus\"[All Fields]) OR \"CNV\"[All Fields] OR (\"deletable\"[All Fields] OR \"deletant\"[All Fields] OR \"deletants\"[All Fields] OR \"delete\"[All Fields] OR \"deleted\"[All Fields] OR \"deleter\"[All Fields] OR \"deleters\"[All Fields] OR \"deletes\"[All Fields] OR \"deleting\"[All Fields] OR \"deletion s\"[All Fields] OR \"deletional\"[All Fields] OR \"gene deletion\"[MeSH Terms] OR (\"gene\"[All Fields] AND \"deletion\"[All Fields]) OR \"gene deletion\"[All Fields] OR \"deletions\"[All Fields] OR \"sequence deletion\"[MeSH Terms] OR (\"sequence\"[All Fields] AND \"deletion\"[All Fields]) OR \"sequence deletion\"[All Fields] OR \"deletion\"[All Fields])))",
+  "ok": true,
+  "evidence": []
+}

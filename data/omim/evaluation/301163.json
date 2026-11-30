@@ -1,0 +1,38 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "CARDIOMYOPATHY, DILATED, 3C",
+        "symbol": "CMD3C",
+        "phenotype_mim_number": "301163",
+        "gene": "EMD"
+      },
+      "output": [
+        {
+          "pmid": "38337354",
+          "title": "Natural history of dilated cardiomyopathy due to c.77T>C (p.Val26Ala) in emerin protein."
+        },
+        {
+          "pmid": "40065010",
+          "title": "EMD missense variant causes X-linked isolated dilated cardiomyopathy with myocardial emerin deficiency."
+        },
+        {
+          "pmid": "32755394",
+          "title": "Cardiac emerinopathy: a nonsyndromic nuclear envelopathy with increased risk of thromboembolic stroke due to progressive atrial standstill and left ventricular noncompaction."
+        },
+        {
+          "pmid": "18266676",
+          "title": "X-linked nonsyndromic sinus node dysfunction and atrial fibrillation caused by emerin mutation."
+        },
+        {
+          "pmid": "24997722",
+          "title": "Whole exome sequencing identifies a novel EMD mutation in a Chinese family with dilated cardiomyopathy."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/301163"
+  }
+}

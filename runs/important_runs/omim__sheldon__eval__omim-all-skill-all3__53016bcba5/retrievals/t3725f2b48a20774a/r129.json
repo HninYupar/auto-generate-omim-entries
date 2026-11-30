@@ -1,0 +1,82 @@
+{
+  "id": "r129",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "CACNA1A[tiab] AND (\"cognitive deficits\"[tiab] OR \"cognitive deficit\"[tiab]) AND (epilepsy[tiab] OR epileptic[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "6 PubMed hits for 'CACNA1A[tiab] AND (\"cognitive deficits\"[tiab] OR \"cognitive deficit\"[tiab]) AND (epilepsy[tiab] OR epileptic[tiab])'; showing 6 (PubMed read it as: \"CACNA1A\"[Title/Abstract] AND (\"cognitive deficits\"[Title/Abstract] OR \"cognitive deficit\"[Title/Abstract]) AND (\"epilepsy\"[Title/Abstract] OR \"epileptic\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "39110218",
+      "title": "Natural history of non-polyglutamine CACNA1A disease in Austria.",
+      "first_author": "Indelicato E",
+      "year": "2024",
+      "journal": "J Neurol",
+      "doi": "10.1007/s00415-024-12602-y",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41699918",
+      "title": "Tiered modelling of a CACNA1A D1634N mutation linked to ataxia, epilepsy and cognitive deficits.",
+      "first_author": "Niu J",
+      "year": "2026",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awag066",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35548926",
+      "title": "Hippocampus-related cognitive disorders develop in the absence of epilepsy and ataxia in the heterozygous Cacna1a mutant mice tottering.",
+      "first_author": "Nakao A",
+      "year": "2022",
+      "journal": "Channels (Austin)",
+      "doi": "10.1080/19336950.2022.2072449",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40906262",
+      "title": "Altered Gating of Two Ca(V)2.1 Variants Linked to Neurodevelopmental Disorders With Epilepsy and Migraine.",
+      "first_author": "Meza U",
+      "year": "2025",
+      "journal": "FASEB J",
+      "doi": "10.1096/fj.202501708R",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "38689878",
+      "title": "AARS and CACNA1A mutations: diagnostic insights into a case report of uncommon epileptic encephalopathy phenotypes in two siblings.",
+      "first_author": "Romero VI",
+      "year": "2024",
+      "journal": "Front Neurol",
+      "doi": "10.3389/fneur.2024.1376643",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "31468518",
+      "title": "Both gain-of-function and loss-of-function de novo CACNA1A mutations cause severe developmental epileptic encephalopathies in the spectrum of Lennox-Gastaut syndrome.",
+      "first_author": "Jiang X",
+      "year": "2019",
+      "journal": "Epilepsia",
+      "doi": "10.1111/epi.16316",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

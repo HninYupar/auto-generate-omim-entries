@@ -1,0 +1,184 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t943bc38fb573384d--candidate_analysis.batch.1--47e466
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21b95-0f51-77b3-a704-0cb5acc97025
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: NEURODEVELOPMENTAL DISORDER WITH SEIZURES AND CEREBELLAR HYPOPLASIA
+Symbol: NEDSCH
+Phenotype MIM number: 621710
+Gene: ATG12
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: literature-search
+
+Use whichever part fits the stage you are in: plan searches when exploring, run them when testing, judge coverage when comparing and deciding.
+
+**Build queries from concepts.** Split the topic into its two or three core concepts (for example: the condition, the cause, the population). For each concept list every way it is written: current and former names, abbreviations, spelling variants, broader and narrower terms, and the database's controlled vocabulary. Join synonyms within a concept with OR and join concepts with AND. Use field tags to control precision: title/abstract for free text, subject headings for indexed concepts, and fields such as gene or author where the database has them.
+
+**Adjust by result count.** A query that returns nothing or a handful is too narrow: drop a concept, widen a term, or remove a field tag. A query that returns hundreds is too broad: add a concept or restrict to title/abstract. Do not conclude that literature is absent from one failed query; reformulate at least twice from a different angle.
+
+**Chase citations from every key paper.** Once a paper is clearly on topic, use it as a seed: look at papers related to it, papers that cite it, and papers it cites. Relevant work often uses different vocabulary from the query that found the seed, and this is how it is found. Repeat from each new key paper.
+
+**Search more than one way.** Combine at least: the topic's names; its defining features described in plain words; and citation chasing. Sort by date at least once so recent papers are not buried under older, highly ranked ones.
+
+**Stop at saturation, not at the first good result.** Keep a running list of the relevant papers found. Stop when two or three new searches from different angles add nothing to the list.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**Write the criteria first.** Before judging any paper, state the inclusion criteria from the task in your own words: what a paper must report to count, and what does not count. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Judge each candidate on what it reports.** Read the title and abstract, and the record when they are unclear. Decide include, exclude or unsure, and note one line of why, tied to a criterion. Topic words alone are not enough: a paper that mentions the topic but reports something else is excluded; a paper that reports it under different wording is included. A paper that covers several topics is included if it reports the one the task asks about.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason. Resolve each unsure one by looking at it again rather than leaving it out by default.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a verified paper because it seems minor, and do not add one that was not verified.
+
+### Skill: rare-disease-genetics
+
+Use whichever part fits the stage you are in.
+
+**What the literature on a genetic disease consists of.** The papers that establish a gene-disease relationship are usually: the first report(s) of affected patients with variants in the gene, often in one or a few families; later case reports and cohort studies that confirm it and widen the phenotype; and functional or animal-model studies showing how the variants cause the disease. Look for each kind separately; a search tuned to one kind tends to miss the others.
+
+**Names vary.** A disease is often described before it has its current name, or only by its gene and main features ("biallelic variants in GENE cause ..."). Search by gene plus phenotype words, not only by the disease name. Genes have former symbols and aliases; include them. Variant notation (c. and p. changes) and terms for inheritance (de novo, biallelic, homozygous, compound heterozygous, dominant, X-linked) are useful search terms.
+
+**One gene can cause distinct disorders.** The same gene may cause different conditions depending on inheritance, the kind of variant (loss or gain of function) or the part of the protein affected. Numbered or lettered series of a disease name often mark such differences. Work out early which disorder the task concerns: its inheritance, its typical onset and its main features. Then judge every paper by whether it reports that disorder, not merely the same gene.
+
+**New diseases have short literatures.** A recently described disorder may rest on one or two papers. Make sure the founding paper is found, then check for later reports before concluding there are none.
+
+**Observation regions**
+
+3 of 10 regions (room for more)
+- axis `paper type`  [2 regions, 9 observations]
+  - `human_case_reports`: Human patient or family reports, clinical series, or cohort papers describing affected individuals with ATG12 variants and the NEDSCH phenotype.  [6 observations]
+  - `citation_chain`: Papers connected to the founding report by reference lists, citing articles, or PubMed similar-articles links, used to identify earlier and later literature.  [3 observations]
+- axis `search angle`  [1 regions, 2 observations]
+  - `gene_plus_phenotype_queries`: Direct PubMed searches combining ATG12 with phenotype terms such as developmental delay, intellectual disability, seizures, cerebellar hypoplasia, and biallelic/homozygous inheritance terms.  [2 observations]
+
+**Hypotheses**
+
+- [h1] The published core literature on NEDSCH consists of a founding human report of patients with biallelic ATG12 variants and the defining neurologic phenotype, with few or no independent earlier reports.  (tested, region `founding_case_series`)
+  - rationale: For many rare Mendelian neurodevelopmental disorders, the first report is a small case series that establishes gene causality; later papers are often sparse and may only expand the phenotype. This can be tested by finding the earliest paper and checking whether subsequent papers are follow-ups or independent confirmations.
+  - evidence: 5 supporting, 0 refuting
+  - local test notes: Inclusion criterion: a paper must report human patients with ATG12 variants and the requested neurodevelopmental/seizure/cerebellar-hypoplasia disorder, or establish that gene-disease relationship. PMID 41895291 meets it: its title explicitly states biallelic ATG12 variants cause a neurodevelopmental disorder; its record is indexed for Humans, Pedigree, children, neurodevelopmental disorders, and autophagy. Gene-plus-phenotype searches found no earlier ATG12 patient report.
+- [h3] ATG12-related NEDSCH was established by a clear patient-first human report that also supplied functional autophagy evidence, rather than only after a later mechanistic or broad-cohort study.  (tested, region `expanded_followup_mechanism`)
+  - rationale: PMID 41895291 is explicitly a biallelic ATG12 disease-causation report and is indexed for human pedigrees and affected children. Searches for earlier ATG12 neurodevelopmental, biallelic, seizure, and cerebellar-hypoplasia reports found only this paper as an ATG12 disease candidate; citation chasing found only two later general reviews, not a broader patient cohort.
+  - refines h2
+  - evidence: 2 supporting, 0 refuting
+  - local test notes: Checked the founding record, phenotype-oriented and inheritance-oriented searches, alternate genetic candidates, and its reference/citation links. The sole included paper is Lambton et al., 2026, Am J Hum Genet, PMID 41895291, DOI 10.1016/j.ajhg.2026.03.002.
+- [h4] The published core literature on NEDSCH consists of a single founding human report of patients with biallelic ATG12 variants and the defining neurologic phenotype, with no separate earlier ATG12 patient report.  (tested, region `single_founder_only`)
+  - rationale: Rare Mendelian neurodevelopmental disorders are often introduced by one initial family or small series. If searches across gene-plus-phenotype terms and citation chasing return only one ATG12 patient paper, that supports a single-founder literature.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: Inclusion criterion: a paper must report human ATG12-variant patients with the NEDSCH neurologic phenotype, or establish that gene-disease relationship; mechanistic-only papers and other autophagy-gene disorders are excluded. The sole included paper is Lambton et al., 2026, PMID 41895291, “Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.” Gene-plus-phenotype, inheritance, and cerebellar-hypoplasia searches found no separate ATG12 patient report.
+- [h5] ATG12-related NEDSCH was established by a patient-first human report that also supplied functional autophagy evidence, rather than by a later mechanistic-only paper or broad confirmation cohort.  (tested, region `founder_plus_expansion`)
+  - rationale: The founding article can simultaneously present affected individuals and functional studies. If the same paper is the sole ATG12 clinical report and includes mechanism, then separate later establishment papers are unnecessary.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: PMID 41895291 is patient-first by title and PubMed indexing (Humans, Pedigree, Child/Adolescent, Alleles) and also provides autophagy evidence: its title states impaired autophagy and its record is indexed for fibroblasts, HeLa cells, zebrafish, ATG5, and ATG7. The two PubMed citing records are reviews, not confirmation cohorts or case reports. Thus this same human report establishes the relationship and supplies functional evidence.
+
+**Observations so far**
+
+- [o1] The human-case inclusion list contains one verified paper: Lambton et al., “Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder” (2026; PMID 41895291). Its PubMed record identifies a Journal Article indexed for Humans, Pedigree, Child/Child Preschool/Adolescent, Neurodevelopmental Disorders, ATG12, autophagy, fibroblasts, and zebrafish. The title establishes biallelic ATG12 disease causation, while the record supports a patient series with functional work.  [region `human_case_reports`, sources PMID:41895291]
+  - supports h1: This is a clear founding human biallelic-ATG12 report with the required neurodevelopmental disease relationship.
+  - refutes h2: The founding paper itself is patient-oriented and explicitly claims causation, rather than being only a later mechanistic or cohort-based establishment.
+- [o2] Independent gene-plus-phenotype searches were saturated: ATG12 with developmental delay/intellectual disability/microcephaly/hypoplasia returned only PMID 41895291 plus an ATG5 paper (PMID 26812546); ATG12 with biallelic returned PMID 41895291 plus an ATG7 paper (PMID 34313536). ATG12 with seizure/cerebellar-hypoplasia additionally returned animal seizure/autophagy studies (PMIDs 17223264, 24316174, 31678999, 27107699), not ATG12 patient reports. Fetching these records confirmed that they concern ATG5, ATG7, mice, or rats rather than ATG12-NEDSCH.  [region `human_case_reports`, sources PMID:41895291, PMID:26812546, PMID:34313536, PMID:17223264, PMID:24316174, PMID:31678999, PMID:27107699]
+  - supports h1: Across distinct phenotype and inheritance formulations, no independent earlier ATG12 patient report was retrieved.
+  - refutes h2: The apparent alternate literature is mechanistic work on other genes or animal seizure models, not evidence that NEDSCH required a later mechanistic or broad-cohort establishment.
+- [o3] Citation chasing from PMID 41895291 found 55 references, whose returned records were general autophagy or other-gene literature, and only two citing papers. Both citing papers are 2026 reviews—PMID 42886282 on wound-healing autophagy and PMID 42642022 on lysosomal-disorder nosology—not ATG12 patient reports or follow-up cohorts. Similar-article results were likewise dominated by other autophagy-gene disorders (for example ATG7 and ATG9B).  [region `citation_chain`, sources PMID:41895291, PMID:42886282, PMID:42642022]
+  - supports h1: The citation network did not identify an earlier independent ATG12 disease report or a later independent clinical confirmation.
+  - refutes h2: The only identified citations are general reviews, not the proposed later mechanistic or broader-cohort route to establishing this gene-disease relationship.
+- [o4] Comparison check: PMID 41895291 is the only retrieved record directly combining ATG12 disease causation, human/pedigree indexing, and functional autophagy work. The candidate alternatives retrieved by phenotype searches were ATG5/ATG7 papers or animal seizure/autophagy studies, so they do not supply a competing ATG12 patient-first or mechanism-first route.  [region `human_case_reports`, sources PMID:41895291, PMID:26812546, PMID:34313536, PMID:17223264, PMID:24316174, PMID:31678999, PMID:27107699]
+  - supports h1: The comparison leaves one founding ATG12 human report and no independent earlier ATG12 clinical report.
+  - supports h3: The same founding record joins patient ascertainment and functional evidence, rather than separating them into later establishment papers.
+- [o5] Citation-chain comparison: the 55-reference network for PMID 41895291 and its two PubMed citing records did not yield an ATG12-NEDSCH clinical precursor, confirmation cohort, or mechanism-only founding paper. The two citations are broad 2026 reviews, not patient reports.  [region `citation_chain`, sources PMID:41895291, PMID:42886282, PMID:42642022]
+  - supports h1: The citation network is consistent with sparse literature centered on the founding report.
+  - supports h3: No citation-chain evidence supports a distinct later broad-cohort or mechanism-first establishment.
+- [o6] Method check: an ATG12 query restricted to Case Reports, Clinical Study, or Observational Study retrieved six unrelated papers and did not retrieve PMID 41895291. Thus publication-type filtering is not a valid negative test here; the direct PubMed record, phenotype queries, and citation chain were weighted instead.  [region `human_case_reports`, sources PMID:41895291, PMID:28160545, PMID:26940016, PMID:27236888, PMID:33189894, PMID:35612417, PMID:41875760]
+  - neutral h1: This exposes a retrieval limitation but neither supplies nor removes evidence of an earlier ATG12 patient report.
+  - neutral h3: This exposes a publication-type indexing limitation but does not alter the direct evidence in the founding record.
+- [o7] The focused PubMed gene-plus-phenotype search retrieved PMID 41895291 as the only ATG12 paper among nine results plausibly concerning the disease; the remaining displayed records concerned experimental seizure/autophagy models. The title explicitly reports bi-allelic ATG12 variants causing a neurodevelopmental disorder.  [region `gene_plus_phenotype_queries`, sources pubmed_search:gene_phenotype, PMID:41895291]
+  - supports h4: A direct gene-and-NEDSCH-feature search identifies one clinical ATG12 candidate, not an earlier separate patient report.
+  - supports h5: The candidate's title combines biallelic patient genetics with autophagy impairment.
+- [o8] An independent inheritance-oriented PubMed search for ATG12 with biallelic, homozygous, or compound-heterozygous terms returned four records, with PMID 41895291 the only ATG12 clinical candidate; the others were ATG7, ATG5, or nonhuman autophagy work. A separate ATG12 plus cerebellar/hypoplasia search returned exactly one relevant record, again PMID 41895291.  [region `gene_plus_phenotype_queries`, sources pubmed_search:gene_inheritance, pubmed_search:gene_cerebellar, PMID:41895291]
+  - supports h4: Two differently constructed searches converge on the same single ATG12 patient paper and expose no earlier counterpart.
+  - supports h5: The sole result links the biallelic genetic model to the defining cerebellar phenotype.
+- [o9] PubMed fetch of PMID 41895291 confirms a human clinical record indexed with Humans, Pedigree, Child, Child Preschool, Adolescent, Alleles, Neurodevelopmental Disorders, and ATG12. It is also indexed with Autophagy, Fibroblasts, HeLa Cells, Zebrafish, ATG5, and ATG7; together with its title, this supports functional autophagy work alongside patient ascertainment.  [region `human_case_reports`, sources pubmed_fetch:PMID:41895291]
+  - supports h4: The record is a human pedigree/patient report of biallelic ATG12 variants rather than a purely mechanistic paper.
+  - supports h5: The same human report contains clear PubMed-record evidence of cellular and zebrafish autophagy experiments.
+- [o10] Citation chasing from PMID 41895291 found two citing articles, PMIDs 42886282 and 42642022. Fetching both confirms they are reviews on wound-healing autophagy and lysosomal-disorder nosology, respectively, rather than ATG12 patient reports or confirmation cohorts. Similar-article results were other autophagy-gene disorders (for example ATG7 and ATG9B), not ATG12 NEDSCH.  [region `citation_chain`, sources related_papers:41895291:cited_by, related_papers:41895291:similar, pubmed_fetch:PMID:42886282, pubmed_fetch:PMID:42642022]
+  - supports h4: The later citation chain contains no additional ATG12 clinical report.
+  - supports h5: The available later citation chain shows review uptake, not a later clinical expansion or mechanistic-only establishment paper.
+- [o11] A broad ATG12-plus-variants search was noisy (97 hits), dominated in the displayed results by cancer, viral, and general autophagy studies; a more specific ATG12-plus-cerebellar-hypoplasia query isolated only PMID 41895291. The broad search therefore does not itself establish absence of reports, but its lack of another visible clinical candidate is consistent with the focused searches.  [region `human_case_reports`, sources pubmed_search:variants, pubmed_search:phenotype_no_gene_field, PMID:41895291]
+  - neutral h4: The broad search is insufficiently specific to prove a single-founder literature, although the specific phenotype query supports it.
+  - neutral h5: This noisy query does not independently determine whether functional evidence was supplied by the founding report.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.63 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+{"observations":[{"content":"Comparison of the two scope claims: phenotype, inheritance, and cerebellar-hypoplasia PubMed searches each converged on one ATG12 clinical candidate, PMID 41895291. No separately retrieved earlier ATG12 patient paper was found. This supports both claims, but the result is stronger for h1 (“few or no”) than h4’s absolute “no separate” wording because database searches cannot prove universal absence.","region":"gene_plus_phenotype_queries","sources":["pubmed_search:gene_phenotype","pubmed_search:gene_inheritance","pubmed_search:gene_cerebellar","PMID:41895291"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"Multiple independent focused searches support a sparse, founder-centered literature."},{"hypothesis":"h4","relation":"supports","why":"No separate earlier ATG12 patient report was retrieved, while acknowledging absence is search-bounded."}]},{"content":"The direct PubMed record for PMID 41895291 combines human clinical indexing (Humans, Pedigree, children/adolescents, Alleles, Neurodevelopmental Disorders) with functional-model indexing (Autophagy, Fibroblasts, HeLa Cells, Zebrafish). Its title explicitly states that biallelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder. This directly favors the patient-first-plus-function account over a mechanism-only or cohort-only route.","region":"human_case_reports","sources":["pubmed_fetch:PMID:41895291"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The founding record itself contains both human genetic and functional-autophagy evidence."},{"hypothesis":"h5","relation":"supports","why":"The same paper is patient-oriented and functional, rather than a later mechanistic-only or broad-cohort establishment."}]},{"content":"Citation comparison found only two PubMed citing records for PMID 41895291: PMIDs 42886282 and 42642022. Fetching both identifies them as broad reviews, on wound-healing autophagy and lysosomal-disorder nosology, not ATG12 patient reports or confirmation cohorts. Similar-paper results were other autophagy-gene disorders.","region":"citation_chain","sources":["related_papers:41895291:cited_by","related_papers:41895291:similar","pubmed_fetch:PMID:42886282","pubmed_fetch:PMID:42642022"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The observed later citation network adds no independent ATG12 clinical expansion."},{"hypothesis":"h3","relation":"supports","why":"No later mechanism-first or broad-cohort paper was identified."},{"hypothesis":"h4","relation":"supports","why":"The available citation chain did not reveal a separate ATG12 patient report."},{"hypothesis":"h5","relation":"supports","why":"Later citations are reviews rather than a competing establishment study."}]},{"content":"A broad ATG12-plus-variants search was noisy (97 hits), whereas the specific ATG12-plus-cerebellar-hypoplasia search returned only PMID 41895291. Thus the broad result is a retrieval-quality limitation rather than contrary evidence: it does not refute any claim, and the precise search is the relevant comparison.","region":"human_case_reports","sources":["pubmed_search:variants","pubmed_search:phenotype_no_gene_field","PMID:41895291"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"The broad search is not sufficiently specific to assess sparse clinical literature."},{"hypothesis":"h3","relation":"neutral","why":"Noise in this query does not assess patient-first functional evidence."},{"hypothesis":"h4","relation":"neutral","why":"The broad query cannot prove or disprove absolute absence of another report."},{"hypothesis":"h5","relation":"neutral","why":"The broad query does not distinguish the establishment route."}]}],"summary":"The included literature remains one verified paper: Lambton et al., 2026, American Journal of Human Genetics, PMID 41895291, DOI 10.1016/j.ajhg.2026.03.002. The evidence supports all four hypotheses; h1 is the appropriately cautious formulation of the sparse-literature finding, while h3/h5 are jointly supported by the founding record’s human and functional indexing."}
+tokens used
+36,131
+{"observations":[{"content":"Comparison of the two scope claims: phenotype, inheritance, and cerebellar-hypoplasia PubMed searches each converged on one ATG12 clinical candidate, PMID 41895291. No separately retrieved earlier ATG12 patient paper was found. This supports both claims, but the result is stronger for h1 (“few or no”) than h4’s absolute “no separate” wording because database searches cannot prove universal absence.","region":"gene_plus_phenotype_queries","sources":["pubmed_search:gene_phenotype","pubmed_search:gene_inheritance","pubmed_search:gene_cerebellar","PMID:41895291"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"Multiple independent focused searches support a sparse, founder-centered literature."},{"hypothesis":"h4","relation":"supports","why":"No separate earlier ATG12 patient report was retrieved, while acknowledging absence is search-bounded."}]},{"content":"The direct PubMed record for PMID 41895291 combines human clinical indexing (Humans, Pedigree, children/adolescents, Alleles, Neurodevelopmental Disorders) with functional-model indexing (Autophagy, Fibroblasts, HeLa Cells, Zebrafish). Its title explicitly states that biallelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder. This directly favors the patient-first-plus-function account over a mechanism-only or cohort-only route.","region":"human_case_reports","sources":["pubmed_fetch:PMID:41895291"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The founding record itself contains both human genetic and functional-autophagy evidence."},{"hypothesis":"h5","relation":"supports","why":"The same paper is patient-oriented and functional, rather than a later mechanistic-only or broad-cohort establishment."}]},{"content":"Citation comparison found only two PubMed citing records for PMID 41895291: PMIDs 42886282 and 42642022. Fetching both identifies them as broad reviews, on wound-healing autophagy and lysosomal-disorder nosology, not ATG12 patient reports or confirmation cohorts. Similar-paper results were other autophagy-gene disorders.","region":"citation_chain","sources":["related_papers:41895291:cited_by","related_papers:41895291:similar","pubmed_fetch:PMID:42886282","pubmed_fetch:PMID:42642022"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The observed later citation network adds no independent ATG12 clinical expansion."},{"hypothesis":"h3","relation":"supports","why":"No later mechanism-first or broad-cohort paper was identified."},{"hypothesis":"h4","relation":"supports","why":"The available citation chain did not reveal a separate ATG12 patient report."},{"hypothesis":"h5","relation":"supports","why":"Later citations are reviews rather than a competing establishment study."}]},{"content":"A broad ATG12-plus-variants search was noisy (97 hits), whereas the specific ATG12-plus-cerebellar-hypoplasia search returned only PMID 41895291. Thus the broad result is a retrieval-quality limitation rather than contrary evidence: it does not refute any claim, and the precise search is the relevant comparison.","region":"human_case_reports","sources":["pubmed_search:variants","pubmed_search:phenotype_no_gene_field","PMID:41895291"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"The broad search is not sufficiently specific to assess sparse clinical literature."},{"hypothesis":"h3","relation":"neutral","why":"Noise in this query does not assess patient-first functional evidence."},{"hypothesis":"h4","relation":"neutral","why":"The broad query cannot prove or disprove absolute absence of another report."},{"hypothesis":"h5","relation":"neutral","why":"The broad query does not distinguish the establishment route."}]}],"summary":"The included literature remains one verified paper: Lambton et al., 2026, American Journal of Human Genetics, PMID 41895291, DOI 10.1016/j.ajhg.2026.03.002. The evidence supports all four hypotheses; h1 is the appropriately cautious formulation of the sparse-literature finding, while h3/h5 are jointly supported by the founding record’s human and functional indexing."}

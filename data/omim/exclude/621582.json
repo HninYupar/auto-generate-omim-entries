@@ -1,0 +1,30 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "RAS-ASSOCIATED AUTOIMMUNE LEUKOPROLIFERATIVE DISORDER 2",
+        "symbol": "RALD2",
+        "phenotype_mim_number": "621582",
+        "gene": "KRAS"
+      },
+      "output": [
+        {
+          "pmid": "21079152",
+          "title": "Somatic KRAS mutations associated with a human nonmalignant syndrome of autoimmunity and abnormal leukocyte homeostasis."
+        },
+        {
+          "pmid": "24240292",
+          "title": "The expanding spectrum of the autoimmune lymphoproliferative syndromes."
+        },
+        {
+          "pmid": "21063026",
+          "title": "Autoimmune lymphoproliferative syndrome-like disease with somatic KRAS mutation."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621582"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "r33",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "42649079",
+      "31649556",
+      "41253044"
+    ]
+  },
+  "summary": "fetched 3 of 3 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42649079",
+      "title": "PSMF1 Variants in a German Parkinson's Disease Cohort.",
+      "authors": [
+        "Gabbert C",
+        "Much C",
+        "Wengh\u00f6fer A",
+        "Fienemann A",
+        "Schaake S",
+        "L\u00fcth T",
+        "et al."
+      ],
+      "year": "2026",
+      "journal": "Movement disorders : official journal of the Movement Disorder Society",
+      "doi": "10.1002/mds.70473",
+      "pubtype": [
+        "Letter"
+      ],
+      "mesh": [],
+      "abstract": ""
+    },
+    {
+      "pmid": "31649556",
+      "title": "A Conserved Requirement for Fbxo7 During Male Germ Cell Cytoplasmic Remodeling.",
+      "authors": [
+        "Rathje CC",
+        "Randle SJ",
+        "Al Rawi S",
+        "Skinner BM",
+        "Nelson DE",
+        "Majumdar A",
+        "et al."
+      ],
+      "year": "2019",
+      "journal": "Frontiers in physiology",
+      "doi": "10.3389/fphys.2019.01278",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [],
+      "abstract": "Fbxo7 is the substrate-recognition subunit of an SCF-type ubiquitin E3 ligase complex. It has physiologically important functions in regulating mitophagy, proteasome activity and the cell cycle in multiple cell types, like neurons, lymphocytes and erythrocytes. Here, we show that in addition to the previously known Parkinsonian and hematopoietic phenotypes, male mice with reduced Fbxo7 expression are sterile. In these males, despite successful meiosis, nuclear elongation and eviction of histones from chromatin, the developing spermatids are phagocytosed by Sertoli cells during late spermiogenesis, as the spermatids undergo cytoplasmic remodeling. Surprisingly, despite the loss of all germ cells, there was no evidence of the symplast formation and cell sloughing that is typically associated with spermatid death in other mouse sterility models, suggesting that novel cell death and/or cell disposal mechanisms may be engaged in Fbxo7 mutant males. Mutation of the Drosophila Fbxo7 ortholog, nutcracker (ntc) also leads to sterility with germ cell death during cytoplasmic remodeling, indicating that the requirement for Fbxo7 at this stage is conserved. The ntc phenotype was attributed to decreased levels of the proteasome regulator, DmPI31 and reduced proteasome activity. Consistent with the fly model, we observe a reduction in PI31 levels in mutant mice; however, there is no alteration in proteasome activity in whole mouse testes. Our results are consistent with findings that Fbxo7 regulates PI31 protein levels, and indicates that a defect at the late stages of spermiogenesis, possibly due to faulty spatial dynamics of proteasomes during cytoplasmic remodeling, may underlie the fertility phenotype in mice."
+    },
+    {
+      "pmid": "41253044",
+      "title": "The genetics of autosomal recessive early-onset Parkinson's disease.",
+      "authors": [
+        "Cogan G",
+        "Lesage S",
+        "Brice A"
+      ],
+      "year": "2025",
+      "journal": "Current opinion in neurobiology",
+      "doi": "10.1016/j.conb.2025.103141",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh": [
+        "Humans",
+        "Parkinson Disease",
+        "Mutation",
+        "Age of Onset",
+        "Genes, Recessive",
+        "Ubiquitin-Protein Ligases"
+      ],
+      "abstract": "Early-onset Parkinson's disease (EOPD) is usually defined as Parkinson's disease (PD) occurring before the age of 40-50 years. Unlike late-onset PD, EOPD is often due to pathogenic mutations in autosomal recessive genes. Two phenotypes can be distinguished: typical EOPD, which progresses slowly (PRKN, PINK1 and DJ-1), and atypical PD, often associated with additional symptoms (ATP13A2, FBXO7, DNAJC6, VPS13C, SYNJ1, PLA2G6). In this review, we will highlight recent advances and remaining challenges. The frequency of causal genetic mutations and the genotype-phenotype landscape of PRKN-associated PD has been refined. Long-read sequencing has solved several undiagnosed cases with a single PRKN mutation. Five new genes have been reported to contribute to EOPD associated with various neurological signs (PTPA, DAGLB, PSMF1, EPG5, SGIP1). Small molecules targeting PRKN dysfunctions are expected to enter clinical trials in the coming years, paving the way for targeted therapies in EOPD."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "r50",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "GNAI2[tiab] AND (germline[tiab] OR \"de novo\"[tiab]) AND (signaling[tiab] OR functional[tiab] OR \"T cells\"[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "4 PubMed hits for 'GNAI2[tiab] AND (germline[tiab] OR \"de novo\"[tiab]) AND (signaling[tiab] OR functional[tiab] OR \"T cells\"[tiab])'; showing 4 (PubMed read it as: \"GNAI2\"[Title/Abstract] AND (\"germline\"[Title/Abstract] OR \"de novo\"[Title/Abstract]) AND (\"signaling\"[Title/Abstract] OR \"functional\"[Title/Abstract] OR \"T cells\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41632920",
+      "title": "Hepatic GPR75 exacerbates MASH through GNAI2-dependent signaling.",
+      "first_author": "Yang X",
+      "year": "2026",
+      "journal": "Hepatology",
+      "doi": "10.1097/HEP.0000000000001706",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39298586",
+      "title": "Germline mutations in a G protein identify signaling cross-talk in T cells.",
+      "first_author": "Ham H",
+      "year": "2024",
+      "journal": "Science",
+      "doi": "10.1126/science.add8947",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "26275051",
+      "title": "Microarray and Proteomic Analyses of Myeloproliferative Neoplasms with a Highlight on the mTOR Signaling Pathway.",
+      "first_author": "\u010coki\u0107 VP",
+      "year": "2015",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0135463",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25291362",
+      "title": "Mutation analysis of inhibitory guanine nucleotide binding protein alpha (GNAI) loci in young and familial pituitary adenomas.",
+      "first_author": "Demir H",
+      "year": "2014",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0109897",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

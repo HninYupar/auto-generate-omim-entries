@@ -1,0 +1,26 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "SPERMATOGENIC FAILURE 104",
+        "symbol": "SPGF104",
+        "phenotype_mim_number": "621766",
+        "gene": "CCDC9"
+      },
+      "output": [
+        {
+          "pmid": "38073178",
+          "title": "Genome sequencing of Pakistani families with male infertility identifies deleterious genotypes in SPAG6, CCDC9, TKTL1, TUBA3C, and M1AP."
+        },
+        {
+          "pmid": "31502483",
+          "title": "CCDC9 is identified as a novel candidate gene of severe asthenozoospermia."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621766"
+  }
+}

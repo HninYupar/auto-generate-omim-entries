@@ -1,0 +1,608 @@
+{
+  "id": "r36",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(SAT1[tiab] OR \"spermidine/spermine N1-acetyltransferase\"[tiab]) AND (missense[tiab] OR \"gain of function\"[tiab] OR duplication[tiab] OR regulatory[tiab] OR dominant[tiab] OR hypomorphic[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "91 PubMed hits for '(SAT1[tiab] OR \"spermidine/spermine N1-acetyltransferase\"[tiab]) AND (missense[tiab] OR \"gain of function\"[tiab] OR duplication[tiab] OR regulatory[tiab] OR dominant[tiab] OR hypomorphic[tiab])'; showing 50 (PubMed read it as: (\"SAT1\"[Title/Abstract] OR \"spermidine/spermine N1-acetyltransferase\"[Title/Abstract]) AND (\"missense\"[Title/Abstract] OR \"gain of function\"[Title/Abstract] OR \"duplication\"[Title/Abstract] OR \"regulatory\"[Title/Abstract] OR \"dominant\"[Title/Abstract] OR \"hypomorphic\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40460833",
+      "title": "Efflux of N1-acetylspermidine from hepatoma fosters macrophage-mediated immune suppression to dampen immunotherapeutic efficacy.",
+      "first_author": "Liu ZY",
+      "year": "2025",
+      "journal": "Immunity",
+      "doi": "10.1016/j.immuni.2025.05.006",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38547055",
+      "title": "The MUC1-HIF-1\u03b1 signaling axis regulates pancreatic cancer pathogenesis through polyamine metabolism remodeling.",
+      "first_author": "Murthy D",
+      "year": "2024",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.2315509121",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "41340461",
+      "title": "Ferroptosis-Related Gene SAT1 Contributes to Immune Responses in Acute Pancreatitis.",
+      "first_author": "Zhou K",
+      "year": "2025",
+      "journal": "J Gene Med",
+      "doi": "10.1002/jgm.70063",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "20095967",
+      "title": "Polyamine homoeostasis.",
+      "first_author": "Persson L",
+      "year": "2009",
+      "journal": "Essays Biochem",
+      "doi": "10.1042/bse0460002",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "28795233",
+      "title": "Bicarbonate Transport During Enamel Maturation.",
+      "first_author": "Yin K",
+      "year": "2017",
+      "journal": "Calcif Tissue Int",
+      "doi": "10.1007/s00223-017-0311-2",
+      "pubtype": [
+        "Journal Article",
+        "Review",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "40023161",
+      "title": "The polyamine-regulating enzyme SSAT1 impairs tissue regulatory T\u00a0cell function in chronic cutaneous inflammation.",
+      "first_author": "Neuwirth T",
+      "year": "2025",
+      "journal": "Immunity",
+      "doi": "10.1016/j.immuni.2025.02.011",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34721539",
+      "title": "A Systematic Review of Transcriptional Dysregulation in Huntington's Disease Studied by RNA Sequencing.",
+      "first_author": "Malla B",
+      "year": "2021",
+      "journal": "Front Genet",
+      "doi": "10.3389/fgene.2021.751033",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "19589128",
+      "title": "Polyamine catabolism and disease.",
+      "first_author": "Casero RA",
+      "year": "2009",
+      "journal": "Biochem J",
+      "doi": "10.1042/BJ20090598",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "38082321",
+      "title": "Prevention and treatment of osteoporosis with natural products: Regulatory mechanism based on cell ferroptosis.",
+      "first_author": "Yang Y",
+      "year": "2023",
+      "journal": "J Orthop Surg Res",
+      "doi": "10.1186/s13018-023-04448-3",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "37438615",
+      "title": "Genetics of SLE: mechanistic insights from monogenic disease and disease-associated variants.",
+      "first_author": "Vinuesa CG",
+      "year": "2023",
+      "journal": "Nat Rev Nephrol",
+      "doi": "10.1038/s41581-023-00732-x",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "28209551",
+      "title": "Sero-prevalence, risk factors and distribution of foot and mouth disease in Ethiopia.",
+      "first_author": "Abdela N",
+      "year": "2017",
+      "journal": "Acta Trop",
+      "doi": "10.1016/j.actatropica.2017.02.017",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "40382847",
+      "title": "KLF15 prevents ferroptosis in vascular smooth muscle cells via interacting with p53.",
+      "first_author": "Fang G",
+      "year": "2025",
+      "journal": "Biochem Biophys Res Commun",
+      "doi": "10.1016/j.bbrc.2025.152029",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17009297",
+      "title": "New pFA-cassettes for PCR-based gene manipulation in Candida albicans.",
+      "first_author": "Schaub Y",
+      "year": "2006",
+      "journal": "J Basic Microbiol",
+      "doi": "10.1002/jobm.200510133",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23326562",
+      "title": "Duplication and diversification of the spermidine/spermine N1-acetyltransferase 1 genes in zebrafish.",
+      "first_author": "Lien YC",
+      "year": "2013",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0054017",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41370380",
+      "title": "HERVH-derived eRNA activates a super-enhancer-driven ALDH1A3/SAT1 axis to promote ferroptosis escape and pancreatic cancer development.",
+      "first_author": "Yuan L",
+      "year": "2025",
+      "journal": "Sci Adv",
+      "doi": "10.1126/sciadv.aea9074",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31399646",
+      "title": "Spermidine/spermine N1-acetyltransferase 1 is a gene-specific transcriptional regulator that drives brain tumor aggressiveness.",
+      "first_author": "Thakur VS",
+      "year": "2019",
+      "journal": "Oncogene",
+      "doi": "10.1038/s41388-019-0917-0",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "15474295",
+      "title": "The SAT1 flipper, an optimized tool for gene disruption in Candida albicans.",
+      "first_author": "Reuss O",
+      "year": "2004",
+      "journal": "Gene",
+      "doi": "10.1016/j.gene.2004.06.021",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "39844083",
+      "title": "The role of 1-Deoxysphingolipids and Polyamines in the pathogenesis of placental syndrome.",
+      "first_author": "Guleroglu FY",
+      "year": "2025",
+      "journal": "BMC Pregnancy Childbirth",
+      "doi": "10.1186/s12884-025-07175-1",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39830759",
+      "title": "Inhibition of miR-9-3p facilitates ferroptosis by activating SAT1/p53 pathway in lung adenocarcinoma.",
+      "first_author": "Wu A",
+      "year": "2024",
+      "journal": "Transl Lung Cancer Res",
+      "doi": "10.21037/tlcr-24-762",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "20460526",
+      "title": "Androgen receptor requires JunD as a coactivator to switch on an oxidative stress generation pathway in prostate cancer cells.",
+      "first_author": "Mehraein-Ghomi F",
+      "year": "2010",
+      "journal": "Cancer Res",
+      "doi": "10.1158/0008-5472.CAN-09-3596",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "18349109",
+      "title": "Spermidine/spermine-N(1)-acetyltransferase: a key metabolic regulator.",
+      "first_author": "Pegg AE",
+      "year": "2008",
+      "journal": "Am J Physiol Endocrinol Metab",
+      "doi": "10.1152/ajpendo.90217.2008",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "39041636",
+      "title": "Identifying Oncogenic Missense Single Nucleotide Polymorphisms in Human SAT1 Gene Using Computational Algorithms and Molecular Dynamics Tools.",
+      "first_author": "Mozibullah M",
+      "year": "2024",
+      "journal": "Cancer Rep (Hoboken)",
+      "doi": "10.1002/cnr2.2130",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37684512",
+      "title": "Synergistic antitumor efficacy of gemcitabine and cisplatin to induce ferroptosis in pancreatic ductal adenocarcinoma via Sp1-SAT1-polyamine metabolism pathway.",
+      "first_author": "Wei W",
+      "year": "2024",
+      "journal": "Cell Oncol (Dordr)",
+      "doi": "10.1007/s13402-023-00870-1",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40141284",
+      "title": "Single-Cell Analysis of Molecular Mechanisms in Rapid Antler Osteogenesis During Growth and Ossification Stages.",
+      "first_author": "Zhang R",
+      "year": "2025",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms26062642",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36247089",
+      "title": "Exploring Potential Biomarkers, Ferroptosis Mechanisms, and Therapeutic Targets Associated with Cutaneous Squamous Cell Carcinoma via Integrated Transcriptomic Analysis.",
+      "first_author": "Su W",
+      "year": "2022",
+      "journal": "J Healthc Eng",
+      "doi": "10.1155/2022/3524022",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36407421",
+      "title": "Expression pattern and diagnostic value of ferroptosis-related genes in acute myocardial infarction.",
+      "first_author": "Wu J",
+      "year": "2022",
+      "journal": "Front Cardiovasc Med",
+      "doi": "10.3389/fcvm.2022.993592",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "8549747",
+      "title": "Different localization of spermidine/spermine N1-acetyltransferase and ornithine decarboxylase transcripts in the rat kidney.",
+      "first_author": "Bettuzzi S",
+      "year": "1995",
+      "journal": "FEBS Lett",
+      "doi": "10.1016/0014-5793(95)01359-8",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39391321",
+      "title": "Comprehensive metabolomics and transcriptomics analyses investigating the regulatory effects of different sources of dietary astaxanthin on the antioxidant and immune functions of commercial-sized rainbow trout.",
+      "first_author": "Chen L",
+      "year": "2024",
+      "journal": "Front Immunol",
+      "doi": "10.3389/fimmu.2024.1408168",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40672390",
+      "title": "Bioinformatics analysis and experimental validation of ferroptosis genes in heart failure and atrial fibrillation.",
+      "first_author": "Wang Z",
+      "year": "2025",
+      "journal": "Front Genet",
+      "doi": "10.3389/fgene.2025.1541342",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "23463324",
+      "title": "Efficient gene targeting in a Candida guilliermondii non-homologous end-joining pathway-deficient strain.",
+      "first_author": "Foureau E",
+      "year": "2013",
+      "journal": "Biotechnol Lett",
+      "doi": "10.1007/s10529-013-1169-7",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39488307",
+      "title": "Identification of ferroptosis-related genes associated with diffuse large B-cell lymphoma via bioinformatics and machine learning approaches.",
+      "first_author": "Jia Z",
+      "year": "2024",
+      "journal": "Int J Biol Macromol",
+      "doi": "10.1016/j.ijbiomac.2024.137117",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36174040",
+      "title": "Regulation of Parkinson's disease-associated genes by Pumilio proteins and microRNAs in SH-SY5Y neuronal cells.",
+      "first_author": "Snoderly-Foster LJ",
+      "year": "2022",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0275235",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "41891977",
+      "title": "Succinylation modification in diabetes and diabetic complications: Mechanisms and functions (Review).",
+      "first_author": "Xiong Y",
+      "year": "2026",
+      "journal": "Mol Med Rep",
+      "doi": "10.3892/mmr.2026.13859",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "35968963",
+      "title": "An Adjuvant-Based Approach Enables the Use of Dominant HYG and KAN Selectable Markers in Candida albicans.",
+      "first_author": "Park SO",
+      "year": "2022",
+      "journal": "mSphere",
+      "doi": "10.1128/msphere.00347-22",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "38608471",
+      "title": "Corosolic acid delivered by exosomes from Eriobotrya japonica decreased pancreatic cancer cell proliferation and invasion by inducing SAT1-mediated ferroptosis.",
+      "first_author": "Jin M",
+      "year": "2024",
+      "journal": "Int Immunopharmacol",
+      "doi": "10.1016/j.intimp.2024.111939",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "17058478",
+      "title": "High throughput sequencing and comparative genomics of foot-and-mouth disease virus.",
+      "first_author": "Carrillo C",
+      "year": "2006",
+      "journal": "Dev Biol (Basel)",
+      "doi": "10.1128/jvi.79.10.6487",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37343378",
+      "title": "Polyamine catabolism is concentrated in tumor-associated histiocytes in diffuse large B-cell lymphoma and classic Hodgkin lymphoma.",
+      "first_author": "Bronson AS",
+      "year": "2023",
+      "journal": "Pathol Res Pract",
+      "doi": "10.1016/j.prp.2023.154627",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "9731498",
+      "title": "Lysosomal sequestration of polyamine analogues in Chinese hamster ovary cells resistant to the S-adenosylmethionine decarboxylase inhibitor, CGP-48664.",
+      "first_author": "Kramer DL",
+      "year": "1998",
+      "journal": "Cancer Res",
+      "doi": "",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "40696559",
+      "title": "Exploring Immunogenetic Mechanisms in Parkinson's Disease Using Single-Cell Transcriptomics and Mendelian Randomization.",
+      "first_author": "Xu D",
+      "year": "2025",
+      "journal": "Curr Pharm Biotechnol",
+      "doi": "10.2174/0113892010378080250711022253",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39183397",
+      "title": "CONSORT article: Single-cell sequencing analysis revealed CMKLR1+ macrophage as a subpopulation of macrophage with tumor-suppressive characteristics in oral squamous cell carcinoma.",
+      "first_author": "Lou J",
+      "year": "2024",
+      "journal": "Medicine (Baltimore)",
+      "doi": "10.1097/MD.0000000000039399",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41763496",
+      "title": "Deciphering sorafenib resistance in hepatocellular carcinoma via ferroptotic mechanisms.",
+      "first_author": "Che L",
+      "year": "2026",
+      "journal": "Biochim Biophys Acta Rev Cancer",
+      "doi": "10.1016/j.bbcan.2026.189566",
+      "pubtype": [
+        "Journal Article",
+        "Review",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38302507",
+      "title": "Characterization of antibiotic resistance genes and mobile genetic elements in Escherichia coli isolated from captive black bears.",
+      "first_author": "Liu H",
+      "year": "2024",
+      "journal": "Sci Rep",
+      "doi": "10.1038/s41598-024-52622-2",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "38886541",
+      "title": "Integrated analysis of single-cell RNA\u00a0sequencing and bulk RNA data reveals gene regulatory networks and targets in dilated cardiomyopathy.",
+      "first_author": "Zhang M",
+      "year": "2024",
+      "journal": "Sci Rep",
+      "doi": "10.1038/s41598-024-64693-2",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "38818906",
+      "title": "Silencing HEATR1 Rescues Cisplatin Resistance of Non-small Cell Lung Cancer by Inducing Ferroptosis via the p53/SAT1/ALOX15 Axis.",
+      "first_author": "Ma X",
+      "year": "2025",
+      "journal": "Curr Cancer Drug Targets",
+      "doi": "10.2174/0115680096284068240506095417",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "8670140",
+      "title": "Structure and critical residues at the active site of spermidine/spermine-N1-acetyltransferase.",
+      "first_author": "Coleman CS",
+      "year": "1996",
+      "journal": "Biochem J",
+      "doi": "10.1042/bj3160697",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "19473115",
+      "title": "Spermine analogue-regulated expression of spermidine/spermine N1-acetyltransferase and its effects on depletion of intracellular polyamine pools in mouse fetal fibroblasts.",
+      "first_author": "Uimari A",
+      "year": "2009",
+      "journal": "Biochem J",
+      "doi": "10.1042/BJ20090411",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37398038",
+      "title": "Expanding the toolkit for genetic manipulation and discovery in Candida species using a CRISPR ribonucleoprotein-based approach.",
+      "first_author": "Gregor JB",
+      "year": "2023",
+      "journal": "bioRxiv",
+      "doi": "10.1101/2023.06.16.545382",
+      "pubtype": [
+        "Preprint",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "12798351",
+      "title": "Expression of spermidine/spermine N1-acetyltransferase in HeLa cells is regulated by amino acid sufficiency.",
+      "first_author": "Aubel C",
+      "year": "2003",
+      "journal": "Int J Biochem Cell Biol",
+      "doi": "10.1016/s1357-2725(03)00098-0",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "1628366",
+      "title": "Regulatory and antiproliferative effects of N-alkylated polyamine analogues in human and hamster pancreatic adenocarcinoma cell lines.",
+      "first_author": "Chang BK",
+      "year": "1992",
+      "journal": "Cancer Chemother Pharmacol",
+      "doi": "10.1007/BF00686309",
+      "pubtype": [
+        "Comparative Study",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S.",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "9852135",
+      "title": "The identification of a cis-element and a trans-acting factor involved in the response to polyamines and polyamine analogues in the regulation of the human spermidine/spermine N1-acetyltransferase gene transcription.",
+      "first_author": "Wang Y",
+      "year": "1998",
+      "journal": "J Biol Chem",
+      "doi": "10.1074/jbc.273.51.34623",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    }
+  ]
+}

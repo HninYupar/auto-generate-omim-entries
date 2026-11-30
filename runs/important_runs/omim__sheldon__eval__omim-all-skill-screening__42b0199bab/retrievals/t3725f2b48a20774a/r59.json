@@ -1,0 +1,112 @@
+{
+  "id": "r59",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "36063114",
+      "40703772",
+      "39781574"
+    ]
+  },
+  "summary": "fetched 3 of 3 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "36063114",
+      "title": "Biallelic CACNA1A variants: Review of literature and report of a child with drug-resistant epilepsy and developmental delay.",
+      "authors": [
+        "Wong-Spracklen VMY",
+        "Kolesnik A",
+        "Eck J",
+        "Sabanathan S",
+        "Spasic-Boskovic O",
+        "Maw A",
+        "et al."
+      ],
+      "year": "2022",
+      "journal": "American journal of medical genetics. Part A",
+      "doi": "10.1002/ajmg.a.62960",
+      "pubtype": [
+        "Case Reports",
+        "Review",
+        "Research Support, Non-U.S. Gov't",
+        "Journal Article"
+      ],
+      "mesh": [
+        "Atrophy",
+        "Calcium Channels",
+        "Child",
+        "Child, Preschool",
+        "Drug Resistant Epilepsy",
+        "Epilepsy",
+        "Family",
+        "Female",
+        "Humans",
+        "Mutation, Missense",
+        "Calcium Channels, N-Type"
+      ],
+      "abstract": "Biallelic variants in CACNA1A have previously been reported in nine individuals (four families) presenting with epilepsy and cognitive impairments of variable severity and age-of-onset. Here, we describe a child who presented at 6 months of age with drug-resistant epilepsy and developmental delay. At 10\u2009years of age, she has profound impairments in motor function and communication. MRI was initially unremarkable, but progressed to severe cerebellar atrophy by age 3\u2009years. Next Generation Sequencing and panel analysis identified a maternally inherited truncating variant c.2042_2043delAG, p.(Gln681ArgfsTer100) and paternally inherited missense variant c.1693G>A, p.(Glu565Lys). In contrast to previously reported biallelic cases, parents carrying these monoallelic variants did not display clear signs of a CACNA1A-associated syndrome. In conclusion, we provide further evidence that biallelic CACNA1A variants can cause a severe epileptic and developmental encephalopathy with progressive cerebellar atrophy, and highlight complexities of genetic counseling in such situations."
+    },
+    {
+      "pmid": "40703772",
+      "title": "Prolonged apnea in a boy with epilepsy and a novel gain-of-function missense CACNA1A variant indicating SUDEP risk.",
+      "authors": [
+        "Pelizzari S",
+        "Campiglio M",
+        "El Ghaleb Y",
+        "Bierhals T",
+        "Hempel M",
+        "Denecke J",
+        "et al."
+      ],
+      "year": "2025",
+      "journal": "Frontiers in neurology",
+      "doi": "10.3389/fneur.2025.1582548",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [],
+      "abstract": "INTRODUCTION: The CACNA1A gene encodes the pore-forming subunit of the Cav2.1 (P/Q type) neuronal calcium channel and pathogenic variants cause a variety of neurological disorders including episodic and congenital ataxia, familial hemiplegic migraine, developmental delay and epilepsy. Multiple types of seizures have been described in affected patients, including status epilepticus as the first manifestation. In mice harboring the homozygous gain-of-function variant p.Ser218Leu, seizures leading to SUDEP triggered by brainstem spreading depolarization with subsequent apnea and cardiac arrest have been reported.\nMETHODS: Clinical, genetic and functional data are presented.\nRESULTS AND DISCUSSION: The 9-year-old boy with global developmental delay and congenital ataxia developed recurrent seizures and status epilepticus with prolonged, life-threatening apnea implying a high risk for SUDEP. Genetic testing showed a novel de novo missense variant in CACNA1A (c.5398T>A, p.Phe1800Ile). Functional analysis revealed a gain of channel function as the molecular pathomechanism. Therefore, an increased risk of SUDEP in patients with CACNA1-associated epilepsy seems reasonable and preventive strategies should be discussed with caregivers."
+    },
+    {
+      "pmid": "39781574",
+      "title": "Exploring the association between familial hemiplegic migraine genes (CACNA1A, ATP1A2 and SCN1A) with migraine and epilepsy: A UK Biobank exome-wide association study.",
+      "authors": [
+        "Staehr C",
+        "Nyegaard M",
+        "Bach FW",
+        "Rohde PD",
+        "Matchkov VV"
+      ],
+      "year": "2025",
+      "journal": "Cephalalgia : an international journal of headache",
+      "doi": "10.1177/03331024241306103",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Humans",
+        "NAV1.1 Voltage-Gated Sodium Channel",
+        "Female",
+        "Epilepsy",
+        "Male",
+        "Calcium Channels",
+        "Sodium-Potassium-Exchanging ATPase",
+        "Middle Aged",
+        "United Kingdom",
+        "Adult",
+        "Migraine with Aura",
+        "Biological Specimen Banks",
+        "Aged",
+        "Genome-Wide Association Study",
+        "Genetic Predisposition to Disease",
+        "Exome",
+        "Exome Sequencing",
+        "UK Biobank",
+        "Calcium Channels, N-Type"
+      ],
+      "abstract": "BACKGROUND: Familial hemiplegic migraine (FHM) types 1-3 are associated with protein-altering genetic variants in CACNA1A, ATP1A2 and SCN1A, respectively. These genes have also been linked to epilepsy. Previous studies primarily focused on phenotypes, examining genetic variants in individuals with characteristic FHM symptoms. This study aimed to investigate the association of FHM genetic variation with migraine and epilepsy, utilizing a genotype-first approach.\nMETHODS: Whole-exome sequence data from 454,706 individuals from the UK Biobank were examined for self-reported and inpatient-diagnosed migraine and epilepsy. Carriers were compared with non-carriers in a burden analysis using logistic regression while accounting for age, biological sex and UK Biobank assessment center. A machine learning-based approach was employed to predict whether variants resulted in gain-of-function (GoF), loss-of-function (LoF) or neutral effects.\nRESULTS: Heterozygous carriers of GoF CACNA1A variants, LoF ATP1A2 variants or neutral SCN1A variants were at increased risk of migraine. Homozygous carriers of neutral SCN1A variants were also associated with migraine but these carriers showed a reduced disease risk of epilepsy.\nCONCLUSIONS: Heterozygous genotypes in all three FHM genes were associated with migraine but not epilepsy in this genotype-focused study. Homozygous SCN1A genotypes also showed increased disease risk of migraine, yet these carriers were protected against epilepsy."
+    }
+  ]
+}

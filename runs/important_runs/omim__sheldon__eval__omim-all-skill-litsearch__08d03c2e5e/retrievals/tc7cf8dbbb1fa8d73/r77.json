@@ -1,0 +1,61 @@
+{
+  "id": "r77",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "12445518",
+      "38489184"
+    ]
+  },
+  "summary": "fetched 2 of 2 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "12445518",
+      "title": "Systemic lupus erythematosus and related autoimmune diseases are antigen-driven, epigenetic diseases.",
+      "authors": [
+        "Brooks WH"
+      ],
+      "year": "2002",
+      "journal": "Medical hypotheses",
+      "doi": "10.1016/s0306-9877(02)00322-5",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, U.S. Gov't, P.H.S."
+      ],
+      "mesh": [
+        "Autoantigens",
+        "Autoimmune Diseases",
+        "DNA Methylation",
+        "Humans",
+        "Lupus Erythematosus, Systemic",
+        "Models, Genetic",
+        "Polyamines",
+        "RNA-Directed DNA Polymerase"
+      ],
+      "abstract": "Autoimmune diseases result when cellular stresses (ex UV, cell cycle, hormones, viruses, and/or drugs) induce altered expression of polyamines, leading to chromatin disruption, interference with chromatin methylation, exposure of sequestered genes, and interference with tissue-specific processes. Exposure of previously sequestered Alu and LINE-1 sequences can lead to reverse transcription of Alu-RNA (and other transcripts) by the LINE-1 reverse transcriptase, yielding autoantigenic, hypomethylated DNA fragments. Release from the cell of the hypomethylated DNA fragments, along with polyamine-associated nucleoprotein complexes formed with the fragments, would elicit the autoimmune response. Loss of gene control due to hypomethylation and chromatin disruption by polyamines or other factors can include loss of dosage compensation from the inactive X chromosome for spermine synthase and spermidine/spermine N(1)-acetyltransferase at Xp22.1. This leads to ongoing altered polyamine levels. Thus, autoimmune diseases result from epigenetic changes that lead to autoantigen generation."
+    },
+    {
+      "pmid": "38489184",
+      "title": "Polyamine Dysregulation and Nucleolar Disruption in Alzheimer's Disease.",
+      "authors": [
+        "Brooks WH"
+      ],
+      "year": "2024",
+      "journal": "Journal of Alzheimer's disease : JAD",
+      "doi": "10.3233/JAD-231184",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Humans",
+        "Polyamines",
+        "Alzheimer Disease",
+        "Cell Nucleolus",
+        "Autoimmune Diseases",
+        "RNA"
+      ],
+      "abstract": "A hypothesis of Alzheimer's disease etiology is proposed describing how cellular stress induces excessive polyamine synthesis and recycling which can disrupt nucleoli. Polyamines are essential in nucleolar functions, such as RNA folding and ribonucleoprotein assembly. Changes in the nucleolar pool of anionic RNA and cationic polyamines acting as counterions can cause significant nucleolar dynamics. Polyamine synthesis reduces S-adenosylmethionine which, at low levels, triggers tau phosphorylation. Also, polyamine recycling reduces acetyl-CoA needed for acetylcholine, which is low in Alzheimer's disease. Extraordinary nucleolar expansion and/or contraction can disrupt epigenetic control in peri-nucleolar chromatin, such as chromosome 14 with the presenilin-1 gene; chromosome 21 with the amyloid precursor protein gene; chromosome 17 with the tau gene; chromosome 19 with the APOE4 gene; and the inactive X chromosome (Xi; aka \"nucleolar satellite\") with normally silent spermine synthase (polyamine synthesis) and spermidine/spermine-N1-acetyltransferase (polyamine recycling) alleles. Chromosomes 17, 19 and the Xi have high concentrations of Alu elements which can be transcribed by RNA polymerase III if positioned nucleosomes are displaced from the Alu elements. A sudden flood of Alu RNA transcripts can competitively bind nucleolin which is usually bound to Alu sequences in structural RNAs that stabilize the nucleolar heterochromatic shell. This Alu competition leads to loss of nucleolar integrity with leaking of nucleolar polyamines that cause aggregation of phosphorylated tau. The hypothesis was developed with key word searches (e.g., PubMed) using relevant terms (e.g., Alzheimer's, lupus, nucleolin) based on a systems biology approach and exploring autoimmune disease tautology, gaining synergistic insights from other diseases."
+    }
+  ]
+}

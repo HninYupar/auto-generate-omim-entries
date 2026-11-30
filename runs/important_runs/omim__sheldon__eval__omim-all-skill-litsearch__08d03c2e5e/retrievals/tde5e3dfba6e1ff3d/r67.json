@@ -1,0 +1,37 @@
+{
+  "id": "r67",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"combined immunodeficiency\"[tiab] OR \"severe combined immunodeficiency\"[tiab] OR \"immunologic deficiency syndromes\"[mh]) AND (\"signaling threshold-regulating transmembrane adaptor 1\"[tiab] OR SIT1[tiab] OR \"SIT-1\"[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "2 PubMed hits for '(\"combined immunodeficiency\"[tiab] OR \"severe combined immunodeficiency\"[tiab] OR \"immunologic deficiency syndromes\"[mh]) AND (\"signaling threshold-regulating transmembrane adaptor 1\"[tiab] OR SIT1[tiab] OR \"SIT-1\"[tiab])'; showing 2 (PubMed read it as: (\"combined immunodeficiency\"[Title/Abstract] OR \"severe combined immunodeficiency\"[Title/Abstract] OR \"immunologic deficiency syndromes\"[MeSH Terms]) AND (\"signaling threshold-regulating transmembrane adaptor 1\"[Title/Abstract] OR \"SIT1\"[Title/Abstract] OR \"SIT-1\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42128181",
+      "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.",
+      "first_author": "Chen P",
+      "year": "2026",
+      "journal": "J Allergy Clin Immunol",
+      "doi": "10.1016/j.jaci.2026.03.030",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38252727",
+      "title": "Molecular epidemiology and drug resistance of Mycobacterium tuberculosis in a tertiary care hospital in northeastern Mexico.",
+      "first_author": "Flores-Ar\u00e9chiga A",
+      "year": "2023",
+      "journal": "J Infect Dev Ctries",
+      "doi": "10.3855/jidc.18026",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

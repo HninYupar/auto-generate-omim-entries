@@ -1,0 +1,253 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t01a89aa912e878d6--candidate_analysis.batch.1--91a579
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21bc5-c0e8-7bc2-a005-6b3b2823cf1d
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: NEURODEGENERATION, CHILDHOOD-ONSET, WITH MOVEMENT DISORDERS, COGNITIVE DECLINE, AND BRAIN ABNORMALITIES
+Symbol: CONDMCB
+Phenotype MIM number: 621694
+Gene: PSMF1
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: rare-disease-genetics
+
+Use whichever part fits the stage you are in.
+
+**What the literature on a genetic disease consists of.** The papers that establish a gene-disease relationship are usually: the first report(s) of affected patients with variants in the gene, often in one or a few families; later case reports and cohort studies that confirm it and widen the phenotype; and functional or animal-model studies showing how the variants cause the disease. Look for each kind separately; a search tuned to one kind tends to miss the others.
+
+**Names vary.** A disease is often described before it has its current name, or only by its gene and main features ("biallelic variants in GENE cause ..."). Search by gene plus phenotype words, not only by the disease name. Genes have former symbols and aliases; include them. Variant notation (c. and p. changes) and terms for inheritance (de novo, biallelic, homozygous, compound heterozygous, dominant, X-linked) are useful search terms.
+
+**One gene can cause distinct disorders.** The same gene may cause different conditions depending on inheritance, the kind of variant (loss or gain of function) or the part of the protein affected. Numbered or lettered series of a disease name often mark such differences. Work out early which disorder the task concerns: its inheritance, its typical onset and its main features. Then judge every paper by whether it reports that disorder, not merely the same gene.
+
+**New diseases have short literatures.** A recently described disorder may rest on one or two papers. Make sure the founding paper is found, then check for later reports before concluding there are none.
+
+**Observation regions**
+
+8 of 10 regions (room for more)
+- axis `PubMed search angle`  [6 regions, 11 observations]
+  - `Gene-plus-phenotype search`: Searches combining PSMF1 with the disease terms, movement disorder terms, cognitive decline, brain abnormalities, or childhood onset.  [4 observations]
+  - `Gene-plus-inheritance search`: Searches combining PSMF1 with inheritance terms such as biallelic, homozygous, compound heterozygous, or recessive.  [4 observations]
+  - `Functional follow-up search`: Searches for PSMF1 with fibroblasts, mitochondria, mouse, drosophila, zebrafish, or functional/mechanistic terms.  [1 observations]
+  - `Founder report search`: Searches aimed at the first disease-defining patient paper using gene-plus-phenotype, gene-plus-inheritance, and exact/near phenotype wording.  [1 observations]
+  - `Follow-up clinical search`: Searches aimed at later clinical reports, cohort letters, case series, or reviews that might add patients or broaden the phenotype.  [1 observations]
+  - `Mechanism search`: Searches aimed at functional PSMF1/PI31 literature in fibroblasts, mitochondria, mouse, Drosophila, proteasome, axonal transport, or synaptic development.  [0 observations]
+- axis `general`  [2 regions, 16 observations]
+  - `Primary case series`:   [10 observations]
+  - `Functional or mechanistic support`:   [6 observations]
+
+**Hypotheses**
+
+- [h8] The published CONDMCB evidence is currently anchored by the main peer-reviewed PSMF1 patient paper; PMID 42649079 is a later PSMF1 cohort letter that should be treated as a candidate follow-up until its patient-level relevance and phenotype contribution can be independently verified.  (tested, region `Primary case series`)
+  - rationale: The claim wins on the existence of a later PSMF1 cohort-oriented letter (o8), so it should not be shelved. But the original assertion that combined reports broaden phenotype is unsupported: the letter has no PubMed abstract or MeSH data and no verified independent CONDMCB patient evidence (o11, o13), while additional records are mechanistic rather than clinical follow-up (o14).
+  - refines h7
+  - evidence: 9 supporting, 0 refuting
+  - local test notes: PubMed probes completed successfully. Artifact limitation: PMID 42649079 has no PubMed abstract or MeSH terms, so its patient-level content cannot be verified from this record; this is not evidence that it has no patients. No claim revision is warranted, and another iteration would not add material evidence within PubMed.
+- [h10] The published CONDMCB literature is centered on a single peer-reviewed human PSMF1 case series that establishes the disease gene, with any earlier preprint being only its prior version.  (tested, region `Primary case series`)
+  - rationale: For a very recent Mendelian disease, the key evidence is often one founding patient paper plus a preprint; if PubMed retrieves the peer-reviewed paper under phenotype and recessive-search terms, that paper is likely the main published genetic-cause report.
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: Verified the primary human genetic-cause report (PMID 41986367), its prior medRxiv version (PMID 39148840), and searched phenotype, inheritance, founder-report, and citation-graph angles. The published record is centered on the Nature Communications paper; the preprint has the same first author and near-identical title/DOI lineage.
+- [h11] Later PSMF1 publications, if any, are mainly follow-up clinical records such as cohort letters or brief reports that may mention new patients but require independent PubMed verification before being counted as disease-expanding evidence.  (tested, region `Primary case series`)
+  - rationale: Rare-disease literatures often include a primary report followed by small updates; a separate later clinical publication would be the most plausible competing source of additional patients or broader phenotypes.
+  - evidence: 2 supporting, 0 refuting
+  - local test notes: Ran follow-up clinical, gene-plus-phenotype/inheritance, exclusion, and cited-by searches. PMID 42649079 is a later PSMF1 German Parkinson's cohort letter, but PubMed supplies no abstract or MeSH, so it cannot independently establish additional CONDMCB patients from the PubMed record. Other later hits are reviews, mechanistic/animal work, or unrelated PSMF1 mentions.
+
+**Observations so far**
+
+- [o1] Gene-plus-phenotype searching retrieved Magrinelli et al., “Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality” (Nature Communications 2026, PMID 41986367), as well as its earlier medRxiv version (PMID 39148840). The peer-reviewed record is indexed for humans, pedigree, phenotype, Parkinsonian disorders, mitochondria, fibroblasts, mouse, and Drosophila. A PSMF1 search constrained to childhood/developmental/cognitive/brain-abnormality terms also retrieved both versions. This is direct patient/genetic-cause literature; the preprint should not be counted separately from the published paper.  [region `Gene-plus-phenotype search`, sources 41986367, 39148840]
+  - supports h1: The published record explicitly states that PSMF1 variants cause a clinical spectrum and is indexed for human pedigrees and phenotype; phenotype-directed searches retrieve it.
+  - supports h2: The same record is indexed for mitochondrial, fibroblast, and animal-model evidence, consistent with functional disease support.
+- [o2] A PSMF1 plus biallelic/recessive/homozygous/compound-heterozygous search retrieved PMID 41986367 and its preprint PMID 39148840, alongside a review and a later cohort letter. Thus the primary published report is discoverable with recessive-inheritance terms; the cohort letter (PMID 42649079) has no abstract in PubMed and was not treated as independently confirmed patient evidence.  [region `Gene-plus-inheritance search`, sources 41986367, 39148840, 42649079, 41253044]
+  - supports h1: The disease-establishing paper appears under the biallelic/recessive search, supporting the proposed recessive PSMF1 relationship.
+  - neutral h2: Inheritance retrieval does not by itself assess functional mechanism.
+- [o3] Functional follow-up identified pre-disease PSMF1/PI31 biology: Clemen et al. 2015 (PMID 26086101), “VCP and PSMF1: Antagonistic regulators of proteasome activity,” and Liu et al. 2019 (PMID 31327739), “PI31 Is an Adaptor Protein for Proteasome Transport in Axons and Required for Synaptic Development.” These are mechanistic papers, not patient reports, and provide plausible proteasome/neuronal-pathway context before the 2026 genetic report.  [region `Functional follow-up search`, sources 26086101, 31327739]
+  - neutral h1: These records concern PSMF1/PI31 function but do not establish the patient phenotype or gene-disease relationship.
+  - supports h2: They are separate functional literature demonstrating proteasome regulation and axonal/synaptic roles of PI31/PSMF1.
+- [o4] I checked the peer-reviewed PSMF1 report (PMID 41986367) against its PubMed similar-paper network. The closest match is PMID 39148840, a medRxiv preprint by the same first author with the same core PSMF1 disease claim; it is a prior version, not independent replication. The other similar papers are PI31/FBXO7 or Parkinsonism mechanism papers rather than PSMF1 patient reports.  [region `Primary case series`, sources 41986367, 39148840, 38708447, 40956890]
+  - supports h1: The peer-reviewed 2026 report remains direct human genetic-cause evidence, while the apparent duplicate is correctly excluded as independent evidence.
+  - supports h2: The similar-paper set independently shows a surrounding PI31/FBXO7 proteasome and mitochondrial mechanism literature.
+- [o5] I checked PubMed records for the older functional papers versus the patient report. PMID 26086101 is titled “VCP and PSMF1: Antagonistic regulators of proteasome activity” (2015), and PMID 31327739 is titled “PI31 Is an Adaptor Protein for Proteasome Transport in Axons and Required for Synaptic Development” (2019). Neither is a PSMF1 patient report; PMID 41986367 is indexed for human pedigree/phenotype as well as fibroblasts, mitochondria, mouse, and Drosophila.  [region `Functional or mechanistic support`, sources 26086101, 31327739, 41986367]
+  - supports h1: This separation leaves the human pedigree/phenotype paper as the relevant direct genetic-cause evidence rather than conflating basic biology with patient reporting.
+  - supports h2: The 2015 and 2019 papers provide earlier, separate proteasome and neuronal-function evidence, and the 2026 paper adds disease-linked mitochondrial/animal/cell-model evidence.
+- [o6] I checked the inheritance search and the later-paper signal. PMID 41986367 is retrieved with biallelic/recessive terms; PMID 42649079 is a 2026 German Parkinson’s cohort letter but has no PubMed abstract, so it cannot be verified here as an independent CONDMCB patient report. The citation network checked for PMID 41986367 did not yield a verified additional PSMF1 patient series.  [region `Gene-plus-inheritance search`, sources 41986367, 42649079, 41253044]
+  - supports h1: The published genetic-cause report is found under recessive terminology; the unabstracted letter is appropriately not promoted to confirmed replication.
+  - neutral h2: The lack of a verifiable second patient series does not assess whether functional PSMF1 biology exists.
+- [o7] The gene-plus-phenotype search returned the peer-reviewed Nature Communications paper PMID 41986367 and the earlier medRxiv record PMID 39148840. The peer-reviewed title describes PSMF1 variants causing a spectrum from parkinsonism to perinatal lethality; the preprint has nearly the same title and author group, indicating a publication-version relationship rather than two independent primary reports. The disease-name exact-phrase search returned no hits, consistent with the paper using a different phenotype label.  [region `Gene-plus-phenotype search`, sources PMID:41986367, PMID:39148840]
+  - supports h5: A peer-reviewed PSMF1 causation paper exists, with a matching early-onset neurodegenerative/parkinsonian spectrum; the preprint does not displace it as the published report.
+  - supports h7: It establishes a principal published report and distinguishes it from its earlier preprint.
+- [o8] The gene-plus-inheritance search for PSMF1 with biallelic/recessive/homozygous/compound-heterozygous and perinatal/childhood/early-onset terms returned PMID 41986367 and PMID 39148840, as well as the later German cohort letter PMID 42649079. This supports a recessive/early-onset PSMF1 literature, although the available PubMed metadata alone does not expose individual variant genotypes.  [region `Gene-plus-inheritance search`, sources PMID:41986367, PMID:39148840, PMID:42649079]
+  - supports h5: The published main paper is retrieved by the biallelic/recessive plus early-onset query.
+  - supports h7: A separate later PSMF1 cohort letter is retrieved by the same inheritance-focused search.
+- [o9] PubMed fetch of PMID 41986367 confirms it is a 2026 Nature Communications Journal Article, indexed for Humans, Pedigree, Parkinsonian Disorders, Fibroblasts, Mitochondria, mice, and Drosophila. Its title asserts PSMF1 variants cause the phenotype spectrum. The brain-term query also retrieves this paper and its preprint. By contrast, a stringent query requiring movement/parkinsonism, cognitive/developmental, and brain/MRI terms together yielded zero records; this is an indexing/abstract-wording limitation, not evidence that the paper lacks those clinical features.  [region `Primary case series`, sources PMID:41986367, PMID:39148840]
+  - supports h5: Human and pedigree indexing plus the causal title support a patient genetic-causation report; functional model indexing provides corroboration.
+  - supports h7: The primary report contains both clinical-human and functional evidence, making it the central causal report.
+- [o10] The functional follow-up search retrieved PMID 41986367 and its preprint with mitochondrial-function wording, while the PubMed record for PMID 41986367 is indexed for fibroblasts, mitochondrial membrane potential, mouse disease models, and Drosophila. These are mechanistic supports for the main report, not separate patient reports.  [region `Functional or mechanistic support`, sources PMID:41986367, PMID:39148840]
+  - supports h5: Mechanistic and model-system evidence strengthens the causal interpretation of the peer-reviewed patient paper.
+  - neutral h7: These findings support the main paper but do not establish an additional clinical cohort.
+- [o11] A targeted author/gene search found only three directly relevant PSMF1 records: the 2025 preprint (PMID 39148840), its 2026 peer-reviewed Nature Communications version (PMID 41986367), and the 2026 Movement Disorders letter (PMID 42649079). Fetching the letter confirms its title and publication type but returns an empty abstract and no MeSH terms; its references link is also empty. Thus, it is verifiable as a later PSMF1 cohort-oriented publication but not, from PubMed metadata available here, as independently characterized patient evidence that broadens CONDMCB.  [region `Primary case series`, sources PMID:39148840, PMID:41986367, PMID:42649079]
+  - supports h5: The primary causal report remains identifiable as the only clearly verifiable disease-defining patient report in the search set.
+  - neutral h7: The letter's PubMed record cannot verify that it adds patients or broadens the CONDMCB phenotype.
+- [o12] I compared the directly verifiable human evidence with apparent duplicates. PMID 41986367 is a peer-reviewed Nature Communications Journal Article indexed for Humans and Pedigree, with a title asserting PSMF1 variants cause a clinical spectrum. PMID 39148840 has the same core claim, author group, and an earlier medRxiv status, so it is a preprint version rather than an independent patient series.  [region `Primary case series`, sources PMID:41986367, PMID:39148840]
+  - supports h5: The peer-reviewed human pedigree paper is direct genetic-cause evidence, and its preprint does not dilute that conclusion.
+  - supports h7: The comparison establishes a single central published report rather than two independent founding reports.
+- [o13] I compared the only later PSMF1 clinical-looking record with the main report. PMID 42649079 is a 2026 Movement Disorders letter titled “PSMF1 Variants in a German Parkinson's Disease Cohort,” but its PubMed fetch has no abstract or MeSH terms, and its PubMed references link is empty. The targeted author/gene search found no other relevant PSMF1 patient paper beyond this letter, the preprint, and PMID 41986367. Thus PubMed verifies that a later cohort-oriented letter exists, but does not verify independent CONDMCB patients or phenotype expansion from it.  [region `Primary case series`, sources PMID:41986367, PMID:42649079, PMID:39148840]
+  - supports h5: The main peer-reviewed report remains the only clearly verifiable disease-defining patient/genetic-cause paper.
+  - refutes h7: The proposed combination cannot currently be supported as phenotype-broadening patient evidence: the sole later letter lacks PubMed detail needed to verify independent relevant patients.
+- [o14] I compared patient-report evidence with functional evidence. PMID 41986367 is indexed for fibroblasts, mitochondrial membrane potential, mouse disease models, and Drosophila, while older PI31/PSMF1 papers such as PMID 26086101 and PMID 31327739 concern proteasome regulation and axonal/synaptic biology without reporting PSMF1 disease patients. These functional records corroborate plausibility but do not add a second clinical cohort.  [region `Functional or mechanistic support`, sources PMID:41986367, PMID:26086101, PMID:31327739]
+  - supports h5: Functional evidence strengthens the causal interpretation of the peer-reviewed human report.
+  - refutes h7: The additional literature is mechanistic rather than later patient evidence, so it cannot establish a clinically broadened multi-report evidence base.
+- [o15] The peer-reviewed 2026 Nature Communications paper is indexed for Humans, Pedigree, Phenotype, Parkinsonian Disorders, fibroblasts, mitochondria, mice, and Drosophila; its title explicitly states that PSMF1 variants cause a phenotypic spectrum from parkinsonism to perinatal lethality. This is the main published clinical/genetic evidence anchor.  [region `Primary case series`, sources PMID:41986367]
+  - supports h8: It establishes that a peer-reviewed PSMF1 human patient study, with clinical and functional support, exists.
+- [o16] PMID 42649079 is a 2026 Movement Disorders Letter titled “PSMF1 Variants in a German Parkinson's Disease Cohort,” but its PubMed record has neither an abstract nor MeSH terms. The cohort framing supports retaining it as a follow-up candidate, while the missing patient-level information prevents confirming relevance to CONDMCB or any phenotype expansion.  [region `Primary case series`, sources PMID:42649079]
+  - supports h8: It directly supports the later cohort-letter portion of the claim and supports the stated need for independent verification.
+- [o17] A targeted PSMF1/PI31 search using childhood, movement-disorder, cognitive-decline, and brain-abnormality terms returned only the 2026 Nature Communications paper and its 2025 medRxiv precursor; it did not retrieve the German cohort letter or another independent clinical CONDMCB report.  [region `Gene-plus-phenotype search`, sources PMID:41986367, PMID:39148840]
+  - supports h8: The search does not substantiate an independently verified CONDMCB phenotype contribution from the letter.
+- [o18] PSMF1 plus inheritance terms retrieved the peer-reviewed primary study, its preprint precursor, the German cohort letter, and a review. The disease-directed clinical evidence is therefore centered on the primary paper, with the letter remaining the only apparent later cohort-oriented candidate.  [region `Gene-plus-inheritance search`, sources PMID:41986367, PMID:42649079, PMID:39148840, PMID:41253044]
+  - supports h8: This search pattern supports the claim's distinction between the established primary report and an unverified later candidate.
+- [o19] Functional-term searches retrieve the primary paper alongside preclinical PI31/PSMF1 work, including mouse/Drosophila-related studies. These records support biological plausibility but are not independent patient follow-up reports.  [region `Functional or mechanistic support`, sources PMID:41986367, PMID:40956890, PMID:31754024, PMID:31327739]
+  - supports h8: They corroborate the claim that additional PSMF1 records are mechanistic rather than verified clinical broadening.
+- [o20] Checked the PubMed fetch for the central report: PMID 41986367 is a peer-reviewed Nature Communications Journal Article indexed for Humans, Pedigree, and Phenotype, and its title states that PSMF1 variants cause a phenotypic spectrum from parkinsonism to perinatal lethality. PMID 39148840 is the earlier medRxiv version by the same group, not an independent patient report.  [region `Primary case series`, sources PMID:41986367, PMID:39148840]
+  - supports h5: This directly supports a peer-reviewed human PSMF1 genetic-cause report and properly treats the preprint as its earlier version.
+  - supports h8: It confirms that published CONDMCB-relevant evidence is anchored by one main peer-reviewed PSMF1 patient paper.
+- [o21] Checked the PubMed record for the proposed follow-up: PMID 42649079 is a 2026 Movement Disorders Letter titled “PSMF1 Variants in a German Parkinson's Disease Cohort,” but has no abstract or MeSH terms. PubMed therefore verifies a later cohort-oriented letter but not its patient-level relevance to CONDMCB or a phenotype contribution.  [region `Primary case series`, sources PMID:42649079]
+  - neutral h5: The letter does not alter whether the peer-reviewed main paper establishes the disease relationship.
+  - supports h8: It exactly supports retaining the letter as a candidate follow-up pending independent verification.
+- [o22] Checked phenotype- and inheritance-directed PSMF1/PI31 searches. Childhood/movement/cognitive/brain terms retrieved PMID 41986367 and its preprint PMID 39148840, but not the German letter or another independent clinical CONDMCB report. Recessive/biallelic terms retrieved those records plus PMID 42649079 and a review.  [region `Gene-plus-phenotype search`, sources PMID:41986367, PMID:39148840, PMID:42649079, PMID:41253044]
+  - supports h5: The main published report is consistently retrieved by disease-relevant phenotype and inheritance searches.
+  - supports h8: The searches center verified clinical evidence on the main paper while leaving the later letter unverified for CONDMCB-specific phenotype.
+- [o23] Checked functional follow-up records: PMID 41986367 is indexed for fibroblasts, mitochondrial membrane potential, mouse disease models, and Drosophila, while older PI31/PSMF1 papers report proteasome and neuronal biology rather than patients. These support mechanism but do not constitute a second clinical cohort.  [region `Functional or mechanistic support`, sources PMID:41986367, PMID:26086101, PMID:31327739, PMID:40956890]
+  - supports h5: Functional evidence strengthens the causal interpretation of the main human report.
+  - supports h8: It confirms that the apparent additional literature is mechanistic, not verified clinical follow-up.
+- [o24] Exact disease-name/CONDMCB PubMed searching returned zero hits, whereas gene-plus-phenotype searching retrieved PMID 41986367, a 2026 Nature Communications article titled “Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.” Its PubMed record is a Journal Article indexed for Humans, Pedigree, Phenotype, Parkinsonian Disorders, fibroblasts, mitochondria, mice, and Drosophila, consistent with a human patient genetic-cause report with functional work.  [region `Founder report search`, sources 41986367]
+  - supports h10: This is the single directly retrieved peer-reviewed human PSMF1 disease report under phenotype and inheritance-oriented searches.
+  - neutral h11: It establishes the baseline report but does not itself test whether later clinical reports add patients.
+- [o25] The 2025 medRxiv record PMID 39148840 has the same first author and closely corresponding title as PMID 41986367, explicitly labeled Preprint; the 2026 Nature Communications paper is labeled Journal Article. The title change is from “early-onset Parkinson's disease” to “parkinsonism,” while both describe the spectrum to perinatal lethality and mitochondrial disruption.  [region `Primary case series`, sources 39148840, 41986367]
+  - supports h10: The matching author/title/scope and preprint versus peer-reviewed publication types support interpreting the preprint as the prior version rather than an independent case series.
+  - neutral h11: These are versions of the founding report, not a later independent clinical update.
+- [o26] The follow-up clinical search retrieved PMID 42649079, “PSMF1 Variants in a German Parkinson's Disease Cohort” (2026, Movement Disorders), indexed as a Letter. Fetching the PubMed record found no abstract and no MeSH terms, so PubMed alone does not verify its patient count, inheritance, phenotype, or whether any reported individuals meet CONDMCB criteria.  [region `Follow-up clinical search`, sources 42649079]
+  - neutral h10: A later cohort letter exists, but its PubMed metadata do not displace the primary peer-reviewed genetic-cause report as the literature center.
+  - supports h11: It is exactly a later, brief clinical/cohort publication that must be independently verified before counting it as disease-expanding evidence.
+- [o27] Cited-by searching from the primary report found eight later links; the disease-relevant ones include the structural PI31/FBXO7 bioRxiv preprint PMID 42282567 and a proteasomopathy review PMID 42370079, rather than a verified additional CONDMCB patient series. Similar-article and mechanism searches also retrieved PMID 40956890, a mouse/Drosophila PI31 neuroprotection study, which is mechanistic rather than human disease-expanding evidence.  [region `Functional or mechanistic support`, sources 41986367, 42282567, 42370079, 40956890]
+  - supports h10: The citation and related-work landscape supplies mechanistic context but no additional verified peer-reviewed human PSMF1 case series.
+  - supports h11: Later PSMF1-related literature contains mechanistic and review work; it should not be counted as new patient evidence without direct clinical verification.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.27 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m comparing the two claims on the point where they differ: whether the post-founder record is chiefly clinical follow-up, versus a single clinical-letter candidate surrounded by mechanistic and review literature.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+for label,q in [
+ ('post_primary', 'PSMF1[tiab] AND 2026[dp]'),
+ ('clinical_followup', 'PSMF1[tiab] AND (cohort[tiab] OR patient*[tiab] OR case[tiab] OR clinical[tiab] OR Parkinson*[tiab]) AND 2026[dp]'),
+ ('mechanism_followup', '(PSMF1[tiab] OR PI31[tiab]) AND (proteasome[tiab] OR mitochondrial[tiab] OR structural[tiab] OR mouse[tiab] OR Drosophila[tiab]) AND 2026[dp]')]:
+ print('\\n###',label)
+ print(s.pubmed_search(query=q,max_results=50,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t01a89aa912e878d6--candidate_analysis.batch.1--91a579
+ succeeded in 5635ms:
+
+### post_primary
+4 PubMed hits for 'PSMF1[tiab] AND 2026[dp]'; showing 4 (PubMed read it as: "PSMF1"[Title/Abstract] AND 2026/01/01:2026/12/31[Date - Publication])
+{"pmid": "42282567", "title": "Structural basis for regulation of the proteasome 20S core particle by the Parkinsonism-associated proteins FBXO7 and PI31.", "first_author": "Adolf F", "year": "2026", "journal": "bioRxiv", "doi": "10.64898/2026.05.28.728263", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "42649079", "title": "PSMF1 Variants in a German Parkinson's Disease Cohort.", "first_author": "Gabbert C", "year": "2026", "journal": "Mov Disord", "doi": "10.1002/mds.70473", "pubtype": ["Letter"]}
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "first_author": "Magrinelli F", "year": "2026", "journal": "Nat Commun", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"]}
+{"pmid": "42945227", "title": "Transcriptomic Profiling of PBMCs via Bulk RNA-Sequencing in Posner-Schlossman Syndrome Reveals Immune Dysregulation and Altered Viral Response.", "first_author": "Peng SM", "year": "2026", "journal": "Ocul Immunol Inflamm", "doi": "10.1080/09273948.2026.2746986", "pubtype": ["Journal Article"]}
+
+### clinical_followup
+4 PubMed hits for 'PSMF1[tiab] AND (cohort[tiab] OR patient*[tiab] OR case[tiab] OR clinical[tiab] OR Parkinson*[tiab]) AND 2026[dp]'; showing 4 (PubMed read it as: "PSMF1"[Title/Abstract] AND ("cohort"[Title/Abstract] OR "patient*"[Title/Abstract] OR "case"[Title/Abstract] OR "clinical"[Title/Abstract] OR "parkinson*"[Title/Abstract]) AND 2026/01/01:2026/12/31[Date - Publication])
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "first_author": "Magrinelli F", "year": "2026", "journal": "Nat Commun", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"]}
+{"pmid": "42282567", "title": "Structural basis for regulation of the proteasome 20S core particle by the Parkinsonism-associated proteins FBXO7 and PI31.", "first_author": "Adolf F", "year": "2026", "journal": "bioRxiv", "doi": "10.64898/2026.05.28.728263", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "42649079", "title": "PSMF1 Variants in a German Parkinson's Disease Cohort.", "first_author": "Gabbert C", "year": "2026", "journal": "Mov Disord", "doi": "10.1002/mds.70473", "pubtype": ["Letter"]}
+{"pmid": "42945227", "title": "Transcriptomic Profiling of PBMCs via Bulk RNA-Sequencing in Posner-Schlossman Syndrome Reveals Immune Dysregulation and Altered Viral Response.", "first_author": "Peng SM", "year": "2026", "journal": "Ocul Immunol Inflamm", "doi": "10.1080/09273948.2026.2746986", "pubtype": ["Journal Article"]}
+
+### mechanism_followup
+7 PubMed hits for '(PSMF1[tiab] OR PI31[tiab]) AND (proteasome[tiab] OR mitochondrial[tiab] OR structural[tiab] OR mouse[tiab] OR Drosophila[tiab]) AND 2026[dp]'; showing 7 (PubMed read it as: ("PSMF1"[Title/Abstract] OR "PI31"[Title/Abstract]) AND ("proteasome"[Title/Abstract] OR "mitochondrial"[Title/Abstract] OR "structural"[Title/Abstract] OR "mouse"[Title/Abstract] OR "Drosophila"[Title/Abstract]) AND 2026/01/01:2026/12/31[Date - Publication])
+{"pmid": "42282567", "title": "Structural basis for regulation of the proteasome 20S core particle by the Parkinsonism-associated proteins FBXO7 and PI31.", "first_author": "Adolf F", "year": "2026", "journal": "bioRxiv", "doi": "10.64898/2026.05.28.728263", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "41796444", "title": "Magical moments in protease biology: proteasome autocatalytic activation and PI31-mediated inhibition.", "first_author": "Rajakumar T", "year": "2026", "journal": "Trends Biochem Sci", "doi": "10.1016/j.tibs.2026.02.003", "pubtype": ["Journal Article", "Review", "Research Support, N.I.H., Extramural"]}
+{"pmid": "42363684", "title": "FMRP-Mediated Proteasome Regulation: A Novel Mechanism in ALS Pathology.", "first_author": "Majumder P", "year": "2026", "journal": "FASEB J", "doi": "10.1096/fj.202600563R", "pubtype": ["Journal Article"]}
+{"pmid": "41986367", "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.", "first_author": "Magrinelli F", "year": "2026", "journal": "Nat Commun", "doi": "10.1038/s41467-026-71351-w", "pubtype": ["Journal Article"]}
+{"pmid": "42485378", "title": "Blm10 and PI31 comprise a failsafe mechanism for proteasome inhibition.", "first_author": "Fung D", "year": "2026", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.2611708123", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+payload = {
+ 'summary': 'The comparative PubMed checks favor h8: PMID 41986367 is the sole verified human anchor and PMID 42649079 remains an unverified clinical-letter candidate. h10 is consistent with the duplicate-version evidence. h11 overstates the composition of later PSMF1 literature, which the new searches show is predominantly mechanistic/preclinical or review material rather than follow-up clinical records.',
+ 'observations': [
+  {'region':'Mechanism search','sources':['41986367','42649079','42282567','41796444','42363684','42485378'],'content':'I compared 2026 PSMF1-only retrievals with a 2026 PSMF1/PI31 mechanism search. The PSMF1-only set contained the founder paper, one German Parkinson cohort letter, and one structural PI31/FBXO7 preprint (plus an unrelated false-positive record). The mechanism search returned the structural preprint plus a proteasome/PI31 review and multiple non-patient mechanistic papers. Thus the later literature retrieved is not chiefly verified clinical follow-up.','verdicts':[{'hypothesis':'h8','relation':'supports','why':'It preserves the distinction between the one clinical-letter candidate and nonclinical later work.'},{'hypothesis':'h10','relation':'supports','why':'No additional peer-reviewed human PSMF1 patient series appears in the comparative searches.'},{'hypothesis':'h11','relation':'refutes','why':'The later PSMF1/PI31 record includes several mechanistic/review papers, so it is not mainly follow-up clinical records.'}]},
+  {'region':'Follow-up clinical search','sources':['41986367','42649079','42282567','42945227'],'content':'I ran a 2026 PSMF1 clinical-term search (cohort, patient, case, clinical, or Parkinson). Apart from the founding report, it retrieved the German cohort letter and the structural PI31 preprint, plus an unrelated transcriptomic false positive. PubMed still provides no abstract or MeSH terms for the letter, so this broader clinical-looking query does not independently verify additional CONDMCB patients.','verdicts':[{'hypothesis':'h8','relation':'supports','why':'The letter remains a candidate follow-up, not confirmed disease-expanding evidence.'},{'hypothesis':'h10','relation':'supports','why':'The only clearly verified direct human genetic-cause paper remains PMID 41986367.'},{'hypothesis':'h11','relation':'neutral','why':'It confirms one plausible clinical letter but cannot establish its patient-level relevance or show that such records predominate.'}]}
+ ]
+}
+print(s.call('submit_evidence', **payload))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t01a89aa912e878d6--candidate_analysis.batch.1--91a579
+ succeeded in 0ms:
+no such probe: submit_evidence
+
+codex
+{"observations":[{"content":"I compared 2026 PSMF1-only retrievals with a 2026 PSMF1/PI31 mechanism search. The PSMF1-only set contained the founder paper, one German Parkinson cohort letter, and one structural PI31/FBXO7 preprint. The mechanism search returned that preprint plus a PI31/proteasome review and multiple non-patient mechanistic papers. Thus the later retrieved literature is not chiefly verified clinical follow-up.","region":"Mechanism search","sources":["41986367","42649079","42282567","41796444","42363684","42485378"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"It preserves the distinction between the single clinical-letter candidate and nonclinical later work."},{"hypothesis":"h10","relation":"supports","why":"No additional peer-reviewed human PSMF1 patient series appears in the comparative searches."},{"hypothesis":"h11","relation":"refutes","why":"Several later PSMF1/PI31 records are mechanistic or reviews, so later publications are not mainly follow-up clinical records."}]},{"content":"I ran a 2026 PSMF1 clinical-term search using cohort, patient, case, clinical, or Parkinson terms. Apart from the founding report, it retrieved the German cohort letter and a structural PI31 preprint, plus an unrelated transcriptomic false positive. PubMed still supplies no abstract or MeSH terms for the letter, so this broader clinical-looking query does not independently verify additional CONDMCB patients.","region":"Follow-up clinical search","sources":["41986367","42649079","42282567","42945227"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"The letter remains a candidate follow-up, not confirmed disease-expanding evidence."},{"hypothesis":"h10","relation":"supports","why":"The only clearly verified direct human genetic-cause paper remains PMID 41986367."},{"hypothesis":"h11","relation":"neutral","why":"It confirms one plausible clinical letter but cannot establish its patient-level relevance or show that such records predominate."}]}],"summary":"h8 is best calibrated: PMID 41986367 is the verified human evidence anchor and PMID 42649079 remains an unverified cohort-letter candidate. h10 is consistent with the preprint/version and search evidence. h11 is weakened because later PSMF1/PI31 literature is substantially mechanistic or review work, not mainly clinical follow-up."}
+tokens used
+40,215
+{"observations":[{"content":"I compared 2026 PSMF1-only retrievals with a 2026 PSMF1/PI31 mechanism search. The PSMF1-only set contained the founder paper, one German Parkinson cohort letter, and one structural PI31/FBXO7 preprint. The mechanism search returned that preprint plus a PI31/proteasome review and multiple non-patient mechanistic papers. Thus the later retrieved literature is not chiefly verified clinical follow-up.","region":"Mechanism search","sources":["41986367","42649079","42282567","41796444","42363684","42485378"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"It preserves the distinction between the single clinical-letter candidate and nonclinical later work."},{"hypothesis":"h10","relation":"supports","why":"No additional peer-reviewed human PSMF1 patient series appears in the comparative searches."},{"hypothesis":"h11","relation":"refutes","why":"Several later PSMF1/PI31 records are mechanistic or reviews, so later publications are not mainly follow-up clinical records."}]},{"content":"I ran a 2026 PSMF1 clinical-term search using cohort, patient, case, clinical, or Parkinson terms. Apart from the founding report, it retrieved the German cohort letter and a structural PI31 preprint, plus an unrelated transcriptomic false positive. PubMed still supplies no abstract or MeSH terms for the letter, so this broader clinical-looking query does not independently verify additional CONDMCB patients.","region":"Follow-up clinical search","sources":["41986367","42649079","42282567","42945227"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"The letter remains a candidate follow-up, not confirmed disease-expanding evidence."},{"hypothesis":"h10","relation":"supports","why":"The only clearly verified direct human genetic-cause paper remains PMID 41986367."},{"hypothesis":"h11","relation":"neutral","why":"It confirms one plausible clinical letter but cannot establish its patient-level relevance or show that such records predominate."}]}],"summary":"h8 is best calibrated: PMID 41986367 is the verified human evidence anchor and PMID 42649079 remains an unverified cohort-letter candidate. h10 is consistent with the preprint/version and search evidence. h11 is weakened because later PSMF1/PI31 literature is substantially mechanistic or review work, not mainly clinical follow-up."}

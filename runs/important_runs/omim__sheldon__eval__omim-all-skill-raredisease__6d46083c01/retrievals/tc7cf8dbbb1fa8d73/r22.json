@@ -1,0 +1,611 @@
+{
+  "id": "r22",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(SAT1[tiab] OR SSAT[tiab]) AND (variant*[tiab] OR mutation*[tiab] OR \"X-linked\"[tiab] OR child*[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "135 PubMed hits for '(SAT1[tiab] OR SSAT[tiab]) AND (variant*[tiab] OR mutation*[tiab] OR \"X-linked\"[tiab] OR child*[tiab])'; showing 50 (PubMed read it as: (\"SAT1\"[Title/Abstract] OR \"SSAT\"[Title/Abstract]) AND (\"variant*\"[Title/Abstract] OR \"mutation*\"[Title/Abstract] OR \"X-linked\"[Title/Abstract] OR \"child*\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35977808",
+      "title": "Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.",
+      "first_author": "Xu L",
+      "year": "2022",
+      "journal": "Ann Rheum Dis",
+      "doi": "10.1136/ard-2022-222795",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "40485050",
+      "title": "Dauricine Overcomes Osimertinib Resistance in Lung Cancer by Inducing Ferroptosis via Stabilizing SAT1.",
+      "first_author": "Men B",
+      "year": "2025",
+      "journal": "Cancer Sci",
+      "doi": "10.1111/cas.70113",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37438615",
+      "title": "Genetics of SLE: mechanistic insights from monogenic disease and disease-associated variants.",
+      "first_author": "Vinuesa CG",
+      "year": "2023",
+      "journal": "Nat Rev Nephrol",
+      "doi": "10.1038/s41581-023-00732-x",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "27480411",
+      "title": "SSAT State-of-the-Art Conference: New Frontiers in Liver Surgery.",
+      "first_author": "Torzilli G",
+      "year": "2017",
+      "journal": "J Gastrointest Surg",
+      "doi": "10.1007/s11605-016-3193-0",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "41219185",
+      "title": "Targeting polyamine metabolism and ferroptosis enhances the efficacy of KRAS-targeted therapy depending on KEAP1 status.",
+      "first_author": "Bian Y",
+      "year": "2025",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-025-65441-4",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35150259",
+      "title": "The Kynurenine Pathway Metabolites in Cord Blood Positively Correlate With Early Childhood Adiposity.",
+      "first_author": "Tan KM",
+      "year": "2022",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/clinem/dgac078",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36719378",
+      "title": "SLC26A1 is a major determinant of sulfate homeostasis in humans.",
+      "first_author": "Pfau A",
+      "year": "2023",
+      "journal": "J Clin Invest",
+      "doi": "10.1172/JCI161849",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39041636",
+      "title": "Identifying Oncogenic Missense Single Nucleotide Polymorphisms in Human SAT1 Gene Using Computational Algorithms and Molecular Dynamics Tools.",
+      "first_author": "Mozibullah M",
+      "year": "2024",
+      "journal": "Cancer Rep (Hoboken)",
+      "doi": "10.1002/cnr2.2130",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "34217652",
+      "title": "The metabolic role of spermidine in obesity: Evidence from cells to community.",
+      "first_author": "Choksomngam Y",
+      "year": "2021",
+      "journal": "Obes Res Clin Pract",
+      "doi": "10.1016/j.orcp.2021.06.009",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "24250268",
+      "title": "Human SLC26A1 gene variants: a pilot study.",
+      "first_author": "Dawson PA",
+      "year": "2013",
+      "journal": "ScientificWorldJournal",
+      "doi": "10.1155/2013/541710",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31253191",
+      "title": "Spermidine/spermine-N(1)-acetyltransferase ablation impacts tauopathy-induced polyamine stress response.",
+      "first_author": "Sandusky-Beltran LA",
+      "year": "2019",
+      "journal": "Alzheimers Res Ther",
+      "doi": "10.1186/s13195-019-0507-y",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37897959",
+      "title": "A fully convolutional neural network for comprehensive compartmentalization of abdominal adipose tissue compartments in MRI.",
+      "first_author": "Kway YM",
+      "year": "2023",
+      "journal": "Comput Biol Med",
+      "doi": "10.1016/j.compbiomed.2023.107608",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "40361259",
+      "title": "PPAR\u03b3 is a potential therapeutic target for radiation enteritis via suppressing ferroptosis, mediated by the GAPDH/glycosylation axis.",
+      "first_author": "Zeng X",
+      "year": "2025",
+      "journal": "Br J Pharmacol",
+      "doi": "10.1111/bph.70045",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "16809818",
+      "title": "Polyamine-regulated unproductive splicing and translation of spermidine/spermine N1-acetyltransferase.",
+      "first_author": "Hyv\u00f6nen MT",
+      "year": "2006",
+      "journal": "RNA",
+      "doi": "10.1261/rna.39806",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28695149",
+      "title": "Low-dose suramin in autism spectrum disorder: a small, phase I/II, randomized clinical trial.",
+      "first_author": "Naviaux RK",
+      "year": "2017",
+      "journal": "Ann Clin Transl Neurol",
+      "doi": "10.1002/acn3.424",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "21639123",
+      "title": "The use of novel C-methylated spermidine derivatives to investigate the regulation of polyamine metabolism.",
+      "first_author": "Hyv\u00f6nen MT",
+      "year": "2011",
+      "journal": "J Med Chem",
+      "doi": "10.1021/jm200293r",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "16541678",
+      "title": "Characterization of antimicrobial-resistant Salmonella isolated from imported foods.",
+      "first_author": "Zhao S",
+      "year": "2006",
+      "journal": "J Food Prot",
+      "doi": "10.4315/0362-028x-69.3.500",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "17474136",
+      "title": "Characterization of sulphate transporters in isolated bovine articular chondrocytes.",
+      "first_author": "Meredith D",
+      "year": "2007",
+      "journal": "J Orthop Res",
+      "doi": "10.1002/jor.29388",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40223079",
+      "title": "Sexual dimorphism in the association of umbilical cord blood lipidome with abdominal fat in early childhood.",
+      "first_author": "Narasimhan K",
+      "year": "2025",
+      "journal": "BMC Med",
+      "doi": "10.1186/s12916-025-04030-0",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "29029465",
+      "title": "Alterations in DNA methylation/demethylation intermediates predict clinical outcome in chronic lymphocytic leukemia.",
+      "first_author": "Bagacean C",
+      "year": "2017",
+      "journal": "Oncotarget",
+      "doi": "10.18632/oncotarget.20081",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "10887189",
+      "title": "Altered spermidine/spermine N1-acetyltransferase activity as a mechanism of cellular resistance to bis(ethyl)polyamine analogues.",
+      "first_author": "McCloskey DE",
+      "year": "2000",
+      "journal": "J Biol Chem",
+      "doi": "10.1074/jbc.M004120200",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "21809078",
+      "title": "Tissue-specific alternative splicing of spermidine/spermine N1-acetyltransferase.",
+      "first_author": "Hyv\u00f6nen MT",
+      "year": "2012",
+      "journal": "Amino Acids",
+      "doi": "10.1007/s00726-011-1027-7",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "16603644",
+      "title": "Phenotypic and genotypic characterization of antimicrobial resistance in Escherichia coli O111 isolates.",
+      "first_author": "Guerra B",
+      "year": "2006",
+      "journal": "J Antimicrob Chemother",
+      "doi": "10.1093/jac/dkl127",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "24079733",
+      "title": "Hairless and the polyamine putrescine form a negative regulatory loop in the epidermis.",
+      "first_author": "Luke CT",
+      "year": "2013",
+      "journal": "Exp Dermatol",
+      "doi": "10.1111/exd.12228",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "21177923",
+      "title": "Custom-engineered chimeric foot-and-mouth disease vaccine elicits protective immune responses in pigs.",
+      "first_author": "Blignaut B",
+      "year": "2011",
+      "journal": "J Gen Virol",
+      "doi": "10.1099/vir.0.027151-0",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "19446796",
+      "title": "Identification and characterization of spermidine/spermine N1-acetyltransferase promoter variants in suicide completers.",
+      "first_author": "Fiori LM",
+      "year": "2009",
+      "journal": "Biol Psychiatry",
+      "doi": "10.1016/j.biopsych.2009.04.002",
+      "pubtype": [
+        "Comparative Study",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31352009",
+      "title": "Knockdown of SSATX, an alternative splicing variant of the SAT1 gene, promotes melanoma progression.",
+      "first_author": "Yang Q",
+      "year": "2019",
+      "journal": "Gene",
+      "doi": "10.1016/j.gene.2019.144010",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "12224021",
+      "title": "Salmonella pathogenicity island-2 and anticancer activity in mice.",
+      "first_author": "Pawelek JM",
+      "year": "2002",
+      "journal": "Cancer Gene Ther",
+      "doi": "10.1038/sj.cgt.7700501",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "11247665",
+      "title": "Cloning and characterization of SLC26A6, a novel member of the solute carrier 26 gene family.",
+      "first_author": "Waldegger S",
+      "year": "2001",
+      "journal": "Genomics",
+      "doi": "10.1006/geno.2000.6445",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "33482370",
+      "title": "A genome-wide association study for shoulder impingement and rotator cuff disease.",
+      "first_author": "Kim SK",
+      "year": "2021",
+      "journal": "J Shoulder Elbow Surg",
+      "doi": "10.1016/j.jse.2020.11.025",
+      "pubtype": [
+        "Journal Article",
+        "Meta-Analysis"
+      ]
+    },
+    {
+      "pmid": "22737406",
+      "title": "Polyamine sensitivity of gap junctions is required for skin pattern formation in zebrafish.",
+      "first_author": "Watanabe M",
+      "year": "2012",
+      "journal": "Sci Rep",
+      "doi": "10.1038/srep00473",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "8670140",
+      "title": "Structure and critical residues at the active site of spermidine/spermine-N1-acetyltransferase.",
+      "first_author": "Coleman CS",
+      "year": "1996",
+      "journal": "Biochem J",
+      "doi": "10.1042/bj3160697",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "16757480",
+      "title": "Tumor necrosis factor alpha induces spermidine/spermine N1-acetyltransferase through nuclear factor kappaB in non-small cell lung cancer cells.",
+      "first_author": "Babbar N",
+      "year": "2006",
+      "journal": "J Biol Chem",
+      "doi": "10.1074/jbc.M601871200",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "32152280",
+      "title": "The X-linked trichothiodystrophy-causing gene RNF113A links the spliceosome to cell survival upon DNA damage.",
+      "first_author": "Shostak K",
+      "year": "2020",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-020-15003-7",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "12900584",
+      "title": "The X chromosome deletion in HYP mice extends into the intergenic region but does not include the SAT gene downstream from Phex.",
+      "first_author": "Sabbagh Y",
+      "year": "2002",
+      "journal": "Cytogenet Genome Res",
+      "doi": "10.1159/000071613",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28566375",
+      "title": "Rapid Engineering of Foot-and-Mouth Disease Vaccine and Challenge Viruses.",
+      "first_author": "Lee SY",
+      "year": "2017",
+      "journal": "J Virol",
+      "doi": "10.1128/JVI.00155-17",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "29492901",
+      "title": "Inhibition of autophagy enhances DENSpm-induced apoptosis in human colon cancer cells in a p53 independent manner.",
+      "first_author": "Gurkan AC",
+      "year": "2018",
+      "journal": "Cell Oncol (Dordr)",
+      "doi": "10.1007/s13402-017-0369-x",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "14506281",
+      "title": "Cyclooxygenase-independent induction of apoptosis by sulindac sulfone is mediated by polyamines in colon cancer.",
+      "first_author": "Babbar N",
+      "year": "2003",
+      "journal": "J Biol Chem",
+      "doi": "10.1074/jbc.M307265200",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "42801599",
+      "title": "SAT1-Induced Spermidine Depletion Potentiates Food Allergy.",
+      "first_author": "Liu M",
+      "year": "2026",
+      "journal": "Adv Sci (Weinh)",
+      "doi": "10.1002/advs.77798",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "10075418",
+      "title": "Streptococcus mutans ffh, a gene encoding a homologue of the 54 kDa subunit of the signal recognition particle, is involved in resistance to acid stress.",
+      "first_author": "Gutierrez JA",
+      "year": "1999",
+      "journal": "Microbiology (Reading)",
+      "doi": "10.1099/13500872-145-2-357",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "9271789",
+      "title": "Genetic and developmental factors in spontaneous selective attention: a study of normal twins.",
+      "first_author": "Myles-Worsley M",
+      "year": "1997",
+      "journal": "Psychiatry Res",
+      "doi": "10.1016/s0165-1781(97)00042-5",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "29523876",
+      "title": "Association between maternal mid-gestation vitamin D status and neonatal abdominal adiposity.",
+      "first_author": "Tint MT",
+      "year": "2018",
+      "journal": "Int J Obes (Lond)",
+      "doi": "10.1038/s41366-018-0032-2",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "16455797",
+      "title": "Structures of wild-type and mutant human spermidine/spermine N1-acetyltransferase, a potential therapeutic drug target.",
+      "first_author": "Bewley MC",
+      "year": "2006",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.0511008103",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "9115288",
+      "title": "Proteasomal degradation of spermidine/spermine N1-acetyltransferase requires the carboxyl-terminal glutamic acid residues.",
+      "first_author": "Coleman CS",
+      "year": "1997",
+      "journal": "J Biol Chem",
+      "doi": "10.1074/jbc.272.18.12164",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "40250076",
+      "title": "Integrated analysis of scRNA-seq and bulk RNA-seq data identifies BHLHE40 as a key gene in pancreatic cancer progression and gemcitabine resistance.",
+      "first_author": "Wu Y",
+      "year": "2025",
+      "journal": "Semin Oncol",
+      "doi": "10.1016/j.seminoncol.2025.152338",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "42148440",
+      "title": "VALIDATION OF A BEHAVIOURAL, SPEECH SPECTRUM/SPEECH BASED mHEALTH HEARING SCREENER FOR CHILDREN.",
+      "first_author": "Joshi D",
+      "year": "2026",
+      "journal": "Wellcome Open Res",
+      "doi": "10.12688/wellcomeopenres.25773.2",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "17371265",
+      "title": "Inflammation and polyamine catabolism: the good, the bad and the ugly.",
+      "first_author": "Babbar N",
+      "year": "2007",
+      "journal": "Biochem Soc Trans",
+      "doi": "10.1042/BST0350300",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "15907589",
+      "title": "Direct oxidative DNA damage, apoptosis and radio sensitivity by spermine oxidase activities in mouse neuroblastoma cells.",
+      "first_author": "Amendola R",
+      "year": "2005",
+      "journal": "Biochim Biophys Acta",
+      "doi": "10.1016/j.bbcan.2005.02.002",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "9140973",
+      "title": "Functional analysis of ssaJ and the ssaK/U operon, 13 genes encoding components of the type III secretion apparatus of Salmonella Pathogenicity Island 2.",
+      "first_author": "Hensel M",
+      "year": "1997",
+      "journal": "Mol Microbiol",
+      "doi": "10.1046/j.1365-2958.1997.3271699.x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "35227235",
+      "title": "Abundant expression of ferroptosis-related SAT1 is related to unfavorable outcome and immune cell infiltration in low-grade glioma.",
+      "first_author": "Mou Y",
+      "year": "2022",
+      "journal": "BMC Cancer",
+      "doi": "10.1186/s12885-022-09313-w",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

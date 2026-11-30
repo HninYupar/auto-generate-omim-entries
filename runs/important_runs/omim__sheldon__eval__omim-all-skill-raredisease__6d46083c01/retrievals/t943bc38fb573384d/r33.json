@@ -1,0 +1,48 @@
+{
+  "id": "r33",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(ATG12[tiab]) AND (case report[pt] OR \"case reports\"[pt] OR cohort[tiab] OR patient*[tiab]) AND (seizure*[tiab] OR cerebell*[tiab] OR neurodevelopment*[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "3 PubMed hits for '(ATG12[tiab]) AND (case report[pt] OR \"case reports\"[pt] OR cohort[tiab] OR patient*[tiab]) AND (seizure*[tiab] OR cerebell*[tiab] OR neurodevelopment*[tiab])'; showing 3 (PubMed read it as: \"ATG12\"[Title/Abstract] AND (\"case reports\"[Publication Type] OR \"cohort\"[Title/Abstract] OR \"patient*\"[Title/Abstract]) AND (\"seizure*\"[Title/Abstract] OR \"cerebell*\"[Title/Abstract] OR \"neurodevelopment*\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "34313536",
+      "title": "ATG7 safeguards human neural integrity.",
+      "first_author": "Collier JJ",
+      "year": "2021",
+      "journal": "Autophagy",
+      "doi": "10.1080/15548627.2021.1953267",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "29218765",
+      "title": "Deregulation of autophagy in postmortem brains of Machado-Joseph disease patients.",
+      "first_author": "Sittler A",
+      "year": "2018",
+      "journal": "Neuropathology",
+      "doi": "10.1111/neup.12433",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24859968",
+      "title": "The autophagy/lysosome pathway is impaired in SCA7 patients and SCA7 knock-in mice.",
+      "first_author": "Alves S",
+      "year": "2014",
+      "journal": "Acta Neuropathol",
+      "doi": "10.1007/s00401-014-1289-8",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

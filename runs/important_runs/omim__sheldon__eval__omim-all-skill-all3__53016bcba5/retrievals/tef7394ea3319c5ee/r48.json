@@ -1,0 +1,152 @@
+{
+  "id": "r48",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "22554196",
+      "33619301",
+      "42024179",
+      "42827379"
+    ]
+  },
+  "summary": "fetched 4 of 4 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "22554196",
+      "title": "The BLOS1-interacting protein KXD1 is involved in the biogenesis of lysosome-related organelles.",
+      "authors": [
+        "Yang Q",
+        "He X",
+        "Yang L",
+        "Zhou Z",
+        "Cullinane AR",
+        "Wei A",
+        "et al."
+      ],
+      "year": "2012",
+      "journal": "Traffic (Copenhagen, Denmark)",
+      "doi": "10.1111/j.1600-0854.2012.01375.x",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Bayes Theorem",
+        "Blood Platelets",
+        "Carrier Proteins",
+        "Disease Models, Animal",
+        "Genetic Testing",
+        "Hermanski-Pudlak Syndrome",
+        "Humans",
+        "Lysosomes",
+        "Mice",
+        "Mice, Knockout",
+        "Microscopy, Electron, Transmission",
+        "Nerve Tissue Proteins",
+        "Protein Interaction Domains and Motifs",
+        "Retina",
+        "Two-Hybrid System Techniques"
+      ],
+      "abstract": "Biogenesis of lysosome-related organelles (LROs) complex-1 (BLOC-1) is an eight-subunit complex involved in lysosomal trafficking. Interacting proteins of these subunits expand the understanding of its biological functions. With the implementation of the na\u00efve Bayesian analysis, we found that a human uncharacterized 20 kDa coiled-coil KxDL protein, KXD1, is a BLOS1-interacting protein. In vitro binding assays confirmed the interaction between BLOS1 and KXD1. The mouse KXD1 homolog was widely expressed and absent in Kxd1 knockout (KO) mice. BLOS1 was apparently reduced in Kxd1-KO mice. Mild defects in the melanosomes of the retinal pigment epithelia and in the platelet dense granules of the Kxd1-KO mouse were observed, mimicking a mouse model of mild Hermansky-Pudlak syndrome that affects the biogenesis of LROs."
+    },
+    {
+      "pmid": "33619301",
+      "title": "Lysosome repositioning as an autophagy escape mechanism by Mycobacterium tuberculosis Beijing strain.",
+      "authors": [
+        "Laopanupong T",
+        "Prombutara P",
+        "Kanjanasirirat P",
+        "Benjaskulluecha S",
+        "Boonmee A",
+        "Palaga T",
+        "et al."
+      ],
+      "year": "2021",
+      "journal": "Scientific reports",
+      "doi": "10.1038/s41598-021-83835-4",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Autophagy",
+        "Carrier Proteins",
+        "Computational Biology",
+        "Gene Expression Profiling",
+        "Gene Ontology",
+        "Host-Pathogen Interactions",
+        "Humans",
+        "Lysosomes",
+        "Molecular Sequence Annotation",
+        "Mycobacterium tuberculosis",
+        "Transcriptome",
+        "Tuberculosis"
+      ],
+      "abstract": "Induction of host cell autophagy by starvation was shown to enhance lysosomal delivery to mycobacterial phagosomes, resulting in the restriction of Mycobacterium tuberculosis reference strain H37Rv. Our previous study showed that strains belonging to M. tuberculosis Beijing genotype resisted starvation-induced autophagic elimination but the factors involved remained unclear. Here, we conducted RNA-Seq of macrophages infected with the autophagy-resistant Beijing strain (BJN) compared to macrophages infected with H37Rv upon autophagy induction by starvation. Results identified several genes uniquely upregulated in BJN-infected macrophages but not in H37Rv-infected cells, including those encoding Kxd1 and Plekhm2, which function in lysosome positioning towards the cell periphery. Unlike H37Rv, BJN suppressed enhanced lysosome positioning towards the perinuclear region and lysosomal delivery to its phagosome upon autophagy induction by starvation, while depletion of Kxd1 and Plekhm2 reverted such effects, resulting in restriction of BJN intracellular survival upon autophagy induction by starvation. Taken together, these data indicated that Kxd1 and Plekhm2 are important for the BJN strain to suppress lysosome positioning towards the perinuclear region and lysosomal delivery into its phagosome during autophagy induction by starvation to evade starvation-induced autophagic restriction."
+    },
+    {
+      "pmid": "42024179",
+      "title": "The KXD1-TSPAN14 axis controls megakaryopoiesis and platelet production via Notch signaling.",
+      "authors": [
+        "Yuan Y",
+        "Ai J",
+        "Chen H",
+        "Zhang P",
+        "Leng F",
+        "Guo K",
+        "et al."
+      ],
+      "year": "2026",
+      "journal": "Science China. Life sciences",
+      "doi": "10.1007/s11427-025-3256-7",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Animals",
+        "Signal Transduction",
+        "Receptors, Notch",
+        "Megakaryocytes",
+        "Blood Platelets",
+        "Tetraspanins",
+        "Thrombopoiesis",
+        "Mice, Knockout",
+        "Mice",
+        "Cell Differentiation",
+        "Membrane Proteins"
+      ],
+      "abstract": "Platelets, derived from megakaryocytes (MKs), are crucial for blood clotting. Identifying genes that regulate MK development and platelet production could advance treatments for blood disorders. We found that KxDL motif-containing 1 (Kxd1) knockout (KO) mice exhibited doubled platelet counts without impairment of individual platelet function. Kxd1-KO mice showed enhanced MK progenitor differentiation and rapid polyploid MK formation in vivo and in vitro. Mechanistically, KXD1 deficiency increased TSPAN14 levels by disrupting its endolysosomal trafficking, thus activating the ADAM10-Notch axis to drive MK polyploidization. In platelet/MK-specific Tspan14-KO mice, TSPAN14 deficiency impaired MK polyploidization and maturation. Our findings reveal that KXD1 is a key negative regulator of Notch signaling, controlling megakaryopoiesis mediated by TSPAN14. The KXD1-TSPAN14 axis is a promising therapeutic target for platelet disorders, including thrombocytopenia and myeloproliferative neoplasms, and as an interventional pathway for platelet production in transfusion medicine."
+    },
+    {
+      "pmid": "42827379",
+      "title": "A Novel BORCS5 Loss-Of-Function Variant in a Patient With a Rare Neurodevelopmental Disorder.",
+      "authors": [
+        "Mahmood A",
+        "Shah AA",
+        "Zaman G",
+        "Masroof S",
+        "Waqas A",
+        "Umair M"
+      ],
+      "year": "2026",
+      "journal": "International journal of developmental neuroscience : the official journal of the International Society for Developmental Neuroscience",
+      "doi": "10.1002/jdn.70182",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ],
+      "mesh": [
+        "Humans",
+        "Loss of Function Mutation",
+        "Models, Molecular",
+        "Neurodevelopmental Disorders",
+        "Pedigree"
+      ],
+      "abstract": "BACKGROUND: The BORCS5 is an important and critical component of the BLOC-one-related complex (BORC), involved in kinesin-dependent anterograde lysosomal transport. Aberrations in the octameric protein complex encompass lethal neurological manifestations, such as arthrogryposis multiplex congenita, brain malformations and neuropathological evidence of diffuse neuroaxonal dystrophy. Loss-of-function variants in BORCS5 are associated with extremely rapid and progressive neurodegeneration.\nMETHODS: Herein, we present a family consisting of a proband with intellectual disability, microcephaly, developmental delay, facial dysmorphism, dystonia, focal/generalized seizures and speech delay. We performed whole-exome sequencing followed by Sanger sequencing for molecular diagnosis. Further, we performed 3D protein modelling for structural interpretation.\nRESULTS: Genetic analysis identified a novel stop-gain variant (NM_058169.6, c.262C>T; NP_477517.1, p.(Gln88*)) in BORCS5, subsequently confirmed by Sanger sequencing. The variant is likely pathogenic (PVS1, PM2, PP3). Protein modelling of the BORCS5; p.(Gln88*) variant showed a distinct conformation compared with the wild-type BORCS5, suggesting a potential role for the unfolded protein response in the pathogenesis of BORCS5.\nCONCLUSION: In summary, our findings exemplify a novel stop-gain variant in BORCS5 associated with diverse pathological manifestations, underscoring the importance of further exploring this gene in patients lacking identifiable disease-causing gene variants."
+    }
+  ]
+}

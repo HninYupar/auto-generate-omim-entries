@@ -1,0 +1,69 @@
+{
+  "id": "r23",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "ATG12[tiab] AND (\"cerebellar hypoplasia\"[tiab] OR \"seizure disorder\"[tiab] OR epilepsy[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "5 PubMed hits for 'ATG12[tiab] AND (\"cerebellar hypoplasia\"[tiab] OR \"seizure disorder\"[tiab] OR epilepsy[tiab])'; showing 5 (PubMed read it as: \"ATG12\"[Title/Abstract] AND (\"cerebellar hypoplasia\"[Title/Abstract] OR \"seizure disorder\"[Title/Abstract] OR \"epilepsy\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41895291",
+      "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.",
+      "first_author": "Lambton J",
+      "year": "2026",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2026.03.002",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "28685385",
+      "title": "Exclusive Activation of Caspase-3 in Mossy Fibers and Altered Dynamics of Autophagy Markers in the Mice Hippocampus upon Status Epilepticus Induced by Kainic Acid.",
+      "first_author": "Rami A",
+      "year": "2018",
+      "journal": "Mol Neurobiol",
+      "doi": "10.1007/s12035-017-0665-5",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "29808547",
+      "title": "MiR-181b inhibits P38/JNK signaling pathway to attenuate autophagy and apoptosis in juvenile rats with kainic acid-induced epilepsy via targeting TLR4.",
+      "first_author": "Wang L",
+      "year": "2019",
+      "journal": "CNS Neurosci Ther",
+      "doi": "10.1111/cns.12991",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27107699",
+      "title": "FoxO3a-mediated autophagy is down-regulated in the laforin deficient mice, an animal model for Lafora progressive myoclonus epilepsy.",
+      "first_author": "Jain N",
+      "year": "2016",
+      "journal": "Biochem Biophys Res Commun",
+      "doi": "10.1016/j.bbrc.2016.04.094",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26738731",
+      "title": "Cannabidiol Post-Treatment Alleviates Rat Epileptic-Related Behaviors and Activates Hippocampal Cell Autophagy Pathway Along with Antioxidant Defense in Chronic Phase of Pilocarpine-Induced Seizure.",
+      "first_author": "Hosseinzadeh M",
+      "year": "2016",
+      "journal": "J Mol Neurosci",
+      "doi": "10.1007/s12031-015-0703-6",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "r25",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(GNAI2[tiab] OR GNAI2[gene]) AND (\"developmental delay\"[tiab] OR macrocephaly[tiab] OR \"intellectual disability\"[tiab] OR hypotonia[tiab])",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for '(GNAI2[tiab] OR GNAI2[gene]) AND (\"developmental delay\"[tiab] OR macrocephaly[tiab] OR \"intellectual disability\"[tiab] OR hypotonia[tiab])'; showing 2 (PubMed read it as: (\"GNAI2\"[Title/Abstract] OR (\"gnai2 protein human\"[Supplementary Concept] OR \"gnai2 protein human\"[All Fields] OR \"GNAI2\"[All Fields])) AND (\"developmental delay\"[Title/Abstract] OR \"macrocephaly\"[Title/Abstract] OR \"intellectual disability\"[Title/Abstract] OR \"hypotonia\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "31036916",
+      "title": "Variant\u00a0recurrence in neurodevelopmental disorders: the use of publicly available genomic data identifies clinically relevant pathogenic missense variants.",
+      "first_author": "Lecoquierre F",
+      "year": "2019",
+      "journal": "Genet Med",
+      "doi": "10.1038/s41436-019-0518-x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27787898",
+      "title": "Role of a heterotrimeric G-protein, Gi2, in the corticogenesis: possible involvement in periventricular nodular heterotopia and intellectual disability.",
+      "first_author": "Hamada N",
+      "year": "2017",
+      "journal": "J Neurochem",
+      "doi": "10.1111/jnc.13878",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

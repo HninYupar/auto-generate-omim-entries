@@ -1,0 +1,36 @@
+{
+  "id": "r7",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "GNAI2[tiab] AND (MAGIS[tiab] OR \"MAGIS syndrome\"[tiab])",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for 'GNAI2[tiab] AND (MAGIS[tiab] OR \"MAGIS syndrome\"[tiab])'; showing 2 (PubMed read it as: \"GNAI2\"[Title/Abstract] AND (\"MAGIS\"[Title/Abstract] OR \"MAGIS syndrome\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40926810",
+      "title": "MAGIS syndrome: phenotypes, pathogenesis, and treatment.",
+      "first_author": "Lamborn IT",
+      "year": "2025",
+      "journal": "J Hum Immun",
+      "doi": "10.70962/jhi.20250065",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42920069",
+      "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.",
+      "first_author": "Giannakopoulos A",
+      "year": "2026",
+      "journal": "Hormones (Athens)",
+      "doi": "10.1007/s42000-026-00835-7",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    }
+  ]
+}

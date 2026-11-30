@@ -1,0 +1,35 @@
+{
+  "id": "r29",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"Midline malformations of the brain\"[tiab] OR \"anterior pituitary gland dysfunction\"[tiab] OR \"Immunodysregulation/immunodeficiency\"[tiab]) NOT MAGIS[tiab]",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "2 PubMed hits for '(\"Midline malformations of the brain\"[tiab] OR \"anterior pituitary gland dysfunction\"[tiab] OR \"Immunodysregulation/immunodeficiency\"[tiab]) NOT MAGIS[tiab]'; showing 2 (PubMed read it as: (\"anterior pituitary gland dysfunction\"[Title/Abstract] OR \"Immunodysregulation/immunodeficiency\"[Title/Abstract]) NOT \"MAGIS\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "25100360",
+      "title": "Sellar Masses that Present with Severe Hyponatremia.",
+      "first_author": "Bordo G",
+      "year": "2014",
+      "journal": "Endocr Pract",
+      "doi": "10.4158/EP13370.OR",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "11240250",
+      "title": "Hypothalamic/pituitary function following high-dose conformal radiotherapy to the base of skull: demonstration of a dose-effect relationship using dose-volume histogram analysis.",
+      "first_author": "Pai HH",
+      "year": "2001",
+      "journal": "Int J Radiat Oncol Biol Phys",
+      "doi": "10.1016/s0360-3016(00)01387-0",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

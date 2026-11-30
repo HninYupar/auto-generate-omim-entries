@@ -1,0 +1,98 @@
+{
+  "id": "r25",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(TACC3[tiab]) AND (\"human oocytes\"[tiab] OR \"mouse oocytes\"[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "7 PubMed hits for '(TACC3[tiab]) AND (\"human oocytes\"[tiab] OR \"mouse oocytes\"[tiab])'; showing 7 (PubMed read it as: \"TACC3\"[Title/Abstract] AND (\"human oocytes\"[Title/Abstract] OR \"mouse oocytes\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "36395215",
+      "title": "The mechanism of acentrosomal spindle assembly in human oocytes.",
+      "first_author": "Wu T",
+      "year": "2022",
+      "journal": "Science",
+      "doi": "10.1126/science.abq7361",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "18833336",
+      "title": "Meiotic regulation of TPX2 protein levels governs cell cycle progression in mouse oocytes.",
+      "first_author": "Brunet S",
+      "year": "2008",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0003338",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33901174",
+      "title": "Aurora kinase A is essential for meiosis in mouse oocytes.",
+      "first_author": "Blengini CS",
+      "year": "2021",
+      "journal": "PLoS Genet",
+      "doi": "10.1371/journal.pgen.1009327",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40903356",
+      "title": "The mechanisms of MTOCs maturation in human and mouse oocytes.",
+      "first_author": "Gu H",
+      "year": "2025",
+      "journal": "Sci Bull (Beijing)",
+      "doi": "10.1016/j.scib.2025.08.012",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "12237944",
+      "title": "TACC3 expression and localization in the murine egg and ovary.",
+      "first_author": "Hao Z",
+      "year": "2002",
+      "journal": "Mol Reprod Dev",
+      "doi": "10.1002/mrd.90012",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "40796344",
+      "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.",
+      "first_author": "Hu H",
+      "year": "2025",
+      "journal": "Hum Reprod",
+      "doi": "10.1093/humrep/deaf158",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17044029",
+      "title": "Proteomic profiling of murine oocyte maturation.",
+      "first_author": "Vitale AM",
+      "year": "2007",
+      "journal": "Mol Reprod Dev",
+      "doi": "10.1002/mrd.20648",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

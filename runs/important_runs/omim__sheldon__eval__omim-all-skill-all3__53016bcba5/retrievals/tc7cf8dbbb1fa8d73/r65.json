@@ -1,0 +1,36 @@
+{
+  "id": "r65",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"spermidine/spermine N1-acetyltransferase\"[tiab] OR \"diamine N-acetyltransferase\"[tiab] OR SSAT1[tiab]) AND (lupus[tiab] OR autoimmune[tiab] OR \"systemic autoimmunity\"[tiab])",
+    "max_results": 50,
+    "sort": "date"
+  },
+  "summary": "2 PubMed hits for '(\"spermidine/spermine N1-acetyltransferase\"[tiab] OR \"diamine N-acetyltransferase\"[tiab] OR SSAT1[tiab]) AND (lupus[tiab] OR autoimmune[tiab] OR \"systemic autoimmunity\"[tiab])'; showing 2 (PubMed read it as: (\"spermidine/spermine N1-acetyltransferase\"[Title/Abstract] OR \"diamine N-acetyltransferase\"[Title/Abstract] OR \"SSAT1\"[Title/Abstract]) AND (\"lupus\"[Title/Abstract] OR \"autoimmune\"[Title/Abstract] OR \"systemic autoimmunity\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35977808",
+      "title": "Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.",
+      "first_author": "Xu L",
+      "year": "2022",
+      "journal": "Ann Rheum Dis",
+      "doi": "10.1136/ard-2022-222795",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "38489184",
+      "title": "Polyamine Dysregulation and Nucleolar Disruption in Alzheimer's Disease.",
+      "first_author": "Brooks WH",
+      "year": "2024",
+      "journal": "J Alzheimers Dis",
+      "doi": "10.3233/JAD-231184",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "r206",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "41986367[pmid] AND PSMF1[tiab] AND (patient*[tiab] OR affected[tiab] OR case*[tiab] OR famil*[tiab]) AND (pathogenic[tiab] OR causal[tiab] OR recessive[tiab] OR biallelic[tiab])",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '41986367[pmid] AND PSMF1[tiab] AND (patient*[tiab] OR affected[tiab] OR case*[tiab] OR famil*[tiab]) AND (pathogenic[tiab] OR causal[tiab] OR recessive[tiab] OR biallelic[tiab])'; showing 1 (PubMed read it as: 41986367[UID] AND \"PSMF1\"[Title/Abstract] AND (\"patient*\"[Title/Abstract] OR \"affected\"[Title/Abstract] OR \"case*\"[Title/Abstract] OR \"famil*\"[Title/Abstract]) AND (\"pathogenic\"[Title/Abstract] OR \"causal\"[Title/Abstract] OR \"recessive\"[Title/Abstract] OR \"biallelic\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41986367",
+      "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.",
+      "first_author": "Magrinelli F",
+      "year": "2026",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-026-71351-w",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

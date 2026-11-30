@@ -1,0 +1,616 @@
+{
+  "id": "r66",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(CACNA1A[tiab] OR CACNA1A[gene]) AND (\"early infantile epileptic encephalopathy\"[tiab] OR \"developmental epileptic encephalopathy\"[tiab] OR \"epileptic encephalopathy\"[tiab] OR \"de novo\"[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "124 PubMed hits for '(CACNA1A[tiab] OR CACNA1A[gene]) AND (\"early infantile epileptic encephalopathy\"[tiab] OR \"developmental epileptic encephalopathy\"[tiab] OR \"epileptic encephalopathy\"[tiab] OR \"de novo\"[tiab])'; showing 50 (PubMed read it as: (\"CACNA1A\"[Title/Abstract] OR (\"cacna1a protein human\"[Supplementary Concept] OR \"cacna1a protein human\"[All Fields] OR \"CACNA1A\"[All Fields])) AND (\"early infantile epileptic encephalopathy\"[Title/Abstract] OR \"developmental epileptic encephalopathy\"[Title/Abstract] OR \"epileptic encephalopathy\"[Title/Abstract] OR \"de novo\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "20301562",
+      "title": "Familial Hemiplegic Migraine.",
+      "first_author": "Adam MP",
+      "year": "1993",
+      "journal": "",
+      "doi": "",
+      "pubtype": [
+        "Review"
+      ]
+    },
+    {
+      "pmid": "23934111",
+      "title": "De novo mutations in epileptic encephalopathies.",
+      "first_author": "Epi4K Consortium",
+      "year": "2013",
+      "journal": "Nature",
+      "doi": "10.1038/nature12439",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, American Recovery and Reinvestment Act",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34102571",
+      "title": "CACNA1A-associated epilepsy: Electroclinical findings and treatment response on seizures in 18 patients.",
+      "first_author": "Le Roux M",
+      "year": "2021",
+      "journal": "Eur J Paediatr Neurol",
+      "doi": "10.1016/j.ejpn.2021.05.010",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35041321",
+      "title": "[Diversity of CACNA1A-related disorders].",
+      "first_author": "Rudenskaya GE",
+      "year": "2021",
+      "journal": "Zh Nevrol Psikhiatr Im S S Korsakova",
+      "doi": "10.17116/jnevro2021121121106",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39096015",
+      "title": "Solving the Etiology of Developmental and Epileptic Encephalopathy with Spike-Wave Activation in Sleep (D/EE-SWAS).",
+      "first_author": "Viswanathan S",
+      "year": "2024",
+      "journal": "Ann Neurol",
+      "doi": "10.1002/ana.27041",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35326432",
+      "title": "Molecular Characterization of Portuguese Patients with Hereditary Cerebellar Ataxia.",
+      "first_author": "Santos M",
+      "year": "2022",
+      "journal": "Cells",
+      "doi": "10.3390/cells11060981",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38632549",
+      "title": "The Brain Gene Registry: a data snapshot.",
+      "first_author": "Baldridge D",
+      "year": "2024",
+      "journal": "J Neurodev Disord",
+      "doi": "10.1186/s11689-024-09530-3",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33704440",
+      "title": "CACNA1I gain-of-function mutations differentially affect channel gating and cause neurodevelopmental disorders.",
+      "first_author": "El Ghaleb Y",
+      "year": "2021",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awab101",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "32116539",
+      "title": "Zebrafish as a Model System for the Study of Severe Ca(V)2.1 (\u03b1(1A)) Channelopathies.",
+      "first_author": "Tyagi S",
+      "year": "2019",
+      "journal": "Front Mol Neurosci",
+      "doi": "10.3389/fnmol.2019.00329",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "38175838",
+      "title": "Pearls & Oy-sters: CACNA1A-Related Paroxysmal Tonic Upgaze With Ataxia Responsive to Acetazolamide.",
+      "first_author": "Lazar SM",
+      "year": "2024",
+      "journal": "Neurology",
+      "doi": "10.1212/WNL.0000000000207992",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "33278787",
+      "title": "High genetic burden in 163 Chinese children with status epilepticus.",
+      "first_author": "Wang T",
+      "year": "2021",
+      "journal": "Seizure",
+      "doi": "10.1016/j.seizure.2020.10.032",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "18400034",
+      "title": "CACNA1A R1347Q: a frequent recurrent mutation in hemiplegic migraine.",
+      "first_author": "Stam AH",
+      "year": "2008",
+      "journal": "Clin Genet",
+      "doi": "10.1111/j.1399-0004.2008.00996.x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38003592",
+      "title": "Genetic Heterogeneity Underlying Phenotypes with Early-Onset Cerebellar Atrophy.",
+      "first_author": "Mart\u00ednez-Rubio D",
+      "year": "2023",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms242216400",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "18606230",
+      "title": "Premature stop codons in a facilitating EF-hand splice variant of CaV2.1 cause episodic ataxia type 2.",
+      "first_author": "Graves TD",
+      "year": "2008",
+      "journal": "Neurobiol Dis",
+      "doi": "10.1016/j.nbd.2008.06.002",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39513870",
+      "title": "Voltage-Gated Ion Channel Compensatory Effect in DEE: Implications for Future Therapies.",
+      "first_author": "Shabani K",
+      "year": "2024",
+      "journal": "Cells",
+      "doi": "10.3390/cells13211763",
+      "pubtype": [
+        "Journal Article",
+        "Review",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38912174",
+      "title": "Novel de novo heterozygous CACNA1A gene variant in generalised dystonia: a case report.",
+      "first_author": "Alshareet M",
+      "year": "2024",
+      "journal": "BMJ Neurol Open",
+      "doi": "10.1136/bmjno-2024-000710",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41751517",
+      "title": "Molecular Profiling of Polish Pediatric Patients with Epilepsy: A Single-Center Diagnostic Experience Using Next-Generation Sequencing.",
+      "first_author": "Cha\u0142upczy\u0144ska B",
+      "year": "2026",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes17020133",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36307210",
+      "title": "Episodic ataxia type 2 (EA2) with interictal myokymia and focal dystonia.",
+      "first_author": "Nielsen EN",
+      "year": "2022",
+      "journal": "Cold Spring Harb Mol Case Stud",
+      "doi": "10.1101/mcs.a006236",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41370402",
+      "title": "Characterization of the functional and clinical impacts of CACNA1A missense variants found in neurodevelopmental disorders.",
+      "first_author": "Kurganov E",
+      "year": "2025",
+      "journal": "Sci Transl Med",
+      "doi": "10.1126/scitranslmed.adr0024",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27476654",
+      "title": "De Novo Mutations in SLC1A2 and CACNA1A Are Important Causes of Epileptic Encephalopathies.",
+      "first_author": "Epi4K Consortium",
+      "year": "2016",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2016.06.003",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "28750589",
+      "title": "Brain atrophy following hemiplegic migraine attacks.",
+      "first_author": "Pelzer N",
+      "year": "2018",
+      "journal": "Cephalalgia",
+      "doi": "10.1177/0333102417723569",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37165528",
+      "title": "[Episodic ataxia type 2: a clinical, genetic and radiological study of 10 patients].",
+      "first_author": "Alcal\u00e1-Torres J",
+      "year": "2023",
+      "journal": "Rev Neurol",
+      "doi": "10.33588/rn.7610.2023117",
+      "pubtype": [
+        "English Abstract",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "34631621",
+      "title": "Identification of Two de novo Variants of CACNA1A in Pediatric Chinese Patients With Paroxysmal Tonic Upgaze.",
+      "first_author": "Zhang LP",
+      "year": "2021",
+      "journal": "Front Pediatr",
+      "doi": "10.3389/fped.2021.722105",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "30891074",
+      "title": "Therapy of episodic ataxias: case report and review of the literature.",
+      "first_author": "Orsucci D",
+      "year": "2019",
+      "journal": "Drugs Context",
+      "doi": "10.7573/dic.212576",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "30185235",
+      "title": "Novel and de novo mutations in pediatric refractory epilepsy.",
+      "first_author": "Liu J",
+      "year": "2018",
+      "journal": "Mol Brain",
+      "doi": "10.1186/s13041-018-0392-5",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38426585",
+      "title": "A de novo mutation in CACNA1A is associated with autosomal dominant bovine familial convulsions and ataxia in Angus cattle.",
+      "first_author": "Reith RR",
+      "year": "2024",
+      "journal": "Anim Genet",
+      "doi": "10.1111/age.13409",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "11061267",
+      "title": "CACNA1A gene de novo mutation causing hemiplegic migraine, coma, and cerebellar atrophy.",
+      "first_author": "Vahedi K",
+      "year": "2000",
+      "journal": "Neurology",
+      "doi": "10.1212/wnl.55.7.1040",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "33233562",
+      "title": "Clinical Application of Whole Exome Sequencing to Identify Rare but Remediable Neurologic Disorders.",
+      "first_author": "Kim MJ",
+      "year": "2020",
+      "journal": "J Clin Med",
+      "doi": "10.3390/jcm9113724",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26100638",
+      "title": "A Polybasic Plasma Membrane Binding Motif in the I-II Linker Stabilizes Voltage-gated CaV1.2 Calcium Channel Function.",
+      "first_author": "Kaur G",
+      "year": "2015",
+      "journal": "J Biol Chem",
+      "doi": "10.1074/jbc.M115.645671",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "26289667",
+      "title": "Exploring evidence of positive selection reveals genetic basis of meat quality traits in Berkshire pigs through whole genome sequencing.",
+      "first_author": "Jeong H",
+      "year": "2015",
+      "journal": "BMC Genet",
+      "doi": "10.1186/s12863-015-0265-1",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35497372",
+      "title": "Two Children with Early-Onset Strokes and Intractable Epilepsy, Both with CACNA1A Mutations.",
+      "first_author": "Bolte KN",
+      "year": "2022",
+      "journal": "Child Neurol Open",
+      "doi": "10.1177/2329048X221094977",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "23831250",
+      "title": "Possible effect of corticoids on hemiplegic attacks in severe hemiplegic migraine.",
+      "first_author": "S\u00e1nchez-Albisua I",
+      "year": "2013",
+      "journal": "Pediatr Neurol",
+      "doi": "10.1016/j.pediatrneurol.2013.04.011",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "23038654",
+      "title": "A novel de novo pathogenic mutation in the CACNA1A gene.",
+      "first_author": "Fujioka S",
+      "year": "2012",
+      "journal": "Mov Disord",
+      "doi": "10.1002/mds.25198",
+      "pubtype": [
+        "Case Reports",
+        "Letter",
+        "Research Support, N.I.H., Extramural",
+        "Video-Audio Media"
+      ]
+    },
+    {
+      "pmid": "30933216",
+      "title": "Prevalence of Carriers of Intermediate and Pathological Polyglutamine Disease-Associated Alleles Among Large Population-Based Cohorts.",
+      "first_author": "Gardiner SL",
+      "year": "2019",
+      "journal": "JAMA Neurol",
+      "doi": "10.1001/jamaneurol.2019.0423",
+      "pubtype": [
+        "Journal Article",
+        "Observational Study",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36938367",
+      "title": "A neurodevelopmental disorder caused by a dysfunctional CACNA1A allele.",
+      "first_author": "Kramer AA",
+      "year": "2023",
+      "journal": "eNeurologicalSci",
+      "doi": "10.1016/j.ensci.2023.100456",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39637109",
+      "title": "High-Voltage-Activated Calcium Channels in Epilepsy: Lessons from Humans and Rodents.",
+      "first_author": "Noebels JL",
+      "year": "2024",
+      "journal": "",
+      "doi": "10.1093/med/9780197549469.003.0046",
+      "pubtype": [
+        "Review"
+      ]
+    },
+    {
+      "pmid": "9600739",
+      "title": "De novo mutation in CACNA1A caused acetazolamide-responsive episodic ataxia.",
+      "first_author": "Yue Q",
+      "year": "1998",
+      "journal": "Am J Med Genet",
+      "doi": "10.1002/(sici)1096-8628(19980526)77:4<298::aid-ajmg9>3.0.co;2-j",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "39474298",
+      "title": "Epileptic Encephalopathy due to CACNA1A Variant: A Case Report and Diagnostic Challenges from Resource-Limited Settings.",
+      "first_author": "Chipongo H",
+      "year": "2024",
+      "journal": "Case Rep Neurol",
+      "doi": "10.1159/000540799",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40184228",
+      "title": "Protective effect of CACNA1A deficiency in oligogenic refractory epilepsy with CACNA1A-CELSR2 digenic mutations.",
+      "first_author": "Liu CQ",
+      "year": "2025",
+      "journal": "Epilepsia",
+      "doi": "10.1111/epi.18390",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    },
+    {
+      "pmid": "29997391",
+      "title": "Exome sequencing in congenital ataxia identifies two new candidate genes and highlights a pathophysiological link between some congenital ataxias and early infantile epileptic encephalopathies.",
+      "first_author": "Valence S",
+      "year": "2019",
+      "journal": "Genet Med",
+      "doi": "10.1038/s41436-018-0089-2",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17435187",
+      "title": "Prolonged hemiplegic episodes in children due to mutations in ATP1A2.",
+      "first_author": "Jen JC",
+      "year": "2007",
+      "journal": "J Neurol Neurosurg Psychiatry",
+      "doi": "10.1136/jnnp.2006.103267",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "19520699",
+      "title": "Early seizures and cerebral oedema after trivial head trauma associated with the CACNA1A S218L mutation.",
+      "first_author": "Stam AH",
+      "year": "2009",
+      "journal": "J Neurol Neurosurg Psychiatry",
+      "doi": "10.1136/jnnp.2009.177279",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "31171384",
+      "title": "Genomic backgrounds of Japanese patients with undiagnosed neurodevelopmental disorders.",
+      "first_author": "Yamamoto T",
+      "year": "2019",
+      "journal": "Brain Dev",
+      "doi": "10.1016/j.braindev.2019.05.007",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "34352411",
+      "title": "Extensive NEUROG3 occupancy in the human pancreatic endocrine gene regulatory network.",
+      "first_author": "Schreiber V",
+      "year": "2021",
+      "journal": "Mol Metab",
+      "doi": "10.1016/j.molmet.2021.101313",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36063114",
+      "title": "Biallelic CACNA1A variants: Review of literature and report of a child with drug-resistant epilepsy and developmental delay.",
+      "first_author": "Wong-Spracklen VMY",
+      "year": "2022",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.62960",
+      "pubtype": [
+        "Case Reports",
+        "Review",
+        "Research Support, Non-U.S. Gov't",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40965808",
+      "title": "Unveiling \u03b2 Subunit-Dependent Gating Defects in Ca(V)2.1 Channelopathies: Investigation of a de novo CACNA1A Variant.",
+      "first_author": "Ma K",
+      "year": "2026",
+      "journal": "Neurosci Bull",
+      "doi": "10.1007/s12264-025-01508-y",
+      "pubtype": [
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "16538223",
+      "title": "Two de novo mutations in the Na,K-ATPase gene ATP1A2 associated with pure familial hemiplegic migraine.",
+      "first_author": "Vanmolkot KR",
+      "year": "2006",
+      "journal": "Eur J Hum Genet",
+      "doi": "10.1038/sj.ejhg.5201607",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28007337",
+      "title": "Missense mutations of CACNA1A are a frequent cause of autosomal dominant nonprogressive congenital ataxia.",
+      "first_author": "Travaglini L",
+      "year": "2017",
+      "journal": "Eur J Paediatr Neurol",
+      "doi": "10.1016/j.ejpn.2016.11.005",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24996492",
+      "title": "Clinical and genetic analysis in alternating hemiplegia of childhood: ten new patients from Southern Europe.",
+      "first_author": "Vila-Pueyo M",
+      "year": "2014",
+      "journal": "J Neurol Sci",
+      "doi": "10.1016/j.jns.2014.06.014",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "20837964",
+      "title": "De novo mutations in ATP1A2 and CACNA1A are frequent in early-onset sporadic hemiplegic migraine.",
+      "first_author": "Riant F",
+      "year": "2010",
+      "journal": "Neurology",
+      "doi": "10.1212/WNL.0b013e3181f25e8f",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

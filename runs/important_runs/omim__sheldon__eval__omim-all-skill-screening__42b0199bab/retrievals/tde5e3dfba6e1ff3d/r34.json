@@ -1,0 +1,26 @@
+{
+  "id": "r34",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "SIT1[tiab] AND (\"T-cell receptor\"[tiab] OR \"T cell receptor\"[tiab] OR \"combined immunodeficiency\"[tiab] OR \"loss-of-function\"[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for 'SIT1[tiab] AND (\"T-cell receptor\"[tiab] OR \"T cell receptor\"[tiab] OR \"combined immunodeficiency\"[tiab] OR \"loss-of-function\"[tiab])'; showing 1 (PubMed read it as: \"SIT1\"[Title/Abstract] AND (\"t cell receptor\"[Title/Abstract] OR \"t cell receptor\"[Title/Abstract] OR \"combined immunodeficiency\"[Title/Abstract] OR \"loss-of-function\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42128181",
+      "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.",
+      "first_author": "Chen P",
+      "year": "2026",
+      "journal": "J Allergy Clin Immunol",
+      "doi": "10.1016/j.jaci.2026.03.030",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

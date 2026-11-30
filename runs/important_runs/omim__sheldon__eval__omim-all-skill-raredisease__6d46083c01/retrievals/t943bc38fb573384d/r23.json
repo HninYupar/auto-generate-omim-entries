@@ -1,0 +1,60 @@
+{
+  "id": "r23",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(ATG5[tiab] OR ATG7[tiab]) AND (seizure*[tiab] OR cerebell*[tiab] OR neurodevelopment*[tiab]) AND (biallelic[tiab] OR homozyg*[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "4 PubMed hits for '(ATG5[tiab] OR ATG7[tiab]) AND (seizure*[tiab] OR cerebell*[tiab] OR neurodevelopment*[tiab]) AND (biallelic[tiab] OR homozyg*[tiab])'; showing 4 (PubMed read it as: (\"ATG5\"[Title/Abstract] OR \"ATG7\"[Title/Abstract]) AND (\"seizure*\"[Title/Abstract] OR \"cerebell*\"[Title/Abstract] OR \"neurodevelopment*\"[Title/Abstract]) AND (\"biallelic\"[Title/Abstract] OR \"homozyg*\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "34313536",
+      "title": "ATG7 safeguards human neural integrity.",
+      "first_author": "Collier JJ",
+      "year": "2021",
+      "journal": "Autophagy",
+      "doi": "10.1080/15548627.2021.1953267",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33863987",
+      "title": "Leucyl-tRNA synthetase deficiency systemically induces excessive autophagy in zebrafish.",
+      "first_author": "Inoue M",
+      "year": "2021",
+      "journal": "Sci Rep",
+      "doi": "10.1038/s41598-021-87879-4",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "42353819",
+      "title": "Biallelic ATG9B Variants Define a Novel Autophagy-Related Neurodevelopmental Disorder with Cerebellar Ataxia.",
+      "first_author": "K\u0131l\u0131\u00e7 S",
+      "year": "2026",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes17060660",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41895291",
+      "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.",
+      "first_author": "Lambton J",
+      "year": "2026",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2026.03.002",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

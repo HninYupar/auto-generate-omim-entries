@@ -1,0 +1,217 @@
+{
+  "id": "r17",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "SIT1[tiab] AND (variant*[tiab] OR mutation*[tiab] OR \"loss-of-function\"[tiab] OR \"loss of function\"[tiab]) NOT (fung*[tiab] OR Candida[tiab] OR tuberculosis[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "17 PubMed hits for 'SIT1[tiab] AND (variant*[tiab] OR mutation*[tiab] OR \"loss-of-function\"[tiab] OR \"loss of function\"[tiab]) NOT (fung*[tiab] OR Candida[tiab] OR tuberculosis[tiab])'; showing 17 (PubMed read it as: (\"SIT1\"[Title/Abstract] AND (\"variant*\"[Title/Abstract] OR \"mutation*\"[Title/Abstract] OR \"loss-of-function\"[Title/Abstract] OR \"loss-of-function\"[Title/Abstract])) NOT (\"fung*\"[Title/Abstract] OR \"Candida\"[Title/Abstract] OR \"tuberculosis\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37515120",
+      "title": "Applications of the Microscale Thermophoresis Binding Assay in COVID-19 Research.",
+      "first_author": "Nydegger DT",
+      "year": "2023",
+      "journal": "Viruses",
+      "doi": "10.3390/v15071432",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36384914",
+      "title": "Structures of ACE2-SIT1 recognized by Omicron variants of SARS-CoV-2.",
+      "first_author": "Shen Y",
+      "year": "2022",
+      "journal": "Cell Discov",
+      "doi": "10.1038/s41421-022-00488-x",
+      "pubtype": [
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "38951531",
+      "title": "Structure and function of the SIT1 proline transporter in complex with the COVID-19 receptor ACE2.",
+      "first_author": "Li HZ",
+      "year": "2024",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-024-48921-x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "19184091",
+      "title": "Kidney amino acid transport.",
+      "first_author": "Verrey F",
+      "year": "2009",
+      "journal": "Pflugers Arch",
+      "doi": "10.1007/s00424-009-0638-2",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "42128181",
+      "title": "Homozygous loss-of-function mutation in SIT1 leads to combined immunodeficiency due to dysregulated T-cell receptor signaling.",
+      "first_author": "Chen P",
+      "year": "2026",
+      "journal": "J Allergy Clin Immunol",
+      "doi": "10.1016/j.jaci.2026.03.030",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33140827",
+      "title": "ACE2 and gut amino acid transport.",
+      "first_author": "Camargo SMR",
+      "year": "2020",
+      "journal": "Clin Sci (Lond)",
+      "doi": "10.1042/CS20200477",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "36675674",
+      "title": "Discovery and Validation of a SIT1-Related Prognostic Signature Associated with Immune Infiltration in Cutaneous Melanoma.",
+      "first_author": "Jia M",
+      "year": "2022",
+      "journal": "J Pers Med",
+      "doi": "10.3390/jpm13010013",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36982620",
+      "title": "The ENA1 Na(+)-ATPase Gene Is Regulated by the SPS Sensing Pathway and the Stp1/Stp2 Transcription Factors.",
+      "first_author": "Zekhnini A",
+      "year": "2023",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms24065548",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "19657969",
+      "title": "Sodium translocation by the iminoglycinuria associated imino transporter (SLC6A20).",
+      "first_author": "Br\u00f6er A",
+      "year": "2009",
+      "journal": "Mol Membr Biol",
+      "doi": "10.1080/09687680903150027",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37628672",
+      "title": "OsPMS1 Mutation Enhances Salt Tolerance by Suppressing ROS Accumulation, Maintaining Na(+)/K(+) Homeostasis, and Promoting ABA Biosynthesis.",
+      "first_author": "Li WQ",
+      "year": "2023",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes14081621",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "11158346",
+      "title": "Siderophore uptake and use by the yeast Saccharomyces cerevisiae.",
+      "first_author": "Lesuisse E",
+      "year": "2001",
+      "journal": "Microbiology (Reading)",
+      "doi": "10.1099/00221287-147-2-289",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "2537149",
+      "title": "A suppressor of a HIS4 transcriptional defect encodes a protein with homology to the catalytic subunit of protein phosphatases.",
+      "first_author": "Arndt KT",
+      "year": "1989",
+      "journal": "Cell",
+      "doi": "10.1016/0092-8674(89)90576-x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "22790597",
+      "title": "Defective intestinal amino acid absorption in Ace2 null mice.",
+      "first_author": "Singer D",
+      "year": "2012",
+      "journal": "Am J Physiol Gastrointest Liver Physiol",
+      "doi": "10.1152/ajpgi.00140.2012",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41142409",
+      "title": "Mechanisms involved in aminoacidurias: impacts of genetic and environmental factors.",
+      "first_author": "Ajayi JA",
+      "year": "2025",
+      "journal": "Curr Res Physiol",
+      "doi": "10.1016/j.crphys.2025.100168",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "25752595",
+      "title": "Nature and nurture: a case of transcending haematological pre-malignancies in a pair of monozygotic twins adding possible clues on the pathogenesis of B-cell proliferations.",
+      "first_author": "Hansen MC",
+      "year": "2015",
+      "journal": "Br J Haematol",
+      "doi": "10.1111/bjh.13305",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Twin Study"
+      ]
+    },
+    {
+      "pmid": "28760824",
+      "title": "The glucose sensor Snf1 and the transcription factors Msn2 and Msn4 regulate transcription of the vacuolar iron importer gene CCC1 and iron resistance in yeast.",
+      "first_author": "Li L",
+      "year": "2017",
+      "journal": "J Biol Chem",
+      "doi": "10.1074/jbc.M117.802504",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "9573141",
+      "title": "Stimulation of transcription by mutations affecting conserved regions of RNA polymerase II.",
+      "first_author": "Archambault J",
+      "year": "1998",
+      "journal": "J Bacteriol",
+      "doi": "10.1128/JB.180.10.2590-2598.1998",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

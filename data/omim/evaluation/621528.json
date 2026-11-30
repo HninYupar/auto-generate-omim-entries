@@ -1,0 +1,42 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "MEIER-GORLIN SYNDROME 10",
+        "symbol": "MGORS10",
+        "phenotype_mim_number": "621528",
+        "gene": "DONSON"
+      },
+      "output": [
+        {
+          "pmid": "31407851",
+          "title": "Biallelic and de novo variants in DONSON Reveal a clinical spectrum of cell cycle-opathies with microcephaly, dwarfism and skeletal abnormalities."
+        },
+        {
+          "pmid": "31784481",
+          "title": "Linked-read genome sequencing identifies biallelic pathogenic variants in DONSON as a novel cause of Meier-Gorlin syndrome."
+        },
+        {
+          "pmid": "35298084",
+          "title": "Microcephalic primordial dwarfism with predominant Meier-Gorlin phenotype, ichthyosis, and multiple joint deformities--further expansion of DONSON cell cycle-opathy phenotypic spectrum."
+        },
+        {
+          "pmid": "37059840",
+          "title": "The expanding genetic and clinical landscape associated with Meier-Gorlin syndrome."
+        },
+        {
+          "pmid": "28191891",
+          "title": "Mutations in DONSON disrupt replication fork stability and cause microcephalic dwarfism."
+        },
+        {
+          "pmid": "41612845",
+          "title": "Meier-Gorlin syndrome due to a recurrent DONSON variant in a Turkish family: first report of thumb aplasia and long-term growth data."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621528"
+  }
+}

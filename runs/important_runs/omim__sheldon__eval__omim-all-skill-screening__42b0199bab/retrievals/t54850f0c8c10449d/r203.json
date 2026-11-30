@@ -1,0 +1,12 @@
+{
+  "id": "r203",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "42649079[pmid] AND PSMF1[tiab] AND (patient*[tiab] OR affected[tiab] OR case*[tiab] OR famil*[tiab])",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "0 PubMed hits for '42649079[pmid] AND PSMF1[tiab] AND (patient*[tiab] OR affected[tiab] OR case*[tiab] OR famil*[tiab])'; showing 0 (PubMed read it as: 42649079[UID] AND \"PSMF1\"[Title/Abstract] AND (\"patient*\"[Title/Abstract] OR \"affected\"[Title/Abstract] OR \"case*\"[Title/Abstract] OR \"famil*\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": []
+}

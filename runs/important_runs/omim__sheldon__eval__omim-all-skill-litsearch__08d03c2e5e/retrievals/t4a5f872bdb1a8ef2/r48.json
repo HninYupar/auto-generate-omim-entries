@@ -1,0 +1,25 @@
+{
+  "id": "r48",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"fetal akinesia\"[tiab] OR \"perinatal lethal\"[tiab] OR \"lethal congenital contracture\"[tiab]) AND (proteasome[tiab] OR PSMF1[tiab])",
+    "max_results": 30,
+    "sort": "date"
+  },
+  "summary": "1 PubMed hits for '(\"fetal akinesia\"[tiab] OR \"perinatal lethal\"[tiab] OR \"lethal congenital contracture\"[tiab]) AND (proteasome[tiab] OR PSMF1[tiab])'; showing 1 (PubMed read it as: (\"fetal akinesia\"[Title/Abstract] OR \"perinatal lethal\"[Title/Abstract] OR \"lethal congenital contracture\"[Title/Abstract]) AND (\"proteasome\"[Title/Abstract] OR \"PSMF1\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40355051",
+      "title": "Novel LBR pathogenic variants with loss of sterol reductase activity participate in the pathogenesis of skeletal dysplasia via dysregulating canonical Wnt pathway.",
+      "first_author": "Chen Y",
+      "year": "2025",
+      "journal": "Biochim Biophys Acta Mol Basis Dis",
+      "doi": "10.1016/j.bbadis.2025.167901",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

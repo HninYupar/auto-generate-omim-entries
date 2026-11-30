@@ -1,0 +1,85 @@
+{
+  "id": "r60",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(AINT[tiab] OR ERIC1[tiab] OR \"transforming acidic coiled-coil containing protein 3\"[tiab]) AND (infertility[tiab] OR oocyte*[tiab] OR embryo*[tiab] OR fertilization[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "6 PubMed hits for '(AINT[tiab] OR ERIC1[tiab] OR \"transforming acidic coiled-coil containing protein 3\"[tiab]) AND (infertility[tiab] OR oocyte*[tiab] OR embryo*[tiab] OR fertilization[tiab])'; showing 6 (PubMed read it as: (\"AINT\"[Title/Abstract] OR \"ERIC1\"[Title/Abstract] OR \"transforming acidic coiled-coil containing protein 3\"[Title/Abstract]) AND (\"infertility\"[Title/Abstract] OR \"oocyte*\"[Title/Abstract] OR \"embryo*\"[Title/Abstract] OR \"fertilization\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "12389629",
+      "title": "AINT/ERIC/TACC: an expanding family of proteins with C-terminal coiled coil domains.",
+      "first_author": "Lappin TR",
+      "year": "2002",
+      "journal": "Leuk Lymphoma",
+      "doi": "10.1080/1042819022386644",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "11025203",
+      "title": "Isolation and characterization of AINT: a novel ARNT interacting protein expressed during murine embryonic development.",
+      "first_author": "Sadek CM",
+      "year": "2000",
+      "journal": "Mech Dev",
+      "doi": "10.1016/s0925-4773(00)00415-9",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "1560678",
+      "title": "Expression of the neural cell adhesion molecule (NCAM) on the haemopoietic cell line Nalm-16.",
+      "first_author": "Patel K",
+      "year": "1992",
+      "journal": "Leuk Res",
+      "doi": "10.1016/0145-2126(92)90069-j",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "12642624",
+      "title": "Aint/Tacc3 is highly expressed in proliferating mouse tissues during development, spermatogenesis, and oogenesis.",
+      "first_author": "Aitola M",
+      "year": "2003",
+      "journal": "J Histochem Cytochem",
+      "doi": "10.1177/002215540305100407",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40903356",
+      "title": "The mechanisms of MTOCs maturation in human and mouse oocytes.",
+      "first_author": "Gu H",
+      "year": "2025",
+      "journal": "Sci Bull (Beijing)",
+      "doi": "10.1016/j.scib.2025.08.012",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "1891065",
+      "title": "Expression of alternative isoforms of the neural cell adhesion molecule (NCAM) on normal brain and a variety of brain tumours.",
+      "first_author": "Frost G",
+      "year": "1991",
+      "journal": "Neuropathol Appl Neurobiol",
+      "doi": "10.1111/j.1365-2990.1991.tb00716.x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

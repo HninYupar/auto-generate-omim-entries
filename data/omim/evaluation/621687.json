@@ -1,0 +1,54 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "PHEOCHROMOCYTOMA/PARAGANGLIOMA SYNDROME 8",
+        "symbol": "PPGL8",
+        "phenotype_mim_number": "621687",
+        "gene": "TMEM127"
+      },
+      "output": [
+        {
+          "pmid": "33051659",
+          "title": "Genotype-phenotype features of germline variants of the TMEM127 pheochromocytoma susceptibility gene: a 10-year update."
+        },
+        {
+          "pmid": "28384794",
+          "title": "Clinical Characterization of the Pheochromocytoma and Paraganglioma Susceptibility Genes SDHA, TMEM127, MAX, and SDHAF2 for Gene-Informed Prevention."
+        },
+        {
+          "pmid": "16266984",
+          "title": "Novel pheochromocytoma susceptibility loci identified by integrative genomics."
+        },
+        {
+          "pmid": "37358160",
+          "title": "Reporte de caso de feocromocitoma bilateral asociado a mutacion del gen TMEM127: primer caso chileno."
+        },
+        {
+          "pmid": "20154675",
+          "title": "Germline mutations in TMEM127 confer susceptibility to pheochromocytoma."
+        },
+        {
+          "pmid": "33416299",
+          "title": "Identification of a TMEM127 variant in a patient with paraganglioma and acromegaly."
+        },
+        {
+          "pmid": "22541004",
+          "title": "Identical germline mutations in the TMEM127 gene in two unrelated Japanese patients with bilateral pheochromocytoma."
+        },
+        {
+          "pmid": "25389632",
+          "title": "Penetrance and clinical features of pheochromocytoma in a six-generation family carrying a germline TMEM127 mutation."
+        },
+        {
+          "pmid": "21156949",
+          "title": "Spectrum and prevalence of FP/TMEM127 gene mutations in pheochromocytomas and paragangliomas."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621687"
+  }
+}

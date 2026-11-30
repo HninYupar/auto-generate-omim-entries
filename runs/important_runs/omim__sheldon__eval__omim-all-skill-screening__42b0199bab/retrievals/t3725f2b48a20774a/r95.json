@@ -1,0 +1,76 @@
+{
+  "id": "r95",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "CACNA1A[tiab] AND (\"biallelic variants\"[tiab] OR \"biallelic mutations\"[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "5 PubMed hits for 'CACNA1A[tiab] AND (\"biallelic variants\"[tiab] OR \"biallelic mutations\"[tiab])'; showing 5 (PubMed read it as: \"CACNA1A\"[Title/Abstract] AND (\"biallelic variants\"[Title/Abstract] OR \"biallelic mutations\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "28444220",
+      "title": "A panel study on patients with dominant cerebellar ataxia highlights the frequency of channelopathies.",
+      "first_author": "Coutelier M",
+      "year": "2017",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awx081",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "34267336",
+      "title": "Biallelic variants in genes previously associated with dominant inheritance: CACNA1A, RET and SLC20A2.",
+      "first_author": "Arteche-L\u00f3pez A",
+      "year": "2021",
+      "journal": "Eur J Hum Genet",
+      "doi": "10.1038/s41431-021-00919-5",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26991507",
+      "title": "Novel Dystonia Genes: Clues on Disease Mechanisms and the Complexities of High-Throughput Sequencing.",
+      "first_author": "Domingo A",
+      "year": "2016",
+      "journal": "Mov Disord",
+      "doi": "10.1002/mds.26600",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "36063114",
+      "title": "Biallelic CACNA1A variants: Review of literature and report of a child with drug-resistant epilepsy and developmental delay.",
+      "first_author": "Wong-Spracklen VMY",
+      "year": "2022",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.62960",
+      "pubtype": [
+        "Case Reports",
+        "Review",
+        "Research Support, Non-U.S. Gov't",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "27250579",
+      "title": "Biallelic CACNA1A mutations cause early onset epileptic encephalopathy with progressive cerebral, cerebellar, and optic nerve atrophy.",
+      "first_author": "Reinson K",
+      "year": "2016",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.37678",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "r30",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "42827379[pmid] AND (optic[tiab] OR brain[tiab] OR neurodegenerat*[tiab] OR atrophy[tiab])",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '42827379[pmid] AND (optic[tiab] OR brain[tiab] OR neurodegenerat*[tiab] OR atrophy[tiab])'; showing 1 (PubMed read it as: 42827379[UID] AND (\"optic\"[Title/Abstract] OR \"brain\"[Title/Abstract] OR \"neurodegenerat*\"[Title/Abstract] OR \"atrophy\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42827379",
+      "title": "A Novel BORCS5 Loss-Of-Function Variant in a Patient With a Rare Neurodevelopmental Disorder.",
+      "first_author": "Mahmood A",
+      "year": "2026",
+      "journal": "Int J Dev Neurosci",
+      "doi": "10.1002/jdn.70182",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    }
+  ]
+}

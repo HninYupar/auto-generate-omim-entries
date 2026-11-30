@@ -1,0 +1,48 @@
+{
+  "id": "r77",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "GNAI2[tiab] AND (\"de novo\"[tiab] OR heterozygous[tiab]) AND (patient*[tiab] OR child*[tiab] OR human*[tiab])",
+    "max_results": 50,
+    "sort": "pub date"
+  },
+  "summary": "3 PubMed hits for 'GNAI2[tiab] AND (\"de novo\"[tiab] OR heterozygous[tiab]) AND (patient*[tiab] OR child*[tiab] OR human*[tiab])'; showing 3 (PubMed read it as: \"GNAI2\"[Title/Abstract] AND (\"de novo\"[Title/Abstract] OR \"heterozygous\"[Title/Abstract]) AND (\"patient*\"[Title/Abstract] OR \"child*\"[Title/Abstract] OR \"human*\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40926810",
+      "title": "MAGIS syndrome: phenotypes, pathogenesis, and treatment.",
+      "first_author": "Lamborn IT",
+      "year": "2025",
+      "journal": "J Hum Immun",
+      "doi": "10.70962/jhi.20250065",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42920069",
+      "title": "GNAI2 activating variants and MAGIS syndrome: long-term endocrine and growth outcome.",
+      "first_author": "Giannakopoulos A",
+      "year": "2026",
+      "journal": "Hormones (Athens)",
+      "doi": "10.1007/s42000-026-00835-7",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "31036916",
+      "title": "Variant\u00a0recurrence in neurodevelopmental disorders: the use of publicly available genomic data identifies clinically relevant pathogenic missense variants.",
+      "first_author": "Lecoquierre F",
+      "year": "2019",
+      "journal": "Genet Med",
+      "doi": "10.1038/s41436-019-0518-x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

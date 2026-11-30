@@ -1,0 +1,24 @@
+{
+  "id": "r64",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "41986367[pmid] AND (arthrogryposis[tiab] OR contracture*[tiab] OR akinesia[tiab] OR neurogenic[tiab] OR fetal[tiab] OR perinatal[tiab] OR biallelic[tiab] OR homozygous[tiab] OR recessive[tiab])",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '41986367[pmid] AND (arthrogryposis[tiab] OR contracture*[tiab] OR akinesia[tiab] OR neurogenic[tiab] OR fetal[tiab] OR perinatal[tiab] OR biallelic[tiab] OR homozygous[tiab] OR recessive[tiab])'; showing 1 (PubMed read it as: 41986367[UID] AND (\"arthrogryposis\"[Title/Abstract] OR \"contracture*\"[Title/Abstract] OR \"akinesia\"[Title/Abstract] OR \"neurogenic\"[Title/Abstract] OR \"fetal\"[Title/Abstract] OR \"perinatal\"[Title/Abstract] OR \"biallelic\"[Title/Abstract] OR \"homozygous\"[Title/Abstract] OR \"recessive\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41986367",
+      "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.",
+      "first_author": "Magrinelli F",
+      "year": "2026",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-026-71351-w",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "r51",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "CACNA1A[tiab] AND (\"epileptic encephalopathy\"[tiab] OR \"developmental epileptic encephalopathy\"[tiab]) AND 2010:2017[dp]",
+    "max_results": 100,
+    "sort": "pub date"
+  },
+  "summary": "7 PubMed hits for 'CACNA1A[tiab] AND (\"epileptic encephalopathy\"[tiab] OR \"developmental epileptic encephalopathy\"[tiab]) AND 2010:2017[dp]'; showing 7 (PubMed read it as: \"CACNA1A\"[Title/Abstract] AND (\"epileptic encephalopathy\"[Title/Abstract] OR \"developmental epileptic encephalopathy\"[Title/Abstract]) AND 2010/01/01:2017/12/31[Date - Publication])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "23934111",
+      "title": "De novo mutations in epileptic encephalopathies.",
+      "first_author": "Epi4K Consortium",
+      "year": "2013",
+      "journal": "Nature",
+      "doi": "10.1038/nature12439",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, American Recovery and Reinvestment Act",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28927557",
+      "title": "CACNA1A-related early-onset encephalopathy with myoclonic epilepsy: A case report.",
+      "first_author": "Hayashida T",
+      "year": "2018",
+      "journal": "Brain Dev",
+      "doi": "10.1016/j.braindev.2017.08.006",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "29056246",
+      "title": "Diagnostic Yield From 339 Epilepsy Patients Screened on a Clinical Gene Panel.",
+      "first_author": "Butler KM",
+      "year": "2017",
+      "journal": "Pediatr Neurol",
+      "doi": "10.1016/j.pediatrneurol.2017.09.003",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "25877686",
+      "title": "Genomic analysis identifies candidate pathogenic variants in 9 of 18 patients with unexplained West syndrome.",
+      "first_author": "Hino-Fukuyo N",
+      "year": "2015",
+      "journal": "Hum Genet",
+      "doi": "10.1007/s00439-015-1553-6",
+      "pubtype": [
+        "Clinical Trial",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25735478",
+      "title": "CACNA1A haploinsufficiency causes cognitive impairment, autism and epileptic encephalopathy with mild cerebellar symptoms.",
+      "first_author": "Damaj L",
+      "year": "2015",
+      "journal": "Eur J Hum Genet",
+      "doi": "10.1038/ejhg.2015.21",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27250579",
+      "title": "Biallelic CACNA1A mutations cause early onset epileptic encephalopathy with progressive cerebral, cerebellar, and optic nerve atrophy.",
+      "first_author": "Reinson K",
+      "year": "2016",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.37678",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27212419",
+      "title": "Dramatic Response After Lamotrigine in a Patient With Epileptic Encephalopathy and a De NovoCACNA1A Variant.",
+      "first_author": "Byers HM",
+      "year": "2016",
+      "journal": "Pediatr Neurol",
+      "doi": "10.1016/j.pediatrneurol.2016.03.012",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    }
+  ]
+}

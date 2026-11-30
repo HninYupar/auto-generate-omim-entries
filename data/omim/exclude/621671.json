@@ -1,0 +1,26 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "IMMUNE DYSREGULATION WITH AUTOIMMUNITY, AUTOINFLAMMATION, AND IMMUNODEFICIENCY",
+        "symbol": "IDAAI",
+        "phenotype_mim_number": "621671",
+        "gene": "IRAK2"
+      },
+      "output": [
+        {
+          "pmid": "39299377",
+          "title": "Severe invasive infections linked to IRAK2 immune variants."
+        },
+        {
+          "pmid": "42168171",
+          "title": "IRAK2 deficiency causes immune dysregulation through defective Myddosome assembly and enhanced interferon responses."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621671"
+  }
+}

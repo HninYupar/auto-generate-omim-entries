@@ -1,0 +1,36 @@
+{
+  "id": "r4",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "PSMF1[gene] AND (\"early-onset Parkinson's disease\"[tiab] OR parkinsonism[tiab] OR PARK27[tiab]) AND humans[mesh]",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for 'PSMF1[gene] AND (\"early-onset Parkinson\\'s disease\"[tiab] OR parkinsonism[tiab] OR PARK27[tiab]) AND humans[mesh]'; showing 2 (PubMed read it as: \"PSMF1\"[All Fields] AND (\"early-onset Parkinson's disease\"[Title/Abstract] OR \"parkinsonism\"[Title/Abstract]) AND \"humans\"[MeSH Terms])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41986367",
+      "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.",
+      "first_author": "Magrinelli F",
+      "year": "2026",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-026-71351-w",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41253044",
+      "title": "The genetics of autosomal recessive early-onset Parkinson's disease.",
+      "first_author": "Cogan G",
+      "year": "2025",
+      "journal": "Curr Opin Neurobiol",
+      "doi": "10.1016/j.conb.2025.103141",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    }
+  ]
+}

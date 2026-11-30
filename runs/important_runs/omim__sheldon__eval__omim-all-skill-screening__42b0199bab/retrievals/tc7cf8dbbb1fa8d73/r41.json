@@ -1,0 +1,36 @@
+{
+  "id": "r41",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "Xu L[au] AND SAT1[tiab]",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "2 PubMed hits for 'Xu L[au] AND SAT1[tiab]'; showing 2 (PubMed read it as: (l, xu[Author] OR xu l[Author]) AND \"SAT1\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40536697",
+      "title": "Ezetimibe Engineered L14-8 Suppresses Advanced Prostate Cancer by Activating PLK1/TP53-SAT1-Induced Ferroptosis.",
+      "first_author": "Zhang Y",
+      "year": "2025",
+      "journal": "Adv Sci (Weinh)",
+      "doi": "10.1002/advs.202504192",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35977808",
+      "title": "Loss-of-function variants in SAT1 cause X-linked childhood-onset systemic lupus erythematosus.",
+      "first_author": "Xu L",
+      "year": "2022",
+      "journal": "Ann Rheum Dis",
+      "doi": "10.1136/ard-2022-222795",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    }
+  ]
+}

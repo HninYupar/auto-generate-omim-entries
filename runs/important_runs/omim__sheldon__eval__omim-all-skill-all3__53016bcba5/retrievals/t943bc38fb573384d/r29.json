@@ -1,0 +1,62 @@
+{
+  "id": "r29",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(ATG12[tiab] OR ATG12[gene]) AND (biallelic[tiab] OR homozygous[tiab] OR \"compound heterozygous\"[tiab])",
+    "max_results": 50,
+    "sort": "date"
+  },
+  "summary": "4 PubMed hits for '(ATG12[tiab] OR ATG12[gene]) AND (biallelic[tiab] OR homozygous[tiab] OR \"compound heterozygous\"[tiab])'; showing 4 (PubMed read it as: (\"ATG12\"[Title/Abstract] OR \"ATG12\"[All Fields]) AND (\"biallelic\"[Title/Abstract] OR \"homozygous\"[Title/Abstract] OR \"compound heterozygous\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "34313536",
+      "title": "ATG7 safeguards human neural integrity.",
+      "first_author": "Collier JJ",
+      "year": "2021",
+      "journal": "Autophagy",
+      "doi": "10.1080/15548627.2021.1953267",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "26812546",
+      "title": "Mutation in ATG5 reduces autophagy and leads to ataxia with developmental delay.",
+      "first_author": "Kim M",
+      "year": "2016",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.12245",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41895291",
+      "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.",
+      "first_author": "Lambton J",
+      "year": "2026",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2026.03.002",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "25946189",
+      "title": "Uvrag targeting by Mir125a and Mir351 modulates autophagy associated with Ewsr1 deficiency.",
+      "first_author": "Kim Y",
+      "year": "2015",
+      "journal": "Autophagy",
+      "doi": "10.1080/15548627.2015.1035503",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "r26",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "41895291[pmid] AND (biallelic[tiab] OR \"bi-allelic\"[tiab]) AND (pathogenic[tiab] OR impair*[tiab] OR autophagy[tiab])",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '41895291[pmid] AND (biallelic[tiab] OR \"bi-allelic\"[tiab]) AND (pathogenic[tiab] OR impair*[tiab] OR autophagy[tiab])'; showing 1 (PubMed read it as: 41895291[UID] AND (\"biallelic\"[Title/Abstract] OR \"bi-allelic\"[Title/Abstract]) AND (\"pathogenic\"[Title/Abstract] OR \"impair*\"[Title/Abstract] OR \"autophagy\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41895291",
+      "title": "Bi-allelic ATG12 variants impair autophagy and cause a neurodevelopmental disorder.",
+      "first_author": "Lambton J",
+      "year": "2026",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2026.03.002",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

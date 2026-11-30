@@ -1,0 +1,48 @@
+{
+  "id": "r28",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "GNAI2[tiab] AND (\"activating mutation\"[tiab] OR \"activating mutations\"[tiab] OR \"gain-of-function\"[tiab])",
+    "max_results": 50,
+    "sort": "date"
+  },
+  "summary": "3 PubMed hits for 'GNAI2[tiab] AND (\"activating mutation\"[tiab] OR \"activating mutations\"[tiab] OR \"gain-of-function\"[tiab])'; showing 3 (PubMed read it as: \"GNAI2\"[Title/Abstract] AND (\"activating mutation\"[Title/Abstract] OR \"activating mutations\"[Title/Abstract] OR \"gain-of-function\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40926810",
+      "title": "MAGIS syndrome: phenotypes, pathogenesis, and treatment.",
+      "first_author": "Lamborn IT",
+      "year": "2025",
+      "journal": "J Hum Immun",
+      "doi": "10.70962/jhi.20250065",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "22581266",
+      "title": "Toll-like receptor-induced inflammatory cytokines are suppressed by gain of function or overexpression of G\u03b1(i2) protein.",
+      "first_author": "Li P",
+      "year": "2012",
+      "journal": "Inflammation",
+      "doi": "10.1007/s10753-012-9476-z",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "25291362",
+      "title": "Mutation analysis of inhibitory guanine nucleotide binding protein alpha (GNAI) loci in young and familial pituitary adenomas.",
+      "first_author": "Demir H",
+      "year": "2014",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0109897",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

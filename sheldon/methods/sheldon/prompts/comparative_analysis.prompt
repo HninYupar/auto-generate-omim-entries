@@ -1,0 +1,40 @@
+{# Global test: evidence that tells the tested hypotheses apart. #}
+[system]
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with {{ 'its observation region and ' if o_space | default(true) else '' }}the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+{% if split | default(false) %}
+- When an observation refutes only part of a claim, say in the verdict's `why` which part it refutes and which part still stands.
+{% endif %}
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+[user]
+{% if in_session | default(false) %}
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+{% endif %}**Task**
+
+{{ situation }}
+
+{% if o_space | default(true) %}
+**Observation regions**
+
+{{ o_regions }}
+
+{% endif %}
+**Hypotheses**
+
+{{ hypotheses }}
+
+**Observations so far**
+
+{{ observations }}

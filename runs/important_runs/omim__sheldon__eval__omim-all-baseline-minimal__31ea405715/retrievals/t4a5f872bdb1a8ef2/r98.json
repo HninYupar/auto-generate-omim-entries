@@ -1,0 +1,24 @@
+{
+  "id": "r98",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "41986367[pmid] AND (Parkinson* OR perinatal OR homozyg* OR biallelic OR pedigree)",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '41986367[pmid] AND (Parkinson* OR perinatal OR homozyg* OR biallelic OR pedigree)'; showing 1 (PubMed read it as: 41986367[UID] AND (\"parkinson*\"[All Fields] OR (\"perinatal\"[All Fields] OR \"perinatally\"[All Fields] OR \"perinatals\"[All Fields]) OR \"homozyg*\"[All Fields] OR (\"bialleleic\"[All Fields] OR \"biallelic\"[All Fields] OR \"biallelically\"[All Fields]) OR (\"pedigree\"[MeSH Terms] OR \"pedigree\"[All Fields] OR \"pedigrees\"[All Fields] OR \"pedigree s\"[All Fields] OR \"pedigreed\"[All Fields])))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41986367",
+      "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality.",
+      "first_author": "Magrinelli F",
+      "year": "2026",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-026-71351-w",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

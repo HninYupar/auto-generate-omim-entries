@@ -1,0 +1,22 @@
+{
+  "train": [],
+  "test": [
+    {
+      "input": {
+        "disease": "IMMUNODEFICIENCY, COMMON VARIABLE, 16",
+        "symbol": "CVID16",
+        "phenotype_mim_number": "621743",
+        "gene": "SH3GL1"
+      },
+      "output": [
+        {
+          "pmid": "39499372",
+          "title": "Endophilin A2 deficiency impairs antibody production in humans."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "omim_url": "https://omim.org/entry/621743"
+  }
+}

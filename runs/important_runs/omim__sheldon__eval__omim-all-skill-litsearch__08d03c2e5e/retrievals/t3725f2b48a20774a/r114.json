@@ -1,0 +1,40 @@
+{
+  "id": "r114",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "\"biallelic CACNA1A\"[tiab]",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "2 PubMed hits for '\"biallelic CACNA1A\"[tiab]'; showing 2 (PubMed read it as: \"biallelic CACNA1A\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "36063114",
+      "title": "Biallelic CACNA1A variants: Review of literature and report of a child with drug-resistant epilepsy and developmental delay.",
+      "first_author": "Wong-Spracklen VMY",
+      "year": "2022",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.62960",
+      "pubtype": [
+        "Case Reports",
+        "Review",
+        "Research Support, Non-U.S. Gov't",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "27250579",
+      "title": "Biallelic CACNA1A mutations cause early onset epileptic encephalopathy with progressive cerebral, cerebellar, and optic nerve atrophy.",
+      "first_author": "Reinson K",
+      "year": "2016",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.37678",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

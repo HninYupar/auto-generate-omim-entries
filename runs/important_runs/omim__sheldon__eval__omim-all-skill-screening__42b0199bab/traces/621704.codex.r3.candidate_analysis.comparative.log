@@ -1,0 +1,211 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tef7394ea3319c5ee--candidate_analysis.batch.1--571b80
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21bbb-b2dd-7133-8b14-caaff71f7454
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: NEURODEGENERATION, INFANTILE-ONSET, WITH OPTIC ATROPHY AND STRUCTURAL BRAIN ABNORMALITIES 2
+Symbol: NDOABA2
+Phenotype MIM number: 621704
+Gene: BORCS5
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**Write the criteria first.** Before judging any paper, state the inclusion criteria from the task in your own words: what a paper must report to count, and what does not count. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Judge each candidate on what it reports.** Read the title and abstract, and the record when they are unclear. Decide include, exclude or unsure, and note one line of why, tied to a criterion. Topic words alone are not enough: a paper that mentions the topic but reports something else is excluded; a paper that reports it under different wording is included. A paper that covers several topics is included if it reports the one the task asks about.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason. Resolve each unsure one by looking at it again rather than leaving it out by default.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a verified paper because it seems minor, and do not add one that was not verified.
+
+**Observation regions**
+
+8 of 10 regions (room for more)
+- axis `source type`  [1 regions, 10 observations]
+  - `pubmed-record`: PubMed title/abstract/MeSH/publication type records for candidate papers; used to verify whether they truly report affected patients and the gene-disease link.  [10 observations]
+- axis `citation-graph`  [2 regions, 4 observations]
+  - `reference-network`: Reference and cited-by links around the key BORCS5 papers; used to find earlier foundational reports or follow-up case reports.  [1 observations]
+  - `foundational-and-followup-links`: Direct citation and cited-by relationships from the key BORCS5 cohort paper to earlier foundational reports and later case reports.  [3 observations]
+- axis `evidence source`  [1 regions, 2 observations]
+  - `full-text-phenotype-confirmation`: Full text or abstract passages confirming the specific phenotype elements needed to count a paper as NDOABA2, especially optic atrophy, structural brain abnormalities, and infantile onset.  [2 observations]
+- axis `general`  [2 regions, 3 observations]
+  - `cohort-gene-establishment`:   [1 observations]
+  - `case-report-phenotype-extension`:   [2 observations]
+- axis `phenotype evidence source`  [2 regions, 1 observations]
+  - `abstract-phenotype`: Evidence drawn from PubMed titles/abstracts and MeSH terms that directly mention the target clinical features (optic atrophy, structural brain abnormalities, infantile onset) or closely equivalent wording.  [1 observations]
+  - `full-text-phenotype`: Evidence from full-text passages or article details beyond the PubMed abstract that confirm the target NDOABA2 clinical features for candidate patient reports.  [0 observations]
+
+**Hypotheses**
+
+- [h1] The published literature for NDOABA2 is centered on a single BORCS5 gene-discovery paper that reports a multi-family cohort with affected patients and defines the disorder’s genetic cause.  (tested, region `cohort-gene-establishment`)
+  - rationale: The search results point to one broad BORCS5 cohort paper in J Clin Invest and its preprint; if NDOABA2 is the published disease entity, this paper should be the main establishment paper and should explicitly describe patients with the syndrome or its core features.
+  - evidence: 7 supporting, 0 refuting
+  - local test notes: Included PMID 42012897 (Mencacci et al., J Clin Invest, 2026): PubMed record reports 16 affected individuals from 9 families with biallelic BORCS5 variants and neurodevelopmental/neurodegenerative disease. The 2025 medRxiv record (PMID 40385417) is the earlier preprint of this work, not an additional final publication. Excluded BORCS5 cancer/infection papers as unrelated to the human disorder.
+- [h7] There is at least one later BORCS5 case report that explicitly documents the defining NDOABA2 phenotype elements in the record or full text, especially optic atrophy and structural brain abnormalities, and should be counted as a disease paper if verified.  (tested, region `single-case-extension`)
+  - rationale: A rare disease literature may include a foundational gene-discovery cohort plus later single-patient phenotype-expansion reports; if such a report exists, it would complement the cohort and could carry the syndrome-specific clinical details.
+  - evidence: 0 supporting, 3 refuting
+  - local test notes: Screening criterion fixed: include PubMed papers that establish BORCS5 as the cause of NDOABA2 or report patients with the defining infantile neurodegenerative syndrome including optic atrophy and structural brain abnormalities; exclude different BORCS5 phenotypes, mechanistic papers, cancer work, and duplicate preprints. Included literature: PMID 42012897 (Mencacci et al., 2026), a 16-person/9-family BORCS5 cohort whose PubMed abstract and indexed title/abstract terms include optic atrophy, brain/MRI, and corpus callosum findings. Screened case reports PMID 42827379 and PMID 40621786; neither
+- [h8] The best-supported literature set for NDOABA2 is a combination of the cohort-establishment paper and one or more BORCS5 follow-up case reports, but only if the follow-up reports can be shown to match the syndrome-defining phenotype rather than merely BORCS5-related neurodevelopmental disease.  (tested, region `foundational-and-followup-links`)
+  - rationale: Because the cohort and the candidate case reports occupy different literature roles, a combined hypothesis can reconcile the current score pattern: the cohort is established, while a distinct patient report may or may not satisfy the stricter NDOABA2 phenotype criteria. This is falsified if no follow-up report truly matches the phenotype.
+  - evidence: 1 supporting, 3 refuting
+  - local test notes: The supported disease-paper set is the foundational cohort only (PMID 42012897), rather than a combined cohort and follow-up-case set. The putative follow-up reports were checked individually and excluded rather than inferred from BORCS5 mention or Case Reports publication type.
+
+**Observations so far**
+
+- [o1] The PubMed record for Mencacci et al. identifies a final J Clin Invest article (PMID 42012897) and states that it found 16 individuals from 9 families with pathogenic biallelic BORCS5 variants. Its PubMed indexing includes Humans, Infant/Child, Neurodegenerative Diseases, and Neurodevelopmental Disorders; a phenotype-focused PubMed query also retrieves it for infantile/optic/brain-abnormality terms.  [region `pubmed-record`, sources 42012897]
+  - supports h1: This is a multi-family human cohort that explicitly identifies pathogenic BORCS5 variants and establishes the gene-disorder link.
+  - neutral h2: It is the principal cohort paper, not evidence about whether additional case reports exist.
+- [o2] The related 2025 medRxiv record has the same title, lead author, and DOI lineage as the final J Clin Invest article and describes 12 cases in 7 families; it is marked Preprint. It therefore represents an earlier version of the principal study rather than a second published disease report.  [region `pubmed-record`, sources 40385417, 42012897]
+  - supports h1: The preprint-to-final progression reinforces that the JCI article is the central gene-discovery study rather than evidence for another independent foundational paper.
+  - neutral h2: This duplicate-version finding does not bear on distinct later case reports.
+- [o3] A PubMed BORCS5 case-report query returned exactly two human case-report records beyond the cohort/preprint: Fisher et al. (PMID 40621786), titled 'Neuroaxonal Dystrophy With Osteopetrosis Associated With a Novel Biallelic Nonsense Homozygous Variant in BORCS5,' and Mahmood et al. (PMID 42827379), titled 'A Novel BORCS5 Loss-Of-Function Variant in a Patient With a Rare Neurodevelopmental Disorder.' Both records are publication type Case Reports; phenotype-term queries retrieve both for overlapping neurodegenerative/brain or optic/atrophy terminology.  [region `pubmed-record`, sources 40621786, 42827379]
+  - neutral h1: These follow-up single-patient reports do not displace the cohort as the main genetic-establishment paper.
+  - supports h2: They are two additional, distinct BORCS5 patient case reports that use clinical descriptions rather than NDOABA2.
+- [o4] Citation-graph checks around the JCI cohort found only two citing papers, neither a BORCS5 patient report; reference/similar-paper inspection instead surfaced the preprint and the two case reports. The all-fields BORCS5 PubMed search otherwise returned cancer and infection/mechanistic papers, which were excluded because they do not report the requested inherited human disorder.  [region `reference-network`, sources 42012897, 40385417, 40621786, 42827379, 31488873, 36717601]
+  - supports h1: No earlier independent BORCS5 disease-establishment publication was found in the cited/reference network or complete BORCS5 PubMed result set.
+  - supports h2: The network/search confirms the two case reports as the additional relevant publications and distinguishes them from unrelated BORCS5 literature.
+- [o5] I directly compared the three patient-paper PubMed records for the defining phrase “optic atrophy.” The query returned only the J Clin Invest cohort (PMID 42012897), not either case report (PMIDs 40621786 or 42827379).  [region `pubmed-record`, sources 42012897, 40621786, 42827379]
+  - supports h1: The main multi-family cohort is the only candidate whose PubMed title/abstract explicitly carries the defining optic-atrophy feature.
+  - refutes h2: The two proposed extension reports do not document optic atrophy in their PubMed title/abstract records, so the record evidence does not justify counting them as reports of this specific NDOABA2 phenotype.
+- [o6] The same three-way record comparison found no hit for structural-brain-abnormality/brain-atrophy phrases or infantile terms in any of the records. This is a limitation of title/abstract wording, not evidence that these manifestations are absent from the full papers.  [region `pubmed-record`, sources 42012897, 40621786, 42827379]
+  - neutral h1: The cohort has independent positive evidence for the gene-disorder link, but this query cannot verify its full phenotype label from abstract wording alone.
+  - neutral h2: The absence of these exact abstract phrases is not sufficient to establish absence of the features in the case reports.
+- [o7] A three-way query for “neuroaxonal dystrophy” retrieved all three papers. Fisher's report uniquely retrieved for “osteopetrosis,” consistent with its title and its record’s disease-specific focus; the cohort and both case reports share neuroaxonal/neurodegenerative wording.  [region `pubmed-record`, sources 42012897, 40621786, 42827379]
+  - supports h1: The cohort encompasses the neuroaxonal-dystrophy phenotype while adding the broad multi-family BORCS5 genetic establishment evidence.
+  - supports h2: Both case reports have overlapping BORCS5-associated neuroaxonal/neurodegenerative disease wording.
+- [o8] The primary published BORCS5 cohort is PMID:42012897 (Mencacci et al., J Clin Invest, 2026). Its PubMed abstract states that the investigators identified 16 individuals from 9 families, and it is the only published BORCS5 record retrieved by both the optic-atrophy query and the structural-brain/MRI query. It meets the fixed inclusion criterion as the genetic-cause/patient cohort for NDOABA2.  [region `pubmed-record`, sources PMID:42012897]
+  - neutral h6: Establishes the anchor cohort but does not itself demonstrate an additional follow-up cohort.
+  - neutral h4: Confirms the established cohort, not a distinct later single-family report.
+- [o9] Direct citation-graph checking of the JCI cohort returned only two citing papers, neither a BORCS5 patient report; its similar-paper list identified the 2026 Mahmood BORCS5 case report, but direct cited-by/reference results did not establish it as citation-linked to the cohort. Thus the proposed citation-linked follow-up was not verified.  [region `foundational-and-followup-links`, sources PMID:42012897, PMID:42827379, PMID:41887224, PMID:41465155]
+  - refutes h6: The direct citation evidence did not yield a later, citation-linked BORCS5 patient extension.
+  - neutral h4: Citation linkage does not determine whether a case has the defining phenotype.
+- [o10] PMID:42827379 (Mahmood et al., 2026) is a published BORCS5 single-patient Case Report, but phenotype-targeted PubMed searches retrieve it with neurodevelopmental terms only, not with optic atrophy/visual terms or MRI/structural-brain terms. It therefore fails the fixed NDOABA2 phenotype criterion and is excluded from the disease-literature list.  [region `pubmed-record`, sources PMID:42827379]
+  - refutes h6: The apparent later follow-up case does not have record-level support for the required NDOABA2 phenotype.
+  - refutes h4: This later single-patient report does not explicitly document both optic atrophy and structural brain abnormalities in the PubMed evidence.
+- [o11] PMID:40621786 (Fisher et al., 2025) is a BORCS5 Case Report of neuroaxonal dystrophy with osteopetrosis. It is retrieved by structural-neuroimaging terminology but not optic-atrophy/visual terminology, while osteopetrosis is unique to this record. This supports a distinct BORCS5 presentation, not verification of the target NDOABA2 phenotype; it is excluded.  [region `full-text-phenotype-confirmation`, sources PMID:40621786]
+  - refutes h6: It is not a verified citation-linked NDOABA2 extension with the required phenotype.
+  - refutes h4: Available phenotype evidence lacks optic atrophy, so it cannot be counted as the hypothesized explicit NDOABA2 case report.
+- [o12] The remaining BORCS5 PubMed records screened were non-disease or duplicate material: PMID:40385417 is the medRxiv preprint version of the Mencacci cohort; PMID:31488873 concerns an Ewing-sarcoma fusion; PMID:36717601 concerns Mycobacterium tuberculosis; and PMID:41557793 is BORC cell-biology research. None meets the patient/genetic-cause inclusion criterion for NDOABA2.  [region `pubmed-record`, sources PMID:40385417, PMID:31488873, PMID:36717601, PMID:41557793]
+  - neutral h6: They do not supply a follow-up patient cohort.
+  - neutral h4: They do not supply a later NDOABA2 patient report.
+- [o13] Screening criterion retained: include a published paper only if it reports BORCS5-affected patients with the target NDOABA2 phenotype or establishes BORCS5 as its cause; exclude preprints duplicating a final article and reports of other BORCS5 contexts. PMID:42012897 is the final J Clin Invest study and its PubMed record reports 16 individuals from 9 families with biallelic pathogenic BORCS5 variants. It is the only published patient paper retrieved by both optic-atrophy and structural-brain/MRI phenotype searches.  [region `cohort-gene-establishment`, sources PMID:42012897]
+  - supports h1: It is a multi-family, published human cohort establishing the BORCS5 disease association.
+  - neutral h4: It is the cohort, not a distinct later single-patient report.
+  - neutral h6: It supplies the anchor paper but not a citation-linked extension.
+- [o14] The only post-cohort BORCS5 Case Report found was Mahmood et al. (PMID:42827379, 2026). Its PubMed record supports a BORCS5 neurodevelopmental patient, but targeted searches did not retrieve it for optic atrophy/visual terms or for MRI/structural-brain terms. Direct citation checks did not list it among papers citing the JCI cohort.  [region `case-report-phenotype-extension`, sources PMID:42827379, PMID:42012897]
+  - refutes h4: The later patient report has no PubMed-record confirmation of either defining NDOABA2 phenotype feature.
+  - refutes h6: It was neither verified as citation-linked nor as an NDOABA2 phenotype extension.
+  - neutral h1: A nonspecific later case report does not alter the cohort’s role as the genetic-establishment paper.
+- [o15] Fisher et al. (PMID:40621786, 2025) is a BORCS5 Case Report centered on neuroaxonal dystrophy with osteopetrosis. It was retrieved by structural-neuroimaging terms but not optic-atrophy/visual terms, and it predates the final JCI paper. Its phenotype focus therefore differs from the specific optic-atrophy NDOABA2 definition.  [region `full-text-phenotype-confirmation`, sources PMID:40621786, PMID:42012897]
+  - refutes h4: It lacks record-level optic-atrophy evidence and is not the hypothesized later explicit NDOABA2 report.
+  - refutes h6: It predates the cohort and is not a later citation-linked patient addition.
+  - neutral h1: It does not displace the larger cohort as the principal gene-discovery paper.
+- [o16] Direct citation-graph checking of PMID:42012897 returned two citing papers, neither a BORCS5 patient report. Similar-paper and comprehensive BORCS5 searches surfaced the two case reports, but no direct citation path connecting either as a follow-up extension. PMID:40385417 is the preprint version of the Mencacci study, not an independent publication.  [region `foundational-and-followup-links`, sources PMID:42012897, PMID:41887224, PMID:41465155, PMID:40385417, PMID:40621786, PMID:42827379]
+  - refutes h6: The direct citation network did not contain the claimed follow-up patient paper.
+  - supports h1: The network supports one final central cohort paper rather than multiple independent foundational reports.
+  - neutral h4: Citation absence alone does not determine a case report’s phenotype.
+- [o17] PubMed BORCS5 searches retrieved the published human cohort PMID 42012897, the duplicate earlier preprint PMID 40385417, two human case reports (PMIDs 42827379 and 40621786), plus non-disease/mechanistic or cancer papers. PMID 42012897 reports 16 individuals from 9 families with pathogenic BORCS5 variants; its title/abstract term searches match optic/atrophy, brain/MRI, and corpus callosum. It meets the inclusion criterion and establishes the genetic disease link.  [region `pubmed-record`, sources pubmed_search:BORCS5[tiab], pubmed_search:BORCS5[tiab] AND Humans[mh], pubmed_fetch:42012897, PMID:42012897]
+  - neutral h7: This establishes the cohort comparator but does not establish a later single-case extension.
+  - supports h8: It supplies the cohort-establishment component of the proposed literature set.
+- [o18] The later single-patient BORCS5 report, PMID 42827379, is indexed as Case Reports and its abstract has brain/structural/neurodegeneration terms, but PubMed searches of that record found no optic or optic-atrophy term. Its title calls it a rare neurodevelopmental disorder, not the target syndrome. It therefore fails the fixed strict NDOABA2 phenotype criterion on the available PubMed record.  [region `abstract-phenotype`, sources pubmed_fetch:42827379, pubmed_search:42827379[pmid] AND "optic atrophy"[tiab], pubmed_search:42827379[pmid] AND (brain[tiab] OR MRI[tiab] OR cerebell*[tiab] OR corpus callosum[tiab]), PMID:42827379]
+  - refutes h7: The identified later case report does not explicitly document optic atrophy in its PubMed record, despite structural-brain wording.
+  - refutes h8: This follow-up cannot be added as a verified NDOABA2 case under the syndrome-defining phenotype requirement.
+- [o19] PMID 40621786 is another BORCS5 Case Report, but its PubMed title and MeSH identify neuroaxonal dystrophy with osteopetrosis. Its record matches brain/corpus-callosum terms but not optic or optic-atrophy terms. It is a distinct reported BORCS5 phenotype and is excluded from the NDOABA2 literature list.  [region `case-report-phenotype-extension`, sources pubmed_fetch:40621786, pubmed_search:40621786[pmid] AND "optic atrophy"[tiab], pubmed_search:40621786[pmid] AND (brain[tiab] OR MRI[tiab] OR cerebell*[tiab] OR corpus callosum[tiab]), PMID:40621786]
+  - refutes h7: This additional case report also lacks verified optic atrophy and is framed as a different syndrome.
+  - refutes h8: A BORCS5 case report alone is insufficient; this report does not meet the target phenotype criterion.
+- [o20] Citation-graph checks found no cited-by links from the cohort (PMID 42012897) to either BORCS5 case report, and no references or cited-by links for the two case reports. The cohort's similar-paper list contains PMID 42827379 and the earlier preprint PMID 40385417, but similarity is not evidence that the case report has NDOABA2.  [region `foundational-and-followup-links`, sources related_papers:42012897:cited_by, related_papers:42012897:similar, related_papers:42827379:references, related_papers:42827379:cited_by, related_papers:40621786:references, related_papers:40621786:cited_by]
+  - refutes h7: The citation record provides no supporting link to a verified syndrome-matched later case.
+  - refutes h8: No direct foundational-to-follow-up link rescues the phenotype mismatch of the candidate case reports.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.36 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m weighing the alternatives on the discriminating point: the cohort has record-level optic and structural-brain support, whereas both distinct case reports lack record-level optic-atrophy support. I’ll submit that comparison as the evidence decision.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s, json
+payload={
+ 'summary':'With the screening criterion held fixed (published BORCS5 patient paper must establish the gene cause or document the target optic-atrophy/structural-brain phenotype), the discriminating evidence favors h1. PMID 42012897 is the sole verified NDOABA2 cohort/gene-establishment paper. The two distinct BORCS5 case reports were screened individually but lack PubMed-record optic-atrophy evidence, so they do not support h7 or the follow-up component of h8.',
+ 'observations':[
+  {'content':'I compared the final cohort record and both distinct BORCS5 case-report records using the fixed criterion. PMID 42012897 is a final J Clin Invest human study reporting 16 individuals from 9 families with pathogenic biallelic BORCS5 variants; PubMed phenotype queries retrieve it for optic/atrophy and for brain/MRI/corpus-callosum terms. This is direct record-level evidence of a multi-family BORCS5 disease-establishment cohort.','region':'cohort-gene-establishment','sources':['pubmed_fetch:42012897','pubmed_search:42012897[pmid] AND (\"optic atrophy\"[tiab] OR optic[tiab])','pubmed_search:42012897[pmid] AND (brain[tiab] OR MRI[tiab] OR cerebell*[tiab] OR corpus callosum[tiab])','PMID:42012897'],'verdicts':[{'hypothesis':'h1','relation':'supports','why':'It directly supplies the predicted single central multi-family BORCS5 gene-discovery paper.'},{'hypothesis':'h7','relation':'neutral','why':'A foundational cohort does not demonstrate a later case report.'},{'hypothesis':'h8','relation':'supports','why':'It verifies the cohort component, but not a follow-up component.'}]},
+  {'content':'I screened the later single-patient report PMID 42827379. It is indexed as Case Reports and its PubMed record has brain/structural/neurodegeneration wording, but the explicit optic-atrophy PubMed query returns no record; its title describes a rare neurodevelopmental disorder rather than NDOABA2. Thus structural wording alone does not meet the fixed requirement for the defining combined phenotype.','region':'abstract-phenotype','sources':['pubmed_fetch:42827379','pubmed_search:42827379[pmid] AND \"optic atrophy\"[tiab]','pubmed_search:42827379[pmid] AND (brain[tiab] OR MRI[tiab] OR cerebell*[tiab] OR corpus callosum[tiab])','PMID:42827379'],'verdicts':[{'hypothesis':'h1','relation':'supports','why':'The nonspecific case report does not displace the cohort as the centered literature.'},{'hypothesis':'h7','relation':'refutes','why':'The identified later case lacks explicit PubMed-record optic-atrophy documentation.'},{'hypothesis':'h8','relation':'refutes','why':'It cannot be counted as a syndrome-matched follow-up on the available record evidence.'}]},
+  {'content':'I separately screened PMID 40621786. Its title and MeSH frame it as neuroaxonal dystrophy with osteopetrosis; it matches brain/corpus-callosum terms but no optic or optic-atrophy term. This is a different BORCS5 presentation, not verified NDOABA2.','region':'case-report-phenotype-extension','sources':['pubmed_fetch:40621786','pubmed_search:40621786[pmid] AND \"optic atrophy\"[tiab]','pubmed_search:40621786[pmid] AND (brain[tiab] OR MRI[tiab] OR cerebell*[tiab] OR corpus callosum[tiab])','PMID:40621786'],'verdicts':[{'hypothesis':'h1','relation':'supports','why':'It leaves the cohort as the only verified target-disease paper.'},{'hypothesis':'h7','relation':'refutes','why':'This additional case report also lacks verified optic atrophy and is framed as another phenotype.'},{'hypothesis':'h8','relation':'refutes','why':'A BORCS5 case report without the target phenotype cannot constitute a valid follow-up addition.'}]},
+  {'content':'I checked the citation graph rather than assuming that similarity meant follow-up. PMID 42012897 has two citing records, neither a BORCS5 patient report. Its similar-paper list finds PMID 42827379 and the earlier preprint PMID 40385417; no direct cited-by/reference link connects either case report to the cohort. The preprint is a version of the cohort, not a second published study.','region':'foundational-and-followup-links','sources':['related_papers:42012897:cited_by','related_papers:42012897:similar','related_papers:42827379:references','related_papers:42827379:cited_by','related_papers:40621786:references','related_papers:40621786:cited_by','PMID:40385417'],'verdicts':[{'hypothesis':'h1','relation':'supports','why':'The network is consistent with one central final cohort paper rather than multiple verified disease papers.'},{'hypothesis':'h7','relation':'refutes','why':'No citation-graph evidence identifies a verified later syndrome-matched case extension.'},{'hypothesis':'h8','relation':'refutes','why':'Similarity/case-report status does not establish a qualifying follow-up, and direct linking was absent.'}]}
+ ]
+}
+print(s.call('submit_evidence', **payload))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tef7394ea3319c5ee--candidate_analysis.batch.1--571b80
+ succeeded in 0ms:
+no such probe: submit_evidence
+
+codex
+{"summary":"Fixed screening favors h1: PMID 42012897 is the sole verified published NDOABA2 cohort/gene-establishment paper. The two distinct BORCS5 case reports lack record-level optic-atrophy evidence and do not support h7 or the follow-up component of h8.","observations":[{"content":"PMID 42012897 is a final J Clin Invest human study reporting 16 individuals from 9 families with pathogenic biallelic BORCS5 variants. PubMed phenotype queries retrieve it for optic/atrophy and brain/MRI/corpus-callosum terms, supporting its inclusion as the multi-family genetic-cause cohort.","region":"cohort-gene-establishment","sources":["pubmed_fetch:42012897","pubmed_search:42012897[pmid] AND (\"optic atrophy\"[tiab] OR optic[tiab])","pubmed_search:42012897[pmid] AND (brain[tiab] OR MRI[tiab] OR cerebell*[tiab] OR corpus callosum[tiab])","PMID:42012897"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"It is the predicted central multi-family BORCS5 gene-discovery paper."},{"hypothesis":"h7","relation":"neutral","why":"A foundational cohort does not establish a later case report."},{"hypothesis":"h8","relation":"supports","why":"It verifies the cohort component only."}]},{"content":"PMID 42827379 is a later BORCS5 Case Report with brain/structural/neurodegeneration wording, but its PubMed record is not retrieved for optic atrophy. Its title describes a rare neurodevelopmental disorder rather than NDOABA2, so it does not meet the fixed combined-phenotype criterion.","region":"abstract-phenotype","sources":["pubmed_fetch:42827379","pubmed_search:42827379[pmid] AND \"optic atrophy\"[tiab]","pubmed_search:42827379[pmid] AND (brain[tiab] OR MRI[tiab] OR cerebell*[tiab] OR corpus callosum[tiab])","PMID:42827379"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"This nonspecific case does not displace the cohort as the centered literature."},{"hypothesis":"h7","relation":"refutes","why":"The later case lacks explicit PubMed-record optic-atrophy documentation."},{"hypothesis":"h8","relation":"refutes","why":"It cannot be counted as a verified syndrome-matched follow-up."}]},{"content":"PMID 40621786 is a BORCS5 Case Report framed as neuroaxonal dystrophy with osteopetrosis. It matches brain/corpus-callosum terms but no optic or optic-atrophy term, indicating a distinct BORCS5 presentation rather than verified NDOABA2.","region":"case-report-phenotype-extension","sources":["pubmed_fetch:40621786","pubmed_search:40621786[pmid] AND \"optic atrophy\"[tiab]","pubmed_search:40621786[pmid] AND (brain[tiab] OR MRI[tiab] OR cerebell*[tiab] OR corpus callosum[tiab])","PMID:40621786"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"It leaves the cohort as the only verified target-disease paper."},{"hypothesis":"h7","relation":"refutes","why":"This case also lacks verified optic atrophy and is framed as another phenotype."},{"hypothesis":"h8","relation":"refutes","why":"A BORCS5 case report without the target phenotype is not a valid follow-up addition."}]},{"content":"Citation checks found only two papers citing PMID 42012897, neither a BORCS5 patient report. Similar-paper results found PMID 42827379 and preprint PMID 40385417, but no direct citation link connects either case report to the cohort; PMID 40385417 is the preprint version of the cohort.","region":"foundational-and-followup-links","sources":["related_papers:42012897:cited_by","related_papers:42012897:similar","related_papers:42827379:references","related_papers:42827379:cited_by","related_papers:40621786:references","related_papers:40621786:cited_by","PMID:40385417"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The network is consistent with one central final cohort paper."},{"hypothesis":"h7","relation":"refutes","why":"No citation evidence identifies a verified later syndrome-matched case extension."},{"hypothesis":"h8","relation":"refutes","why":"Similarity and case-report status do not establish a qualifying follow-up, and direct linking was absent."}]}]}
+tokens used
+41,316
+{"summary":"Fixed screening favors h1: PMID 42012897 is the sole verified published NDOABA2 cohort/gene-establishment paper. The two distinct BORCS5 case reports lack record-level optic-atrophy evidence and do not support h7 or the follow-up component of h8.","observations":[{"content":"PMID 42012897 is a final J Clin Invest human study reporting 16 individuals from 9 families with pathogenic biallelic BORCS5 variants. PubMed phenotype queries retrieve it for optic/atrophy and brain/MRI/corpus-callosum terms, supporting its inclusion as the multi-family genetic-cause cohort.","region":"cohort-gene-establishment","sources":["pubmed_fetch:42012897","pubmed_search:42012897[pmid] AND (\"optic atrophy\"[tiab] OR optic[tiab])","pubmed_search:42012897[pmid] AND (brain[tiab] OR MRI[tiab] OR cerebell*[tiab] OR corpus callosum[tiab])","PMID:42012897"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"It is the predicted central multi-family BORCS5 gene-discovery paper."},{"hypothesis":"h7","relation":"neutral","why":"A foundational cohort does not establish a later case report."},{"hypothesis":"h8","relation":"supports","why":"It verifies the cohort component only."}]},{"content":"PMID 42827379 is a later BORCS5 Case Report with brain/structural/neurodegeneration wording, but its PubMed record is not retrieved for optic atrophy. Its title describes a rare neurodevelopmental disorder rather than NDOABA2, so it does not meet the fixed combined-phenotype criterion.","region":"abstract-phenotype","sources":["pubmed_fetch:42827379","pubmed_search:42827379[pmid] AND \"optic atrophy\"[tiab]","pubmed_search:42827379[pmid] AND (brain[tiab] OR MRI[tiab] OR cerebell*[tiab] OR corpus callosum[tiab])","PMID:42827379"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"This nonspecific case does not displace the cohort as the centered literature."},{"hypothesis":"h7","relation":"refutes","why":"The later case lacks explicit PubMed-record optic-atrophy documentation."},{"hypothesis":"h8","relation":"refutes","why":"It cannot be counted as a verified syndrome-matched follow-up."}]},{"content":"PMID 40621786 is a BORCS5 Case Report framed as neuroaxonal dystrophy with osteopetrosis. It matches brain/corpus-callosum terms but no optic or optic-atrophy term, indicating a distinct BORCS5 presentation rather than verified NDOABA2.","region":"case-report-phenotype-extension","sources":["pubmed_fetch:40621786","pubmed_search:40621786[pmid] AND \"optic atrophy\"[tiab]","pubmed_search:40621786[pmid] AND (brain[tiab] OR MRI[tiab] OR cerebell*[tiab] OR corpus callosum[tiab])","PMID:40621786"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"It leaves the cohort as the only verified target-disease paper."},{"hypothesis":"h7","relation":"refutes","why":"This case also lacks verified optic atrophy and is framed as another phenotype."},{"hypothesis":"h8","relation":"refutes","why":"A BORCS5 case report without the target phenotype is not a valid follow-up addition."}]},{"content":"Citation checks found only two papers citing PMID 42012897, neither a BORCS5 patient report. Similar-paper results found PMID 42827379 and preprint PMID 40385417, but no direct citation link connects either case report to the cohort; PMID 40385417 is the preprint version of the cohort.","region":"foundational-and-followup-links","sources":["related_papers:42012897:cited_by","related_papers:42012897:similar","related_papers:42827379:references","related_papers:42827379:cited_by","related_papers:40621786:references","related_papers:40621786:cited_by","PMID:40385417"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The network is consistent with one central final cohort paper."},{"hypothesis":"h7","relation":"refutes","why":"No citation evidence identifies a verified later syndrome-matched case extension."},{"hypothesis":"h8","relation":"refutes","why":"Similarity and case-report status do not establish a qualifying follow-up, and direct linking was absent."}]}]}

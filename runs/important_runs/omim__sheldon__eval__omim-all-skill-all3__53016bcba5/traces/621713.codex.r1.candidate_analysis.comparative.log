@@ -1,0 +1,186 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--06338a
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a21b94-5eb0-7792-aa6d-902f95fdd4e0
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: OOCYTE/ZYGOTE/EMBRYO MATURATION ARREST 27
+Symbol: OZEMA27
+Phenotype MIM number: 621713
+Gene: TACC3
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: literature-search
+
+Use whichever part fits the stage you are in: plan searches when exploring, run them when testing, judge coverage when comparing and deciding.
+
+**Build queries from concepts.** Split the topic into its two or three core concepts (for example: the condition, the cause, the population). For each concept list every way it is written: current and former names, abbreviations, spelling variants, broader and narrower terms, and the database's controlled vocabulary. Join synonyms within a concept with OR and join concepts with AND. Use field tags to control precision: title/abstract for free text, subject headings for indexed concepts, and fields such as gene or author where the database has them.
+
+**Adjust by result count.** A query that returns nothing or a handful is too narrow: drop a concept, widen a term, or remove a field tag. A query that returns hundreds is too broad: add a concept or restrict to title/abstract. Do not conclude that literature is absent from one failed query; reformulate at least twice from a different angle.
+
+**Chase citations from every key paper.** Once a paper is clearly on topic, use it as a seed: look at papers related to it, papers that cite it, and papers it cites. Relevant work often uses different vocabulary from the query that found the seed, and this is how it is found. Repeat from each new key paper.
+
+**Search more than one way.** Combine at least: the topic's names; its defining features described in plain words; and citation chasing. Sort by date at least once so recent papers are not buried under older, highly ranked ones.
+
+**Stop at saturation, not at the first good result.** Keep a running list of the relevant papers found. Stop when two or three new searches from different angles add nothing to the list.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**Write the criteria first.** Before judging any paper, state the inclusion criteria from the task in your own words: what a paper must report to count, and what does not count. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Judge each candidate on what it reports.** Read the title and abstract, and the record when they are unclear. Decide include, exclude or unsure, and note one line of why, tied to a criterion. Topic words alone are not enough: a paper that mentions the topic but reports something else is excluded; a paper that reports it under different wording is included. A paper that covers several topics is included if it reports the one the task asks about.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason. Resolve each unsure one by looking at it again rather than leaving it out by default.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a verified paper because it seems minor, and do not add one that was not verified.
+
+### Skill: rare-disease-genetics
+
+Use whichever part fits the stage you are in.
+
+**What the literature on a genetic disease consists of.** The papers that establish a gene-disease relationship are usually: the first report(s) of affected patients with variants in the gene, often in one or a few families; later case reports and cohort studies that confirm it and widen the phenotype; and functional or animal-model studies showing how the variants cause the disease. Look for each kind separately; a search tuned to one kind tends to miss the others.
+
+**Names vary.** A disease is often described before it has its current name, or only by its gene and main features ("biallelic variants in GENE cause ..."). Search by gene plus phenotype words, not only by the disease name. Genes have former symbols and aliases; include them. Variant notation (c. and p. changes) and terms for inheritance (de novo, biallelic, homozygous, compound heterozygous, dominant, X-linked) are useful search terms.
+
+**One gene can cause distinct disorders.** The same gene may cause different conditions depending on inheritance, the kind of variant (loss or gain of function) or the part of the protein affected. Numbered or lettered series of a disease name often mark such differences. Work out early which disorder the task concerns: its inheritance, its typical onset and its main features. Then judge every paper by whether it reports that disorder, not merely the same gene.
+
+**New diseases have short literatures.** A recently described disorder may rest on one or two papers. Make sure the founding paper is found, then check for later reports before concluding there are none.
+
+**Observation regions**
+
+2 of 10 regions (room for more)
+- axis `evidence type`  [2 regions, 4 observations]
+  - `patient reports`: Case reports, cohorts, or family studies of affected women/couples with oocyte/zygote/embryo maturation arrest or related infertility phenotypes.  [3 observations]
+  - `functional/mechanistic studies`: Cell, animal, or human-oocyte studies that connect TACC3 to spindle assembly, meiosis, or embryo development and could establish biological plausibility or causality.  [1 observations]
+
+**Hypotheses**
+
+- [h2] TACC3 is implicated only indirectly in OZEMA27 through basic spindle biology, with no published human patients establishing the disease-gene relationship.  (tested, region `functional/mechanistic studies`)
+  - rationale: TACC3 is a known spindle-associated protein, so the literature may include mechanistic studies in oocytes or mitosis without any disease-causing human variants; if this is all that exists, then the causal literature would be absent or limited to functional support.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: The claim stands on this PubMed evidence: TACC3 has biological plausibility through spindle biology, but no retrieved human patient study establishes its OZEMA27 relationship. PMID 36395215 studies acentrosomal spindle assembly in human oocytes; PMID 24003142 studies TACC3 in mitotic spindle assembly; PMID 38413710 studies TACC3/cKAP5 in mouse meiosis. PMID 40796344 identifies DLGAP5—not TACC3—as causal in human embryonic arrest while describing its interaction with TACC3.
+- [h3] No PubMed-indexed paper found establishes OZEMA27 through pathogenic TACC3 variants in affected humans; the retrieved reproductive patient papers instead establish other genes, notably DLGAP5.  (tested, region `patient reports`)
+  - rationale: Multiple disease-name, TACC3-plus-phenotype, inheritance/variant, alias, and IVF searches found mechanistic TACC3 papers and DLGAP5 patient reports, but no TACC3 patient/genetic-causation report. Citation chasing from the relevant DLGAP5 and human-oocyte papers added no such report.
+  - refines h1
+  - local test notes: Inclusion criterion: a paper must report affected humans with the requested oocyte/zygote/embryo phenotype and pathogenic TACC3 variants, or directly establish TACC3 as its genetic cause. No papers met it. PMID 40796344 and PMID 40639803 were excluded because they report DLGAP5 variants, not TACC3; PMID 36395215 was excluded as mechanistic human-oocyte work without a TACC3 patient report.
+
+**Observations so far**
+
+- [o1] Screening criterion was fixed as direct relevance: include only papers reporting affected humans with oocyte/zygote/embryo maturation arrest or fertilization failure plus pathogenic TACC3 variants, or directly establishing TACC3 as the causal gene. Searches using the disease name, TACC3 plus reproductive phenotypes, variant/inheritance terms, aliases, and IVF terms produced no qualifying TACC3 report. The closest human infertility papers were DLGAP5 reports: PMID 40796344 and PMID 40639803.  [region `patient reports`, sources 40796344, 40639803, 36395215, 39030352]
+  - refutes h1: The expected founding or follow-up TACC3 patient paper was absent across independent phenotype, variant, alias, and clinical searches; retrieved patient reports attribute the phenotype to DLGAP5 rather than TACC3.
+  - supports h2: The patient-oriented retrieval set contained no direct human TACC3 disease report.
+- [o2] The DLGAP5 embryonic-arrest study reports biallelic DLGAP5 variants and describes DLGAP5 deficiency as disrupting spindle assembly through interaction with TACC3. Thus it supplies indirect pathway plausibility for TACC3 but is not a TACC3 genotype–phenotype report. Citation chasing from this seed found further DLGAP5 literature, not TACC3 patient reports.  [region `patient reports`, sources 40796344, 40639803, 42840748]
+  - refutes h1: The directly relevant patient evidence assigns causation to DLGAP5, so it cannot establish the claimed TACC3 patient relationship.
+  - supports h2: It implicates TACC3 only as an interacting spindle protein while the human causal variants are in another gene.
+- [o3] Functional evidence supports a spindle-related role for TACC3: PMID 36395215 examines acentrosomal spindle assembly in human oocytes; PMID 24003142 examines TACC3-mediated microtubule sorting and kinetochore capture in mitotic cells; and PMID 38413710 examines TACC3/cKAP5 in mouse meiotic spindle poles. These are mechanistic studies, not affected-human genetic reports.  [region `functional/mechanistic studies`, sources 36395215, 24003142, 38413710]
+  - neutral h1: The studies make the phenotype biologically plausible but provide neither pathogenic TACC3 variants nor affected patients.
+  - supports h2: They provide the indirect spindle-biology evidence predicted by h2 without establishing a human TACC3 disease-gene relationship.
+- [o4] Coverage reached saturation: the disease-name search returned a NOBOX clinical paper rather than TACC3; targeted TACC3/phenotype and TACC3/inheritance searches returned mechanistic, review, cancer, or other-gene records; citation and similar-paper chasing from the human-oocyte, DLGAP5, and genetic-review seeds added no TACC3 patient paper.  [region `patient reports`, sources 39871066, 36395215, 37758324, 40796344, 39030352]
+  - refutes h1: Three independent search angles plus citation chasing failed to identify the predicted direct patient/genetic-causation literature.
+  - supports h2: The saturated retrieval set is consistent with indirect functional implication rather than a published direct human disease association.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $4.82 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m doing one final discriminating check: title-level TACC3 reproductive-genetics searches and the reference neighborhood of the human-oocyte TACC3 study. This directly compares “no direct patient paper” with “functional-only support.”
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+checks=[
+('title causal','TACC3[ti] AND (infertility[tiab] OR oocyte[tiab] OR zygote[tiab] OR embryo[tiab] OR fertilization[tiab] OR mutation*[tiab] OR variant*[tiab])'),
+('direct phenotype broad','(TACC3[tiab] OR \"transforming acidic coiled-coil-containing protein 3\"[tiab]) AND (\"oocyte maturation arrest\"[tiab] OR \"oocyte meiotic arrest\"[tiab] OR \"zygote maturation arrest\"[tiab] OR \"early embryonic arrest\"[tiab] OR \"embryo developmental arrest\"[tiab] OR \"total fertilization failure\"[tiab])'),
+]
+for label,q in checks:
+ print('\\n###',label); print(s.pubmed_search(query=q,max_results=100,sort='pub date'))
+print('\\n### REFERENCES HUMAN OOCYTE TACC3 SEED')
+print(s.related_papers(pmid='36395215',relation='references',max_results=100))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/te7803893c0a174ee--candidate_analysis.batch.1--06338a
+ succeeded in 4023ms:
+
+### title causal
+40 PubMed hits for 'TACC3[ti] AND (infertility[tiab] OR oocyte[tiab] OR zygote[tiab] OR embryo[tiab] OR fertilization[tiab] OR mutation*[tiab] OR variant*[tiab])'; showing 40 (PubMed read it as: "TACC3"[Title] AND ("infertility"[Title/Abstract] OR "oocyte"[Title/Abstract] OR "zygote"[Title/Abstract] OR "embryo"[Title/Abstract] OR "fertilization"[Title/Abstract] OR "mutation*"[Title/Abstract] OR "variant*"[Title/Abstract]))
+{"pmid": "36455273", "title": "Varied histomorphology and clinical outcomes of FGFR3-TACC3 fusion gliomas.", "first_author": "McDonald MF", "year": "2022", "journal": "Neurosurg Focus", "doi": "10.3171/2022.9.FOCUS22420", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "32199932", "title": "Absence of FGFR3-TACC3 rearrangement in hematological malignancies with numerical chromosomal alteration.", "first_author": "Banella C", "year": "2021", "journal": "Hematol Oncol Stem Cell Ther", "doi": "10.1016/j.hemonc.2020.02.005", "pubtype": ["Letter"]}
+{"pmid": "38480537", "title": "Cellular senescence gene TACC3 associated with colorectal cancer risk via genetic and DNA methylated alteration.", "first_author": "Shen H", "year": "2024", "journal": "Arch Toxicol", "doi": "10.1007/s00204-024-03702-9", "pubtype": ["Journal Article"]}
+{"pmid": "40373614", "title": "TACC3 facilitates chondrocyte differentiation by attenuating abnormally activated FGFR3 signaling in achondroplasia - An in vitro study.", "first_author": "Li X", "year": "2025", "journal": "Tissue Cell", "doi": "10.1016/j.tice.2025.102940", "pubtype": ["Journal Article"]}
+{"pmid": "33168106", "title": "Genetic and epigenetic landscape of IDH-wildtype glioblastomas with FGFR3-TACC3 fusions.", "first_author": "Mata DA", "year": "2020", "journal": "Acta Neuropathol Commun", "doi": "10.1186/s40478-020-01058-6", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+
+### direct phenotype broad
+4 PubMed hits for '(TACC3[tiab] OR "transforming acidic coiled-coil-containing protein 3"[tiab]) AND ("oocyte maturation arrest"[tiab] OR "oocyte meiotic arrest"[tiab] OR "zygote maturation arrest"[tiab] OR "early embryonic arrest"[tiab] OR "embryo developmental arrest"[tiab] OR "total fertilization failure"[tiab])'; showing 4 (PubMed read it as: ("TACC3"[Title/Abstract] OR "transforming acidic coiled-coil-containing protein 3"[Title/Abstract]) AND ("oocyte maturation arrest"[Title/Abstract] OR "oocyte meiotic arrest"[Title/Abstract] OR "early embryonic arrest"[Title/Abstract] OR "embryo developmental arrest"[Title/Abstract] OR "total fertilization failure"[Title/Abstract]))
+{"pmid": "36395215", "title": "The mechanism of acentrosomal spindle assembly in human oocytes.", "first_author": "Wu T", "year": "2022", "journal": "Science", "doi": "10.1126/science.abq7361", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39834092", "title": "Pathogenic variants of TUBB8 cause oocyte spindle defects by disrupting with EB1/CAKP5 interactions and potential treatment targeting microtubule acetylation through HDAC6 inhibition.", "first_author": "Luo H", "year": "2025", "journal": "Clin Transl Med", "doi": "10.1002/ctm2.70193", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40796344", "title": "Biallelic variants in DLGAP5 cause spindle assembly defects and human early embryonic arrest.", "first_author": "Hu H", "year": "2025", "journal": "Hum Reprod", "doi": "10.1093/humrep/deaf158", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39030352", "title": "Predicting Infertility: How Genetic Variants in Oocyte Spindle Genes Affect Egg Quality.", "first_author": "Biswas L", "year": "2024", "journal": "Adv Anat Embryol Cell Biol", "doi": "10.1007/978-3-031-55163-5_1", "pubtype": ["Journal Article", "Review"]}
+
+### REFERENCES HUMAN OOCYTE TACC3 SEED
+0 'references' links for PMID 36395215; showing 0
+
+codex
+{"observations":[{"content":"A final broad direct-phenotype PubMed query combining TACC3 aliases with oocyte maturation/meiotic arrest, zygote arrest, embryonic arrest, and total fertilization failure returned four records. Screening found one TACC3 human-oocyte mechanism paper (PMID 36395215), one review (PMID 39030352), and two papers whose pathogenic gene is TUBB8 or DLGAP5 (PMIDs 39834092 and 40796344); none reports pathogenic TACC3 variants in affected patients.","region":"patient reports","sources":["36395215","39030352","39834092","40796344"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"The direct phenotype retrieval contains functional/review and other-gene records, not a human TACC3 patient report."},{"hypothesis":"h3","relation":"supports","why":"The final broad phenotype check independently found no PubMed-indexed direct TACC3 genetic-causation paper."}]},{"content":"A title-level TACC3 search paired with reproductive and variant terms returned 40 records dominated by FGFR3-TACC3 fusion cancer and other non-infertility studies; no title identified a TACC3 infertility, oocyte-arrest, fertilization-failure, or patient-variant report. The human-oocyte TACC3 seed's PubMed references retrieval also returned no records, while its already-checked similar/citing neighborhood did not yield a direct patient paper.","region":"patient reports","sources":["36455273","32199932","38480537","40373614","33168106","36395215"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"This separates TACC3's published literature from the requested disease literature: retrieved TACC3 clinical genetics is predominantly unrelated cancer fusion work, alongside functional spindle studies."},{"hypothesis":"h3","relation":"supports","why":"An additional gene-title/variant search and seed-neighborhood check again failed to retrieve a direct OZEMA27/TACC3 patient paper."}]},{"content":"The records that best distinguish the alternatives show a consistent division: PMID 36395215 studies acentrosomal spindle assembly in human oocytes and PMID 38413710 studies meiotic spindle poles in mice, whereas PMIDs 40639803 and 40796344 report affected women with pathogenic DLGAP5 variants and embryonic/oocyte arrest. PMID 40796344 specifically places TACC3 downstream as a DLGAP5-interacting spindle protein, not as the variant-bearing disease gene.","region":"functional/mechanistic studies","sources":["36395215","38413710","40639803","40796344"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"The observed pattern is exactly indirect functional implication of TACC3 plus direct patient causation for another spindle gene."},{"hypothesis":"h3","relation":"supports","why":"The closest patient evidence explicitly concerns DLGAP5 rather than TACC3, corroborating the absence of a qualifying TACC3 paper."}]}],"summary":"The hypotheses agree on the key negative result, but h2 makes the additional functional prediction and it occurred: PubMed contains TACC3 spindle/oocyte biology, while the retrieved patient genetics assigns the matching phenotype to DLGAP5 or other genes. No qualifying TACC3/OZEMA27 patient or causal paper was found."}
+tokens used
+43,500
+{"observations":[{"content":"A final broad direct-phenotype PubMed query combining TACC3 aliases with oocyte maturation/meiotic arrest, zygote arrest, embryonic arrest, and total fertilization failure returned four records. Screening found one TACC3 human-oocyte mechanism paper (PMID 36395215), one review (PMID 39030352), and two papers whose pathogenic gene is TUBB8 or DLGAP5 (PMIDs 39834092 and 40796344); none reports pathogenic TACC3 variants in affected patients.","region":"patient reports","sources":["36395215","39030352","39834092","40796344"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"The direct phenotype retrieval contains functional/review and other-gene records, not a human TACC3 patient report."},{"hypothesis":"h3","relation":"supports","why":"The final broad phenotype check independently found no PubMed-indexed direct TACC3 genetic-causation paper."}]},{"content":"A title-level TACC3 search paired with reproductive and variant terms returned 40 records dominated by FGFR3-TACC3 fusion cancer and other non-infertility studies; no title identified a TACC3 infertility, oocyte-arrest, fertilization-failure, or patient-variant report. The human-oocyte TACC3 seed's PubMed references retrieval also returned no records, while its already-checked similar/citing neighborhood did not yield a direct patient paper.","region":"patient reports","sources":["36455273","32199932","38480537","40373614","33168106","36395215"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"This separates TACC3's published literature from the requested disease literature: retrieved TACC3 clinical genetics is predominantly unrelated cancer fusion work, alongside functional spindle studies."},{"hypothesis":"h3","relation":"supports","why":"An additional gene-title/variant search and seed-neighborhood check again failed to retrieve a direct OZEMA27/TACC3 patient paper."}]},{"content":"The records that best distinguish the alternatives show a consistent division: PMID 36395215 studies acentrosomal spindle assembly in human oocytes and PMID 38413710 studies meiotic spindle poles in mice, whereas PMIDs 40639803 and 40796344 report affected women with pathogenic DLGAP5 variants and embryonic/oocyte arrest. PMID 40796344 specifically places TACC3 downstream as a DLGAP5-interacting spindle protein, not as the variant-bearing disease gene.","region":"functional/mechanistic studies","sources":["36395215","38413710","40639803","40796344"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"The observed pattern is exactly indirect functional implication of TACC3 plus direct patient causation for another spindle gene."},{"hypothesis":"h3","relation":"supports","why":"The closest patient evidence explicitly concerns DLGAP5 rather than TACC3, corroborating the absence of a qualifying TACC3 paper."}]}],"summary":"The hypotheses agree on the key negative result, but h2 makes the additional functional prediction and it occurred: PubMed contains TACC3 spindle/oocyte biology, while the retrieved patient genetics assigns the matching phenotype to DLGAP5 or other genes. No qualifying TACC3/OZEMA27 patient or causal paper was found."}

@@ -1,0 +1,145 @@
+{
+  "id": "r99",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "31327739",
+      "38466799",
+      "27936908",
+      "42649079"
+    ]
+  },
+  "summary": "fetched 4 of 4 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "31327739",
+      "title": "PI31 Is an Adaptor Protein for Proteasome Transport in Axons and Required for Synaptic Development.",
+      "authors": [
+        "Liu K",
+        "Jones S",
+        "Minis A",
+        "Rodriguez J",
+        "Molina H",
+        "Steller H"
+      ],
+      "year": "2019",
+      "journal": "Developmental cell",
+      "doi": "10.1016/j.devcel.2019.06.009",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adaptor Proteins, Signal Transducing",
+        "Animals",
+        "Axonal Transport",
+        "Axons",
+        "Cytoplasm",
+        "Cytoplasmic Dyneins",
+        "Humans",
+        "Mice",
+        "Microtubules",
+        "Neurons",
+        "Proteasome Endopeptidase Complex",
+        "Proteins",
+        "Proteolysis",
+        "Proteostasis",
+        "Synapses",
+        "p38 Mitogen-Activated Protein Kinases"
+      ],
+      "abstract": "Protein degradation by the ubiquitin-proteasome system is critical for neuronal function. Neurons utilize microtubule-dependent molecular motors to allocate proteasomes to synapses, but how proteasomes are coupled to motors and how this is regulated to meet changing demand for protein breakdown remain largely unknown. We show that the conserved proteasome-binding protein PI31 serves as an adaptor to couple proteasomes with dynein light chain proteins (DYNLL1/2). The inactivation of PI31 inhibited proteasome motility in axons and disrupted synaptic proteostasis, structure, and function. Moreover, phosphorylation of PI31 by p38 MAPK enhanced binding to DYNLL1/2 and promoted the directional movement of proteasomes in axons, suggesting a mechanism to regulate loading of proteasomes onto motors. Inactivation of PI31 in mouse neurons attenuated proteasome movement in axons, indicating this process is conserved. Because mutations affecting PI31 activity are associated with human neurodegenerative diseases, impairment of PI31-mediated axonal transport of proteasomes may contribute to these disorders."
+    },
+    {
+      "pmid": "38466799",
+      "title": "Study of an FBXO7 patient mutation reveals Fbxo7 and PI31 co-regulate proteasomes and mitochondria.",
+      "authors": [
+        "Al Rawi S",
+        "Simpson L",
+        "Agnarsd\u00f3ttir G",
+        "McDonald NQ",
+        "Chernuha V",
+        "Elpeleg O",
+        "et al."
+      ],
+      "year": "2024",
+      "journal": "The FEBS journal",
+      "doi": "10.1111/febs.17114",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Humans",
+        "F-Box Proteins",
+        "Proteasome Endopeptidase Complex",
+        "Mitochondria",
+        "Ubiquitination",
+        "Mutation, Missense",
+        "Mitophagy",
+        "Fibroblasts",
+        "Male",
+        "HEK293 Cells",
+        "Female"
+      ],
+      "abstract": "Mutations in FBXO7 have been discovered to be associated with an atypical parkinsonism. We report here a new homozygous missense mutation in a paediatric patient that causes an L250P substitution in the dimerisation domain of Fbxo7. This alteration selectively ablates the Fbxo7-PI31 interaction and causes a significant reduction in Fbxo7 and PI31 levels in patient cells. Consistent with their association with proteasomes, patient fibroblasts have reduced proteasome activity and proteasome subunits. We also show PI31 interacts with the MiD49/51 fission adaptor proteins, and unexpectedly, PI31 acts to facilitate SCFFbxo7-mediated ubiquitination of MiD49. The L250P mutation reduces the SCFFbxo7 ligase-mediated ubiquitination of a subset of its known substrates. Although MiD49/51 expression was reduced in patient cells, there was no effect on the mitochondrial network. However, patient cells show reduced levels of mitochondrial function and mitophagy, higher levels of ROS and are less viable under stress. Our study demonstrates that Fbxo7 and PI31 regulate proteasomes and mitochondria and reveals a new function for PI31 in enhancing the SCFFbxo7 E3 ubiquitin ligase activity."
+    },
+    {
+      "pmid": "27936908",
+      "title": "The FBXO7 homologue nutcracker and binding partner PI31 in Drosophila melanogaster models of Parkinson's disease.",
+      "authors": [
+        "Merzetti EM",
+        "Dolomount LA",
+        "Staveley BE"
+      ],
+      "year": "2017",
+      "journal": "Genome",
+      "doi": "10.1139/gen-2016-0087",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Animals",
+        "Animals, Genetically Modified",
+        "Carrier Proteins",
+        "Disease Models, Animal",
+        "Drosophila Proteins",
+        "Drosophila melanogaster",
+        "Eye",
+        "F-Box Proteins",
+        "Female",
+        "Gene Expression",
+        "Longevity",
+        "Male",
+        "Organ Specificity",
+        "Organogenesis",
+        "Parkinson Disease",
+        "Protein Binding",
+        "Protein Interaction Domains and Motifs",
+        "alpha-Synuclein"
+      ],
+      "abstract": "Parkinsonian-pyramidal syndrome (PPS) is an early onset form of Parkinson's disease (PD) that shows degeneration of the extrapyramidal region of the brain to result in a severe form of PD. The toxic protein build-up has been implicated in the onset of PPS. Protein removal is mediated by an intracellular proteasome complex: an E3 ubiquitin ligase, the targeting component, is essential for function. FBXO7 encodes the F-box component of the SCF E3 ubiquitin ligase linked to familial forms of PPS. The Drosophila melanogaster homologue nutcracker (ntc) and a binding partner, PI31, have been shown to be active in proteasome function. We show that altered expression of either ntc or PI31 in dopaminergic neurons leads to a decrease in longevity and locomotor ability, phenotypes both associated with models of PD. Furthermore, expression of ntc-RNAi in an established \u03b1-synuclein-dependent model of PD rescues the phenotypes of diminished longevity and locomotor control."
+    },
+    {
+      "pmid": "42649079",
+      "title": "PSMF1 Variants in a German Parkinson's Disease Cohort.",
+      "authors": [
+        "Gabbert C",
+        "Much C",
+        "Wengh\u00f6fer A",
+        "Fienemann A",
+        "Schaake S",
+        "L\u00fcth T",
+        "et al."
+      ],
+      "year": "2026",
+      "journal": "Movement disorders : official journal of the Movement Disorder Society",
+      "doi": "10.1002/mds.70473",
+      "pubtype": [
+        "Letter"
+      ],
+      "mesh": [],
+      "abstract": ""
+    }
+  ]
+}

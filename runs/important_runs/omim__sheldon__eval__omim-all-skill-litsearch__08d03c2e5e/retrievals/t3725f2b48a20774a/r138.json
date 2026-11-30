@@ -1,0 +1,39 @@
+{
+  "id": "r138",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "CACNA1A[tiab] AND (\"drug-resistant epilepsy\"[tiab] OR \"drug resistant epilepsy\"[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "2 PubMed hits for 'CACNA1A[tiab] AND (\"drug-resistant epilepsy\"[tiab] OR \"drug resistant epilepsy\"[tiab])'; showing 2 (PubMed read it as: \"CACNA1A\"[Title/Abstract] AND (\"drug-resistant epilepsy\"[Title/Abstract] OR \"drug-resistant epilepsy\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "26216687",
+      "title": "Association study between polymorphisms in the CACNA1A, CACNA1C, and CACNA1H genes and drug-resistant epilepsy in the Chinese Han population.",
+      "first_author": "Lv N",
+      "year": "2015",
+      "journal": "Seizure",
+      "doi": "10.1016/j.seizure.2015.05.013",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36063114",
+      "title": "Biallelic CACNA1A variants: Review of literature and report of a child with drug-resistant epilepsy and developmental delay.",
+      "first_author": "Wong-Spracklen VMY",
+      "year": "2022",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.62960",
+      "pubtype": [
+        "Case Reports",
+        "Review",
+        "Research Support, Non-U.S. Gov't",
+        "Journal Article"
+      ]
+    }
+  ]
+}

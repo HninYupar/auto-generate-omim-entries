@@ -1,0 +1,12 @@
+{
+  "id": "r20",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"monogenic lupus\"[tiab] OR \"childhood-onset lupus\"[tiab] OR \"early-onset systemic lupus\"[tiab]) AND (SAT1[tiab] OR \"polyamine metabolism\"[tiab])",
+    "max_results": 100,
+    "sort": "date"
+  },
+  "summary": "0 PubMed hits for '(\"monogenic lupus\"[tiab] OR \"childhood-onset lupus\"[tiab] OR \"early-onset systemic lupus\"[tiab]) AND (SAT1[tiab] OR \"polyamine metabolism\"[tiab])'; showing 0 (PubMed read it as: (\"monogenic lupus\"[Title/Abstract] OR \"childhood-onset lupus\"[Title/Abstract] OR \"early-onset systemic lupus\"[Title/Abstract]) AND (\"SAT1\"[Title/Abstract] OR \"polyamine metabolism\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": []
+}
