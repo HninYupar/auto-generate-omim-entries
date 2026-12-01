@@ -1,0 +1,24 @@
+{
+  "id": "r43",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "40497796[pmid] AND (arthrogryposis OR \"lethal congenital contracture\" OR LCCS)",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '40497796[pmid] AND (arthrogryposis OR \"lethal congenital contracture\" OR LCCS)'; showing 1 (PubMed read it as: 40497796[UID] AND (\"arthrogryposis\"[MeSH Terms] OR \"arthrogryposis\"[All Fields] OR \"arthrogryposes\"[All Fields] OR \"lethal congenital contracture\"[All Fields] OR (\"lethal congenital contracture syndrome 1\"[Supplementary Concept] OR \"lethal congenital contracture syndrome 1\"[All Fields] OR \"lccs\"[All Fields])))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40497796",
+      "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.",
+      "first_author": "Jacob M",
+      "year": "2026",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awaf227",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

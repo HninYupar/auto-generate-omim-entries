@@ -1,0 +1,50 @@
+{
+  "id": "r10",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "\"DONSON variants\"",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "3 PubMed hits for '\"DONSON variants\"'; showing 3 (PubMed read it as: \"DONSON variants\"[All Fields])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42938328",
+      "title": "DONSON-Associated MISSLA with Co-Occurring p.Arg442Ter and p.Lys489Thr Variants: Longitudinal Clinical and Genomic Characterization.",
+      "first_author": "Gonz\u00e1lez-Andrade F",
+      "year": "2026",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes17101211",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    },
+    {
+      "pmid": "31784481",
+      "title": "Linked-read genome sequencing identifies biallelic pathogenic variants in DONSON as a novel cause of Meier-Gorlin syndrome.",
+      "first_author": "Knapp KM",
+      "year": "2020",
+      "journal": "J Med Genet",
+      "doi": "10.1136/jmedgenet-2019-106396",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "29760432",
+      "title": "Microcephaly, short stature, and limb abnormality disorder due to novel autosomal biallelic DONSON mutations in two German siblings.",
+      "first_author": "Schulz S",
+      "year": "2018",
+      "journal": "Eur J Hum Genet",
+      "doi": "10.1038/s41431-018-0128-0",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

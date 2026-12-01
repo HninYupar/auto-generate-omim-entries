@@ -1,0 +1,46 @@
+{
+  "id": "r23",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "28191891"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "28191891",
+      "title": "Mutations in DONSON disrupt replication fork stability and cause microcephalic dwarfism.",
+      "authors": [
+        "Reynolds JJ",
+        "Bicknell LS",
+        "Carroll P",
+        "Higgs MR",
+        "Shaheen R",
+        "Murray JE",
+        "et al."
+      ],
+      "year": "2017",
+      "journal": "Nature genetics",
+      "doi": "10.1038/ng.3790",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Cell Line",
+        "DNA Damage",
+        "DNA Replication",
+        "DNA-Binding Proteins",
+        "Dwarfism",
+        "Female",
+        "Genomic Instability",
+        "Humans",
+        "Male",
+        "Microcephaly",
+        "Mutation"
+      ],
+      "abstract": "To ensure efficient genome duplication, cells have evolved numerous factors that promote unperturbed DNA replication and protect, repair and restart damaged forks. Here we identify downstream neighbor of SON (DONSON) as a novel fork protection factor and report biallelic DONSON mutations in 29 individuals with microcephalic dwarfism. We demonstrate that DONSON is a replisome component that stabilizes forks during genome replication. Loss of DONSON leads to severe replication-associated DNA damage arising from nucleolytic cleavage of stalled replication forks. Furthermore, ATM- and Rad3-related (ATR)-dependent signaling in response to replication stress is impaired in DONSON-deficient cells, resulting in decreased checkpoint activity and the potentiation of chromosomal instability. Hypomorphic mutations in DONSON substantially reduce DONSON protein levels and impair fork stability in cells from patients, consistent with defective DNA replication underlying the disease phenotype. In summary, we have identified mutations in DONSON as a common cause of microcephalic dwarfism and established DONSON as a critical replication fork protein required for mammalian DNA replication and genome stability."
+    }
+  ]
+}

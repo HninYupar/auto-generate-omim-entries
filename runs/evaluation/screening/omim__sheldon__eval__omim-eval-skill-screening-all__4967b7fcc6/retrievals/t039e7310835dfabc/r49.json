@@ -1,0 +1,214 @@
+{
+  "id": "r49",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TMEM127[tiab] AND (mTORC1[tiab] OR lysosom*[tiab] OR trafficking[tiab] OR degradation[tiab] OR receptor tyrosine kinase[tiab] OR RTK[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "16 PubMed hits for 'TMEM127[tiab] AND (mTORC1[tiab] OR lysosom*[tiab] OR trafficking[tiab] OR degradation[tiab] OR receptor tyrosine kinase[tiab] OR RTK[tiab])'; showing 16 (PubMed read it as: \"TMEM127\"[Title/Abstract] AND (\"mTORC1\"[Title/Abstract] OR \"lysosom*\"[Title/Abstract] OR \"trafficking\"[Title/Abstract] OR \"degradation\"[Title/Abstract] OR \"receptor tyrosine kinase\"[Title/Abstract] OR \"RTK\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37557169",
+      "title": "A membrane-associated MHC-I inhibitory axis for cancer immune evasion.",
+      "first_author": "Chen X",
+      "year": "2023",
+      "journal": "Cell",
+      "doi": "10.1016/j.cell.2023.07.016",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "42464758",
+      "title": "Identifying TMEM127-deficient pheochromocytomas/paragangliomas via RET overexpression by immunohistochemistry.",
+      "first_author": "Estrada-Zuniga CM",
+      "year": "2026",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/clinem/dgag288",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37659079",
+      "title": "TMEM127 suppresses tumor development by promoting RET ubiquitination, positioning, and degradation.",
+      "first_author": "Guo Q",
+      "year": "2023",
+      "journal": "Cell Rep",
+      "doi": "10.1016/j.celrep.2023.113070",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "32526160",
+      "title": "The Tumour Suppressor TMEM127 Is a Nedd4-Family E3 Ligase Adaptor Required by Salmonella SteD to Ubiquitinate and Degrade MHC Class II Molecules.",
+      "first_author": "Alix E",
+      "year": "2020",
+      "journal": "Cell Host Microbe",
+      "doi": "10.1016/j.chom.2020.04.024",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "32575117",
+      "title": "Functional Characterization of TMEM127 Variants Reveals Novel Insights into Its Membrane Topology and Trafficking.",
+      "first_author": "Flores SK",
+      "year": "2020",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/clinem/dgaa396",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "38687678",
+      "title": "Loss of tumor suppressor TMEM127 drives RET-mediated transformation through disrupted membrane dynamics.",
+      "first_author": "Walker TJ",
+      "year": "2024",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.89100",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "29547888",
+      "title": "The TMEM127 human tumor suppressor is a component of the mTORC1 lysosomal nutrient-sensing complex.",
+      "first_author": "Deng Y",
+      "year": "2018",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/ddy095",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "41646405",
+      "title": "Identifying TMEM127-deficient pheochromocytomas/paragangliomas via RET overexpression by immunohistochemistry.",
+      "first_author": "Estrada-Zuniga C",
+      "year": "2026",
+      "journal": "Res Sq",
+      "doi": "10.21203/rs.3.rs-8553860/v2",
+      "pubtype": [
+        "Journal Article",
+        "Preprint"
+      ]
+    },
+    {
+      "pmid": "30113886",
+      "title": "Frequency of Germline Mutations in Cancer Susceptibility Genes in Malignant Mesothelioma.",
+      "first_author": "Panou V",
+      "year": "2018",
+      "journal": "J Clin Oncol",
+      "doi": "10.1200/JCO.2018.78.5204",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37425958",
+      "title": "Loss of Tumour Suppressor TMEM127 Drives RET-mediated Transformation Through Disrupted Membrane Dynamics.",
+      "first_author": "Walker TJ",
+      "year": "2024",
+      "journal": "bioRxiv",
+      "doi": "10.1101/2023.06.28.546955",
+      "pubtype": [
+        "Preprint",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24334765",
+      "title": "The tumor susceptibility gene TMEM127 is mutated in renal cell carcinomas and modulates endolysosomal function.",
+      "first_author": "Qin Y",
+      "year": "2014",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/ddt638",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "24155895",
+      "title": "Identification of novel predictor classifiers for inflammatory bowel disease by gene expression profiling.",
+      "first_author": "Montero-Mel\u00e9ndez T",
+      "year": "2013",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0076235",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34314469",
+      "title": "CD97 stabilises the immunological synapse between dendritic cells and T cells and is targeted for degradation by the Salmonella effector SteD.",
+      "first_author": "Cerny O",
+      "year": "2021",
+      "journal": "PLoS Pathog",
+      "doi": "10.1371/journal.ppat.1009771",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23660872",
+      "title": "Integrative analysis of miRNA and mRNA expression profiles in pheochromocytoma and paraganglioma identifies genotype-specific markers and potentially regulated pathways.",
+      "first_author": "de Cubas AA",
+      "year": "2013",
+      "journal": "Endocr Relat Cancer",
+      "doi": "10.1530/ERC-12-0183",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "42812989",
+      "title": "WWP2 in immune surveillance and antigen presentation: context-dependent roles in B cells, T cells, and tumor immune escape.",
+      "first_author": "Lu W",
+      "year": "2026",
+      "journal": "Front Immunol",
+      "doi": "10.3389/fimmu.2026.1966504",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "26796762",
+      "title": "Pheo-Type: A Diagnostic Gene-expression Assay for the Classification of Pheochromocytoma and Paraganglioma.",
+      "first_author": "Flynn A",
+      "year": "2016",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/jc.2015-3889",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

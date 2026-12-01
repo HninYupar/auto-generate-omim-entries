@@ -1,0 +1,677 @@
+{
+  "id": "r40",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(SNX27[tiab] OR \"sorting nexin 27\"[tiab]) AND (neuronal[tiab] OR neuron*[tiab] OR synap*[tiab] OR \"AMPA receptor\"[tiab] OR \"NMDA receptor\"[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "55 PubMed hits for '(SNX27[tiab] OR \"sorting nexin 27\"[tiab]) AND (neuronal[tiab] OR neuron*[tiab] OR synap*[tiab] OR \"AMPA receptor\"[tiab] OR \"NMDA receptor\"[tiab])'; showing 55 (PubMed read it as: (\"SNX27\"[Title/Abstract] OR \"sorting nexin 27\"[Title/Abstract]) AND (\"neuronal\"[Title/Abstract] OR \"neuron*\"[Title/Abstract] OR \"synap*\"[Title/Abstract] OR \"AMPA receptor\"[Title/Abstract] OR \"NMDA receptor\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "39227431",
+      "title": "The schizophrenia risk gene C4 induces pathological synaptic loss by impairing AMPAR trafficking.",
+      "first_author": "Phadke RA",
+      "year": "2025",
+      "journal": "Mol Psychiatry",
+      "doi": "10.1038/s41380-024-02701-7",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "38014001",
+      "title": "C4 induces pathological synaptic loss by impairing AMPAR trafficking.",
+      "first_author": "Phadke RA",
+      "year": "2023",
+      "journal": "bioRxiv",
+      "doi": "10.1101/2023.09.09.556388",
+      "pubtype": [
+        "Preprint",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39386502",
+      "title": "Endo-IP and Lyso-IP Toolkit for Endolysosomal Profiling of Human Induced Neurons.",
+      "first_author": "Hundley FV",
+      "year": "2024",
+      "journal": "bioRxiv",
+      "doi": "10.1101/2024.09.24.614704",
+      "pubtype": [
+        "Journal Article",
+        "Preprint"
+      ]
+    },
+    {
+      "pmid": "31775031",
+      "title": "SNX27-Mediated Recycling of Neuroligin-2 Regulates Inhibitory Signaling.",
+      "first_author": "Halff EF",
+      "year": "2019",
+      "journal": "Cell Rep",
+      "doi": "10.1016/j.celrep.2019.10.096",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34251337",
+      "title": "Sorting nexin-27 regulates AMPA receptor trafficking through the synaptic adhesion protein LRFN2.",
+      "first_author": "McMillan KJ",
+      "year": "2021",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.59432",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39636867",
+      "title": "Endo-IP and lyso-IP toolkit for endolysosomal profiling of human-induced neurons.",
+      "first_author": "Hundley FV",
+      "year": "2024",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.2419079121",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32549284",
+      "title": "Interplay Between SNX27 and DAG Metabolism in the Control of Trafficking and Signaling at the IS.",
+      "first_author": "Gonz\u00e1lez-Mancha N",
+      "year": "2020",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms21124254",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "37141105",
+      "title": "Recruitment of the SNX17-Retriever recycling pathway regulates synaptic function and plasticity.",
+      "first_author": "Rivero-R\u00edos P",
+      "year": "2023",
+      "journal": "J Cell Biol",
+      "doi": "10.1083/jcb.202207025",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "38648515",
+      "title": "Sorting nexin 27-dependent regulation of Lck and CD4 tunes the initial stages of T-cell activation.",
+      "first_author": "Rodriguez-Rodriguez C",
+      "year": "2024",
+      "journal": "J Leukoc Biol",
+      "doi": "10.1093/jleuko/qiae086",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "29632483",
+      "title": "The Retromer Complex and Sorting Nexins in Neurodegenerative Diseases.",
+      "first_author": "Zhang H",
+      "year": "2018",
+      "journal": "Front Aging Neurosci",
+      "doi": "10.3389/fnagi.2018.00079",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "31000624",
+      "title": "Diacylglycerol kinase control of protein kinase C.",
+      "first_author": "M\u00e9rida I",
+      "year": "2019",
+      "journal": "Biochem J",
+      "doi": "10.1042/BCJ20180620",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "25437557",
+      "title": "Sorting nexin 27 regulates A\u03b2 production through modulating \u03b3-secretase activity.",
+      "first_author": "Wang X",
+      "year": "2014",
+      "journal": "Cell Rep",
+      "doi": "10.1016/j.celrep.2014.09.037",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23536889",
+      "title": "Ras-association domain of sorting Nexin 27 is critical for regulating expression of GIRK potassium channels.",
+      "first_author": "Balana B",
+      "year": "2013",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0059800",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34002021",
+      "title": "Kidins220 deficiency causes ventriculomegaly via SNX27-retromer-dependent AQP4 degradation.",
+      "first_author": "Del Puerto A",
+      "year": "2021",
+      "journal": "Mol Psychiatry",
+      "doi": "10.1038/s41380-021-01127-9",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34233182",
+      "title": "Regulation of NMDA receptor trafficking and gating by activity-dependent CaMKII\u03b1 phosphorylation of the GluN2A subunit.",
+      "first_author": "Yong XLH",
+      "year": "2021",
+      "journal": "Cell Rep",
+      "doi": "10.1016/j.celrep.2021.109338",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "30797171",
+      "title": "Downregulation of SNX27 expression does not exacerbate amyloidogenesis in the APP/PS1 Alzheimer's disease mouse model.",
+      "first_author": "Milne MR",
+      "year": "2019",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2019.01.011",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40920104",
+      "title": "PI(3)P coordinates SNX17- and SNX27-dependent protein recycling for long-term synaptic plasticity.",
+      "first_author": "Rivero-R\u00edos P",
+      "year": "2025",
+      "journal": "J Cell Biol",
+      "doi": "10.1083/jcb.202411198",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "26538661",
+      "title": "VPS26A-SNX27 Interaction-Dependent mGluR5 Recycling in Dorsal Horn Neurons Mediates Neuropathic Pain in Rats.",
+      "first_author": "Lin TB",
+      "year": "2015",
+      "journal": "J Neurosci",
+      "doi": "10.1523/JNEUROSCI.2587-15.2015",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25808930",
+      "title": "PDZ Protein Regulation of G Protein-Coupled Receptor Trafficking and Signaling Pathways.",
+      "first_author": "Dunn HA",
+      "year": "2015",
+      "journal": "Mol Pharmacol",
+      "doi": "10.1124/mol.115.098509",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "32877683",
+      "title": "An Epilepsy-Associated GRIN2A Rare Variant Disrupts CaMKII\u03b1 Phosphorylation of GluN2A and NMDA Receptor Trafficking.",
+      "first_author": "Mota Vieira M",
+      "year": "2020",
+      "journal": "Cell Rep",
+      "doi": "10.1016/j.celrep.2020.108104",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38500791",
+      "title": "SNX27: A trans-species cognitive modulator with implications for anxiety and stress susceptibility.",
+      "first_author": "Armada G",
+      "year": "2024",
+      "journal": "Neurobiol Stress",
+      "doi": "10.1016/j.ynstr.2024.100619",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24811384",
+      "title": "Sorting nexin 27 regulation of G protein-gated inwardly rectifying K\u207a channels attenuates in vivo cocaine response.",
+      "first_author": "Munoz MB",
+      "year": "2014",
+      "journal": "Neuron",
+      "doi": "10.1016/j.neuron.2014.03.011",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25472716",
+      "title": "Phosphoinositide binding by the SNX27 FERM domain regulates its localization at the immune synapse of activated T-cells.",
+      "first_author": "Ghai R",
+      "year": "2015",
+      "journal": "J Cell Sci",
+      "doi": "10.1242/jcs.158204",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31721175",
+      "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.",
+      "first_author": "Parente DJ",
+      "year": "2020",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.13675",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39939990",
+      "title": "Kidins220-deficient hydrocephalus mice exhibit altered glial phenotypes and AQP4 differential regulation in the retina and optic nerve, with preserved retinal ganglion cell survival.",
+      "first_author": "Fern\u00e1ndez-Albarral JA",
+      "year": "2025",
+      "journal": "Fluids Barriers CNS",
+      "doi": "10.1186/s12987-025-00626-z",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "25071192",
+      "title": "Sorting Nexin 27 regulates basal and activity-dependent trafficking of AMPARs.",
+      "first_author": "Hussain NK",
+      "year": "2014",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.1412415111",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25159843",
+      "title": "Cytohesin-associated scaffolding protein (CASP) is a substrate for granzyme B and ubiquitination.",
+      "first_author": "Tompkins N",
+      "year": "2014",
+      "journal": "Biochem Biophys Res Commun",
+      "doi": "10.1016/j.bbrc.2014.08.088",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "22292128",
+      "title": "PX-FERM proteins: A link between endosomal trafficking and signaling?",
+      "first_author": "Ghai R",
+      "year": "2011",
+      "journal": "Small GTPases",
+      "doi": "10.4161/sgtp.2.5.17276",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26422986",
+      "title": "GIRK Channel Plasticity and Implications for Drug Addiction.",
+      "first_author": "Marron Fernandez de Velasco E",
+      "year": "2015",
+      "journal": "Int Rev Neurobiol",
+      "doi": "10.1016/bs.irn.2015.05.011",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "30228121",
+      "title": "GIRK currents in VTA dopamine neurons control the sensitivity of mice to cocaine-induced locomotor sensitization.",
+      "first_author": "Rifkin RA",
+      "year": "2018",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.1807788115",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35338313",
+      "title": "Metabolic reprogramming in astrocytes results in neuronal dysfunction in intellectual disability.",
+      "first_author": "Zhang H",
+      "year": "2024",
+      "journal": "Mol Psychiatry",
+      "doi": "10.1038/s41380-022-01521-x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "26442671",
+      "title": "Mapping the H(+) (V)-ATPase interactome: identification of proteins involved in trafficking, folding, assembly and phosphorylation.",
+      "first_author": "Merkulova M",
+      "year": "2015",
+      "journal": "Sci Rep",
+      "doi": "10.1038/srep14827",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34835087",
+      "title": "PDZ-Containing Proteins Targeted by the ACE2 Receptor.",
+      "first_author": "Caillet-Saguy C",
+      "year": "2021",
+      "journal": "Viruses",
+      "doi": "10.3390/v13112281",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35095913",
+      "title": "Sorting Nexin 27 Enables MTOC and Secretory Machinery Translocation to the Immune Synapse.",
+      "first_author": "Gonz\u00e1lez-Mancha N",
+      "year": "2021",
+      "journal": "Front Immunol",
+      "doi": "10.3389/fimmu.2021.814570",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "21303929",
+      "title": "Translocation dynamics of sorting nexin 27 in activated T cells.",
+      "first_author": "Rinc\u00f3n E",
+      "year": "2011",
+      "journal": "J Cell Sci",
+      "doi": "10.1242/jcs.072447",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "21300787",
+      "title": "Deficiency of sorting nexin 27 (SNX27) leads to growth retardation and elevated levels of N-methyl-D-aspartate receptor 2C (NR2C).",
+      "first_author": "Cai L",
+      "year": "2011",
+      "journal": "Mol Cell Biol",
+      "doi": "10.1128/MCB.01044-10",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41609011",
+      "title": "Novel Variants Identified in Families With SNX27 -Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum.",
+      "first_author": "Shan T",
+      "year": "2026",
+      "journal": "Am J Med Genet B Neuropsychiatr Genet",
+      "doi": "10.1002/ajmgb.70005",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17644068",
+      "title": "Polarization of endosomal SNX27 in migrating and tumor-engaged natural killer cells.",
+      "first_author": "MacNeil AJ",
+      "year": "2007",
+      "journal": "Biochem Biophys Res Commun",
+      "doi": "10.1016/j.bbrc.2007.06.183",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41238049",
+      "title": "Dual endomembrane recycling pathways function in parallel to support synapse maintenance and plasticity.",
+      "first_author": "Chavis GD",
+      "year": "2025",
+      "journal": "Neuroscience",
+      "doi": "10.1016/j.neuroscience.2025.11.009",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "25058460",
+      "title": "Cytohesin-associated scaffolding protein (CASP) is involved in migration and IFN-\u03b3 secretion in natural killer cells.",
+      "first_author": "Tompkins N",
+      "year": "2014",
+      "journal": "Biochem Biophys Res Commun",
+      "doi": "10.1016/j.bbrc.2014.07.065",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25996807",
+      "title": "A role for novel lipid interactions in the dynamic recruitment of SNX27 to the T-cell immune synapse.",
+      "first_author": "Tello-Lafoz M",
+      "year": "2014",
+      "journal": "Bioarchitecture",
+      "doi": "10.1080/19490992.2015.1031950",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27466343",
+      "title": "SNX27 and SORLA Interact to Reduce Amyloidogenic Subcellular Distribution and Processing of Amyloid Precursor Protein.",
+      "first_author": "Huang TY",
+      "year": "2016",
+      "journal": "J Neurosci",
+      "doi": "10.1523/JNEUROSCI.0206-16.2016",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38166948",
+      "title": "Partial loss of Sorting Nexin 27 resembles age- and Down syndrome-associated T cell dysfunctions.",
+      "first_author": "Rodriguez-Rodriguez C",
+      "year": "2024",
+      "journal": "Immun Ageing",
+      "doi": "10.1186/s12979-023-00402-3",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "27595347",
+      "title": "A molecular code for endosomal recycling of phosphorylated cargos by the SNX27-retromer complex.",
+      "first_author": "Clairfeuille T",
+      "year": "2016",
+      "journal": "Nat Struct Mol Biol",
+      "doi": "10.1038/nsmb.3290",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "30602588",
+      "title": "Sorting nexin 27 rescues neuroligin 2 from lysosomal degradation to control inhibitory synapse number.",
+      "first_author": "Binda CS",
+      "year": "2019",
+      "journal": "Biochem J",
+      "doi": "10.1042/BCJ20180504",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "30619032",
+      "title": "Snx27 Deletion Promotes Recovery From Spinal Cord Injury by Neuroprotection and Reduces Macrophage/Microglia Proliferation.",
+      "first_author": "Zeng Y",
+      "year": "2018",
+      "journal": "Front Neurol",
+      "doi": "10.3389/fneur.2018.01059",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "33330482",
+      "title": "Overexpression of Human SNX27 Enhances Learning and Memory Through Modulating Synaptic Plasticity in Mice.",
+      "first_author": "Huo Y",
+      "year": "2020",
+      "journal": "Front Cell Dev Biol",
+      "doi": "10.3389/fcell.2020.595357",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24458027",
+      "title": "A role for sorting nexin 27 in AMPA receptor trafficking.",
+      "first_author": "Loo LS",
+      "year": "2014",
+      "journal": "Nat Commun",
+      "doi": "10.1038/ncomms4176",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28477369",
+      "title": "Sorting nexin 27 interactome in T-lymphocytes identifies zona occludens-2 dynamic redistribution at the immune synapse.",
+      "first_author": "Tello-Lafoz M",
+      "year": "2017",
+      "journal": "Traffic",
+      "doi": "10.1111/tra.12492",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41335355",
+      "title": "Regulation of Melatonin on AQP4 Expression in Brain of SD Newborn Rats with Bilirubin Encephalopathy and Protection Mechanism.",
+      "first_author": "Xue K",
+      "year": "2025",
+      "journal": "Mol Neurobiol",
+      "doi": "10.1007/s12035-025-05289-3",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "21422294",
+      "title": "Mechanism underlying selective regulation of G protein-gated inwardly rectifying potassium channels by the psychostimulant-sensitive sorting nexin 27.",
+      "first_author": "Balana B",
+      "year": "2011",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.1018645108",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "17828261",
+      "title": "A unique sorting nexin regulates trafficking of potassium channels via a PDZ domain interaction.",
+      "first_author": "Lunn ML",
+      "year": "2007",
+      "journal": "Nat Neurosci",
+      "doi": "10.1038/nn1953",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25894286",
+      "title": "A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.",
+      "first_author": "Damseh N",
+      "year": "2015",
+      "journal": "Neurogenetics",
+      "doi": "10.1007/s10048-015-0446-0",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23524343",
+      "title": "Loss of sorting nexin 27 contributes to excitatory synaptic dysfunction by modulating glutamate receptor recycling in Down's syndrome.",
+      "first_author": "Wang X",
+      "year": "2013",
+      "journal": "Nat Med",
+      "doi": "10.1038/nm.3117",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25136126",
+      "title": "A unique PDZ domain and arrestin-like fold interaction reveals mechanistic details of endocytic recycling by SNX27-retromer.",
+      "first_author": "Gallon M",
+      "year": "2014",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.1410552111",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "id": "r93",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "32621582",
+      "29264463",
+      "34135865",
+      "33367756",
+      "21685915",
+      "22452945"
+    ]
+  },
+  "summary": "fetched 6 of 6 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "32621582",
+      "title": "Germinal defects of SDHx genes in patients with isolated pituitary adenoma.",
+      "authors": [
+        "Mougel G",
+        "Lagarde A",
+        "Albarel F",
+        "Essamet W",
+        "Luigi P",
+        "Mouly C",
+        "et al."
+      ],
+      "year": "2020",
+      "journal": "European journal of endocrinology",
+      "doi": "10.1530/EJE-20-0054",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Adenoma",
+        "Adolescent",
+        "Adrenal Gland Neoplasms",
+        "Adult",
+        "Age of Onset",
+        "Aged",
+        "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors",
+        "Child",
+        "DNA Mutational Analysis",
+        "Female",
+        "France",
+        "Genetic Predisposition to Disease",
+        "Genetic Testing",
+        "Germ-Line Mutation",
+        "High-Throughput Nucleotide Sequencing",
+        "Humans",
+        "Isoenzymes",
+        "Male",
+        "Middle Aged",
+        "Paraganglioma",
+        "Pheochromocytoma",
+        "Pituitary Neoplasms",
+        "Prolactinoma",
+        "Protein Subunits",
+        "Retrospective Studies",
+        "Succinate Dehydrogenase",
+        "Young Adult"
+      ],
+      "abstract": "BACKGROUND: The '3PAs' syndrome, associating pituitary adenoma (PA) and pheochromocytoma/paraganglioma (PPGL), is sometimes associated with mutations in PPGL-predisposing genes, such as SDHx or MAX. In '3PAs' syndrome, PAs can occur before PPGL, suggesting a new gateway into SDHx/MAX-related diseases.\nOBJECTIVE: To determine the SDHx/MAX mutation prevalence in patients with isolated PAs and characterize PAs of patients with SDHx/MAX mutations.\nDESIGN: Genes involved in PAs (AIP/MEN1/CDKN1B) or PPGLs (SDHx/MAX) were sequenced in patients with isolated PAs. We then conducted a review of cases of PA in the setting of '3PAs' syndrome.\nRESULTS: A total of 263 patients were recruited. Seven (likely) pathogenic variants were found in AIP, two in MEN1, two in SDHA, and one in SDHC. The prevalence of SDHx mutations reached 1.1% (3/263). Of 31 reported patients with PAs harboring SDHx/MAX mutations (28 published cases and 3 cases reported here), 6/31 (19%) developed PA before PPGL and 8/31 (26%) had isolated PA. The age of onset was later than in patients with AIP/MEN1 mutations. PAs were mainly macroprolactinomas and showed intracytoplasmic vacuoles seen on histopathology.\nCONCLUSIONS: We discovered SDHx mutations in patients bearing PA who had no familial or personal history of PPGL. However, the question of incidental association remains unresolved and data to determine the benefit of SDHx/MAX screening in these patients are lacking. We recommend that patients with isolated PA should be carefully examined for a family history of PPGLs. A family history of PPGL, as well as the presence of intracytoplasmic vacuoles in PA, requires SDHx/MAX genetic testing of patients."
+    },
+    {
+      "pmid": "29264463",
+      "title": "Case Report of a Prolactinoma in a Patient With a Novel MAX Mutation and Bilateral Pheochromocytomas.",
+      "authors": [
+        "Roszko KL",
+        "Blouch E",
+        "Blake M",
+        "Powers JF",
+        "Tischler AS",
+        "Hodin R",
+        "et al."
+      ],
+      "year": "2017",
+      "journal": "Journal of the Endocrine Society",
+      "doi": "10.1210/js.2017-00135",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "mesh": [],
+      "abstract": "Pheochromocytomas are neuroendocrine tumors that can arise sporadically or be inherited as a familial disease, and they may occur in isolation or as part of a multitumor syndrome. Familial disease typically presents in younger patients with a higher risk of multifocality. Recently, the tumor suppressor MYC-associated factor X (MAX) gene has been implicated as a cause of familial isolated pheochromocytoma and paraganglioma. We describe a patient with a pituitary prolactinoma and bilateral pheochromocytomas who tested positive for a germline MAX mutation. Interestingly, the patient also had mild primary hyperparathyroidism that resolved upon resection of the pheochromocytomas despite the absence of parathyroid hormone staining in the tumors. To our knowledge, this case is the first report of prolactinoma in a patient with a MAX mutation, which suggests the possibility of germline MAX mutations also contributing to the development of prolactinomas."
+    },
+    {
+      "pmid": "34135865",
+      "title": "Familial Acromegaly and Bilateral Asynchronous Pheochromocytomas in a Female Patient With a MAX Mutation: A Case Report.",
+      "authors": [
+        "Mamedova E",
+        "Vasilyev E",
+        "Petrov V",
+        "Buryakina S",
+        "Tiulpakov A",
+        "Belaya Z"
+      ],
+      "year": "2021",
+      "journal": "Frontiers in endocrinology",
+      "doi": "10.3389/fendo.2021.683492",
+      "pubtype": [
+        "Case Reports",
+        "Research Support, Non-U.S. Gov't",
+        "Journal Article"
+      ],
+      "mesh": [
+        "Acromegaly",
+        "Adrenal Gland Neoplasms",
+        "Adult",
+        "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors",
+        "Female",
+        "Humans",
+        "Mutation",
+        "Pheochromocytoma"
+      ],
+      "abstract": "BACKGROUND: There are very few cases of co-occurring pituitary adenoma (PA) and pheochromocytomas (PCC)/paragangliomas caused by MAX mutations. No cases of familial PA in patients with MAX mutations have been described to date.\nCASE PRESENTATION: We describe a 38-year-old female patient, presenting with clinical and biochemical features of acromegaly and PCC of the left adrenal gland. Whole-exome sequencing was performed [NextSeq550 (Illumina, San Diego, CA, USA)] identifying a nonsense mutation in the MAX gene (NM_002382) [c.223C>T (p.R75X)]. The patient had a medical history of PCC of the right adrenal gland diagnosed aged 21 years and prolactinoma diagnosed aged 25 years. Cabergoline treatment was effective in achieving remission of prolactinoma at age 33 years. The patient's father who died at age 56 years of a heart attack had a medical history of PA and prominent acromegalic features, which supports the familial presentation of the disease.\nCONCLUSION: This clinical case gives an insight into the clinical presentation of familial PA and PCC probably associated with a MAX mutation."
+    },
+    {
+      "pmid": "33367756",
+      "title": "Multiple Endocrine Tumors Associated with Germline MAX Mutations: Multiple Endocrine Neoplasia Type 5?",
+      "authors": [
+        "Seabrook AJ",
+        "Harris JE",
+        "Velosa SB",
+        "Kim E",
+        "McInerney-Leo AM",
+        "Dwight T",
+        "et al."
+      ],
+      "year": "2021",
+      "journal": "The Journal of clinical endocrinology and metabolism",
+      "doi": "10.1210/clinem/dgaa957",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adolescent",
+        "Adrenal Gland Neoplasms",
+        "Adult",
+        "Aged",
+        "Australia",
+        "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors",
+        "Child, Preschool",
+        "Family",
+        "Female",
+        "Germ-Line Mutation",
+        "Humans",
+        "Infant",
+        "Male",
+        "Middle Aged",
+        "Multiple Endocrine Neoplasia",
+        "Neoplasms, Multiple Primary",
+        "Neuroendocrine Tumors",
+        "Pedigree",
+        "Pheochromocytoma",
+        "Young Adult"
+      ],
+      "abstract": "CONTEXT: Pathogenic germline MAX variants are associated with pheochromocytoma and paraganglioma (PPGL), pituitary neuroendocrine tumors and, possibly, other endocrine and nonendocrine tumors.\nOBJECTIVE: To report 2 families with germline MAX variants, pheochromocytomas (PCs) and multiple other tumors.\nMETHODS: Clinical, genetic, immunohistochemical, and functional studies at University hospitals in Australia on 2 families with germline MAX variants undergoing usual clinical care. The main outcome measures were phenotyping; germline and tumor sequencing; immunohistochemistry of PC and other tumors; functional studies of MAX variants.\nRESULTS: Family A has multiple individuals with PC (including bilateral and metastatic disease) and 2 children (to date, without PC) with neuroendocrine tumors (paravertebral ganglioneuroma and abdominal neuroblastoma, respectively). One individual has acromegaly; immunohistochemistry of PC tissue showed positive growth hormone-releasing hormone staining. Another individual with previously resected PCs has pituitary enlargement and elevated insulin-like growth factor (IGF-1). A germline MAX variant (c.200C>A, p.Ala67Asp) was identified in all individuals with PC and both children, with loss of heterozygosity in PC tissue. Immunohistochemistry showed loss of MAX staining in PCs and other neural crest tumors. In vitro studies confirmed the variant as loss of function. In Family B, the proband has bilateral and metastatic PC, prolactin-producing pituitary tumor, multigland parathyroid adenomas, chondrosarcoma, and multifocal pulmonary adenocarcinomas. A truncating germline MAX variant (c.22G>T, p.Glu8*) was identified.\nCONCLUSION: Germline MAX mutations are associated with PCs, ganglioneuromas, neuroblastomas, pituitary neuroendocrine tumors, and, possibly, parathyroid adenomas, as well as nonendocrine tumors of chondrosarcoma and lung adenocarcinoma, suggesting MAX is a novel multiple endocrine neoplasia gene."
+    },
+    {
+      "pmid": "21685915",
+      "title": "Exome sequencing identifies MAX mutations as a cause of hereditary pheochromocytoma.",
+      "authors": [
+        "Comino-M\u00e9ndez I",
+        "Gracia-Azn\u00e1rez FJ",
+        "Schiavi F",
+        "Landa I",
+        "Leandro-Garc\u00eda LJ",
+        "Let\u00f3n R",
+        "et al."
+      ],
+      "year": "2011",
+      "journal": "Nature genetics",
+      "doi": "10.1038/ng.861",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adolescent",
+        "Adrenal Gland Neoplasms",
+        "Adult",
+        "Aged",
+        "Aged, 80 and over",
+        "Amino Acid Sequence",
+        "Base Sequence",
+        "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors",
+        "Basic-Leucine Zipper Transcription Factors",
+        "Child",
+        "Child, Preschool",
+        "Exons",
+        "Female",
+        "Follow-Up Studies",
+        "Genetic Predisposition to Disease",
+        "Germ-Line Mutation",
+        "Humans",
+        "Loss of Heterozygosity",
+        "Male",
+        "Middle Aged",
+        "Molecular Sequence Data",
+        "Neuroblastoma",
+        "Pheochromocytoma",
+        "Polymerase Chain Reaction",
+        "Polymorphism, Single Nucleotide",
+        "Sequence Homology, Amino Acid",
+        "Uniparental Disomy",
+        "Young Adult"
+      ],
+      "abstract": "Hereditary pheochromocytoma (PCC) is often caused by germline mutations in one of nine susceptibility genes described to date, but there are familial cases without mutations in these known genes. We sequenced the exomes of three unrelated individuals with hereditary PCC (cases) and identified mutations in MAX, the MYC associated factor X gene. Absence of MAX protein in the tumors and loss of heterozygosity caused by uniparental disomy supported the involvement of MAX alterations in the disease. A follow-up study of a selected series of 59 cases with PCC identified five additional MAX mutations and suggested an association with malignant outcome and preferential paternal transmission of MAX mutations. The involvement of the MYC-MAX-MXD1 network in the development and progression of neural crest cell tumors is further supported by the lack of functional MAX in rat PCC (PC12) cells and by the amplification of MYCN in neuroblastoma and suggests that loss of MAX function is correlated with metastatic potential."
+    },
+    {
+      "pmid": "22452945",
+      "title": "MAX mutations cause hereditary and sporadic pheochromocytoma and paraganglioma.",
+      "authors": [
+        "Burnichon N",
+        "Casc\u00f3n A",
+        "Schiavi F",
+        "Morales NP",
+        "Comino-M\u00e9ndez I",
+        "Abermil N",
+        "et al."
+      ],
+      "year": "2012",
+      "journal": "Clinical cancer research : an official journal of the American Association for Cancer Research",
+      "doi": "10.1158/1078-0432.CCR-12-0160",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adolescent",
+        "Adrenal Gland Neoplasms",
+        "Adult",
+        "Aged",
+        "Aged, 80 and over",
+        "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors",
+        "Child",
+        "Child, Preschool",
+        "Female",
+        "Genetic Predisposition to Disease",
+        "Germ-Line Mutation",
+        "Humans",
+        "Male",
+        "Middle Aged",
+        "Paraganglioma",
+        "Pheochromocytoma",
+        "Young Adult"
+      ],
+      "abstract": "PURPOSE: Pheochromocytomas (PCC) and paragangliomas (PGL) are genetically heterogeneous neural crest-derived neoplasms. Recently we identified germline mutations in a new tumor suppressor susceptibility gene, MAX (MYC-associated factor X), which predisposes carriers to PCC. How MAX mutations contribute to PCC/PGL and associated phenotypes remain unclear. This study aimed to examine the prevalence and associated phenotypic features of germline and somatic MAX mutations in PCC/PGL.\nDESIGN: We sequenced MAX in 1,694 patients with PCC or PGL (without mutations in other major susceptibility genes) from 17 independent referral centers. We screened for large deletions/duplications in 1,535 patients using a multiplex PCR-based method. Somatic mutations were searched for in tumors from an additional 245 patients. The frequency and type of MAX mutation was assessed overall and by clinical characteristics.\nRESULTS: Sixteen MAX pathogenic mutations were identified in 23 index patients. All had adrenal tumors, including 13 bilateral or multiple PCCs within the same gland (P < 0.001), 15.8% developed additional tumors at thoracoabdominal sites, and 37% had familial antecedents. Age at diagnosis was lower (P = 0.001) in MAX mutation carriers compared with nonmutated cases. Two patients (10.5%) developed metastatic disease. A mutation affecting MAX was found in five tumors, four of them confirmed as somatic (1.65%). MAX tumors were characterized by substantial increases in normetanephrine, associated with normal or minor increases in metanephrine.\nCONCLUSIONS: Germline mutations in MAX are responsible for 1.12% of PCC/PGL in patients without evidence of other known mutations and should be considered in the genetic work-up of these patients."
+    }
+  ]
+}

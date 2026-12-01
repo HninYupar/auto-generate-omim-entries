@@ -1,0 +1,26 @@
+{
+  "id": "r3",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TUBB3 CFEOM anosmia developmental delay",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for 'TUBB3 CFEOM anosmia developmental delay'; showing 1 (PubMed read it as: (\"tubb3 protein human\"[Supplementary Concept] OR \"tubb3 protein human\"[All Fields] OR \"tubb3\"[All Fields]) AND (\"congenital fibrosis of the extraocular muscles\"[Supplementary Concept] OR \"congenital fibrosis of the extraocular muscles\"[All Fields] OR \"cfeom\"[All Fields]) AND (\"anosmia\"[MeSH Terms] OR \"anosmia\"[All Fields] OR \"anosmias\"[All Fields]) AND (\"developmental\"[All Fields] OR \"developmentally\"[All Fields]) AND (\"delay\"[All Fields] OR \"delayed\"[All Fields] OR \"delaying\"[All Fields] OR \"delays\"[All Fields]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "23378218",
+      "title": "A novel syndrome caused by the E410K amino acid substitution in the neuronal \u03b2-tubulin isotype 3.",
+      "first_author": "Chew S",
+      "year": "2013",
+      "journal": "Brain",
+      "doi": "10.1093/brain/aws345",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

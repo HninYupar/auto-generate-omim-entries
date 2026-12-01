@@ -1,0 +1,49 @@
+{
+  "id": "r61",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "\"sorting nexin 27\"[tiab] AND (\"developmental disabilities\"[mh] OR \"neurodevelopmental disorders\"[mh])",
+    "max_results": 50,
+    "sort": "date"
+  },
+  "summary": "3 PubMed hits for '\"sorting nexin 27\"[tiab] AND (\"developmental disabilities\"[mh] OR \"neurodevelopmental disorders\"[mh])'; showing 3 (PubMed read it as: \"sorting nexin 27\"[Title/Abstract] AND (\"developmental disabilities\"[MeSH Terms] OR \"neurodevelopmental disorders\"[MeSH Terms]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "31721175",
+      "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.",
+      "first_author": "Parente DJ",
+      "year": "2020",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.13675",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41609011",
+      "title": "Novel Variants Identified in Families With SNX27 -Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum.",
+      "first_author": "Shan T",
+      "year": "2026",
+      "journal": "Am J Med Genet B Neuropsychiatr Genet",
+      "doi": "10.1002/ajmgb.70005",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "26581601",
+      "title": "Functional characterization of retromer in GLUT4 storage vesicle formation and adipocyte differentiation.",
+      "first_author": "Yang Z",
+      "year": "2016",
+      "journal": "FASEB J",
+      "doi": "10.1096/fj.15-274704",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

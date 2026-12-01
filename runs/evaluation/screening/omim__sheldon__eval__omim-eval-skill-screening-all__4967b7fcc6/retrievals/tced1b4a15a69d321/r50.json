@@ -1,0 +1,80 @@
+{
+  "id": "r50",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "\"TUBB3 mutations\"[tiab] AND (ocular motility[tiab] OR CFEOM[tiab])",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "5 PubMed hits for '\"TUBB3 mutations\"[tiab] AND (ocular motility[tiab] OR CFEOM[tiab])'; showing 5 (PubMed read it as: \"TUBB3 mutations\"[Title/Abstract] AND (\"ocular motility\"[Title/Abstract] OR \"CFEOM\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35765833",
+      "title": "Infantile esotropia in a family with TUBB3 mutation associated congenital fibrosis of extraocular muscles.",
+      "first_author": "Jang Y",
+      "year": "2022",
+      "journal": "Ophthalmic Genet",
+      "doi": "10.1080/13816810.2022.2092753",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "20074521",
+      "title": "Human TUBB3 mutations perturb microtubule dynamics, kinesin interactions, and axon guidance.",
+      "first_author": "Tischfield MA",
+      "year": "2010",
+      "journal": "Cell",
+      "doi": "10.1016/j.cell.2009.12.011",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "26639658",
+      "title": "Two unique TUBB3 mutations cause both CFEOM3 and malformations of cortical development.",
+      "first_author": "Whitman MC",
+      "year": "2016",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.37362",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "26775887",
+      "title": "Reversal of axonal growth defects in an extraocular fibrosis model by engineering the kinesin-microtubule interface.",
+      "first_author": "Minoura I",
+      "year": "2016",
+      "journal": "Nat Commun",
+      "doi": "10.1038/ncomms10058",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "24612975",
+      "title": "Diagnostic distinctions and genetic analysis of patients diagnosed with moebius syndrome.",
+      "first_author": "MacKinnon S",
+      "year": "2014",
+      "journal": "Ophthalmology",
+      "doi": "10.1016/j.ophtha.2014.01.006",
+      "pubtype": [
+        "Journal Article",
+        "Observational Study",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

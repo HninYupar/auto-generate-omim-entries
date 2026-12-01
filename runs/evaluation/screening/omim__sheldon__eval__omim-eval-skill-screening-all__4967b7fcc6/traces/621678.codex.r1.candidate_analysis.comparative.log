@@ -1,0 +1,163 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t30a3f82616fdfb78--candidate_analysis.batch.1--a081f6
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22f37-83d6-7450-984d-046d473b1209
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: MULTIPLE ENDOCRINE NEOPLASIA, TYPE V
+Symbol: MEN5
+Phenotype MIM number: 621678
+Gene: MAX
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**What counts.** A paper belongs in the literature of a disease if it does any of these:
+- reports one or more patients with the disease, including in a case report, a family study, or a larger sequencing or cohort study in which affected patients appear, even when the title names neither the gene nor the disease;
+- establishes or supports the cause of the disease, including functional, cellular or animal-model studies of the gene or its variants that bear on the disease;
+- describes or reviews the disease, its features, or its range of presentations.
+
+**Write the criteria first.** Before judging any paper, restate these criteria for this task in your own words. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Screen inclusively.** Judge each candidate on its title, abstract and record. When a paper plausibly meets a criterion, include it; when you are unsure, look again rather than leaving it out by default, and include it if it still plausibly qualifies. Exclude a paper only on clear evidence that it is about something else: a different disorder, or a topic unrelated to this disease. A paper that covers several genes or conditions is included if it covers this one. A paper that describes this disease under an older or different name is included. Record one line of why for each decision.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a paper that was judged include because it seems minor, indirect or old, and do not add one that was not checked.
+
+**Observation regions**
+
+2 of 10 regions (room for more)
+- axis `Source type`  [2 regions, 5 observations]
+  - `Direct clinical reports`: Case reports, family studies, clinical cohorts, and letters/abstracts that explicitly describe patients with MEN5 or MAX-related PPGL.  [2 observations]
+  - `Gene-discovery and functional studies`: Association studies, sequencing studies, mechanistic assays, in silico analyses, and review articles that discuss MAX pathogenicity or MEN5 causation.  [3 observations]
+
+**Hypotheses**
+
+- [h1] Published human clinical reports exist that explicitly describe MEN5 / MAX germline mutation-associated pheochromocytoma-paraganglioma syndrome patients or families.  (tested, region `Human case/family evidence`)
+  - rationale: MEN5 is a rare, recently named hereditary endocrine tumor predisposition; if it is in the literature, the most direct evidence should be case reports or family/cohort descriptions naming MAX or MEN5.
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: Criteria fixed before screening: include a PubMed paper if it reports MAX-germline PPGL/MEN5 patients or families, materially supports MAX causation by genetic/functional evidence, or describes/reviews the syndrome; exclude only when clearly unrelated. Checked direct clinical records. Inclusion list: PMID 21685915, 22452945, 23743562, 26670126, 28384794, 29282558, 32521546, 33815275, 34169220, 35645312, 37908276, 38937132, 39279998, 39934510, 41222780, 41521775. These are discovery/family or cohort studies and individual MAX-germline PPGL/MEN5 case reports; later MEN5 papers also expand the ph
+- [h2] Published studies establish or materially support MAX as the causal gene for MEN5 through genetic and/or functional evidence rather than only naming it in passing.  (tested, region `Genetic/functional causation`)
+  - rationale: Because MEN5 is defined by a specific gene, literature may include discovery, segregation, tumor sequencing, and functional work showing MAX pathogenic variants drive pheochromocytoma/paraganglioma susceptibility.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: Checked genetic/functional causation evidence. Inclusion list: PMID 21685915 (exome discovery of MAX as hereditary pheochromocytoma cause), 22452945 (hereditary and sporadic PPGL), 26070438 (functional/in-silico assessment of MAX VUS), 22706201 (mechanistic review), 28384794 and 39279998 (genotype/phenotype clinical characterization), 41222780 (MEN5 prolactinoma with LOH and absent MAX staining), 41685558 and 41478460 (MEN5 reviews). The same patient/family studies listed for h1 also independently support pathogenicity through recurrent germline findings, pedigree/cohort evidence, and tumor da
+
+**Observations so far**
+
+- [o1] The discovery record is explicitly titled “Exome sequencing identifies MAX mutations as a cause of hereditary pheochromocytoma”; its PubMed record indexes humans, germ-line mutation, genetic predisposition, and loss of heterozygosity. A replication study is explicitly titled “MAX mutations cause hereditary and sporadic pheochromocytoma and paraganglioma.”  [region `Gene-discovery and functional studies`, sources PMID:21685915, PMID:22452945]
+  - supports h1: Both studies describe hereditary PPGL associated with germline MAX mutations.
+  - supports h2: Discovery plus independent replication directly support MAX as a causal susceptibility gene.
+- [o2] Multiple directly titled patient/family reports were confirmed: complex MAX rearrangement in a family with malignant pheochromocytoma; synchronous bilateral pheochromocytomas/paraganglioma with a novel germline MAX mutation; bilateral pheochromocytoma with germline MAX variant; a familial MAX-deleterious-variant pheochromocytoma/neuroblastoma family; and a unilateral-pheochromocytoma patient with a likely pathogenic MAX germline variant.  [region `Direct clinical reports`, sources PMID:26670126, PMID:29282558, PMID:35645312, PMID:33815275, PMID:34169220]
+  - supports h1: These are explicit human case/family reports of MAX germline variant-associated PPGL.
+  - supports h2: Independent pathogenic/likely pathogenic germline variants in affected patients materially reinforce genetic causation.
+- [o3] MAX/MEN5-specific newer reports include a 2024 MAX-germline PPGL genotype/clinical-phenotype study, a 2025 familial pheochromocytoma/pituitary-gigantism MEN5 report, and a MEN5 prolactinoma case with loss of heterozygosity and absent MAX immunostaining.  [region `Direct clinical reports`, sources PMID:39279998, PMID:39934510, PMID:41222780]
+  - supports h1: They explicitly describe MAX-germline syndrome patients/families, including papers using the MEN5 name.
+  - supports h2: The LOH/absent-protein tumor finding supplies second-hit functional support, while the other reports add genotype-phenotype and familial evidence.
+- [o4] Functional assessment of MAX variants of uncertain significance was retrieved, and current MEN5 reviews explicitly define MEN5 as a hereditary syndrome caused by heterozygous germline loss-of-function MAX variants.  [region `Gene-discovery and functional studies`, sources PMID:26070438, PMID:41685558, PMID:41478460]
+  - neutral h1: These sources primarily establish/describe causation rather than independently reporting the core PPGL patient cohorts.
+  - supports h2: Functional variant assessment and disease-focused synthesis support MAX pathogenicity and its MEN5 designation.
+- [o5] Broad MAX/PPGL searching generated incidental false positives. The FAPI PET/CT paper concerns fibroblast-activation-protein tracer uptake, and the fetched PMID initially presumed to be a MAX discovery paper is actually a NOTCH2/Hajdu-Cheney paper; neither reports MEN5/MAX disease evidence.  [region `Gene-discovery and functional studies`, sources PMID:30954939, PMID:21378985]
+  - neutral h1: These exclusions do not weigh against the existence of genuine MAX clinical reports.
+  - neutral h2: They refute only search-candidate relevance, not MAX causation, which is supported by the confirmed studies.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.79 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m separating direct human-case evidence from evidence that specifically tests MAX function, so the two claims are weighed on their distinct predictions rather than just counted together.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print('FUNCTIONAL')
+print(s.pubmed_fetch(pmids=['26070438','41222780']))
+print('CLINICAL')
+print(s.pubmed_fetch(pmids=['26670126','29282558','33815275','34169220','35645312']))
+print('REVIEW')
+print(s.pubmed_fetch(pmids=['41685558','41478460']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t30a3f82616fdfb78--candidate_analysis.batch.1--a081f6
+ succeeded in 1001ms:
+FUNCTIONAL
+fetched 2 of 2 PMIDs
+{"pmid": "26070438", "title": "Functional and in silico assessment of MAX variants of unknown significance.", "authors": ["Comino-M\u00e9ndez I", "Leandro-Garc\u00eda LJ", "Montoya G", "Inglada-P\u00e9rez L", "de Cubas AA", "Curr\u00e1s-Freixes M", "et al."], "year": "2015", "journal": "Journal of molecular medicine (Berlin, Germany)", "doi": "10.1007/s00109-015-1306-y", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adrenal Gland Neoplasms", "Algorithms", "Amino Acid Sequence", "Animals", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Basic-Leucine Zipper Transcription Factors", "Computer Simulation", "E-Box Elements", "Germ-Line Mutation", "Humans", "Models, Molecular", "Molecular Sequence Data", "Mutation, Missense", "PC12 Cells", "Paragan
+{"pmid": "41222780", "title": "Loss of heterozygosity and absence of MAX immunostaining in a prolactinoma associated with multiple endocrine neoplasia type 5 (MEN5).", "authors": ["Delemer B", "Florea SM", "Decoudier B", "Boulagnon-Rombi C", "Karna B", "Pellegata NS", "et al."], "year": "2025", "journal": "Pituitary", "doi": "10.1007/s11102-025-01607-z", "pubtype": ["Journal Article", "Case Reports"], "mesh": ["Humans", "Loss of Heterozygosity", "Male", "Prolactinoma", "Pituitary Neoplasms", "Middle Aged", "Multiple Endocrine Neoplasia", "Adult", "Pheochromocytoma", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors"], "abstract": "BACKGROUND: Multiple endocrine neoplasia type 5 (MEN5) is an emerging syndrome caused by germline pathogenic variants involving the MYC Associated Fac
+CLINICAL
+fetched 5 of 5 PMIDs
+{"pmid": "26670126", "title": "Complex MAX Rearrangement in a Family With Malignant Pheochromocytoma, Renal Oncocytoma, and Erythrocytosis.", "authors": ["Korpershoek E", "Koffy D", "Eussen BH", "Oudijk L", "Papathomas TG", "van Nederveen FH", "et al."], "year": "2016", "journal": "The Journal of clinical endocrinology and metabolism", "doi": "10.1210/jc.2015-2592", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Adenoma, Oxyphilic", "Adrenal Gland Neoplasms", "Adult", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Chromosomes, Human, Pair 14", "Exome", "Fucosyltransferases", "Gene Rearrangement", "Germ-Line Mutation", "Humans", "Lymphatic Metastasis", "Male", "Middle Aged", "Pedigree", "Pheochromocytoma", "Polycythemia", "Polymorphism, Single Nucleotide", "Unipa
+{"pmid": "29282558", "title": "Synchronous bilateral pheochromocytomas and paraganglioma with novel germline mutation in MAX: a case report.", "authors": ["Shibata M", "Inaishi T", "Miyajima N", "Adachi Y", "Takano Y", "Nakanishi K", "et al."], "year": "2017", "journal": "Surgical case reports", "doi": "10.1186/s40792-017-0408-x", "pubtype": ["Journal Article"], "mesh": [], "abstract": "BACKGROUND: Recent advance of genetic testing has contributed to the diagnosis of hereditary pheochromocytoma and paraganglioma (PPGL). The clinical characteristics of hereditary PPGL are varying among the types of mutational genes. It is still difficult to specify the pathognomonic symptoms in the case of rare genetic mutations. Here, we report the case of synchronous bilateral pheochromocytomas and paraga
+{"pmid": "33815275", "title": "Case Report: Pheochromocytoma and Synchronous Neuroblastoma in a Family With Hereditary Pheochromocytoma Associated With a MAX Deleterious Variant.", "authors": ["Duarte DB", "Ferreira L", "Santos AP", "Costa C", "Lima J", "Santos C", "et al."], "year": "2021", "journal": "Frontiers in endocrinology", "doi": "10.3389/fendo.2021.609263", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Adolescent", "Adrenal Gland Neoplasms", "Adult", "Age of Onset", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Family", "Fatal Outcome", "Genetic Association Studies", "Genetic Testing", "Germ-Line Mutation", "Humans", "Male", "Neoplasms, Multiple Primary", "Neuroblastoma", "Pheochromocytoma", "Portugal"], "abstract": "INTRODUCTION: Pheochromocytomas a
+{"pmid": "34169220", "title": "A Novel, Likely Pathogenic MAX Germline Variant in a Patient With Unilateral Pheochromocytoma.", "authors": ["Lam-Chung CE", "Rodr\u00edguez LL", "V\u00e1zquez JA", "Ch\u00e1varri-Guerra Y", "Ar\u00edzaga-Ram\u00edrez R", "Antonio OF", "et al."], "year": "2021", "journal": "Journal of the Endocrine Society", "doi": "10.1210/jendso/bvab085", "pubtype": ["Journal Article"], "mesh": [], "abstract": "CONTEXT: Inherited MYC-associated factor X (MAX) gene pathogenic variants (PVs) increase risk for pheochromocytomas (PCCs) and/or paragangliomas (PGLs) in adults and children. There is little clinical experience with such mutations.\nOBJECTIVE: This report highlights an important approach.\nMETHODS: Clinical assessment, including blood chemistry, imaging studies, and
+{"pmid": "35645312", "title": "Bilateral Pheochromocytoma with Germline MAX Variant without Family History.", "authors": ["Hata S", "Asano M", "Tominaga H", "Hamaguchi M", "Hongo F", "Usui T", "et al."], "year": "2022", "journal": "Clinics and practice", "doi": "10.3390/clinpract12030035", "pubtype": ["Case Reports", "Journal Article"], "mesh": [], "abstract": "Recently, the genetic background of pheochromocytomas/paragangliomas (PPGLs) has been rapidly revealed. These tumors have been referred to as the \u201cten percent tumor\u201d; however, the frequency of genetic variants of PPGLs has turned out to be more common than expected. PPGLs are potentially hereditary tumors and appear clinically sporadic. Here, we report a case of bilateral pheochromocytoma (PCC) with a variant in the MYC-as
+REVIEW
+fetched 2 of 2 PMIDs
+{"pmid": "41685558", "title": "Multiple endocrine neoplasia type 5: emerging evidence and clinical perspectives.", "authors": ["Charoenngam N", "Mannstadt M"], "year": "2026", "journal": "Endocrine-related cancer", "doi": "10.1530/ERC-25-0219", "pubtype": ["Journal Article", "Review"], "mesh": ["Humans", "Multiple Endocrine Neoplasia", "Germ-Line Mutation", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Animals"], "abstract": "Multiple endocrine neoplasia type 5 (MEN5) is a newly proposed hereditary syndrome caused by heterozygous germline loss-of-function mutations in the MAX gene, which encodes MYC-associated factor X (MAX). Initially only linked to pheochromocytoma/paraganglioma (PCC/PGL) syndrome, MAX mutations have also been associated with other tumors. This review s
+{"pmid": "41478460", "title": "Multiple Endocrine Neoplasia Type 5 due to Germline MAX Mutations: A Systematic Review of Tumor Spectrum and Clinical Features.", "authors": ["Charoenngam N", "Thaneerat N", "Likasitwatanakul P", "Kansuttiviwat C", "Mannstadt M"], "year": "2026", "journal": "Endocrine practice : official journal of the American College of Endocrinology and the American Association of Clinical Endocrinologists", "doi": "10.1016/j.eprac.2025.12.022", "pubtype": ["Journal Article", "Systematic Review"], "mesh": ["Humans", "Germ-Line Mutation", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Female", "Multiple Endocrine Neoplasia", "Male", "Adult", "Adrenal Gland Neoplasms", "Pheochromocytoma"], "abstract": "OBJECTIVE: We aimed to summarize the tumor spectrum and 
+
+codex
+{"observations":[{"content":"Re-checked five PubMed records labeled as case reports or explicitly reporting a patient/family. Their titles and records identify a familial MAX rearrangement, a novel germline MAX mutation with synchronous bilateral pheochromocytomas/paraganglioma, a hereditary-PCC family with a deleterious MAX variant, a unilateral-PCC patient with a likely pathogenic germline MAX variant, and bilateral PCC with germline MAX variant.","region":"Direct clinical reports","sources":["PMID:26670126","PMID:29282558","PMID:33815275","PMID:34169220","PMID:35645312"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"This is direct, independent human patient/family evidence matching the clinical-report prediction."},{"hypothesis":"h2","relation":"supports","why":"Recurrent germline MAX findings in affected people support causation, but the case reports alone are less discriminating than functional or tumor evidence."}]},{"content":"Re-checked the functional-study record: it is titled “Functional and in silico assessment of MAX variants of unknown significance” and is indexed for E-box elements, PC12 cells, molecular models, germ-line mutation, pheochromocytoma/paraganglioma, humans, and animals.","region":"Gene-discovery and functional studies","sources":["PMID:26070438"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"This record tests variant function; it is not itself an explicit patient/family clinical report."},{"hypothesis":"h2","relation":"supports","why":"Functional assessment of MAX variants is the type of evidence predicted by a causal-gene claim rather than mere gene naming."}]},{"content":"Re-checked the MEN5 prolactinoma case record. It is a PubMed-indexed Case Report titled “Loss of heterozygosity and absence of MAX immunostaining in a prolactinoma associated with multiple endocrine neoplasia type 5 (MEN5),” with MeSH terms for MEN, pheochromocytoma, germ-line mutation, and loss of heterozygosity.","region":"Gene-discovery and functional studies","sources":["PMID:41222780"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"It explicitly reports a MEN5-associated patient and records pheochromocytoma plus germline mutation."},{"hypothesis":"h2","relation":"supports","why":"LOH and absent MAX protein in tumor tissue provide a second-hit/protein-loss line of causal support beyond association."}]},{"content":"Re-checked two disease-focused reviews. One explicitly states in its abstract that MEN5 is a newly proposed hereditary syndrome caused by heterozygous germline loss-of-function MAX mutations; the other is a systematic review of MEN5 tumor spectrum and clinical features, indexed for germ-line mutation, MAX transcription factors, MEN, and pheochromocytoma.","region":"Gene-discovery and functional studies","sources":["PMID:41685558","PMID:41478460"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"They describe the clinical syndrome and its phenotype range, satisfying the literature criterion, although they are secondary evidence for individual patients."},{"hypothesis":"h2","relation":"supports","why":"They synthesize the genetic-causation literature and explicitly characterize MAX loss-of-function as the cause."}]}],"summary":"The hypotheses are jointly supported, but by different strongest evidence: h1 is most directly distinguished by five independently confirmed human case/family records; h2 is most directly distinguished by the functional MAX-variant study and MEN5 tumor LOH/absent-MAX evidence. No checked record refuted either claim."}
+tokens used
+48,529
+{"observations":[{"content":"Re-checked five PubMed records labeled as case reports or explicitly reporting a patient/family. Their titles and records identify a familial MAX rearrangement, a novel germline MAX mutation with synchronous bilateral pheochromocytomas/paraganglioma, a hereditary-PCC family with a deleterious MAX variant, a unilateral-PCC patient with a likely pathogenic germline MAX variant, and bilateral PCC with germline MAX variant.","region":"Direct clinical reports","sources":["PMID:26670126","PMID:29282558","PMID:33815275","PMID:34169220","PMID:35645312"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"This is direct, independent human patient/family evidence matching the clinical-report prediction."},{"hypothesis":"h2","relation":"supports","why":"Recurrent germline MAX findings in affected people support causation, but the case reports alone are less discriminating than functional or tumor evidence."}]},{"content":"Re-checked the functional-study record: it is titled “Functional and in silico assessment of MAX variants of unknown significance” and is indexed for E-box elements, PC12 cells, molecular models, germ-line mutation, pheochromocytoma/paraganglioma, humans, and animals.","region":"Gene-discovery and functional studies","sources":["PMID:26070438"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"This record tests variant function; it is not itself an explicit patient/family clinical report."},{"hypothesis":"h2","relation":"supports","why":"Functional assessment of MAX variants is the type of evidence predicted by a causal-gene claim rather than mere gene naming."}]},{"content":"Re-checked the MEN5 prolactinoma case record. It is a PubMed-indexed Case Report titled “Loss of heterozygosity and absence of MAX immunostaining in a prolactinoma associated with multiple endocrine neoplasia type 5 (MEN5),” with MeSH terms for MEN, pheochromocytoma, germ-line mutation, and loss of heterozygosity.","region":"Gene-discovery and functional studies","sources":["PMID:41222780"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"It explicitly reports a MEN5-associated patient and records pheochromocytoma plus germline mutation."},{"hypothesis":"h2","relation":"supports","why":"LOH and absent MAX protein in tumor tissue provide a second-hit/protein-loss line of causal support beyond association."}]},{"content":"Re-checked two disease-focused reviews. One explicitly states in its abstract that MEN5 is a newly proposed hereditary syndrome caused by heterozygous germline loss-of-function MAX mutations; the other is a systematic review of MEN5 tumor spectrum and clinical features, indexed for germ-line mutation, MAX transcription factors, MEN, and pheochromocytoma.","region":"Gene-discovery and functional studies","sources":["PMID:41685558","PMID:41478460"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"They describe the clinical syndrome and its phenotype range, satisfying the literature criterion, although they are secondary evidence for individual patients."},{"hypothesis":"h2","relation":"supports","why":"They synthesize the genetic-causation literature and explicitly characterize MAX loss-of-function as the cause."}]}],"summary":"The hypotheses are jointly supported, but by different strongest evidence: h1 is most directly distinguished by five independently confirmed human case/family records; h2 is most directly distinguished by the functional MAX-variant study and MEN5 tumor LOH/absent-MAX evidence. No checked record refuted either claim."}

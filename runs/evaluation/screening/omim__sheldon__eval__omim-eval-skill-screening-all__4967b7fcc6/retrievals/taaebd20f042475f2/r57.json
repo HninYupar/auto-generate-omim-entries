@@ -1,0 +1,24 @@
+{
+  "id": "r57",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "40497796[pmid] AND (patient[tiab] OR patients[tiab])",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '40497796[pmid] AND (patient[tiab] OR patients[tiab])'; showing 1 (PubMed read it as: 40497796[UID] AND (\"patient\"[Title/Abstract] OR \"patients\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40497796",
+      "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.",
+      "first_author": "Jacob M",
+      "year": "2026",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awaf227",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td304dadc05a3f543--candidate_analysis.h6.1--89cb57
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22f32-43a2-70d0-9d81-59e92c7ddc41
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: DAMSEH-DANSON NEURODEVELOPMENTAL DISORDER
+Symbol: DADAND
+Phenotype MIM number: 621591
+Gene: SNX27
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**What counts.** A paper belongs in the literature of a disease if it does any of these:
+- reports one or more patients with the disease, including in a case report, a family study, or a larger sequencing or cohort study in which affected patients appear, even when the title names neither the gene nor the disease;
+- establishes or supports the cause of the disease, including functional, cellular or animal-model studies of the gene or its variants that bear on the disease;
+- describes or reviews the disease, its features, or its range of presentations.
+
+**Write the criteria first.** Before judging any paper, restate these criteria for this task in your own words. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Screen inclusively.** Judge each candidate on its title, abstract and record. When a paper plausibly meets a criterion, include it; when you are unsure, look again rather than leaving it out by default, and include it if it still plausibly qualifies. Exclude a paper only on clear evidence that it is about something else: a different disorder, or a topic unrelated to this disease. A paper that covers several genes or conditions is included if it covers this one. A paper that describes this disease under an older or different name is included. Record one line of why for each decision.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a paper that was judged include because it seems minor, indirect or old, and do not add one that was not checked.
+
+**Observation regions**
+
+5 of 10 regions (room for more)
+- axis `retrieval route`  [3 regions, 11 observations]
+  - `direct_name_hits`: PubMed results retrieved using the disease name, DADAND, MIM 621591, or SNX27-related nomenclature.  [2 observations]
+  - `phenotype_gene_hits`: PubMed results retrieved using SNX27 plus phenotype terms such as developmental delay, seizures, epilepsy, intellectual disability, hypotonia, autism, or brain abnormalities.  [6 observations]
+  - `citation_graph`: Papers found by following references/cited-by links from known SNX27 disease papers.  [3 observations]
+- axis `general`  [2 regions, 7 observations]
+  - `patient_reports`:   [3 observations]
+  - `mechanism_support`:   [4 observations]
+
+**Hypotheses**
+
+- [h1] At least one PubMed-indexed paper reports patients/families with SNX27-related neurodevelopmental disorder, and the core disease literature includes a case-series style human report centered on SNX27 variants and neurodevelopmental phenotypes.  (tested, region `patient_reports`)
+  - rationale: The search already surfaced a human clinical genetics paper titled 'Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities,' which strongly suggests direct patient evidence. Other papers may add or expand the patient spectrum.
+  - evidence: 6 supporting, 0 refuting
+  - local test notes: Included patient/genetic literature: PMID 25894286 (Damseh et al., 2015), which reports SNX27 defect with infantile myoclonic epilepsy/neurodegeneration; PMID 31721175 (Parente et al., 2020), a SNX27-variant clinical series with seizures, developmental delay, behavioral disturbance, and brain abnormalities; and PMID 41609011 (Shan et al., 2026), novel variants in affected families expanding the genotype/phenotype spectrum. PMID 38084542 and other direct-name noise were clearly unrelated.
+- [h2] The disease literature includes mechanistic papers showing that SNX27 disruption affects neuronal trafficking or synaptic function in ways that support SNX27 as the causal gene for the neurodevelopmental disorder.  (tested, region `mechanism_support`)
+  - rationale: SNX27 is a trafficking adaptor with known neuronal roles, so functional studies may establish disease mechanism even when they do not report new patients. Such papers would be distinct from direct clinical case reports.
+  - evidence: 6 supporting, 0 refuting
+  - local test notes: Included mechanistic support: PMID 25894286 directly couples the patient disorder to SNX27/retromer biology; PMID 31721175 includes molecular/animal evidence alongside its human genetics; and PMID 34251337 shows SNX27-dependent AMPA-receptor trafficking and synaptic function. These support a neuronal-trafficking/synaptic mechanism. Screened phenotype-search hits on GRIN2A, Kidins220, and unrelated intestinal/cancer work were not disease literature.
+- [h3] A PubMed-indexed clinical paper reports patients/families with SNX27-related neurodevelopmental disorder, including a centered case-series/family report on SNX27 variants and seizures/developmental delay/brain abnormalities.  (tested, region `patient_reports`)
+  - rationale: The current search already surfaced human clinical genetics papers tied to SNX27 and neurodevelopmental phenotypes; additional patient reports may exist under older names, family studies, or expanded phenotype terms.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: Criteria fixed: include papers reporting SNX27-affected patients/families, papers with disease-relevant SNX27 functional evidence, and papers describing the disorder; exclude clearly unrelated SNX27 or phenotype papers. Verified centered clinical records 31721175 and 41609011, including the latter found through cited-by searching. h3 is supported and complete for this iteration.
+- [h4] A PubMed-indexed mechanistic paper supports SNX27 as the causal gene by showing disrupted neuronal trafficking or synaptic function relevant to the human disorder, even if it does not report new patients.  (tested, region `mechanism_support`)
+  - rationale: SNX27 is a trafficking adaptor with known neuronal roles, so disease-relevant functional papers may establish mechanism independently of human case reports; these should compete with, not duplicate, clinical reports.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: Checked neuronal/mechanistic SNX27 records. PMID 31721175 combines human disease with SNX27 functional/model evidence; PMIDs 34251337 and 31775031 independently show SNX27-dependent neuronal receptor trafficking/synaptic signaling. These provide disease-relevant mechanistic support rather than patient reports. h4 is supported and complete for this iteration.
+- [h6] Some PubMed-indexed papers on SNX27 disease may combine human patient evidence and functional validation in the same report, so the literature should include at least one overlap paper that belongs in both clinical and mechanism categories.  (tested, region `mechanism_support`)
+  - rationale: Complex rare-disease papers often integrate family genetics with cellular or animal validation, and SNX27 variant papers may do the same.
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: Inclusion list: PMID 31721175 (Parente et al., 2020), reports SNX27-variant patients and includes human, HEK293, mouse, and proteomic evidence; PMID 41609011 (Shan et al., 2026), reports families with SNX27-related neurodevelopmental disorder. Artifact flaw: pubmed_fetch returned truncated abstracts, but titles, publication records, MeSH terms, and citation results were sufficient to screen the overlap paper. This is not a flaw in h6. Done: the directly retrieved patient literature establishes an overlap paper.
+
+**Observations so far**
+
+- [o1] Direct-name searching retrieved the centered human SNX27 clinical paper PMID 31721175, while the DADAND string also produced clearly unrelated records (for example COVID lung pathology, PMID 38084542). PubMed record/title evidence supports inclusion of 31721175 as a patient-focused SNX27 neurodevelopmental report and exclusion of the noise.  [region `direct_name_hits`, sources 31721175, 38084542]
+  - supports h1: The title and PubMed record explicitly describe SNX27 variants with seizures, developmental delay, behavioral disturbance, and brain abnormalities.
+  - supports h2: The record identifies SNX27 as the gene in a study also indexed for endosomes, knockout mice, and proteomics.
+- [o2] Phenotype-plus-gene searches retrieved only two direct clinical SNX27 phenotype papers: PMID 31721175 and PMID 41609011. The latter's PubMed record is indexed for humans, pedigree, neurodevelopmental disorders, phenotype, and SNX27 mutations; its title states that it identifies novel variants in families and characterizes the spectrum. Other phenotype hits centered on other genes or disorders and were excluded.  [region `phenotype_gene_hits`, sources 31721175, 41609011, 32877683, 34002021, 34233182]
+  - supports h1: Two independently retrieved human clinical/family papers meet the patient-report criterion, including the requested case-series-style report.
+  - neutral h2: This route establishes human genetic evidence but does not itself establish a trafficking mechanism.
+- [o3] Citation/similar-paper follow-up from PMID 31721175 retrieved PMID 25894286, Damseh et al. 2015, whose PubMed title reports an SNX27 defect causing infantile myoclonic epilepsy and neurodegeneration; the record is indexed for humans, infants, pedigree, mutation, and fibroblasts. It also retrieved PMID 34251337, which directly reports SNX27 regulation of AMPA receptor trafficking through LRFN2 and is indexed for neurons, synaptic transmission, AMPA receptors, hippocampus, and long-term potentiation. Both were included; generic SNX27 cell-trafficking papers without relevant neuronal/disease connection were not added.  [region `citation_graph`, sources 25894286, 34251337, 31721175]
+  - supports h1: PMID 25894286 is an earlier human family/patient report establishing an SNX27 defect in the characteristic epilepsy/neurodegeneration phenotype.
+  - supports h2: PMID 25894286 directly links disease to SNX27/retromer biology, and PMID 34251337 independently demonstrates the predicted neuronal receptor-trafficking and synaptic role.
+- [o4] Using the fixed inclusion rule (human SNX27/DADAND reports, or disease-relevant functional support), I rechecked PubMed records for the three clinical candidates. PMID 25894286 is indexed for humans, infants, pedigree, mutation, fibroblasts, epilepsy, and neurodegeneration; PMID 31721175 is indexed for humans, developmental disabilities, seizures, endosomes, HEK293 cells, and knockout mice; PMID 41609011 is indexed for humans, pedigree, genotype, phenotype, neurodevelopmental disorders, and SNX27 mutations. Thus the human evidence is not inferred solely from generic SNX27 biology.  [region `patient_reports`, sources 25894286, 31721175, 41609011]
+  - supports h1: All three records carry direct human/pedigree or patient-phenotype evidence, and PMID 31721175 is the centered SNX27 clinical series.
+  - supports h2: The two earlier disease papers also have functional-model indexing, but PMID 41609011 chiefly adds genetic/clinical spectrum rather than mechanism.
+- [o5] I separately searched SNX27 with neuronal trafficking/synaptic terms and checked the retrieved PubMed record for PMID 34251337. Its title specifically reports SNX27-regulated AMPA-receptor trafficking; its MeSH terms include neurons, synaptic transmission, AMPA receptors, hippocampus, endosomes, protein transport, and long-term potentiation. Unlike the clinical records, it lacks pedigree, mutation, epilepsy, or neurodevelopmental-disorder indexing.  [region `mechanism_support`, sources 34251337]
+  - neutral h1: This is mechanistic neuronal evidence, not a patient/family report.
+  - supports h2: It directly demonstrates the predicted SNX27-dependent neuronal receptor-trafficking and synaptic-function mechanism.
+- [o6] The comparison searches also showed that the broad SNX27 patient/family query retrieves many clearly non-DADAND subjects (cancer, Alzheimer-model, and Kidins220 work), while the broad trafficking/synaptic query retrieves many generic SNX27 cell-biology papers. I screened these title-level candidates and did not treat generic SNX27 biology as a patient report or as disease-specific evidence unless it bore on neuronal function relevant to DADAND.  [region `phenotype_gene_hits`, sources 36612066, 37386831, 30797171, 34002021, 35417450, 31541095, 31775031]
+  - neutral h1: The noise does not undermine the multiple confirmed human SNX27 records, but it does not add patient evidence.
+  - neutral h2: Generic trafficking results alone are insufficient; the positive mechanistic evidence rests on the specifically neuronal PMID 34251337 and disease-linked papers.
+- [o7] Direct disease-name/MIM retrieval produced no relevant DADAND record: the four hits were unrelated papers because DADAND is not present in the PubMed title/abstract indexing for the clinical literature. This is a retrieval/nomenclature limitation, not evidence against SNX27 disease papers.  [region `direct_name_hits`, sources 38084542, 30989985, 32797853, 33747934]
+  - neutral h3: The null direct-name search does not outweigh the confirmed SNX27 clinical papers retrieved by phenotype and citation routes.
+- [o8] Phenotype-plus-gene searching retrieved Parente et al., 'Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities' (PMID 31721175). Its PubMed record is a human Clinical Genetics article with MeSH terms for developmental disabilities, seizures, humans, mice/knockout, and SNX27. Include: it is the centered clinical patient/variant report and also supplies functional disease support.  [region `patient_reports`, sources 31721175]
+  - supports h3: The title and human disease indexing directly match the predicted SNX27 variant case-series/family phenotype.
+  - supports h4: The record includes SNX27 functional/model evidence alongside the human disease findings.
+- [o9] The cited-by graph of PMID 31721175 retrieved Shan et al. 2026, 'Novel Variants Identified in Families With SNX27-Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum' (PMID 41609011). Its PubMed record is indexed for humans, pedigree, child, genotype, neurodevelopmental disorders, and missense/frameshift mutations. Include: explicit families with SNX27-related neurodevelopmental disorder.  [region `citation_graph`, sources 31721175, 41609011]
+  - supports h3: This is an additional, explicitly centered family/phenotype report.
+- [o10] Phenotype-gene searching also retrieved neuronal SNX27 mechanism papers. McMillan et al. (PMID 34251337) reports SNX27 regulation of AMPA-receptor trafficking through LRFN2 in neuronal/synaptic systems; Halff et al. (PMID 31775031) reports SNX27-mediated neuroligin-2 recycling regulating inhibitory signaling. Include both as disease-relevant functional support for disrupted neuronal trafficking/synaptic function, while distinguishing them from patient reports.  [region `mechanism_support`, sources 34251337, 31775031]
+  - supports h4: Both independently demonstrate the predicted SNX27 neuronal trafficking and synaptic-function mechanism.
+  - neutral h3: Neither record is a human SNX27-DADAND patient/family report.
+- [o11] Several phenotype-gene search hits were clearly about other primary diseases or mechanisms, including GRIN2A epilepsy/NMDA trafficking (PMIDs 32877683 and 34233182), Kidins220-deficiency ventriculomegaly (PMID 34002021), and C4-associated schizophrenia synaptic loss (PMID 39227431). Exclude these from the DADAND inclusion list: SNX27 appears as a pathway component, but their abstracts/titles do not report SNX27-DADAND patients or establish SNX27 as its cause.  [region `phenotype_gene_hits`, sources 32877683, 34233182, 34002021, 39227431]
+  - neutral h3: Their exclusion narrows false-positive phenotype searches but does not bear against confirmed SNX27 patient papers.
+  - neutral h4: They do not test SNX27 as the causal disease gene, although some mention related trafficking pathways.
+- [o12] Using the fixed screening rule—include direct SNX27 patient/family reports and disease-relevant SNX27 functional studies—I compared the verified human records. PMID 25894286 reports an SNX27 defect causing infantile myoclonic epilepsy/neurodegeneration; PMID 31721175 is the centered SNX27 variant series with seizures, developmental delay, behavioral disturbance, and brain abnormalities; PMID 41609011 reports novel variants in affected families. These are direct clinical evidence, not inferences from generic SNX27 biology.  [region `patient_reports`, sources 25894286, 31721175, 41609011]
+  - supports h1: Three PubMed-indexed human/family reports satisfy the broad clinical-literature claim.
+  - supports h3: PMID 31721175 directly matches the predicted centered variant/phenotype report, with additional family evidence in 25894286 and 41609011.
+- [o13] I separated the papers that provide patient evidence from independent mechanistic evidence. PMID 34251337 demonstrates SNX27-dependent AMPA-receptor trafficking in neurons/synaptic systems, and PMID 31775031 demonstrates SNX27-mediated neuroligin-2 recycling regulating inhibitory signaling. Neither is indexed as a DADAND patient/family report, so these support mechanism rather than inflate the clinical count.  [region `mechanism_support`, sources 34251337, 31775031]
+  - supports h2: Both records show the predicted neuronal trafficking/synaptic consequences of SNX27 disruption.
+  - supports h4: They independently support disease-relevant SNX27 mechanism without reporting new patients.
+  - neutral h1: They do not add human patient/family evidence.
+  - neutral h3: They are not centered clinical SNX27 variant reports.
+- [o14] PMID 31721175 is the overlap case: its title and human phenotype indexing establish clinical evidence, while its endosome, HEK293-cell, knockout-mouse, and proteomics indexing provides functional support. The independent neuronal papers above show that the mechanistic conclusion does not depend solely on this clinical-series record.  [region `phenotype_gene_hits`, sources 31721175, 34251337, 31775031]
+  - supports h1: It is a centered human SNX27 clinical series.
+  - supports h2: It contains disease-linked functional/model evidence, corroborated by independent neuronal studies.
+  - supports h3: Its stated seizures, developmental delay, and brain abnormalities match the precise clinical prediction.
+  - supports h4: Its biology and the independent trafficking papers support a causal neuronal-trafficking mechanism.
+- [o15] Broad phenotype and SNX27 searches returned clear non-DADAND false positives—GRIN2A epilepsy/NMDA trafficking (32877683, 34233182), Kidins220-deficiency ventriculomegaly (34002021), and C4-associated schizophrenia synaptic loss (39227431). I excluded them because SNX27 is only a pathway component and the records do not report SNX27-DADAND patients or test SNX27 as its causal gene.  [region `phenotype_gene_hits`, sources 32877683, 34233182, 34002021, 39227431]
+  - neutral h1: Excluding noise does not affect the confirmed clinical reports.
+  - neutral h2: These records do not establish SNX27-specific DADAND mechanism.
+  - neutral h3: They neither add nor contradict the centered SNX27 clinical report.
+  - neutral h4: They are not SNX27 causal-function studies for this disorder.
+- [o16] PMID 31721175 is explicitly a patient-variant report in its title (SNX27 variants associated with seizures, developmental delay, behavioral disturbance, and brain abnormalities). Its PubMed record is indexed for Humans, HEK293 cells, mice/knockout mice, proteomics, developmental disabilities, and seizures, supporting both clinical reporting and functional/mechanistic work within one paper. Include.  [region `mechanism_support`, sources 31721175]
+  - supports h6: This single report combines human disease evidence with cellular/animal and proteomic validation.
+- [o17] A phenotype-plus-gene PubMed search retrieved PMID 31721175 and the later PMID 41609011. PMID 41609011 is titled as novel SNX27 variants in families with SNX27-related neurodevelopmental disorder and has Human, pedigree, genotype, phenotype, and mutation MeSH terms. Include as a patient report, but the retrieved record does not establish that it contains functional validation.  [region `phenotype_gene_hits`, sources 31721175, 41609011]
+  - supports h6: The search independently identifies the overlap candidate and a separate clinical follow-up; it does not undermine the overlap claim.
+- [o18] The citation graph for PMID 31721175 lists PMID 41609011 as a later citing disease paper, corroborating continuity of the SNX27 patient literature. Other displayed citing papers concern intestinal inflammation, stress, intellectual-disability mechanisms, or review material and were not included without direct disease-specific evidence.  [region `citation_graph`, sources 31721175, 41609011, 41260570, 38500791, 35338313, 35011709]
+  - supports h6: A disease-focused follow-up cites the clinical-and-functional 2020 report; no retrieved evidence refutes that it is an overlap paper.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.53 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+{"observations":[{"content":"I compared the verified human records against the independent neuronal mechanism records. PMID 31721175 is the overlap: its title reports SNX27-variant patients with seizures, developmental delay, behavioral disturbance, and brain abnormalities; its PubMed record is also indexed for endosomes, HEK293 cells, knockout mice, and proteomics. PMID 34251337 and PMID 31775031 instead provide independent neuronal receptor-trafficking/synaptic-function evidence without patient-report indexing. Thus the overlap is real, while independent mechanism evidence is not being miscounted as clinical evidence.","region":"mechanism_support","sources":["31721175","34251337","31775031"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"PMID 31721175 is a centered human SNX27 clinical report."},{"hypothesis":"h2","relation":"supports","why":"The overlap report plus two independent neuronal trafficking/synaptic papers support the proposed mechanism."},{"hypothesis":"h3","relation":"supports","why":"PMID 31721175 directly matches the predicted SNX27 variant and neurodevelopmental phenotype report."},{"hypothesis":"h4","relation":"supports","why":"PMIDs 34251337 and 31775031 supply functional neuronal evidence independent of patient reports."},{"hypothesis":"h6","relation":"supports","why":"PMID 31721175 combines patient evidence and functional/model evidence in one PubMed-indexed report."}]},{"content":"I compared the three screened clinical records. PMID 25894286 reports an SNX27 defect causing infantile myoclonic epilepsy and neurodegeneration; PMID 31721175 is the centered clinical series; PMID 41609011 reports novel SNX27 variants in affected families. Their human/pedigree, mutation/genotype, and neurodevelopmental phenotype indexing distinguishes direct disease literature from generic SNX27 biology.","region":"patient_reports","sources":["25894286","31721175","41609011"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"Three direct human/family records establish a core clinical literature with a case-series-style report."},{"hypothesis":"h2","relation":"supports","why":"The patient papers establish the causal disease-gene link; mechanistic support is separately verified."},{"hypothesis":"h3","relation":"supports","why":"PMID 31721175 is the predicted centered report, with earlier and later family evidence."},{"hypothesis":"h4","relation":"neutral","why":"This observation verifies clinical evidence rather than the independent functional mechanism claim."},{"hypothesis":"h6","relation":"supports","why":"It confirms that the clinical component of the PMID 31721175 overlap is genuine."}]},{"content":"I checked false-positive retrievals against the inclusion criteria. GRIN2A/NMDA papers (PMIDs 32877683 and 34233182), Kidins220-deficiency ventriculomegaly (34002021), and C4-associated schizophrenia work (39227431) use SNX27 as a pathway component but do not report SNX27-DADAND patients or establish SNX27 as the causal gene. They were excluded; this retrieval noise does not contradict the confirmed clinical or mechanism records.","region":"phenotype_gene_hits","sources":["32877683","34233182","34002021","39227431"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"Excluding noise leaves the confirmed human SNX27 reports unchanged."},{"hypothesis":"h2","relation":"neutral","why":"These papers are not disease-specific SNX27 causal-mechanism evidence."},{"hypothesis":"h3","relation":"neutral","why":"They do not bear on the centered SNX27 clinical report."},{"hypothesis":"h4","relation":"neutral","why":"They do not test SNX27 as the causal gene for this disorder."},{"hypothesis":"h6","relation":"neutral","why":"They neither establish nor contradict the documented overlap paper."}]}],"summary":"The hypotheses are mutually consistent rather than competing: h1/h3 are supported by the three direct clinical records; h2/h4 are supported by disease-linked and independent neuronal functional records; h6 is specifically supported by the clinical-and-functional overlap in PMID 31721175. Inclusion list remains PMIDs 25894286, 31721175, 41609011, 34251337, and 31775031."}
+tokens used
+28,659
+{"observations":[{"content":"I compared the verified human records against the independent neuronal mechanism records. PMID 31721175 is the overlap: its title reports SNX27-variant patients with seizures, developmental delay, behavioral disturbance, and brain abnormalities; its PubMed record is also indexed for endosomes, HEK293 cells, knockout mice, and proteomics. PMID 34251337 and PMID 31775031 instead provide independent neuronal receptor-trafficking/synaptic-function evidence without patient-report indexing. Thus the overlap is real, while independent mechanism evidence is not being miscounted as clinical evidence.","region":"mechanism_support","sources":["31721175","34251337","31775031"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"PMID 31721175 is a centered human SNX27 clinical report."},{"hypothesis":"h2","relation":"supports","why":"The overlap report plus two independent neuronal trafficking/synaptic papers support the proposed mechanism."},{"hypothesis":"h3","relation":"supports","why":"PMID 31721175 directly matches the predicted SNX27 variant and neurodevelopmental phenotype report."},{"hypothesis":"h4","relation":"supports","why":"PMIDs 34251337 and 31775031 supply functional neuronal evidence independent of patient reports."},{"hypothesis":"h6","relation":"supports","why":"PMID 31721175 combines patient evidence and functional/model evidence in one PubMed-indexed report."}]},{"content":"I compared the three screened clinical records. PMID 25894286 reports an SNX27 defect causing infantile myoclonic epilepsy and neurodegeneration; PMID 31721175 is the centered clinical series; PMID 41609011 reports novel SNX27 variants in affected families. Their human/pedigree, mutation/genotype, and neurodevelopmental phenotype indexing distinguishes direct disease literature from generic SNX27 biology.","region":"patient_reports","sources":["25894286","31721175","41609011"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"Three direct human/family records establish a core clinical literature with a case-series-style report."},{"hypothesis":"h2","relation":"supports","why":"The patient papers establish the causal disease-gene link; mechanistic support is separately verified."},{"hypothesis":"h3","relation":"supports","why":"PMID 31721175 is the predicted centered report, with earlier and later family evidence."},{"hypothesis":"h4","relation":"neutral","why":"This observation verifies clinical evidence rather than the independent functional mechanism claim."},{"hypothesis":"h6","relation":"supports","why":"It confirms that the clinical component of the PMID 31721175 overlap is genuine."}]},{"content":"I checked false-positive retrievals against the inclusion criteria. GRIN2A/NMDA papers (PMIDs 32877683 and 34233182), Kidins220-deficiency ventriculomegaly (34002021), and C4-associated schizophrenia work (39227431) use SNX27 as a pathway component but do not report SNX27-DADAND patients or establish SNX27 as the causal gene. They were excluded; this retrieval noise does not contradict the confirmed clinical or mechanism records.","region":"phenotype_gene_hits","sources":["32877683","34233182","34002021","39227431"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"Excluding noise leaves the confirmed human SNX27 reports unchanged."},{"hypothesis":"h2","relation":"neutral","why":"These papers are not disease-specific SNX27 causal-mechanism evidence."},{"hypothesis":"h3","relation":"neutral","why":"They do not bear on the centered SNX27 clinical report."},{"hypothesis":"h4","relation":"neutral","why":"They do not test SNX27 as the causal gene for this disorder."},{"hypothesis":"h6","relation":"neutral","why":"They neither establish nor contradict the documented overlap paper."}]}],"summary":"The hypotheses are mutually consistent rather than competing: h1/h3 are supported by the three direct clinical records; h2/h4 are supported by disease-linked and independent neuronal functional records; h6 is specifically supported by the clinical-and-functional overlap in PMID 31721175. Inclusion list remains PMIDs 25894286, 31721175, 41609011, 34251337, and 31775031."}

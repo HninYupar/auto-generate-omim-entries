@@ -1,0 +1,163 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t00ff45a9f8992144--candidate_analysis.batch.1--846795
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22f2f-52ee-7d33-80fd-bcc26b8d269c
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: NEURODEVELOPMENTAL DISORDER, X-LINKED, WITH POOR OR ABSENT SPEECH AND BEHAVIORAL ABNORMALITIES
+Symbol: NEDXSB
+Phenotype MIM number: 301164
+Gene: IQSEC2
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**What counts.** A paper belongs in the literature of a disease if it does any of these:
+- reports one or more patients with the disease, including in a case report, a family study, or a larger sequencing or cohort study in which affected patients appear, even when the title names neither the gene nor the disease;
+- establishes or supports the cause of the disease, including functional, cellular or animal-model studies of the gene or its variants that bear on the disease;
+- describes or reviews the disease, its features, or its range of presentations.
+
+**Write the criteria first.** Before judging any paper, restate these criteria for this task in your own words. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Screen inclusively.** Judge each candidate on its title, abstract and record. When a paper plausibly meets a criterion, include it; when you are unsure, look again rather than leaving it out by default, and include it if it still plausibly qualifies. Exclude a paper only on clear evidence that it is about something else: a different disorder, or a topic unrelated to this disease. A paper that covers several genes or conditions is included if it covers this one. A paper that describes this disease under an older or different name is included. Record one line of why for each decision.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a paper that was judged include because it seems minor, indirect or old, and do not add one that was not checked.
+
+**Observation regions**
+
+3 of 10 regions (room for more)
+- axis `paper-type`  [3 regions, 6 observations]
+  - `clinical-patients`: Case reports, family studies, cohort papers, and genetic diagnostics papers with affected patients.  [4 observations]
+  - `reviews-and-overviews`: Narrative reviews or clinical summaries that describe the disease and its range of presentations.  [1 observations]
+  - `functional-and-model`: Functional, cellular, animal, or mechanistic studies of IQSEC2 variants or gene function relevant to disease causation.  [1 observations]
+
+**Hypotheses**
+
+- [h1] IQSEC2 was established as the cause of this X-linked neurodevelopmental disorder through early human genetic studies that identified pathogenic variants in affected patients/families.  (tested, region `genetic-cause`)
+  - rationale: If true, early discovery papers and sequencing studies should describe affected individuals with absent/poor speech and behavioral abnormalities and connect the phenotype to IQSEC2 variants.
+  - evidence: 4 supporting, 1 refuting
+  - local test notes: Criteria fixed: include PubMed papers reporting IQSEC2/NEDXSB patients, supporting IQSEC2 causation with human or disease-relevant functional evidence, or reviewing its phenotype; exclude only clearly unrelated work. Checked early genetic-cause records and included PMID 20473311 (family/pedigree mutation study), 21686261 (functional support), 24306141 (two diagnostic-exome mutations with seizures), 23674175 (truncating variants/severe ID), 23934111 (epileptic-encephalopathy sequencing cohort), and 26793055 (MRX78-family missense variant). The discovery paper uses the older nonsyndromic-XLID te
+- [h2] Later clinical reports show that IQSEC2-related disease is broader than the core phenotype, with additional male cases and variant classes (especially missense variants) producing epileptic encephalopathy or Rett-like presentations.  (tested, region `phenotypic-expansion`)
+  - rationale: If true, follow-up case reports/series should add patients and broaden the recognizable phenotype, rather than merely repeating the original discovery.
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: Checked later patient and overview records and included PMID 25914188 (Rett-feature cohort), 25858702 (female deletion case), 26059843 (Xp11.2 duplication cases), 31829726 (three-generation Lennox-Gastaut family), 32529990 (four female cases), 33368194 (Rett-spectrum study), 35347702 (five males with PH-domain missense variants), 36267700 (seven male children), 36684544 (Rett-like infantile-spasm case), 37761403 (Italian natural-history survey), 31234416 (2019 review), and 36902414 (2023 molecular/clinical review). These records directly support expansion into epileptic encephalopathy, Rett-li
+
+**Observations so far**
+
+- [o1] Early human-genetic evidence: Shoubridge et al. report that IQSEC2 mutations cause nonsyndromic X-linked intellectual disability and are indexed for mutation, pedigree, X-linked ID, males and females. The linked functional article states that the discovery came from large-scale X-chromosome resequencing and functional assays. Subsequent early diagnostic/family papers report novel IQSEC2 mutations with seizures, truncating variants in severe ID, de novo epileptic-encephalopathy mutations, and an MRX78-family missense variant. All were included under the fixed criteria.  [region `clinical-patients`, sources 20473311, 21686261, 24306141, 23674175, 23934111, 26793055]
+  - supports h1: Multiple early patient/family and sequencing records connect pathogenic IQSEC2 variants to X-linked neurodevelopmental disability; PMID 20473311 is the direct discovery evidence.
+  - neutral h2: These records supply the baseline genetic association; they do not chiefly test the later phenotypic-expansion claim.
+- [o2] A limitation of the earliest discovery evidence is nomenclature and phenotype granularity: PMID 20473311 calls the condition nonsyndromic X-linked intellectual disability, rather than NEDXSB, and its displayed record does not itself document the full later poor/absent-speech, behavioral-abnormality label. This is a scope limitation of that artifact, not a failure of its IQSEC2 genetic-cause result.  [region `clinical-patients`, sources 20473311]
+  - refutes h1: It refutes the narrow implication that the earliest paper itself established every feature of the later named core phenotype, while not refuting the central genetic-cause conclusion.
+  - neutral h2: It does not bear on whether later reports broadened the phenotype.
+- [o3] Later clinical evidence directly documents expansion: Shoubridge et al. report five males with novel pleckstrin-homology-domain missense variants; Liu et al. report seven male children from different families; Nagabushana et al. report IQSEC2 encephalopathy with Rett-like phenotype and infantile spasms; Lopergolo et al. explicitly examine an IQSEC2/Rett-spectrum continuum; and Leoncini et al. survey the Italian IQSEC2 population and state that loss-of-function variants cause ID with Rett-like features. Additional included reports describe Rett-feature cases, a Lennox-Gastaut family, and variable female presentations.  [region `clinical-patients`, sources 25914188, 31829726, 32529990, 33368194, 35347702, 36267700, 36684544, 37761403]
+  - supports h1: The later patient series independently reinforce that IQSEC2 variation is disease-causing.
+  - supports h2: They directly provide the predicted additional male cases, missense variants, epileptic encephalopathy, and Rett-like presentations.
+- [o4] The patient literature also contains copy-number and milder/variable presentations: an IQSEC2-containing Xp11.2 duplication case series, a KDM5C/IQSEC2 deletion case, a multigenerational Lennox-Gastaut family with mild ID, and four females with variable neurodevelopmental outcomes. These are inclusive additions because they plausibly describe IQSEC2-spectrum patients, though multi-gene copy-number cases alone do not isolate IQSEC2 as the sole causal locus.  [region `clinical-patients`, sources 25858702, 26059843, 31829726, 32529990]
+  - neutral h1: Multi-gene copy-number findings do not by themselves establish the original IQSEC2 causal claim.
+  - supports h2: They support broader clinical and variant-class context, including sex-variable and copy-number presentations.
+- [o5] Two included PubMed reviews synthesize IQSEC2-associated ID/autism, seizures, patient missense variants, functional domains, and transgenic/animal evidence. They are overview evidence, not independent patient discovery evidence.  [region `reviews-and-overviews`, sources 31234416, 36902414]
+  - supports h1: Both reviews summarize the established IQSEC2 disease association and its biological support.
+  - supports h2: They synthesize the expanded seizure/autism and missense-variant spectrum.
+- [o6] Disease-relevant functional support is present in the 2010 functional report, which attributes IQSEC2-associated X-linked ID discovery to resequencing plus functional assays; the 2023 review further summarizes patient-missense functional domains and transgenic/animal experiments. No checked functional record contradicted IQSEC2 disease relevance.  [region `functional-and-model`, sources 21686261, 36902414]
+  - supports h1: Functional evidence complements the early human-variant association and supports causation.
+  - neutral h2: It informs mechanism but does not independently establish the specific later clinical expansion.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.85 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m comparing the timing and type of evidence directly: early family/discovery records versus later, explicitly missense/Rett/encephalopathy-focused patient series. The screening rule remains unchanged: include patient, causal-support, and disease-overview papers.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+print('EARLY')
+print(s.pubmed_fetch(pmids=['20473311','24306141','23674175','26793055']))
+print('LATER')
+print(s.pubmed_fetch(pmids=['33368194','35347702','36267700','36684544','37761403']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t00ff45a9f8992144--candidate_analysis.batch.1--846795
+ succeeded in 1891ms:
+EARLY
+fetched 4 of 4 PMIDs
+{"pmid": "20473311", "title": "Mutations in the guanine nucleotide exchange factor gene IQSEC2 cause nonsyndromic intellectual disability.", "authors": ["Shoubridge C", "Tarpey PS", "Abidi F", "Ramsden SL", "Rujirabanjerd S", "Murphy JA", "et al."], "year": "2010", "journal": "Nature genetics", "doi": "10.1038/ng.588", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Chromosomes, Human, X", "Female", "Guanine Nucleotide Exchange Factors", "Humans", "Male", "X-Linked Intellectual Disability", "Mutation", "Pedigree"], "abstract": "The first family identified as having a nonsyndromic intellectual disability was mapped in 1988. Here we show that a mutation of IQSEC2, encoding a guanine nucleotide exchange factor for the ADP-r
+{"pmid": "24306141", "title": "Diagnostic exome sequencing identifies two novel IQSEC2 mutations associated with X-linked intellectual disability with seizures: implications for genetic counseling and clinical diagnosis.", "authors": ["Gandomi SK", "Farwell Gonzalez KD", "Parra M", "Shahmirzadi L", "Mancuso J", "Pichurin P", "et al."], "year": "2014", "journal": "Journal of genetic counseling", "doi": "10.1007/s10897-013-9671-6", "pubtype": ["Journal Article"], "mesh": ["Amino Acid Sequence", "Animals", "Child, Preschool", "Exome", "Female", "Genetic Counseling", "Genetic Diseases, X-Linked", "Guanine Nucleotide Exchange Factors", "Humans", "Intellectual Disability", "Male", "Molecular Sequence Data", "Mutation", "Pedigree", "Seizures", "Sequence Homology, Amino Acid"], "abstract": "Intell
+{"pmid": "23674175", "title": "Expanding the phenotype of IQSEC2 mutations: truncating mutations in severe intellectual disability.", "authors": ["Tran Mau-Them F", "Willems M", "Albrecht B", "Sanchez E", "Puechberty J", "Endele S", "et al."], "year": "2014", "journal": "European journal of human genetics : EJHG", "doi": "10.1038/ejhg.2013.113", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Abnormalities, Multiple", "Adult", "Child, Preschool", "Codon, Nonsense", "Genetic Association Studies", "Genetic Predisposition to Disease", "Guanine Nucleotide Exchange Factors", "Humans", "Intellectual Disability", "Male", "Phenotype"], "abstract": "Intellectual disability (ID) is frequent in the general population, with 1 in 50 individuals directly affected worldwide.
+{"pmid": "26793055", "title": "Novel Missense Mutation A789V in IQSEC2 Underlies X-Linked Intellectual Disability in the MRX78 Family.", "authors": ["Kalscheuer VM", "James VM", "Himelright ML", "Long P", "Oegema R", "Jensen C", "et al."], "year": "2015", "journal": "Frontiers in molecular neuroscience", "doi": "10.3389/fnmol.2015.00085", "pubtype": ["Journal Article"], "mesh": [], "abstract": "Disease gene discovery in neurodevelopmental disorders, including X-linked intellectual disability (XLID) has recently been accelerated by next-generation DNA sequencing approaches. To date, more than 100 human X chromosome genes involved in neuronal signaling pathways and networks implicated in cognitive function have been identified. Despite these advances, the mutations underlying disease in a la
+LATER
+fetched 5 of 5 PMIDs
+{"pmid": "33368194", "title": "IQSEC2 disorder: A new disease entity or a Rett spectrum continuum?", "authors": ["Lopergolo D", "Privitera F", "Castello G", "Lo Rizzo C", "Mencarelli MA", "Pinto AM", "et al."], "year": "2021", "journal": "Clinical genetics", "doi": "10.1111/cge.13908", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adult", "Child", "Child, Preschool", "Diagnosis, Differential", "Female", "Genetic Association Studies", "Guanine Nucleotide Exchange Factors", "Humans", "Intellectual Disability", "Male", "Middle Aged", "Point Mutation", "Rett Syndrome", "Exome Sequencing", "Young Adult"], "abstract": "IQSEC2 mutations are associated with IQSEC2-related intellectual disability (ID). Phenotypic spectrum has been better defined in the 
+{"pmid": "35347702", "title": "IQSEC2-related encephalopathy in males due to missense variants in the pleckstrin homology domain.", "authors": ["Shoubridge C", "Dudding-Byth T", "Pasquier L", "Goel H", "Yap P", "McConnell V"], "year": "2022", "journal": "Clinical genetics", "doi": "10.1111/cge.14136", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Brain Diseases", "Guanine Nucleotide Exchange Factors", "Humans", "Intellectual Disability", "Male", "Mutation", "Phenotype", "Pleckstrin Homology Domains"], "abstract": "Pathogenic variants in IQ motif and SEC7 domain containing protein 2 (IQSEC2) gene cause a variety of neurodevelopmental disorders, with intellectual disability as a uniform feature. We report five cases, each with a novel missense variant in the p
+{"pmid": "36267700", "title": "IQSEC2-related encephalopathy in male children: Novel mutations and phenotypes.", "authors": ["Liu X", "Zhang S", "Wan L", "Zhang X", "Wang H", "Zhang H", "et al."], "year": "2022", "journal": "Frontiers in molecular neuroscience", "doi": "10.3389/fnmol.2022.984776", "pubtype": ["Journal Article"], "mesh": [], "abstract": "The isoleucine-glutamine (IQ) motif and Sec7 domain-containing protein 2 (IQSEC2) gene, located at Xp11. 2, are associated with nervous system diseases, such as epilepsy, autism, and intellectual disabilities. Gender-related differences in the severity of phenotype severity have been described previously. Here, we report the details of seven male children with IQSEC2 mutations from different families. During this investigation, we explored 
+{"pmid": "36684544", "title": "Response to Steroids in IQSEC2-Related Encephalopathy Presenting with Rett-Like Phenotype and Infantile Spasms.", "authors": ["Nagabushana D", "Chatterjee A", "Kenchaiah R", "Asranna A", "Arunachal G", "Mundlamuri RC"], "year": "2023", "journal": "Journal of pediatric genetics", "doi": "10.1055/s-0040-1721371", "pubtype": ["Case Reports", "Journal Article"], "mesh": [], "abstract": "Introduction \u2003IQSEC2-related encephalopathy is an X-linked childhood neurodevelopmental disorder with intellectual disability, epilepsy, and autism. This disorder is caused by a mutation in the IQSEC2 gene, the product of which plays an important role in the development of the central nervous system. Case Report \u2003We describe the symptomatology, clinical course, and manag
+{"pmid": "37761403", "title": "Natural Course of IQSEC2-Related Encephalopathy: An Italian National Structured Survey.", "authors": ["Leoncini S", "Boasiako L", "Lopergolo D", "Altamura M", "Fazzi C", "Canitano R", "et al."], "year": "2023", "journal": "Children (Basel, Switzerland)", "doi": "10.3390/children10091442", "pubtype": ["Journal Article"], "mesh": [], "abstract": "Pathogenic loss-of-function variants in the IQ motif and SEC7 domain containing protein 2 (IQSEC2) gene cause intellectual disability with Rett syndrome (RTT)-like features. The aim of this study was to obtain systematic information on the natural history and extra-central nervous system (CNS) manifestations for the Italian IQSEC2 population (>90%) by using structured family interviews and semi-quantitative questionnai
+
+codex
+{"observations":[{"content":"I re-fetched and compared the early human-genetic set with the later phenotype-focused set. PMID 20473311 (2010) is a direct IQSEC2 mutation/pedigree/X-linked-ID discovery record; PMID 24306141 is a diagnostic-exome/pedigree record with seizures; PMID 23674175 reports truncating variants in severe ID. These directly test the genetic-cause mechanism, whereas their titles and indexed records do not specify Rett-like disease or pleckstrin-homology missense encephalopathy.","region":"clinical-patients","sources":["20473311","24306141","23674175"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The early records contain the predicted affected-patient, mutation, pedigree, and X-linked-ID evidence, with PMID 20473311 directly stating IQSEC2 causes the disorder."},{"hypothesis":"h2","relation":"neutral","why":"They establish the baseline association but do not provide the later, phenotype-specific male missense/Rett-like evidence predicted by h2."}]},{"content":"The later records are qualitatively different from the discovery records: PMID 35347702 reports five males with novel pleckstrin-homology-domain missense variants; PMID 36267700 reports seven male children from different families; PMID 36684544 is a case report explicitly titled Rett-like phenotype with infantile spasms; and PMID 37761403 surveys the Italian IQSEC2 population and states loss-of-function variants cause ID with Rett-like features.","region":"clinical-patients","sources":["35347702","36267700","36684544","37761403"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"These independent patient records reinforce that pathogenic IQSEC2 variation causes a neurodevelopmental disorder."},{"hypothesis":"h2","relation":"supports","why":"They match h2's distinguishing predictions: additional male patients, missense variants, encephalopathy/infantile spasms, Rett-like features, and a broader natural-history population."}]},{"content":"PMID 33368194 is a 2021 Clinical Genetics study explicitly framed as whether IQSEC2 disorder is a new entity or a Rett-spectrum continuum; its PubMed record is indexed for Rett syndrome, point mutation, exome sequencing, both sexes, and multiple age groups. This checks spectrum expansion directly rather than merely repeating a gene-discovery result.","region":"clinical-patients","sources":["33368194"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"It assumes and studies an existing IQSEC2 association rather than supplying the primary early discovery evidence."},{"hypothesis":"h2","relation":"supports","why":"Its question and Rett-syndrome indexing directly test the predicted broader, Rett-like clinical spectrum."}]},{"content":"The comparison also exposes a boundary on h1's phenotype wording: PMID 20473311 is titled and indexed as nonsyndromic X-linked intellectual disability, while the later records explicitly name encephalopathy, Rett-like phenotype, infantile spasms, and Rett-spectrum features. Thus the PubMed records support early establishment of causation, but place the more specific syndrome breadth in the follow-up literature.","region":"clinical-patients","sources":["20473311","33368194","35347702","36684544","37761403"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"It contradicts the implication that the early discovery record itself documented the full later poor-speech/behavioral/Rett-like core phenotype, though not its causal IQSEC2 finding."},{"hypothesis":"h2","relation":"supports","why":"The later records, unlike the discovery record, explicitly document the expanded encephalopathy and Rett-like presentations."}]}],"summary":"The comparison favors complementary roles rather than competing causal explanations: h1 is best supported for the initial IQSEC2 genetic-cause establishment (especially PMID 20473311), while h2 is best supported for the later clinically distinct expansion into male missense encephalopathy and Rett-like disease (especially PMIDs 35347702, 36267700, 36684544, and 37761403)."}
+tokens used
+40,915
+{"observations":[{"content":"I re-fetched and compared the early human-genetic set with the later phenotype-focused set. PMID 20473311 (2010) is a direct IQSEC2 mutation/pedigree/X-linked-ID discovery record; PMID 24306141 is a diagnostic-exome/pedigree record with seizures; PMID 23674175 reports truncating variants in severe ID. These directly test the genetic-cause mechanism, whereas their titles and indexed records do not specify Rett-like disease or pleckstrin-homology missense encephalopathy.","region":"clinical-patients","sources":["20473311","24306141","23674175"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The early records contain the predicted affected-patient, mutation, pedigree, and X-linked-ID evidence, with PMID 20473311 directly stating IQSEC2 causes the disorder."},{"hypothesis":"h2","relation":"neutral","why":"They establish the baseline association but do not provide the later, phenotype-specific male missense/Rett-like evidence predicted by h2."}]},{"content":"The later records are qualitatively different from the discovery records: PMID 35347702 reports five males with novel pleckstrin-homology-domain missense variants; PMID 36267700 reports seven male children from different families; PMID 36684544 is a case report explicitly titled Rett-like phenotype with infantile spasms; and PMID 37761403 surveys the Italian IQSEC2 population and states loss-of-function variants cause ID with Rett-like features.","region":"clinical-patients","sources":["35347702","36267700","36684544","37761403"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"These independent patient records reinforce that pathogenic IQSEC2 variation causes a neurodevelopmental disorder."},{"hypothesis":"h2","relation":"supports","why":"They match h2's distinguishing predictions: additional male patients, missense variants, encephalopathy/infantile spasms, Rett-like features, and a broader natural-history population."}]},{"content":"PMID 33368194 is a 2021 Clinical Genetics study explicitly framed as whether IQSEC2 disorder is a new entity or a Rett-spectrum continuum; its PubMed record is indexed for Rett syndrome, point mutation, exome sequencing, both sexes, and multiple age groups. This checks spectrum expansion directly rather than merely repeating a gene-discovery result.","region":"clinical-patients","sources":["33368194"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"It assumes and studies an existing IQSEC2 association rather than supplying the primary early discovery evidence."},{"hypothesis":"h2","relation":"supports","why":"Its question and Rett-syndrome indexing directly test the predicted broader, Rett-like clinical spectrum."}]},{"content":"The comparison also exposes a boundary on h1's phenotype wording: PMID 20473311 is titled and indexed as nonsyndromic X-linked intellectual disability, while the later records explicitly name encephalopathy, Rett-like phenotype, infantile spasms, and Rett-spectrum features. Thus the PubMed records support early establishment of causation, but place the more specific syndrome breadth in the follow-up literature.","region":"clinical-patients","sources":["20473311","33368194","35347702","36684544","37761403"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"It contradicts the implication that the early discovery record itself documented the full later poor-speech/behavioral/Rett-like core phenotype, though not its causal IQSEC2 finding."},{"hypothesis":"h2","relation":"supports","why":"The later records, unlike the discovery record, explicitly document the expanded encephalopathy and Rett-like presentations."}]}],"summary":"The comparison favors complementary roles rather than competing causal explanations: h1 is best supported for the initial IQSEC2 genetic-cause establishment (especially PMID 20473311), while h2 is best supported for the later clinically distinct expansion into male missense encephalopathy and Rett-like disease (especially PMIDs 35347702, 36267700, 36684544, and 37761403)."}

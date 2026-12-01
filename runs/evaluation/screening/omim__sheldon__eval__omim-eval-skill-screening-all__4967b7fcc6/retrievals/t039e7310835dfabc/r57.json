@@ -1,0 +1,248 @@
+{
+  "id": "r57",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "38687678",
+      "24334765",
+      "32575117",
+      "37659079",
+      "28384794",
+      "29282712"
+    ]
+  },
+  "summary": "fetched 6 of 6 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "38687678",
+      "title": "Loss of tumor suppressor TMEM127 drives RET-mediated transformation through disrupted membrane dynamics.",
+      "authors": [
+        "Walker TJ",
+        "Reyes-Alvarez E",
+        "Hyndman BD",
+        "Sugiyama MG",
+        "Oliveira LCB",
+        "Rekab AN",
+        "et al."
+      ],
+      "year": "2024",
+      "journal": "eLife",
+      "doi": "10.7554/eLife.89100",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "mesh": [
+        "Proto-Oncogene Proteins c-ret",
+        "Humans",
+        "Membrane Proteins",
+        "Cell Membrane",
+        "Signal Transduction",
+        "Protein Transport",
+        "Cell Transformation, Neoplastic",
+        "Cell Proliferation",
+        "Adrenal Gland Neoplasms"
+      ],
+      "abstract": "Internalization from the cell membrane and endosomal trafficking of receptor tyrosine kinases (RTKs) are important regulators of signaling in normal cells that can frequently be disrupted in cancer. The adrenal tumor pheochromocytoma (PCC) can be caused by activating mutations of the rearranged during transfection (RET) receptor tyrosine kinase, or inactivation of TMEM127, a transmembrane tumor suppressor implicated in trafficking of endosomal cargos. However, the role of aberrant receptor trafficking in PCC is not well understood. Here, we show that loss of TMEM127 causes wildtype RET protein accumulation on the cell surface, where increased receptor density facilitates constitutive ligand-independent activity and downstream signaling, driving cell proliferation. Loss of TMEM127 altered normal cell membrane organization and recruitment and stabilization of membrane protein complexes, impaired assembly, and maturation of clathrin-coated pits, and reduced internalization and degradation of cell surface RET. In addition to RTKs, TMEM127 depletion also promoted surface accumulation of several other transmembrane proteins, suggesting it may cause global defects in surface protein activity and function. Together, our data identify TMEM127 as an important determinant of membrane organization including membrane protein diffusability and protein complex assembly and provide a novel paradigm for oncogenesis in PCC where altered membrane dynamics promotes cell surface accumulation and constitutive activity of growth factor receptors to drive aberrant signaling and promote transformation."
+    },
+    {
+      "pmid": "24334765",
+      "title": "The tumor susceptibility gene TMEM127 is mutated in renal cell carcinomas and modulates endolysosomal function.",
+      "authors": [
+        "Qin Y",
+        "Deng Y",
+        "Ricketts CJ",
+        "Srikantan S",
+        "Wang E",
+        "Maher ER",
+        "et al."
+      ],
+      "year": "2014",
+      "journal": "Human molecular genetics",
+      "doi": "10.1093/hmg/ddt638",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Carcinoma, Renal Cell",
+        "Cell Line",
+        "Endosomes",
+        "HeLa Cells",
+        "Humans",
+        "Membrane Proteins",
+        "Mice",
+        "Mice, Knockout",
+        "Microscopy, Fluorescence",
+        "Real-Time Polymerase Chain Reaction"
+      ],
+      "abstract": "TMEM127 is an endosome-associated tumor suppressor gene in pheochromocytomas, neuroendocrine tumors that can co-occur with renal cell carcinomas (RCCs). TMEM127 loss leads to increased mTOR signaling. However, the spectrum of tumors with TMEM127 mutation and how TMEM127 and mTOR interact in tumorigenesis remains unknown. Here, we report that germline TMEM127 mutations occur in RCCs and that some mutant proteins, unlike wild-type (WT) TMEM127, fail to cooperate with activated early endosomal GTPase, Rab5, to inhibit mTOR signaling. Tmem127-null mouse embryonic fibroblasts (MEFs) are deficient in generating early-to-late hybrid endosomes upon constitutive Rab5 activation, a defect rescued by WT, but not mutant, TMEM127. This endosomal dysfunction results in diminished mTOR colocalization with Rab5-positive vesicles. Conversely, active, lysosomal-bound mTOR is increased in Tmem127-null MEFs, which also display enhanced lysosomal biogenesis. Our data map the tumor-suppressive properties of TMEM127 to modulation of mTOR function in the endolysosome, a feature that may contribute to both pheochromocytoma and RCC pathogenesis."
+    },
+    {
+      "pmid": "32575117",
+      "title": "Functional Characterization of TMEM127 Variants Reveals Novel Insights into Its Membrane Topology and Trafficking.",
+      "authors": [
+        "Flores SK",
+        "Deng Y",
+        "Cheng Z",
+        "Zhang X",
+        "Tao S",
+        "Saliba A",
+        "et al."
+      ],
+      "year": "2020",
+      "journal": "The Journal of clinical endocrinology and metabolism",
+      "doi": "10.1210/clinem/dgaa396",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ],
+      "mesh": [
+        "Adrenal Gland Neoplasms",
+        "Amino Acid Substitution",
+        "Cell Membrane",
+        "Gene Knockdown Techniques",
+        "Genetic Predisposition to Disease",
+        "Germ-Line Mutation",
+        "HEK293 Cells",
+        "Humans",
+        "Membrane Proteins",
+        "Mutagenesis, Site-Directed",
+        "Mutation",
+        "Paraganglioma",
+        "Pheochromocytoma",
+        "Protein Transport",
+        "Tissue Distribution"
+      ],
+      "abstract": "CONTEXT: TMEM127 is a poorly known tumor suppressor gene associated with pheochromocytomas, paragangliomas, and renal carcinomas. Our incomplete understanding of TMEM127 function has limited our ability to predict variant pathogenicity.\nPURPOSE: To better understand the function of the transmembrane protein TMEM127 we undertook cellular and molecular evaluation of patient-derived germline variants.\nDESIGN: Subcellular localization and steady-state levels of tumor-associated, transiently expressed TMEM127 variants were compared to the wild-type protein using immunofluorescence and immunoblot analysis, respectively, in cells genetically modified to lack endogenous TMEM127. Membrane topology and endocytic mechanisms were also assessed.\nRESULTS: We identified 3 subgroups of mutations and determined that 71% of the variants studied are pathogenic or likely pathogenic through loss of membrane-binding ability, stability, and/or internalization capability. Investigation into an N-terminal cluster of missense variants uncovered a previously unrecognized transmembrane domain, indicating that TMEM127 is a 4- transmembrane, not a 3-transmembrane domain-containing protein. Additionally, a C-terminal variant with predominant plasma membrane localization revealed an atypical, extended acidic, dileucine-based motif required for TMEM127 internalization through clathrin-mediated endocytosis.\nCONCLUSION: We characterized the functional deficits of several germline TMEM127 variants and identified novel structure-function features of TMEM127. These findings will assist in determining pathogenicity of TMEM127 variants and will help guide future studies investigating the cellular role of TMEM127."
+    },
+    {
+      "pmid": "37659079",
+      "title": "TMEM127 suppresses tumor development by promoting RET ubiquitination, positioning, and degradation.",
+      "authors": [
+        "Guo Q",
+        "Cheng ZM",
+        "Gonzalez-Cant\u00fa H",
+        "Rotondi M",
+        "Huelgas-Morales G",
+        "Ethiraj P",
+        "et al."
+      ],
+      "year": "2023",
+      "journal": "Cell reports",
+      "doi": "10.1016/j.celrep.2023.113070",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ],
+      "mesh": [
+        "Humans",
+        "Animals",
+        "Mice",
+        "Pheochromocytoma",
+        "Germ-Line Mutation",
+        "Adrenal Gland Neoplasms",
+        "Mutation",
+        "Ubiquitination",
+        "Proto-Oncogene Proteins c-ret",
+        "Membrane Proteins"
+      ],
+      "abstract": "The TMEM127 gene encodes a transmembrane protein of poorly known function that is mutated in pheochromocytomas, neural crest-derived tumors of adrenomedullary cells. Here, we report that, at single-nucleus resolution, TMEM127-mutant tumors share precursor cells and transcription regulatory elements with pheochromocytomas carrying mutations of the tyrosine kinase receptor RET. Additionally, TMEM127-mutant pheochromocytomas, human cells, and mouse knockout models of TMEM127 accumulate RET and increase its signaling. TMEM127 contributes to RET cellular positioning, trafficking, and lysosome-mediated degradation. Mechanistically, TMEM127 binds to RET and recruits the NEDD4 E3 ubiquitin ligase for RET ubiquitination and degradation via TMEM127 C-terminal PxxY motifs. Lastly, increased cell proliferation and tumor burden after TMEM127 loss can be reversed by selective RET inhibitors in\u00a0vitro and in\u00a0vivo. Our results define TMEM127 as a component of the ubiquitin system and identify aberrant RET stabilization as a likely mechanism through which TMEM127 loss-of-function mutations cause pheochromocytoma."
+    },
+    {
+      "pmid": "28384794",
+      "title": "Clinical Characterization of the Pheochromocytoma and Paraganglioma Susceptibility Genes SDHA, TMEM127, MAX, and SDHAF2 for Gene-Informed Prevention.",
+      "authors": [
+        "Bausch B",
+        "Schiavi F",
+        "Ni Y",
+        "Welander J",
+        "Patocs A",
+        "Ngeow J",
+        "et al."
+      ],
+      "year": "2017",
+      "journal": "JAMA oncology",
+      "doi": "10.1001/jamaoncol.2017.0223",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Adolescent",
+        "Adrenal Gland Neoplasms",
+        "Adult",
+        "Age of Onset",
+        "Aged",
+        "Aged, 80 and over",
+        "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors",
+        "Child",
+        "DNA Mutational Analysis",
+        "Early Detection of Cancer",
+        "Electron Transport Complex II",
+        "Female",
+        "Genetic Predisposition to Disease",
+        "Genetic Testing",
+        "Genotype",
+        "Germ-Line Mutation",
+        "Head and Neck Neoplasms",
+        "Humans",
+        "Longitudinal Studies",
+        "Magnetic Resonance Imaging",
+        "Male",
+        "Membrane Proteins",
+        "Middle Aged",
+        "Mitochondrial Proteins",
+        "Neoplasms, Second Primary",
+        "Paraganglioma, Extra-Adrenal",
+        "Penetrance",
+        "Pheochromocytoma",
+        "Prospective Studies",
+        "Registries",
+        "Young Adult"
+      ],
+      "abstract": "IMPORTANCE: Effective cancer prevention is based on accurate molecular diagnosis and results of genetic family screening, genotype-informed risk assessment, and tailored strategies for early diagnosis. The expanding etiology for hereditary pheochromocytomas and paragangliomas has recently included SDHA, TMEM127, MAX, and SDHAF2 as susceptibility genes. Clinical management guidelines for patients with germline mutations in these 4 newly included genes are lacking.\nOBJECTIVE: To study the clinical spectra and age-related penetrance of individuals with mutations in the SDHA, TMEM127, MAX, and SDHAF2 genes.\nDESIGN, SETTING, AND PATIENTS: This study analyzed the prospective, longitudinally followed up European-American-Asian Pheochromocytoma-Paraganglioma Registry for prevalence of SDHA, TMEM127, MAX, and SDHAF2 germline mutation carriers from 1993 to 2016. Genetic predictive testing and clinical investigation by imaging from neck to pelvis was offered to mutation-positive registrants and their relatives to clinically characterize the pheochromocytoma/paraganglioma diseases associated with mutations of the 4 new genes.\nMAIN OUTCOMES AND MEASURES: Prevalence and spectra of germline mutations in the SDHA, TMEM127, MAX, and SDHAF2 genes were assessed. The clinical features of SDHA, TMEM127, MAX, and SDHAF2 disease were characterized.\nRESULTS: Of 972 unrelated registrants without mutations in the classic pheochromocytoma- and paraganglioma-associated genes (632 female [65.0%] and 340 male [35.0%]; age range, 8-80; mean [SD] age, 41.0 [13.3] years), 58 (6.0%) carried germline mutations of interest, including 29 SDHA, 20 TMEM127, 8 MAX, and 1 SDHAF2. Fifty-three of 58 patients (91%) had familial, multiple, extra-adrenal, and/or malignant tumors and/or were younger than 40 years. Newly uncovered are 7 of 63 (11%) malignant pheochromocytomas and paragangliomas in SDHA and TMEM127 disease. SDHA disease occurred as early as 8 years of age. Extra-adrenal tumors occurred in 28 mutation carriers (48%) and in 23 of 29 SDHA mutation carriers (79%), particularly with head and neck paraganglioma. MAX disease occurred almost exclusively in the adrenal glands with frequently bilateral tumors. Penetrance in the largest subset, SDHA carriers, was 39% at 40 years of age and is statistically different in index patients (45%) vs mutation-carrying relatives (13%; P\u2009<\u2009.001).\nCONCLUSIONS AND RELEVANCE: The SDHA, TMEM127, MAX, and SDHAF2 genes may contribute to hereditary pheochromocytoma"
+    },
+    {
+      "pmid": "29282712",
+      "title": "Homozygous TMEM127 mutations in 2 patients with bilateral pheochromocytomas.",
+      "authors": [
+        "Eijkelenkamp K",
+        "Olderode-Berends MJW",
+        "van der Luijt RB",
+        "Robledo M",
+        "van Dooren M",
+        "Feelders RA",
+        "et al."
+      ],
+      "year": "2018",
+      "journal": "Clinical genetics",
+      "doi": "10.1111/cge.13202",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Adrenal Gland Neoplasms",
+        "Adult",
+        "Female",
+        "Genetic Predisposition to Disease",
+        "Genetic Testing",
+        "Germ-Line Mutation",
+        "Homozygote",
+        "Humans",
+        "Male",
+        "Membrane Proteins",
+        "Middle Aged",
+        "Pheochromocytoma"
+      ],
+      "abstract": "Pheochromocytoma (PCC) and paraganglioma (PGL) are rare neuroendocrine tumors that are hereditary in up to 50% of patients. The gene encoding transmembrane-protein-127 (TMEM127) is one of the PCC/PGL-susceptibility genes with an autosomal dominant inheritance pattern. Here, we report 2 patients with bilateral PCC who both harbored a homozygous TMEM127-mutation. In a 31-year-old mentally retarded patient, the homozygous c.410-2A > G mutation was discovered during an update of DNA analysis. A 26-year-old mentally retarded patient was found to have a homozygous c.3G > A mutation. The parents of both patients were consanguineous. We reviewed previously reported clinical features of TMEM127 mutation carriers and compared our findings with case descriptions of homozygous mutations in other PGL/PCC-susceptibility genes. Homozygosity for an autosomal dominant inherited disorder is an extremely rare phenomenon and has, to our knowledge, not been reported before for the gene encoding TMEM127. In the present cases, the clinical picture does not seem to be very different from heterozygous TMEM127 mutation carriers, except for a relatively large tumor size and more pronounced plasma metanephrine concentration. It is unclear whether the mental retardation is causally related to homozygosity of the TMEM127 mutations. Updating genetic screening in patients in whom PCC/PGL has been diagnosed in the past should be considered as it might provide clinically relevant information."
+    }
+  ]
+}

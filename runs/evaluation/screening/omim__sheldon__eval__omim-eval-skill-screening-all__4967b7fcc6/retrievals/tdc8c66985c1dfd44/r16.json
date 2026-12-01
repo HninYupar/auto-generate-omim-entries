@@ -1,0 +1,225 @@
+{
+  "id": "r16",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "37781960",
+      "37638758",
+      "37458194",
+      "37820732",
+      "33739968",
+      "32769987"
+    ]
+  },
+  "summary": "fetched 6 of 6 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37781960",
+      "title": "DONSON is required for CMG helicase assembly in the mammalian cell cycle.",
+      "authors": [
+        "Evrin C",
+        "Alvarez V",
+        "Ainsworth J",
+        "Fujisawa R",
+        "Alabert C",
+        "Labib KP"
+      ],
+      "year": "2023",
+      "journal": "EMBO reports",
+      "doi": "10.15252/embr.202357677",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Growth Disorders",
+        "Minichromosome Maintenance Proteins",
+        "Patella",
+        "Chromosome Duplication",
+        "Congenital Microtia",
+        "Mammals",
+        "Humans",
+        "Micrognathism",
+        "Cell Cycle Proteins",
+        "Mice",
+        "Animals",
+        "Cell Cycle",
+        "DNA Replication"
+      ],
+      "abstract": "DONSON is one of 13 genes mutated in a form of primordial microcephalic dwarfism known as Meier-Gorlin syndrome. The other 12 encode components of the CDC45-MCM-GINS helicase, around which the eukaryotic replisome forms, or are factors required for helicase assembly during DNA replication initiation. A role for DONSON in CDC45-MCM-GINS assembly was unanticipated, since DNA replication initiation can be reconstituted in vitro with purified proteins from budding yeast, which lacks DONSON. Using mouse embryonic stem cells as a model for the mammalian helicase, we show that DONSON binds directly but transiently to CDC45-MCM-GINS during S-phase and is essential for chromosome duplication. Rapid depletion of DONSON leads to the disappearance of the CDC45-MCM-GINS helicase from S-phase cells and our data indicate that DONSON is dispensable for loading of the MCM2-7 helicase core onto chromatin during G1-phase, but instead is essential for CDC45-MCM-GINS assembly during S-phase. These data identify DONSON as a missing link in our understanding of mammalian chromosome duplication and provide a molecular explanation for why mutations in human DONSON are associated with Meier-Gorlin syndrome."
+    },
+    {
+      "pmid": "37638758",
+      "title": "DONSON facilitates Cdc45 and GINS chromatin association and is essential for DNA replication initiation.",
+      "authors": [
+        "Kingsley G",
+        "Skagia A",
+        "Passaretti P",
+        "Fernandez-Cuesta C",
+        "Reynolds-Winczura A",
+        "Koscielniak K",
+        "et al."
+      ],
+      "year": "2023",
+      "journal": "Nucleic acids research",
+      "doi": "10.1093/nar/gkad694",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Humans",
+        "Cell Cycle Proteins",
+        "Chromatin",
+        "Congenital Microtia",
+        "Cyclin-Dependent Kinases",
+        "DNA Replication",
+        "Growth Disorders",
+        "Micrognathism",
+        "Minichromosome Maintenance Proteins",
+        "Patella",
+        "Replication Origin",
+        "Saccharomyces cerevisiae",
+        "Saccharomyces cerevisiae Proteins"
+      ],
+      "abstract": "Faithful cell division is the basis for the propagation of life and DNA replication must be precisely regulated. DNA replication stress is a prominent endogenous source of genome instability that not only leads to ageing, but also neuropathology and cancer development in humans. Specifically, the issues of how vertebrate cells select and activate origins of replication are of importance as, for example, insufficient origin firing leads to genomic instability and mutations in replication initiation factors lead to the rare human disease Meier-Gorlin syndrome. The mechanism of origin activation has been well characterised and reconstituted in yeast, however, an equal understanding of this process in higher eukaryotes is lacking. The firing of replication origins is driven by S-phase kinases (CDKs and DDK) and results in the activation of the replicative helicase and generation of two bi-directional replication forks. Our data, generated from cell-free Xenopus laevis egg extracts, show that DONSON is required for assembly of the active replicative helicase (CMG complex) at origins during replication initiation. DONSON has previously been shown to be essential during DNA replication, both in human cells and in Drosophila, but the mechanism of DONSON's action was unknown. Here we show that DONSON's presence is essential for replication initiation as it is required for Cdc45 and GINS association with Mcm2-7 complexes and helicase activation. To fulfil this role, DONSON interacts with the initiation factor, TopBP1, in a CDK-dependent manner. Following its initiation role, DONSON also forms a part of the replisome during the elongation stage of DNA replication. Mutations in DONSON have recently been shown to lead to the Meier-Gorlin syndrome; this novel replication initiation role of DONSON therefore provides the explanation for the phenotypes caused by DONSON mutations in patients."
+    },
+    {
+      "pmid": "37458194",
+      "title": "Novel role of DONSON in CMG helicase assembly during vertebrate DNA replication initiation.",
+      "authors": [
+        "Hashimoto Y",
+        "Sadano K",
+        "Miyata N",
+        "Ito H",
+        "Tanaka H"
+      ],
+      "year": "2023",
+      "journal": "The EMBO journal",
+      "doi": "10.15252/embj.2023114131",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Humans",
+        "Minichromosome Maintenance Proteins",
+        "Cell Cycle Proteins",
+        "DNA-Binding Proteins",
+        "Saccharomyces cerevisiae Proteins",
+        "DNA Replication",
+        "Saccharomyces cerevisiae",
+        "Vertebrates"
+      ],
+      "abstract": "CMG (Cdc45-MCM-GINS) helicase assembly at the replication origin is the culmination of eukaryotic DNA replication initiation. This process can be reconstructed in vitro using defined factors in Saccharomyces cerevisiae; however, in vertebrates, origin-dependent CMG formation has not yet been achieved partly due to the lack of a complete set of known initiator proteins. Since a microcephaly gene product, DONSON, was reported to remodel the CMG helicase under replication stress, we analyzed its role in DNA replication using a Xenopus cell-free system. We found that DONSON was essential for the replisome assembly. In vertebrates, DONSON physically interacted with GINS and Pol\u03b5 via its conserved N-terminal PGY and NPF motifs, and the DONSON-GINS interaction contributed to the replisome assembly. DONSON's chromatin association during replication initiation required the pre-replicative complex, TopBP1, and kinase activities of S-CDK and DDK. Both S-CDK and DDK required DONSON to trigger replication initiation. Moreover, human DONSON could substitute for the Xenopus protein in a cell-free system. These findings indicate that vertebrate DONSON is a novel initiator protein essential for CMG helicase assembly."
+    },
+    {
+      "pmid": "37820732",
+      "title": "The structural mechanism of dimeric DONSON in replicative helicase activation.",
+      "authors": [
+        "Cvetkovic MA",
+        "Passaretti P",
+        "Butryn A",
+        "Reynolds-Winczura A",
+        "Kingsley G",
+        "Skagia A",
+        "et al."
+      ],
+      "year": "2023",
+      "journal": "Molecular cell",
+      "doi": "10.1016/j.molcel.2023.09.029",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Humans",
+        "Cell Cycle Proteins",
+        "Cryoelectron Microscopy",
+        "DNA",
+        "DNA Helicases",
+        "DNA Replication",
+        "Minichromosome Maintenance Proteins",
+        "Nuclear Proteins",
+        "Saccharomyces cerevisiae",
+        "Enzyme Activation"
+      ],
+      "abstract": "The MCM motor of the replicative helicase is loaded onto origin DNA as an inactive double hexamer before replication initiation. Recruitment of activators GINS and Cdc45 upon S-phase transition promotes the assembly of two active CMG helicases. Although work with yeast established the mechanism for origin activation, how CMG is formed in higher eukaryotes is poorly understood. Metazoan Downstream neighbor of Son (DONSON) has recently been shown to deliver GINS to MCM during CMG assembly. What impact this has on the MCM double hexamer is unknown. Here, we used cryoelectron microscopy (cryo-EM) on proteins isolated from replicating Xenopus egg extracts to identify a double CMG complex bridged by a DONSON dimer. We find that tethering elements mediating complex formation are essential for replication. DONSON reconfigures the MCM motors in the double CMG, and primordial dwarfism patients' mutations disrupting DONSON dimerization affect GINS and MCM engagement in human cells and DNA synthesis in Xenopus egg extracts."
+    },
+    {
+      "pmid": "33739968",
+      "title": "The microcephaly gene Donson is essential for progenitors of cortical glutamatergic and GABAergic neurons.",
+      "authors": [
+        "Venkataramanappa S",
+        "Sch\u00fctz D",
+        "Saaber F",
+        "Kumar PA",
+        "Abe P",
+        "Schulz S",
+        "et al."
+      ],
+      "year": "2021",
+      "journal": "PLoS genetics",
+      "doi": "10.1371/journal.pgen.1009441",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Apoptosis",
+        "Cell Cycle Proteins",
+        "Cell Differentiation",
+        "Cerebral Cortex",
+        "GABAergic Neurons",
+        "Gene Expression Regulation, Developmental",
+        "Hippocampus",
+        "Mice",
+        "Neocortex",
+        "Neural Stem Cells",
+        "Neurogenesis",
+        "Neurons",
+        "Nuclear Proteins",
+        "Telencephalon"
+      ],
+      "abstract": "Biallelic mutations in DONSON, an essential gene encoding for a replication fork protection factor, were linked to skeletal abnormalities and microcephaly. To better understand DONSON function in corticogenesis, we characterized Donson expression and consequences of conditional Donson deletion in the mouse telencephalon. Donson was widely expressed in the proliferation and differentiation zones of the embryonic dorsal and ventral telencephalon, which was followed by a postnatal expression decrease. Emx1-Cre-mediated Donson deletion in progenitors of cortical glutamatergic neurons caused extensive apoptosis in the early dorsomedial neuroepithelium, thus preventing formation of the neocortex and hippocampus. At the place of the missing lateral neocortex, these mutants exhibited a dorsal extension of an early-generated paleocortex. Targeting cortical neurons at the intermediate progenitor stage using Tbr2-Cre evoked no apparent malformations, whereas Nkx2.1-Cre-mediated Donson deletion in subpallial progenitors ablated 75% of Nkx2.1-derived cortical GABAergic neurons. Thus, the early telencephalic neuroepithelium depends critically on Donson function. Our findings help explain why the neocortex is most severely affected in individuals with DONSON mutations and suggest that DONSON-dependent microcephaly might be associated with so far unrecognized defects in cortical GABAergic neurons. Targeting Donson using an appropriate recombinase is proposed as a feasible strategy to ablate proliferating and nascent cells in experimental research."
+    },
+    {
+      "pmid": "32769987",
+      "title": "DONSON and FANCM associate with different replisomes distinguished by replication timing and chromatin domain.",
+      "authors": [
+        "Zhang J",
+        "Bellani MA",
+        "James RC",
+        "Pokharel D",
+        "Zhang Y",
+        "Reynolds JJ",
+        "et al."
+      ],
+      "year": "2020",
+      "journal": "Nature communications",
+      "doi": "10.1038/s41467-020-17449-1",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Cell Cycle Proteins",
+        "Chromatin Immunoprecipitation Sequencing",
+        "DNA Helicases",
+        "DNA Replication Timing",
+        "Euchromatin",
+        "HeLa Cells",
+        "Heterochromatin",
+        "Humans",
+        "Nuclear Proteins",
+        "S Phase"
+      ],
+      "abstract": "Duplication of mammalian genomes requires replisomes to overcome numerous impediments during passage through open (eu) and condensed (hetero) chromatin. Typically, studies of replication stress characterize mixed populations of challenged and unchallenged replication forks, averaged across S phase, and model a single species of \"stressed\" replisome. Here, in cells containing potent obstacles to replication, we find two different lesion proximal replisomes. One is bound by the DONSON protein and is more frequent in early S phase, in regions marked by euchromatin. The other interacts with the FANCM DNA translocase, is more prominent in late S phase, and favors heterochromatin. The two forms can also be detected in unstressed cells. ChIP-seq of DNA associated with DONSON or FANCM confirms the bias of the former towards regions that replicate early and the skew of the latter towards regions that replicate late."
+    }
+  ]
+}

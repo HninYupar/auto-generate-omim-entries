@@ -1,0 +1,45 @@
+{
+  "id": "r128",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "31234416"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "31234416",
+      "title": "IQSEC2-Associated Intellectual Disability and Autism.",
+      "authors": [
+        "Levy NS",
+        "Umanah GKE",
+        "Rogers EJ",
+        "Jada R",
+        "Lache O",
+        "Levy AP"
+      ],
+      "year": "2019",
+      "journal": "International journal of molecular sciences",
+      "doi": "10.3390/ijms20123038",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh": [
+        "ADP-Ribosylation Factor 6",
+        "Animals",
+        "Autistic Disorder",
+        "Guanine Nucleotide Exchange Factors",
+        "Humans",
+        "Intellectual Disability",
+        "Molecular Targeted Therapy",
+        "Mutation",
+        "Protein Interaction Maps",
+        "Signal Transduction"
+      ],
+      "abstract": "Mutations in IQSEC2 cause intellectual disability (ID), which is often accompanied by seizures and autism. A number of studies have shown that IQSEC2 is an abundant protein in excitatory synapses and plays an important role in neuronal development as well as synaptic plasticity. Here, we review neuronal IQSEC2 signaling with emphasis on those aspects likely to be involved in autism. IQSEC2 is normally bound to N-methyl-D-aspartate (NMDA)-type glutamate receptors via post synaptic density protein 95 (PSD-95). Activation of NMDA receptors results in calcium ion influx and binding to calmodulin present on the IQSEC2 IQ domain. Calcium/calmodulin induces a conformational change in IQSEC2 leading to activation of the SEC7 catalytic domain. GTP is exchanged for GDP on ADP ribosylation factor 6 (ARF6). Activated ARF6 promotes downregulation of surface \u03b1-amino-3-hydroxy-5-methyl-4-isoxazolepropionic acid (AMPA)-type glutamate receptors through a c-jun N terminal kinase (JNK)-mediated pathway. NMDA receptors, AMPA receptors, and PSD-95 are all known to be adversely affected in autism. An IQSEC2 transgenic mouse carrying a constitutively active mutation (A350V) shows autistic features and reduced levels of surface AMPA receptor subunit GluA2. Sec7 activity and AMPA receptor recycling are presented as two targets, which may respond to drug treatment in IQSEC2-associated ID and autism."
+    }
+  ]
+}

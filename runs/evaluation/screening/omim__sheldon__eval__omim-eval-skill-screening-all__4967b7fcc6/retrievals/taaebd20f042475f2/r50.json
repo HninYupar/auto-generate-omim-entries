@@ -1,0 +1,24 @@
+{
+  "id": "r50",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "40497796[pmid] AND (\"lethal congenital contracture syndrome\"[tiab] OR LCCS[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '40497796[pmid] AND (\"lethal congenital contracture syndrome\"[tiab] OR LCCS[tiab])'; showing 1 (PubMed read it as: 40497796[UID] AND (\"lethal congenital contracture syndrome\"[Title/Abstract] OR \"LCCS\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40497796",
+      "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.",
+      "first_author": "Jacob M",
+      "year": "2026",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awaf227",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

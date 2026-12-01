@@ -1,0 +1,614 @@
+{
+  "id": "r19",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "PFN1[tiab] AND (mutation*[tiab] OR variant*[tiab]) AND (family[tiab] OR pedigree[tiab] OR patient*[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "50 PubMed hits for 'PFN1[tiab] AND (mutation*[tiab] OR variant*[tiab]) AND (family[tiab] OR pedigree[tiab] OR patient*[tiab])'; showing 50 (PubMed read it as: \"PFN1\"[Title/Abstract] AND (\"mutation*\"[Title/Abstract] OR \"variant*\"[Title/Abstract]) AND (\"family\"[Title/Abstract] OR \"pedigree\"[Title/Abstract] OR \"patient*\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37708957",
+      "title": "Rosuvastatin effects on the HDL proteome in hyperlipidemic patients.",
+      "first_author": "Vavlukis A",
+      "year": "2023",
+      "journal": "Acta Pharm",
+      "doi": "10.2478/acph-2023-0034",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36176198",
+      "title": "Comparison between PFN1 and SOD1 mutations in amyotrophic lateral sclerosis.",
+      "first_author": "Corcia P",
+      "year": "2023",
+      "journal": "Eur J Neurol",
+      "doi": "10.1111/ene.15583",
+      "pubtype": [
+        "Comparative Study",
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "42182158",
+      "title": "Profilin-1 Promotes Chromophobe Renal Cell Carcinoma Malignancy.",
+      "first_author": "Montanari K",
+      "year": "2026",
+      "journal": "bioRxiv",
+      "doi": "10.64898/2026.05.11.723846",
+      "pubtype": [
+        "Journal Article",
+        "Preprint"
+      ]
+    },
+    {
+      "pmid": "23428184",
+      "title": "PFN1 mutations are rare in Han Chinese populations with amyotrophic lateral sclerosis.",
+      "first_author": "Chen Y",
+      "year": "2013",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2013.01.013",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "29102476",
+      "title": "Investigating CCNF mutations in a Taiwanese cohort with amyotrophic lateral sclerosis.",
+      "first_author": "Tsai PC",
+      "year": "2018",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2017.09.031",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25249294",
+      "title": "PFN1 mutations are also rare in the Catalan population with amyotrophic lateral sclerosis.",
+      "first_author": "Syriani E",
+      "year": "2014",
+      "journal": "J Neurol",
+      "doi": "10.1007/s00415-014-7501-x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "26804609",
+      "title": "Mutational analysis of TBK1 in Taiwanese patients with amyotrophic lateral sclerosis.",
+      "first_author": "Tsai PC",
+      "year": "2016",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2015.12.022",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40458045",
+      "title": "A Missense Mutation in Close Proximity of ALS-linked PFN1 Mutations Causes Only Early-onset Paget Disease of Bone.",
+      "first_author": "Weng R",
+      "year": "2025",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/clinem/dgaf314",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23062600",
+      "title": "Mutation analysis of PFN1 in familial amyotrophic lateral sclerosis patients.",
+      "first_author": "Daoud H",
+      "year": "2013",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2012.09.001",
+      "pubtype": [
+        "Journal Article",
+        "Multicenter Study",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35628504",
+      "title": "The Amyotrophic Lateral Sclerosis M114T PFN1 Mutation Deregulates Alternative Autophagy Pathways and Mitochondrial Homeostasis.",
+      "first_author": "Teyssou E",
+      "year": "2022",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms23105694",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26972116",
+      "title": "Mutations in FUS are the most frequent genetic cause in juvenile sporadic ALS patients of Chinese origin.",
+      "first_author": "Zou ZY",
+      "year": "2016",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "doi": "10.3109/21678421.2016.1143012",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24309268",
+      "title": "Profilin1 E117G is a moderate risk factor for amyotrophic lateral sclerosis.",
+      "first_author": "Fratta P",
+      "year": "2014",
+      "journal": "J Neurol Neurosurg Psychiatry",
+      "doi": "10.1136/jnnp-2013-306761",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "32671069",
+      "title": "Multi-Omic Approach to Identify Phenotypic Modifiers Underlying Cerebral Demyelination in X-Linked Adrenoleukodystrophy.",
+      "first_author": "Richmond PA",
+      "year": "2020",
+      "journal": "Front Cell Dev Biol",
+      "doi": "10.3389/fcell.2020.00520",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35985819",
+      "title": "Behavioral and Cognitive Phenotypes of Patients With Amyotrophic Lateral Sclerosis Carrying SOD1 Variants.",
+      "first_author": "Dalla Bella E",
+      "year": "2022",
+      "journal": "Neurology",
+      "doi": "10.1212/WNL.0000000000201044",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39066921",
+      "title": "Increased copy-number variant load of associated risk genes in sporadic cases of amyotrophic lateral sclerosis.",
+      "first_author": "Guarnaccia M",
+      "year": "2024",
+      "journal": "Cell Mol Life Sci",
+      "doi": "10.1007/s00018-024-05335-8",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "31444357",
+      "title": "Modulation of actin polymerization affects nucleocytoplasmic transport in multiple forms of amyotrophic lateral sclerosis.",
+      "first_author": "Giampetruzzi A",
+      "year": "2019",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-019-11837-y",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Video-Audio Media"
+      ]
+    },
+    {
+      "pmid": "37895866",
+      "title": "Osteolytic Bone Loss and Skeletal Deformities in a Mouse Model for Early-Onset Paget's Disease of Bone with PFN1 Mutation Are Treatable by Alendronate.",
+      "first_author": "Ling Z",
+      "year": "2023",
+      "journal": "Pharmaceuticals (Basel)",
+      "doi": "10.3390/ph16101395",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "25499087",
+      "title": "Novel mutations support a role for Profilin 1 in the pathogenesis of ALS.",
+      "first_author": "Smith BN",
+      "year": "2015",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2014.10.032",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37576538",
+      "title": "The identification of high-performing antibodies for Profilin-1 for use in Western blot, immunoprecipitation and immunofluorescence.",
+      "first_author": "Ayoubi R",
+      "year": "2023",
+      "journal": "F1000Res",
+      "doi": "10.12688/f1000research.132249.1",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23635659",
+      "title": "Mutation analysis and immunopathological studies of PFN1 in familial and sporadic amyotrophic lateral sclerosis.",
+      "first_author": "Yang S",
+      "year": "2013",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2013.04.003",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37728743",
+      "title": "Genetic Screening of ZNF687 and PFN1 in a Paget's Disease of Bone Cohort Indicates an Important Role for the Nuclear Localization Signal of ZNF687.",
+      "first_author": "Huybrechts Y",
+      "year": "2023",
+      "journal": "Calcif Tissue Int",
+      "doi": "10.1007/s00223-023-01137-5",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "24908169",
+      "title": "Extensive molecular genetic survey of Taiwanese patients with amyotrophic lateral sclerosis.",
+      "first_author": "Soong BW",
+      "year": "2014",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2014.05.008",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25109764",
+      "title": "Identify mutation in amyotrophic lateral sclerosis cases using HaloPlex target enrichment system.",
+      "first_author": "Liu ZJ",
+      "year": "2014",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2014.07.003",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25771394",
+      "title": "Mutational analysis of MATR3 in Taiwanese patients with amyotrophic lateral sclerosis.",
+      "first_author": "Lin KP",
+      "year": "2015",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2015.02.008",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "32392277",
+      "title": "Mutation of PFN1 Gene in an Early Onset, Polyostotic Paget-like Disease.",
+      "first_author": "Merlotti D",
+      "year": "2020",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/clinem/dgaa252",
+      "pubtype": [
+        "Journal Article",
+        "Observational Study",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "29129529",
+      "title": "Profilin Directly Promotes Microtubule Growth through Residues Mutated in Amyotrophic Lateral Sclerosis.",
+      "first_author": "Henty-Ridilla JL",
+      "year": "2017",
+      "journal": "Curr Biol",
+      "doi": "10.1016/j.cub.2017.10.002",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "31991009",
+      "title": "The Loss of Profilin 1 Causes Early Onset Paget's Disease of Bone.",
+      "first_author": "Scotto di Carlo F",
+      "year": "2020",
+      "journal": "J Bone Miner Res",
+      "doi": "10.1002/jbmr.3964",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33599011",
+      "title": "Mutations in Profilin 1 Cause Early-Onset Paget's Disease of Bone With Giant Cell Tumors.",
+      "first_author": "Wei Z",
+      "year": "2021",
+      "journal": "J Bone Miner Res",
+      "doi": "10.1002/jbmr.4275",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "26908597",
+      "title": "Gain-of-function profilin 1 mutations linked to familial amyotrophic lateral sclerosis cause seed-dependent intracellular TDP-43 aggregation.",
+      "first_author": "Tanaka Y",
+      "year": "2016",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/ddw024",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27056076",
+      "title": "Mutation Screening of the CHCHD10 Gene in Chinese Patients with Amyotrophic Lateral Sclerosis.",
+      "first_author": "Zhou Q",
+      "year": "2017",
+      "journal": "Mol Neurobiol",
+      "doi": "10.1007/s12035-016-9888-0",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26226631",
+      "title": "Mutations of Profilin-1 Associated with Amyotrophic Lateral Sclerosis Promote Aggregation Due to Structural Changes of Its Native State.",
+      "first_author": "Del Poggetto E",
+      "year": "2015",
+      "journal": "ACS Chem Biol",
+      "doi": "10.1021/acschembio.5b00598",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27432186",
+      "title": "Profilin 1 mutants form aggregates that induce accumulation of prion-like TDP-43.",
+      "first_author": "Tanaka Y",
+      "year": "2016",
+      "journal": "Prion",
+      "doi": "10.1080/19336896.2016.1207033",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "34074767",
+      "title": "ALS-linked PFN1 variants exhibit loss and gain of functions in the context of formin-induced actin polymerization.",
+      "first_author": "Schmidt EJ",
+      "year": "2021",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.2024605118",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35391795",
+      "title": "Whole-Genome Analyses Reveal Genomic Characteristics and Selection Signatures of Lincang Humped Cattle at the China-Myanmar Border.",
+      "first_author": "Sun L",
+      "year": "2022",
+      "journal": "Front Genet",
+      "doi": "10.3389/fgene.2022.833503",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "23063648",
+      "title": "Screening of the PFN1 gene in sporadic amyotrophic lateral sclerosis and in frontotemporal dementia.",
+      "first_author": "Tiloca C",
+      "year": "2013",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2012.09.016",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37180975",
+      "title": "Paget's disease: a review of the epidemiology, etiology, genetics, and treatment.",
+      "first_author": "Banaganapalli B",
+      "year": "2023",
+      "journal": "Front Genet",
+      "doi": "10.3389/fgene.2023.1131182",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "39271636",
+      "title": "Concomitant presence of a novel ARPP21 variant and CNVs in Chinese familial amyotrophic lateral sclerosis-frontotemporal dementia patients.",
+      "first_author": "Wang Y",
+      "year": "2025",
+      "journal": "Neurol Sci",
+      "doi": "10.1007/s10072-024-07759-3",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    },
+    {
+      "pmid": "15365097",
+      "title": "The functional basis for hemophagocytic lymphohistiocytosis in a patient with co-inherited missense mutations in the perforin (PFN1) gene.",
+      "first_author": "Voskoboinik I",
+      "year": "2004",
+      "journal": "J Exp Med",
+      "doi": "10.1084/jem.20040776",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36846111",
+      "title": "Novel variant c.92T > G (p.Val31Gly) in the PFN1 gene (ALS18) responsible for a specific phenotype in a large Bulgarian amyotrophic lateral sclerosis pedigree.",
+      "first_author": "Angelov T",
+      "year": "2023",
+      "journal": "Front Neurol",
+      "doi": "10.3389/fneur.2023.1094234",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "25187265",
+      "title": "Megakaryocyte-specific Profilin1-deficiency alters microtubule stability and causes a Wiskott-Aldrich syndrome-like platelet defect.",
+      "first_author": "Bender M",
+      "year": "2014",
+      "journal": "Nat Commun",
+      "doi": "10.1038/ncomms5746",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23357624",
+      "title": "Mutations in the profilin 1 gene are not common in amyotrophic lateral sclerosis of Chinese origin.",
+      "first_author": "Zou ZY",
+      "year": "2013",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2012.12.024",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39769211",
+      "title": "The Role of Gene Expression Dysregulation in the Pathogenesis of Mucopolysaccharidosis: A Comparative Analysis of Shared and Specific Molecular Markers in Neuronopathic and Non-Neuronopathic Types of the Disease.",
+      "first_author": "Wi\u015bniewska K",
+      "year": "2024",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms252413447",
+      "pubtype": [
+        "Journal Article",
+        "Comparative Study"
+      ]
+    },
+    {
+      "pmid": "37397471",
+      "title": "Integrated analysis of single-cell and bulk RNA-sequencing reveals tumor heterogeneity and a signature based on NK cell marker genes for predicting prognosis in hepatocellular carcinoma.",
+      "first_author": "Li S",
+      "year": "2023",
+      "journal": "Front Pharmacol",
+      "doi": "10.3389/fphar.2023.1200114",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "23312802",
+      "title": "Explorative genetic study of UBQLN2 and PFN1 in an extended Flanders-Belgian cohort of frontotemporal lobar degeneration patients.",
+      "first_author": "Dillen L",
+      "year": "2013",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2012.12.007",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34800131",
+      "title": "Clinical, Biochemical, Radiological, and Genetic Analyses of a Patient with VCP Gene Variant-Induced Paget's Disease of Bone.",
+      "first_author": "Zhang Y",
+      "year": "2022",
+      "journal": "Calcif Tissue Int",
+      "doi": "10.1007/s00223-021-00929-x",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "8771785",
+      "title": "Arabidopsis profilins are functionally similar to yeast profilins: identification of a vascular bundle-specific profilin and a pollen-specific profilin.",
+      "first_author": "Christensen HE",
+      "year": "1996",
+      "journal": "Plant J",
+      "doi": "10.1046/j.1365-313x.1996.10020269.x",
+      "pubtype": [
+        "Comparative Study",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "42887663",
+      "title": "Genetic spectrum and genotype-phenotype associations in Paget's disease of bone: A nationwide multicenter study from T\u00fcrkiye.",
+      "first_author": "Gogas Yavuz D",
+      "year": "2026",
+      "journal": "Bone",
+      "doi": "10.1016/j.bone.2026.118134",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "23634771",
+      "title": "Profilin-1 mutations are rare in patients with amyotrophic lateral sclerosis and frontotemporal dementia.",
+      "first_author": "van Blitterswijk M",
+      "year": "2013",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "doi": "10.3109/21678421.2013.787630",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23182804",
+      "title": "Mutations in the PFN1 gene are not a common cause in patients with amyotrophic lateral sclerosis and frontotemporal lobar degeneration in France.",
+      "first_author": "Lattante S",
+      "year": "2013",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2012.10.026",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23141414",
+      "title": "A novel phosphorylation site mutation in profilin 1 revealed in a large screen of US, Nordic, and German amyotrophic lateral sclerosis/frontotemporal dementia cohorts.",
+      "first_author": "Ingre C",
+      "year": "2013",
+      "journal": "Neurobiol Aging",
+      "doi": "10.1016/j.neurobiolaging.2012.10.009",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

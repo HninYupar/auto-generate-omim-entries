@@ -1,0 +1,84 @@
+{
+  "id": "r15",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"dystonin\"[tiab] OR \"DST variants\"[tiab]) AND (congenital[tiab] OR prenatal[tiab] OR fetal[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "6 PubMed hits for '(\"dystonin\"[tiab] OR \"DST variants\"[tiab]) AND (congenital[tiab] OR prenatal[tiab] OR fetal[tiab])'; showing 6 (PubMed read it as: (\"dystonin\"[Title/Abstract] OR \"DST variants\"[Title/Abstract]) AND (\"congenital\"[Title/Abstract] OR \"prenatal\"[Title/Abstract] OR \"fetal\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "20301543",
+      "title": "Epidermolysis Bullosa Simplex.",
+      "first_author": "Adam MP",
+      "year": "1993",
+      "journal": "",
+      "doi": "",
+      "pubtype": [
+        "Review"
+      ]
+    },
+    {
+      "pmid": "9581287",
+      "title": "Prenatal onset of axonopathy in Dystonia musculorum mice.",
+      "first_author": "Bernier G",
+      "year": "1998",
+      "journal": "Dev Genet",
+      "doi": "10.1002/(SICI)1520-6408(1998)22:2<160::AID-DVG5>3.0.CO;2-4",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40497796",
+      "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.",
+      "first_author": "Jacob M",
+      "year": "2026",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awaf227",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37431644",
+      "title": "DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy.",
+      "first_author": "Capri Y",
+      "year": "2023",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.14397",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35276021",
+      "title": "Pathogenic DST sequence variants result in either epidermolysis bullosa simplex (EBS) or hereditary sensory and autonomic neuropathy type 6 (HSAN-VI).",
+      "first_author": "Khalesi R",
+      "year": "2022",
+      "journal": "Exp Dermatol",
+      "doi": "10.1111/exd.14562",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "26043942",
+      "title": "Disruption in the autophagic process underlies the sensory neuropathy in dystonia musculorum mice.",
+      "first_author": "Ferrier A",
+      "year": "2015",
+      "journal": "Autophagy",
+      "doi": "10.1080/15548627.2015.1052207",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

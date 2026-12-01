@@ -1,0 +1,201 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t8497da51cfdb9fcb--candidate_analysis.batch.1--4c3c01
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22f38-558b-78d1-afb6-b437fd35429b
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: CARDIOMYOPATHY, DILATED, 2N
+Symbol: CMD2N
+Phenotype MIM number: 621595
+Gene: NRAP
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**What counts.** A paper belongs in the literature of a disease if it does any of these:
+- reports one or more patients with the disease, including in a case report, a family study, or a larger sequencing or cohort study in which affected patients appear, even when the title names neither the gene nor the disease;
+- establishes or supports the cause of the disease, including functional, cellular or animal-model studies of the gene or its variants that bear on the disease;
+- describes or reviews the disease, its features, or its range of presentations.
+
+**Write the criteria first.** Before judging any paper, restate these criteria for this task in your own words. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Screen inclusively.** Judge each candidate on its title, abstract and record. When a paper plausibly meets a criterion, include it; when you are unsure, look again rather than leaving it out by default, and include it if it still plausibly qualifies. Exclude a paper only on clear evidence that it is about something else: a different disorder, or a topic unrelated to this disease. A paper that covers several genes or conditions is included if it covers this one. A paper that describes this disease under an older or different name is included. Record one line of why for each decision.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a paper that was judged include because it seems minor, indirect or old, and do not add one that was not checked.
+
+**Observation regions**
+
+5 of 10 regions (room for more)
+- axis `evidence_type`  [3 regions, 15 observations]
+  - `human_genetics_reports`: Case reports, family studies, cohort sequencing papers with affected patients and NRAP variants.  [6 observations]
+  - `functional_NRAP_studies`: Cellular, molecular, or animal studies of NRAP variants or deficiency relevant to cardiomyopathy.  [5 observations]
+  - `broad_cohort_studies`: Large sequencing or diagnostic panel studies of cardiomyopathy where NRAP is one gene among many.  [4 observations]
+- axis `paper_type`  [2 regions, 2 observations]
+  - `direct_patient_reports`: Case reports, family studies, or cohort sequencing papers with affected human CMD2N/NRAP cardiomyopathy patients.  [1 observations]
+  - `supporting_models_and_resources`: Animal, cellular, iPSC, knockout/overexpression, or other mechanistic papers that support NRAP cardiomyopathy causality without being primary patient reports.  [1 observations]
+
+**Hypotheses**
+
+- [h1] Published NRAP disease literature for CMD2N consists mainly of a small number of human reports in which homozygous or truncating NRAP variants segregate with recessive dilated cardiomyopathy.  (tested, region `primary_human_NRAP_DCM`)
+  - rationale: The search results already surface a few family-based human genetics papers directly naming NRAP and dilated cardiomyopathy, suggesting the core literature may be narrow and case-centered.
+  - evidence: 5 supporting, 0 refuting
+  - local test notes: Criteria fixed: include NRAP/CMD2N patient, family, or cohort reports; disease-relevant NRAP functional studies; and disease reviews. Inclusion list: PMID 28611399 (2017 NRAP homozygous-truncation DCM case), 30384889 (2018 childhood cardiomyopathy cohort with NRAP), 33534821 (2021 biallelic LoF recessive DCM), 37714561 (2023 NRAP-related familial cardiomyopathy case), 41465143 (2025 two DCM families with shared homozygous LoF), and 41033658 (2026 homozygous truncating NRAP DCM pedigrees). These are a small, patient-centered recessive/truncating DCM literature. Done.
+- [h3] A very small set of primary human reports defines CMD2N, and those reports mostly involve recessive homozygous or biallelic truncating/loss-of-function NRAP variants causing dilated cardiomyopathy in families or cohorts.  (tested, region `primary_human_NRAP_DCM`)
+  - rationale: This is the most direct explanation of the currently retrieved literature: the records repeatedly point to family studies and a few cohort papers with recessive/truncating NRAP variants, suggesting a narrow core disease literature rather than many independent mechanistic subliteratures.
+  - evidence: 6 supporting, 1 refuting
+  - local test notes: Criteria fixed: include PubMed records with CMD2N/NRAP-DCM patients, disease-relevant evidence for NRAP causation, or a specific CMD2N/NRAP cardiomyopathy review/phenotype discussion. Checked direct searches plus citation/similarity links. Inclusion list: PMID 28611399 (2017 direct homozygous-truncating DCM case); 30384889 (childhood cardiomyopathy cohort implicating NRAP); 33534821 (direct biallelic-LoF recessive DCM study); 36672924 (consanguineous cardiomyopathy-family cohort including NRAP); 37714561 (NRAP-related familial cardiomyopathy case); 41033658 (homozygous truncating NRAP DCM fami
+- [h5] A combination hypothesis: the published CMD2N literature is a small human recessive-DCM case series, but its plausibility is strengthened by limited supporting cohort/functional work such as broad sequencing studies, an LVNC overlap report, and animal or iPSC model papers on NRAP loss or overexpression.  (tested, region `broader_cohort_or_support`)
+  - rationale: This combines the best-supported elements of the two existing hypotheses: narrow patient-centered disease definition plus scattered support papers. It should be favored if no larger separate literature appears and if support papers are indirect rather than independent disease reports.
+  - evidence: 7 supporting, 0 refuting
+  - local test notes: Checked the same human records and functional/broad-support searches. Beyond the small primary human series, included supporting literature: PMID 21276443 (cardiac NRAP overexpression mouse model with ventricular dysfunction), 26321576 (review of nebulin-family/NRAP cardiac roles), 40925290 (biallelic NRAP-knockout human iPSC line), 41192264 (NRAP-overexpressing human iPSC line), 38666070 (review/assessment of recessive cardiomyopathy evidence), and 42708185 (updated DCM genetic-evidence assessment). PMID 36815016 supplies the limited LVNC overlap. Excluded clearly non-CMD2N/non-causal candida
+- [h7] The published CMD2N literature is still dominated by a small number of human NRAP cardiomyopathy reports, and the remaining papers are mostly supportive model or resource papers rather than independent patient series.  (tested, region `supporting_functional_or_resource_evidence`)
+  - rationale: This would fit the current evidence pattern: several family/cohort reports plus a handful of mouse/iPSC studies, with no sign of a larger separate human literature.
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: Checked PubMed title/abstract/record and citation/similar-paper trails. Inclusion list: 28611399 (2017 DCM homozygous truncating NRAP case); 30384889 (2018 severe childhood cardiomyopathy cohort with NRAP evidence); 33534821 (2021 biallelic-LOF recessive DCM); 36815016 (2023 NRAP-LOF LVNC case); 37714561 (2023 familial NRAP cardiomyopathy case); 41465143 (2025 two DCM families with shared homozygous LOF); 41033658 (2026 homozygous-truncating DCM pedigrees); 40925290 and 41192264 (2025 NRAP iPSC knockout/overexpression resources); 38666070 and 42708185 (broad genetic-cardiomyopathy/DCM evidence
+- [h8] NRAP contributes to cardiomyopathy through recessive loss-of-function variants in humans, but the phenotypic spectrum may include overlap phenotypes such as LVNC in addition to dilated cardiomyopathy.  (tested, region `supporting_functional_or_resource_evidence`)
+  - rationale: This can be tested by comparing direct patient reports against adjacent NRAP phenotype papers and seeing whether non-DCM presentations recur or are isolated.
+  - evidence: 2 supporting, 0 refuting
+  - local test notes: Compared direct phenotype records. Recessive/biallelic homozygous LOF DCM recurs across 28611399, 33534821, 41465143, and 41033658; 36815016 provides a direct NRAP-LOF LVNC case. Thus the claim stands, with LVNC currently supported as an overlap possibility rather than a recurrent series-level phenotype.
+
+**Observations so far**
+
+- [o1] Human-genetics searches and the reference/citation trail identify six directly relevant DCM/familial-cardiomyopathy papers: 28611399, 30384889, 33534821, 37714561, 41465143, and 41033658. Their PubMed titles/records explicitly describe NRAP with DCM/cardiomyopathy; the 2017, 2021, 2025, and 2026 records explicitly specify homozygous/biallelic truncating or loss-of-function variants. All included.  [region `human_genetics_reports`, sources 28611399, 30384889, 33534821, 37714561, 41465143, 41033658]
+  - supports h1: The directly disease-focused literature is a small series of human reports centered on recessive/homozygous truncating or LoF NRAP variants.
+  - supports h2: The 2018 cohort extends the evidence beyond individually titled NRAP DCM reports.
+- [o2] Additional PubMed records show NRAP-related cardiomyopathy evidence outside classic CMD2N case reports: 36672924 is a consanguineous cardiomyopathy sequencing study retrieved by NRAP/DCM query; 36815016 reports an NRAP LoF variant in LVNC; 21276443 reports cardiac-specific NRAP overexpression causing right-ventricular dysfunction in mice; and 40925290 creates a biallelic NRAP-knockout human iPSC line motivated by cardiac-disease LoF variants. Included under the inclusive criteria, while distinguishing LVNC and model evidence from CMD2N patient reports.  [region `broad_cohort_studies`, sources 36672924, 36815016, 21276443, 40925290]
+  - neutral h1: These broaden NRAP cardiac evidence but do not undermine the narrow, recessive human CMD2N core.
+  - supports h2: They provide cohort, alternate-cardiomyopathy, animal, and human-cell-model support beyond explicit CMD2N reports.
+- [o3] Screened non-inclusions: 26321576 is a broad pre-discovery nebulin-family heart review, without a CMD2N/NRAP disease report; 28600779 is a general Saudi diagnostic-panel/exome landscape without PubMed-record evidence of NRAP cardiomyopathy; 36661122 concerns nebulin-related nemaline myopathy; 38265937 concerns neuronal NRAP-1. Excluded because their records clearly concern general biology or another disorder rather than CMD2N literature.  [region `functional_NRAP_studies`, sources 26321576, 28600779, 36661122, 38265937]
+  - supports h1: The adjacent retrievals do not add further CMD2N patient reports.
+  - refutes h2: Not every NRAP functional/cohort hit supports NRAP as a DCM gene; several are unrelated or insufficiently disease-specific, so only the checked inclusions support the claim.
+- [o4] I re-ran the focused non-review query NRAP[Title/Abstract] AND "dilated cardiomyopathy"[Title/Abstract]. It returned 11 records; its leading retrieved records were the 2018 cohort (30384889), the 2021 biallelic-LoF study (33534821), the 2023 consanguineous-family cohort (36672924), and the 2025/2026 homozygous-LoF family reports (41465143, 41033658). Thus the broader cohort hits are part of the same small DCM evidence set, not a separate large literature.  [region `broad_cohort_studies`, sources 30384889, 33534821, 36672924, 41465143, 41033658]
+  - supports h1: The focused result set is dominated by a small number of human DCM studies with biallelic/LoF evidence.
+  - supports h2: Two non-gene-titled cohort papers, 30384889 and 36672924, occur in the focused NRAP/DCM search.
+- [o5] I checked the functional candidates already retrieved. PMID 21276443 has the disease-relevant title “Cardiac-specific NRAP overexpression causes right ventricular dysfunction in mice,” whereas PMID 40925290 is a resource-generation paper for a biallelic NRAP-knockout human iPSC line. These provide mechanistic/model context, but neither is a human CMD2N segregation report.  [region `functional_NRAP_studies`, sources 21276443, 40925290]
+  - supports h1: The functional records do not displace the human recessive-DCM reports as the core CMD2N literature.
+  - supports h2: The mouse dysfunction study and human knockout model add support beyond case reports, even though their evidentiary role is indirect.
+- [o6] I compared the directly phenotype-matched records against adjacent NRAP retrievals. The human DCM records explicitly state homozygous, biallelic, truncating, or loss-of-function NRAP variants (28611399, 33534821, 41465143, 41033658). In contrast, the LVNC report is a different phenotype (36815016), and the general diagnostic landscape and nebulin-family review do not provide clear CMD2N patient evidence in their PubMed records (28600779, 26321576).  [region `human_genetics_reports`, sources 28611399, 33534821, 41465143, 41033658, 36815016, 28600779, 26321576]
+  - supports h1: The phenotype-matched evidence is specifically recurrent recessive/truncating human DCM.
+  - neutral h2: LVNC broadens NRAP cardiac phenotypes, but the unrelated/general records do not themselves establish additional DCM support.
+- [o7] Direct NRAP-DCM retrievals yielded a compact set of patient-based records: the 2017 homozygous truncating case, childhood cohort, 2021 biallelic-LoF study, consanguineous-family cohort, 2023 familial case, and 2025-26 homozygous-LoF family reports. Titles, publication types, and MeSH consistently identify human DCM, pedigrees/consanguinity, homozygosity or loss of function where applicable.  [region `human_genetics_reports`, sources 28611399, 30384889, 33534821, 36672924, 37714561, 41033658, 41465143]
+  - supports h3: This is a very small primary human literature centered on recessive/homozygous truncating or LoF NRAP DCM.
+  - supports h5: The human component is a small, patient-centered recessive-DCM case/family/cohort series.
+- [o8] Citation and similar-paper checking recovered the earlier 2017 direct case and later family follow-up, but no large independent NRAP-DCM patient literature. Broad cohort records are limited to childhood and consanguineous-family sequencing studies rather than large NRAP-specific cohorts.  [region `broad_cohort_studies`, sources 33534821, 28611399, 30384889, 36672924, 41465143]
+  - supports h3: The retrieval pattern supports a narrow core rather than a broad collection of independent human reports.
+  - supports h5: It supports the claim that broader sequencing evidence exists but is limited and ancillary.
+- [o9] The NRAP clinical literature is not exclusively DCM: a 2023 report associates a novel NRAP loss-of-function variant with LVNC. It is relevant as phenotypic overlap/range evidence, but is not itself a straightforward CMD2N DCM report.  [region `human_genetics_reports`, sources 36815016]
+  - refutes h3: It qualifies the narrow DCM-only framing by showing a reported noncompaction overlap phenotype for NRAP.
+  - supports h5: It is exactly the limited LVNC overlap anticipated by the combination hypothesis.
+- [o10] Functional searches found limited NRAP-specific support: cardiac NRAP overexpression produced right-ventricular dysfunction in mice, while 2025 papers generated NRAP knockout and overexpression human iPSC lines. The experiments/resources support cardiac relevance, but the overexpression direction and line-generation focus are indirect evidence for recessive NRAP loss-of-function CMD2N.  [region `functional_NRAP_studies`, sources 21276443, 40925290, 41192264]
+  - neutral h3: These are not primary human CMD2N reports and therefore do not materially test the claim about the defining human literature.
+  - supports h5: They provide the predicted limited, indirect animal/iPSC support rather than a separate mechanistic CMD2N literature.
+- [o11] Potentially misleading functional or infrastructure hits were screened: an MLP-knockout mouse paper involved NRAP localization but not NRAP causation; PanelApp was infrastructure; and a neural nRap paper concerned a different protein/topic. These do not add CMD2N evidence.  [region `functional_NRAP_studies`, sources 11352937, 31676867, 10548487]
+  - supports h3: Excluding clearly unrelated hits leaves the human CMD2N core small.
+  - neutral h5: The negative screen neither adds nor contradicts the limited-support component.
+- [o12] A focused NRAP + cardiomyopathy + homozygous/biallelic/truncating/LoF query returned a compact set led by homozygous truncating DCM, homozygous-LoF DCM families, and a consanguineous cohort, alongside an LVNC LoF report and an iPSC knockout resource.  [region `human_genetics_reports`, sources 41033658, 41465143, 36672924, 36815016, 40925290]
+  - supports h3: The phenotype-matched human DCM records repeatedly describe homozygous/biallelic LoF variants.
+  - supports h5: The same focused set includes the predicted LVNC and knockout-model evidence beyond the DCM family core.
+- [o13] A focused NRAP + cardiomyopathy + mouse/iPSC query identified NRAP-knockout and NRAP-overexpressing human iPSC lines and an NRAP-overexpression mouse ventricular-dysfunction study. It also retrieved a general review and an MLP-deficient—not NRAP-deficient—mouse study, confirming the functional layer is small and indirect after screening.  [region `functional_NRAP_studies`, sources 40925290, 41192264, 21276443, 26321576, 11352937]
+  - supports h3: Few NRAP-specific model records remain, leaving the human recessive-DCM reports as the disease-defining evidence.
+  - supports h5: The surviving records directly supply the limited iPSC/animal loss- and overexpression support predicted by h5.
+- [o14] The prior citation, similar-article, and focused DCM checks recovered the 2017 index case, 2018 childhood cohort, 2021 biallelic-LoF study, 2023 consanguineous cohort, and later family follow-ups, but no large independent NRAP-DCM cohort.  [region `broad_cohort_studies`, sources 28611399, 30384889, 33534821, 36672924, 41465143]
+  - supports h3: The disease-specific human evidence remains a compact series rather than a large cohort literature.
+  - supports h5: The cohort evidence exists but is limited and ancillary, matching h5's combined account.
+- [o15] Screening criterion fixed: include PubMed papers that report NRAP-associated cardiomyopathy patients (including broad cohorts), provide disease-relevant NRAP functional/model evidence, or review/assess this NRAP cardiomyopathy; exclude clearly unrelated NRAP work. Direct human records include a 2017 homozygous-truncating DCM case, 2018 childhood cardiomyopathy cohort, 2021 biallelic-LOF DCM study, 2023 familial NRAP cardiomyopathy case, 2025 two-family DCM report, and 2026 homozygous-truncating DCM pedigrees.  [region `direct_patient_reports`, sources 28611399, 30384889, 33534821, 37714561, 41465143, 41033658]
+  - supports h7: The directly retrieved human literature is a finite, small set of case/family/cohort reports rather than a large body of independent patient series.
+  - supports h8: Multiple independent direct records explicitly identify homozygous/biallelic truncating or loss-of-function NRAP variants with DCM.
+- [o16] A separate 2023 case report describes a patient with LVNC carrying a novel NRAP loss-of-function variant; its reference trail includes the 2021 biallelic-LOF DCM study. This is direct evidence of an adjacent non-DCM cardiac phenotype, but only one such direct LVNC report was retrieved.  [region `human_genetics_reports`, sources 36815016, 33534821]
+  - supports h7: The adjacent phenotype is represented by an isolated case report, consistent with a small human literature.
+  - supports h8: It directly supports possible LVNC overlap with NRAP-associated cardiomyopathy.
+- [o17] Two 2025 Stem Cell Research records generated biallelic NRAP-knockout and NRAP-overexpressing human iPSC lines. They are supportive resources, not patient series. Broad DCM evidence assessment and recessive-cardiomyopathy evidence papers were also retrieved, whereas NRAP studies on nemaline myopathy were excluded as a different disorder.  [region `supporting_models_and_resources`, sources 40925290, 41192264, 42708185, 38666070, 30986853]
+  - supports h7: The non-patient NRAP material found is chiefly model/resource or broad evidence work, while the clearly unrelated nemaline-myopathy paper does not enlarge CMD2N literature.
+  - neutral h8: The iPSC resources support biological investigation but do not independently establish a human phenotype spectrum.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.40 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m checking the distinction the prior summaries blur: whether the non-DCM/model layer is actually independent patient evidence, versus ancillary support to the recurring recessive DCM records.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['21276443','36672924','36815016','40925290','41192264']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t8497da51cfdb9fcb--candidate_analysis.batch.1--4c3c01
+ succeeded in 438ms:
+fetched 5 of 5 PMIDs
+{"pmid": "21276443", "title": "Cardiac-specific NRAP overexpression causes right ventricular dysfunction in mice.", "authors": ["Lu S", "Crawford GL", "Dore J", "Anderson SA", "Despres D", "Horowits R"], "year": "2011", "journal": "Experimental cell research", "doi": "10.1016/j.yexcr.2011.01.020", "pubtype": ["Journal Article", "Research Support, N.I.H., Intramural"], "mesh": ["Animals", "Biomarkers", "Cardiomyopathy, Dilated", "Echocardiography", "Magnetic Resonance Imaging", "Mice", "Mice, Transgenic", "Muscle Proteins", "Myocardium", "Transgenes", "Ventricular Dysfunction, Right"], "abstract": "The muscle-specific protein NRAP is concentrated at cardiac intercalated disks, plays a role in myofibril assembly, and is upregulated early in mouse models of dilated cardiomyopathy. Using a tet
+{"pmid": "36672924", "title": "Genetic Insights from Consanguineous Cardiomyopathy Families.", "authors": ["Maurer C", "Boleti O", "Najarzadeh Torbati P", "Norouzi F", "Fowler ANR", "Minaee S", "et al."], "year": "2023", "journal": "Genes", "doi": "10.3390/genes14010182", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Child, Preschool", "Humans", "Consanguinity", "Cardiomyopathies", "Cardiomyopathy, Dilated", "Mutation", "Mutation, Missense", "Protein Serine-Threonine Kinases"], "abstract": "Inherited cardiomyopathies are a prevalent cause of heart failure and sudden cardiac death. Both hypertrophic (HCM) and dilated cardiomyopathy (DCM) are genetically heterogeneous and typically present with an autosomal dominant mode of transmission. Whole exome sequencing
+{"pmid": "36815016", "title": "A novel loss-of-function mutation in NRAP is associated with left ventricular non-compaction cardiomyopathy.", "authors": ["Zhang Z", "Xu K", "Ji L", "Zhang H", "Yin J", "Zhou M", "et al."], "year": "2023", "journal": "Frontiers in cardiovascular medicine", "doi": "10.3389/fcvm.2023.1097957", "pubtype": ["Journal Article"], "mesh": [], "abstract": "BACKGROUND: The nebulin-related-anchoring protein (NRAP) gene encodes actin-associated ankyrin. Few studies reported the association of the NRAP gene with cardiomyopathy. Thus, the genetic role of this gene in cardiomyopathy remains to be investigated.\nMETHODS: The clinical data of the rare case of left ventricular non-compaction (LVNC) were collected and analyzed. Whole-exome sequencing (WES) was performed on rel
+{"pmid": "40925290", "title": "Generation of a biallelic NRAP-knockout mutant from a human iPSC line.", "authors": ["Raabe J", "Lewandowski V", "Fuchs S", "Hammerschmidt A", "Piasecki A", "Orthey E", "et al."], "year": "2025", "journal": "Stem cell research", "doi": "10.1016/j.scr.2025.103829", "pubtype": ["Journal Article"], "mesh": ["Humans", "Induced Pluripotent Stem Cells", "Cell Differentiation", "Cell Line", "CRISPR-Cas Systems", "Gene Knockout Techniques", "Alleles", "Adaptor Proteins, Signal Transducing", "Myocytes, Cardiac", "Mutation"], "abstract": "Cardiomyopathies, a leading cause of mortality, are associated with dysfunctional intercalated discs, which connect neighbouring cardiomyocytes and ensure proper contractility. In human cardiac diseases, loss-of-function mutations of 
+{"pmid": "41192264", "title": "Generation of a NRAP-overexpressing mutant from a human iPSC line.", "authors": ["Raabe J", "Fuchs S", "Augustin C", "Hammerschmidt A", "Kr\u00e4mer E", "Orthey E", "et al."], "year": "2025", "journal": "Stem cell research", "doi": "10.1016/j.scr.2025.103863", "pubtype": ["Journal Article"], "mesh": ["Humans", "Induced Pluripotent Stem Cells", "Myocytes, Cardiac", "Cell Differentiation", "Cell Line", "Mutation", "CRISPR-Cas Systems", "Adaptor Proteins, Signal Transducing"], "abstract": "Cardiomyopathies are a major contributor to cardiovascular mortality and are frequently linked to abnormalities in intercalated discs, which coordinate mechanical and electrical signaling between cardiomyocytes. The Nebulin-Related Anchoring Protein (NRAP), a key component of 
+
+codex
+{"observations":[{"content":"I re-fetched the proposed support-layer records. PMID 21276443 is a transgenic mouse NRAP-overexpression study with right-ventricular dysfunction; 40925290 and 41192264 are human iPSC line-generation papers (biallelic knockout and overexpression). None is a human patient/segregation report, so these records are ancillary mechanistic/resources rather than an independent human CMD2N series.","region":"supporting_models_and_resources","sources":["21276443","40925290","41192264"],"verdicts":[{"hypothesis":"h7","relation":"supports","why":"The checked non-patient layer is predominantly model/resource work, as h7 predicts."},{"hypothesis":"h8","relation":"neutral","why":"These records motivate NRAP cardiac biology but do not test recessive human inheritance or phenotype breadth."}]},{"content":"I re-fetched the two potentially competing human-expansion records. PMID 36815016 explicitly reports a rare LVNC case with a novel NRAP loss-of-function variant, whereas 36672924 is a broad consanguineous-cardiomyopathy exome study. Thus the available non-DCM direct evidence is one LVNC case, not a recurrent LVNC patient series; it does not replace the repeated DCM/homozygous-LOF reports.","region":"human_genetics_reports","sources":["36815016","36672924","28611399","33534821","41465143","41033658"],"verdicts":[{"hypothesis":"h7","relation":"supports","why":"The adjacent human literature remains limited, with one LVNC case and a broad cohort rather than many independent phenotype series."},{"hypothesis":"h8","relation":"supports","why":"The LVNC case directly supports possible NRAP phenotype overlap, while recurrent DCM LOF records support the main recessive-DCM component."}]}],"summary":"The hypotheses are complementary rather than mutually exclusive. h7 best describes literature composition: repeated small human reports plus ancillary models/resources. h8 best describes the human genetic/phenotypic signal: recurrent recessive LOF DCM with one currently isolated LVNC overlap report."}
+tokens used
+39,463
+{"observations":[{"content":"I re-fetched the proposed support-layer records. PMID 21276443 is a transgenic mouse NRAP-overexpression study with right-ventricular dysfunction; 40925290 and 41192264 are human iPSC line-generation papers (biallelic knockout and overexpression). None is a human patient/segregation report, so these records are ancillary mechanistic/resources rather than an independent human CMD2N series.","region":"supporting_models_and_resources","sources":["21276443","40925290","41192264"],"verdicts":[{"hypothesis":"h7","relation":"supports","why":"The checked non-patient layer is predominantly model/resource work, as h7 predicts."},{"hypothesis":"h8","relation":"neutral","why":"These records motivate NRAP cardiac biology but do not test recessive human inheritance or phenotype breadth."}]},{"content":"I re-fetched the two potentially competing human-expansion records. PMID 36815016 explicitly reports a rare LVNC case with a novel NRAP loss-of-function variant, whereas 36672924 is a broad consanguineous-cardiomyopathy exome study. Thus the available non-DCM direct evidence is one LVNC case, not a recurrent LVNC patient series; it does not replace the repeated DCM/homozygous-LOF reports.","region":"human_genetics_reports","sources":["36815016","36672924","28611399","33534821","41465143","41033658"],"verdicts":[{"hypothesis":"h7","relation":"supports","why":"The adjacent human literature remains limited, with one LVNC case and a broad cohort rather than many independent phenotype series."},{"hypothesis":"h8","relation":"supports","why":"The LVNC case directly supports possible NRAP phenotype overlap, while recurrent DCM LOF records support the main recessive-DCM component."}]}],"summary":"The hypotheses are complementary rather than mutually exclusive. h7 best describes literature composition: repeated small human reports plus ancillary models/resources. h8 best describes the human genetic/phenotypic signal: recurrent recessive LOF DCM with one currently isolated LVNC overlap report."}

@@ -1,0 +1,94 @@
+{
+  "id": "r55",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(C21orf60[tiab] OR \"downstream neighbor of SON\"[tiab]) AND (patient*[tiab] OR replication[tiab] OR Meier-Gorlin[tiab])",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "7 PubMed hits for '(C21orf60[tiab] OR \"downstream neighbor of SON\"[tiab]) AND (patient*[tiab] OR replication[tiab] OR Meier-Gorlin[tiab])'; showing 7 (PubMed read it as: \"downstream neighbor of SON\"[Title/Abstract] AND (\"patient*\"[Title/Abstract] OR \"replication\"[Title/Abstract] OR \"Meier-Gorlin\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37820732",
+      "title": "The structural mechanism of dimeric DONSON in replicative helicase activation.",
+      "first_author": "Cvetkovic MA",
+      "year": "2023",
+      "journal": "Mol Cell",
+      "doi": "10.1016/j.molcel.2023.09.029",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "32805676",
+      "title": "Downstream neighbor of SON (DONSON) is associated with unfavorable survival across diverse cancers with oncogenic properties in clear cell renal cell carcinoma.",
+      "first_author": "Kl\u00fcmper N",
+      "year": "2020",
+      "journal": "Transl Oncol",
+      "doi": "10.1016/j.tranon.2020.100844",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36345848",
+      "title": "MicroRNA signature of small-cell lung cancer after treatment failure: impact on oncogenic targets by miR-30a-3p control.",
+      "first_author": "Tanigawa K",
+      "year": "2023",
+      "journal": "Mol Oncol",
+      "doi": "10.1002/1878-0261.13339",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28191891",
+      "title": "Mutations in DONSON disrupt replication fork stability and cause microcephalic dwarfism.",
+      "first_author": "Reynolds JJ",
+      "year": "2017",
+      "journal": "Nat Genet",
+      "doi": "10.1038/ng.3790",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32581651",
+      "title": "CircRNA DONSON contributes to cisplatin resistance in gastric cancer cells by regulating miR-802/BMI1 axis.",
+      "first_author": "Liu Y",
+      "year": "2020",
+      "journal": "Cancer Cell Int",
+      "doi": "10.1186/s12935-020-01358-w",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "31191207",
+      "title": "Further Delineation of the Microcephaly-Micromelia Syndrome Associated with Loss-of-Function Variants in DONSON.",
+      "first_author": "Abdelrahman HA",
+      "year": "2019",
+      "journal": "Mol Syndromol",
+      "doi": "10.1159/000497337",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "31825846",
+      "title": "The Replisome Mediates A-NHEJ Repair of Telomeres Lacking POT1-TPP1 Independently of MRN Function.",
+      "first_author": "Rai R",
+      "year": "2019",
+      "journal": "Cell Rep",
+      "doi": "10.1016/j.celrep.2019.11.012",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    }
+  ]
+}

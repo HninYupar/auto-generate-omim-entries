@@ -1,0 +1,89 @@
+{
+  "id": "r33",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "18266676",
+      "25030574"
+    ]
+  },
+  "summary": "fetched 2 of 2 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "18266676",
+      "title": "X-linked nonsyndromic sinus node dysfunction and atrial fibrillation caused by emerin mutation.",
+      "authors": [
+        "Karst ML",
+        "Herron KJ",
+        "Olson TM"
+      ],
+      "year": "2008",
+      "journal": "Journal of cardiovascular electrophysiology",
+      "doi": "10.1111/j.1540-8167.2007.01081.x",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adult",
+        "Atrial Fibrillation",
+        "Genetic Diseases, X-Linked",
+        "Genetic Predisposition to Disease",
+        "Heterozygote",
+        "Humans",
+        "Male",
+        "Membrane Proteins",
+        "Middle Aged",
+        "Mutation",
+        "Nuclear Proteins",
+        "Pedigree",
+        "Sinoatrial Node"
+      ],
+      "abstract": "INTRODUCTION: Atrial fibrillation (AF) is a heritable disorder with male predilection, suggesting a sex chromosome defect in certain patients. Loss-of-function truncation mutations in EMD, encoding the nuclear membrane protein emerin, cause X-linked Emery-Dreifuss muscular dystrophy (EDMD) characterized by localized contractures and skeletal myopathy in adolescence, sinus node dysfunction (SND) in early adulthood, and atrial fibrillation as a variably associated trait. This study sought to identify the genetic basis for male-restricted, nonsyndromic sinus node dysfunction and AF in a multigenerational family.\nMETHODS AND RESULTS: Genealogical and medical records, and DNA samples, were obtained. Progressive SND and AF occurred in four males related through maternal lineages, consistent with X-linked inheritance. Skeletal myopathy was absent, even at advanced ages. Targeted X chromosome genotyping mapped the disease locus to Xq28, implicating EMD as a positional candidate gene. DNA sequencing revealed hemizygosity for an in-frame 3-bp deletion in EMD (Lys37del) in affected males, disrupting a residue within the LEM binding domain critical for nuclear assembly but leaving the remainder of the protein intact. Buccal epithelial cell staining with emerin antibody demonstrated near-total functional loss of emerin. Female relatives underwent prospective electrocardiographic and genetic testing. Those heterozygous for Lys37del had approximately 50-70% emerin-positive nuclei and variable degrees of paroxysmal supraventricular arrhythmia.\nCONCLUSIONS: Mutation of EMD can underlie X-linked familial AF. Lys37del is associated with epithelial cell emerin deficiency, as in EDMD, yet it causes electrical atriomyopathy in the absence of skeletal muscle disease. Targeted genetic testing of EMD should be considered in patients with SND-associated AF and/or family history suggesting X-linked inheritance."
+    },
+    {
+      "pmid": "25030574",
+      "title": "Partial deficiency of emerin caused by a splice site mutation in EMD.",
+      "authors": [
+        "Yuan J",
+        "Ando M",
+        "Higuchi I",
+        "Sakiyama Y",
+        "Matsuura E",
+        "Michizono K",
+        "et al."
+      ],
+      "year": "2014",
+      "journal": "Internal medicine (Tokyo, Japan)",
+      "doi": "10.2169/internalmedicine.53.8922",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Biopsy",
+        "Chromosomes, Human, X",
+        "DNA",
+        "DNA Mutational Analysis",
+        "Diagnosis, Differential",
+        "Humans",
+        "Immunohistochemistry",
+        "Male",
+        "Membrane Proteins",
+        "Muscle, Skeletal",
+        "Muscular Dystrophy, Emery-Dreifuss",
+        "Mutation",
+        "Nuclear Proteins",
+        "Polymerase Chain Reaction",
+        "Thymopoietins",
+        "Tomography, X-Ray Computed",
+        "Young Adult"
+      ],
+      "abstract": "Emery-Dreifuss muscular dystrophy (EDMD) is caused by mutations in the EMD gene on the X chromosome, which codes for emerin, an inner nuclear membrane protein. Monoclonal antibodies against the N-terminus of emerin protein are used to screen for emerin deficiency in clinical practice. However, these tests may not accurately reflect the disease in some cases. We herein describe the identification of a splice site mutation in the EMD gene in a Japanese patient who suffered from complete atrioventricular conduction block, mild muscle weakness and joint contracture, and a persistently elevated serum creatine kinase level. We used multiple antibodies to confirm the presence of a novel truncating mutation in emerin without the transmembrane region and C-terminus in the skeletal muscle."
+    }
+  ]
+}

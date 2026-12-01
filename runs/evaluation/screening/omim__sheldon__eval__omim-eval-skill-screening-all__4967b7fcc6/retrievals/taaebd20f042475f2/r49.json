@@ -1,0 +1,25 @@
+{
+  "id": "r49",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "37431644[pmid] AND (\"lethal\" OR death OR fetal OR pregnancy)",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '37431644[pmid] AND (\"lethal\" OR death OR fetal OR pregnancy)'; showing 1 (PubMed read it as: 37431644[UID] AND (\"lethal\"[All Fields] OR (\"death\"[MeSH Terms] OR \"death\"[All Fields] OR \"deaths\"[All Fields]) OR (\"fetale\"[All Fields] OR \"fetally\"[All Fields] OR \"fetals\"[All Fields] OR \"foetal\"[All Fields] OR \"fetus\"[MeSH Terms] OR \"fetus\"[All Fields] OR \"fetal\"[All Fields]) OR (\"pregnancy\"[MeSH Terms] OR \"pregnancy\"[All Fields] OR \"pregnancies\"[All Fields] OR \"pregnancy s\"[All Fields])))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37431644",
+      "title": "DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy.",
+      "first_author": "Capri Y",
+      "year": "2023",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.14397",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

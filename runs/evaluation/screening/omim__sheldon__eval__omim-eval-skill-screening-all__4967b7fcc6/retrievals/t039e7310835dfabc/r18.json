@@ -1,0 +1,48 @@
+{
+  "id": "r18",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "37659079"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37659079",
+      "title": "TMEM127 suppresses tumor development by promoting RET ubiquitination, positioning, and degradation.",
+      "authors": [
+        "Guo Q",
+        "Cheng ZM",
+        "Gonzalez-Cant\u00fa H",
+        "Rotondi M",
+        "Huelgas-Morales G",
+        "Ethiraj P",
+        "et al."
+      ],
+      "year": "2023",
+      "journal": "Cell reports",
+      "doi": "10.1016/j.celrep.2023.113070",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ],
+      "mesh": [
+        "Humans",
+        "Animals",
+        "Mice",
+        "Pheochromocytoma",
+        "Germ-Line Mutation",
+        "Adrenal Gland Neoplasms",
+        "Mutation",
+        "Ubiquitination",
+        "Proto-Oncogene Proteins c-ret",
+        "Membrane Proteins"
+      ],
+      "abstract": "The TMEM127 gene encodes a transmembrane protein of poorly known function that is mutated in pheochromocytomas, neural crest-derived tumors of adrenomedullary cells. Here, we report that, at single-nucleus resolution, TMEM127-mutant tumors share precursor cells and transcription regulatory elements with pheochromocytomas carrying mutations of the tyrosine kinase receptor RET. Additionally, TMEM127-mutant pheochromocytomas, human cells, and mouse knockout models of TMEM127 accumulate RET and increase its signaling. TMEM127 contributes to RET cellular positioning, trafficking, and lysosome-mediated degradation. Mechanistically, TMEM127 binds to RET and recruits the NEDD4 E3 ubiquitin ligase for RET ubiquitination and degradation via TMEM127 C-terminal PxxY motifs. Lastly, increased cell proliferation and tumor burden after TMEM127 loss can be reversed by selective RET inhibitors in\u00a0vitro and in\u00a0vivo. Our results define TMEM127 as a component of the ubiquitin system and identify aberrant RET stabilization as a likely mechanism through which TMEM127 loss-of-function mutations cause pheochromocytoma."
+    }
+  ]
+}

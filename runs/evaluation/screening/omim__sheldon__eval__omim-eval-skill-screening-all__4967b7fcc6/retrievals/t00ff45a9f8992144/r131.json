@@ -1,0 +1,45 @@
+{
+  "id": "r131",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "20473311"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "20473311",
+      "title": "Mutations in the guanine nucleotide exchange factor gene IQSEC2 cause nonsyndromic intellectual disability.",
+      "authors": [
+        "Shoubridge C",
+        "Tarpey PS",
+        "Abidi F",
+        "Ramsden SL",
+        "Rujirabanjerd S",
+        "Murphy JA",
+        "et al."
+      ],
+      "year": "2010",
+      "journal": "Nature genetics",
+      "doi": "10.1038/ng.588",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Chromosomes, Human, X",
+        "Female",
+        "Guanine Nucleotide Exchange Factors",
+        "Humans",
+        "Male",
+        "X-Linked Intellectual Disability",
+        "Mutation",
+        "Pedigree"
+      ],
+      "abstract": "The first family identified as having a nonsyndromic intellectual disability was mapped in 1988. Here we show that a mutation of IQSEC2, encoding a guanine nucleotide exchange factor for the ADP-ribosylation factor family of small GTPases, caused this disorder. In addition to MRX1, IQSEC2 mutations were identified in three other families with X-linked intellectual disability. This discovery was made possible by systematic and unbiased X chromosome exome resequencing."
+    }
+  ]
+}

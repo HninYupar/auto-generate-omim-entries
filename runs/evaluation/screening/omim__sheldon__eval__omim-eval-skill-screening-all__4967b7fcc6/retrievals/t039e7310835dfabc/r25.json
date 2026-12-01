@@ -1,0 +1,39 @@
+{
+  "id": "r25",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "33764930"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33764930",
+      "title": "Genetics of pheochromocytoma and paraganglioma.",
+      "authors": [
+        "Wachtel H",
+        "Fishbein L"
+      ],
+      "year": "2021",
+      "journal": "Current opinion in endocrinology, diabetes, and obesity",
+      "doi": "10.1097/MED.0000000000000634",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Review"
+      ],
+      "mesh": [
+        "Adrenal Gland Neoplasms",
+        "Genetic Predisposition to Disease",
+        "Humans",
+        "Mutation",
+        "Paraganglioma",
+        "Pheochromocytoma",
+        "Signal Transduction"
+      ],
+      "abstract": "PURPOSE OF REVIEW: This review summarizes our current understanding of germline and somatic genetics and genomics of pheochromocytomas and paragangliomas (PCC/PGL), describes existing knowledge gaps, and discusses future research directions.\nRECENT FINDINGS: Germline pathogenic variants (PVs) are found in up to 40% of those with PCC/PGL. Tumors with germline PVs are broadly categorized as Cluster 1 (pseudohypoxia), including those with SDH, VHL, FH, and EPAS1 PVs, or Cluster 2 (kinase signaling) including those with NF1, RET, TMEM127, and MAX PVs. Somatic driver mutations exist in some of the same genes (RET, VHL, NF1, EPAS1) as well as in additional genes including HRAS, CSDE1 and genes involved in cell immortalization (ATRX and TERT). Other somatic driver events include recurrent fusion genes involving MAML3.\nSUMMARY: PCC/PGL have the highest association with germline PVs of all human solid tumors. Expanding our understanding of the molecular pathogenesis of PCC/PGL is essential to advancements in diagnosis and surveillance and the development of novel therapies for these unique tumors."
+    }
+  ]
+}

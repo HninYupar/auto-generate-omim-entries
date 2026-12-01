@@ -1,0 +1,203 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/taaebd20f042475f2--candidate_analysis.batch.1--5e2d5d
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22f33-0aff-75d2-8505-2c4b696c4976
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: LETHAL CONGENITAL CONTRACTURE SYNDROME 12
+Symbol: LCCS12
+Phenotype MIM number: 621511
+Gene: DST
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**What counts.** A paper belongs in the literature of a disease if it does any of these:
+- reports one or more patients with the disease, including in a case report, a family study, or a larger sequencing or cohort study in which affected patients appear, even when the title names neither the gene nor the disease;
+- establishes or supports the cause of the disease, including functional, cellular or animal-model studies of the gene or its variants that bear on the disease;
+- describes or reviews the disease, its features, or its range of presentations.
+
+**Write the criteria first.** Before judging any paper, restate these criteria for this task in your own words. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Screen inclusively.** Judge each candidate on its title, abstract and record. When a paper plausibly meets a criterion, include it; when you are unsure, look again rather than leaving it out by default, and include it if it still plausibly qualifies. Exclude a paper only on clear evidence that it is about something else: a different disorder, or a topic unrelated to this disease. A paper that covers several genes or conditions is included if it covers this one. A paper that describes this disease under an older or different name is included. Record one line of why for each decision.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a paper that was judged include because it seems minor, indirect or old, and do not add one that was not checked.
+
+**Observation regions**
+
+2 of 10 regions (room for more)
+- axis `pubmed evidence type`  [2 regions, 17 observations]
+  - `patient_reports`: PubMed records that report affected patients/families/cases, including cohort papers and case reports with DST variants or LCCS12/related names.  [9 observations]
+  - `functional_genetic`: PubMed records that establish or support causality/mechanism via DST variant studies, functional assays, models, or review of the disease-gene link.  [8 observations]
+
+**Hypotheses**
+
+- [h6] Additional PubMed papers relevant to LCCS12 exist but are indirect: they concern DST biology, dystonin isoforms, or related neuromuscular phenotypes rather than explicit LCCS12 patients.  (tested, region `DST-isoform-causation`)
+  - rationale: If true, the literature map should separate direct disease reports from mechanistic background papers.
+  - evidence: 6 supporting, 0 refuting
+  - local test notes: Checked related DST literature. Indirect but relevant background includes PMID 30371979 (DST neuronal isoforms, cellular mechanism in HSAN-VI), PMID 28468842 (DST HSAN-VI family plus neuron assays), PMID 29982604 (dystonin mouse/isoform model), and PMID 41253761 (DST HSAN family). These establish DST isoform/neuromuscular biology but do not report LCCS12-labelled patients. PMID 40497796 is the closest newer clinical-spectrum paper and was retained in the inclusive list.
+- [h9] LCCS12 is reported in PubMed under one or more alternate phenotype labels, and the direct patient literature is a very small set centered on those labels rather than the exact name.  (tested, region `alt-name-spectrum`)
+  - rationale: Exact-name searches returned no LCCS12 record, while phenotype+gene searches retrieved DST papers with arthrogryposis/contracture/akinesia wording. This needs testing against whether those papers truly contain LCCS12-spectrum patients.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: Applied fixed inclusive screening criteria. Included patient/cause papers: PMID 37431644 (DST-associated neurogenic arthrogryposis patients) and PMID 40497796 (biallelic DST-b congenital-myopathy study; retrieved by DST plus lethal congenital contracture phrase). Searches found no PubMed LCCS12 record; linked HSAN-VI papers lacked contracture/arthrogryposis evidence and were not included for LCCS12.
+- [h10] There is at least one additional PubMed patient paper besides the known neurogenic arthrogryposis report that plausibly belongs to the LCCS12 clinical spectrum because it combines DST with contracture/arthrogryposis phenotypes, but it may be labeled as a different DST disorder.  (tested, region `alt-name-spectrum`)
+  - rationale: The search results already surfaced a second human DST clinical paper (PMID 40497796) that could either be a distinct disorder or part of the same spectrum; deciding this distinction is key for the inclusion list.
+  - evidence: 2 supporting, 0 refuting
+  - local test notes: Checked the known arthrogryposis report against the additional DST clinical paper and citation-linked DST literature. PMID 40497796 is an additional human DST patient study and its PubMed title/abstract record is returned by a DST plus lethal-congenital-contracture search, despite its alternate congenital-myopathy title. Included it with PMID 37431644.
+
+**Observations so far**
+
+- [o1] Screening criterion used: include a PubMed paper if it reports LCCS12/DST-related affected people, supports DST causation through relevant genetic or functional evidence, or describes/reviews the disorder or its phenotype under an alternate name. PMID 37431644 reports DST variants as responsible for neurogenic arthrogryposis multiplex congenita; its abstract identifies AMC as multiple congenital joint contractures due to reduced/absent fetal movement, and PubMed indexes it with Arthrogryposis, Dystonin, and Protein Isoforms. Include: direct patient/genetic-causation report.  [region `patient_reports`, sources PMID:37431644]
+  - supports h1: The record directly attributes neurogenic congenital arthrogryposis to DST variants.
+  - supports h2: The direct patient paper is indexed/titled as neurogenic arthrogryposis multiplex congenita, not LCCS12.
+- [o2] Exact-name PubMed search for “Lethal congenital contracture syndrome 12” returned zero records, whereas the DST plus arthrogryposis/fetal-akinesia/contracture search retrieved PMID 37431644. This supports an alternate-label retrieval strategy. Related-record searching identified a fetal-akinesia review (PMID 40356365) and an AMC review (PMID 42353834), but their fetched records did not establish that they specifically discuss DST/LCCS12; exclude them from the disease inclusion list.  [region `patient_reports`, sources PubMed search: exact LCCS12, PubMed search: DST+arthrogryposis/fetal-akinesia/contracture, PMID:40356365, PMID:42353834]
+  - supports h2: The exact name is absent from PubMed results while the phenotype label retrieves the causal patient paper.
+  - neutral h1: This retrieval pattern does not independently establish causation.
+- [o3] Broader DST/HSAN searches retrieved PMID 22522446 (four infants with lethal autonomic sensory neuropathy caused by dystonin mutation) and PMID 24381311 (mouse neuronal-dystonin rescue model). Both concern HSAN-VI/dystonin biology rather than the congenital contracture patient phenotype; exclude as distinct-disorder evidence, while noting that they support general DST neurological importance. PMID 40497796 reports biallelic DST-b variants causing a congenital myopathy, a different DST-associated phenotype; exclude from the LCCS12 patient list.  [region `functional_genetic`, sources PMID:22522446, PMID:24381311, PMID:40497796]
+  - neutral h1: They support DST biology but do not test LCCS12-specific congenital contracture causation.
+  - neutral h2: They do not show that LCCS12 patients are indexed under an alternate LCCS12 clinical label.
+- [o4] I checked the direct patient paper against discriminating genetic terms. PMID 37431644 is retrieved by both `biallelic[tiab]` and isoform/DST-a/DST-b title-or-abstract queries, while it is also the only hit for DST/dystonin plus “neurogenic arthrogryposis multiplex congenita.” This directly connects the alternate phenotype label, biallelic DST variation, and isoform-level discussion in one patient report.  [region `functional_genetic`, sources PubMed search: 37431644[pmid] AND biallelic[tiab], PubMed search: 37431644[pmid] AND (isoform[tiab] OR DST-a[tiab] OR DST-b[tiab]), PubMed search: neurogenic arthrogryposis multiplex congenita AND (DST OR dystonin), PMID:37431644]
+  - supports h1: The causal patient record itself contains biallelic and isoform-level DST terminology alongside neurogenic congenital arthrogryposis.
+  - supports h2: The same record is retrieved under neurogenic arthrogryposis terminology rather than the LCCS12 name.
+- [o5] I compared exact-disease-name retrieval with the phenotype-label retrieval. The combined exact query `LCCS12 OR lethal congenital contracture syndrome 12` returned zero PubMed records; the neurogenic-arthrogryposis plus DST/dystonin query returned exactly PMID 37431644. The prior broad DST-plus-contracture search likewise retrieved that paper. Thus the observed difference is indexing/retrievability, not merely a title wording preference.  [region `patient_reports`, sources PubMed search: (LCCS12[tiab] OR lethal congenital contracture syndrome 12[tiab]), PubMed search: neurogenic arthrogryposis multiplex congenita AND (DST OR dystonin), PubMed search: DST+arthrogryposis/fetal-akinesia/contracture, PMID:37431644]
+  - neutral h1: Exact-name failure does not alter the direct DST causation evidence.
+  - supports h2: Only the alternate clinical label retrieved the direct LCCS12-relevant patient paper; the exact name retrieved none.
+- [o6] I rechecked the apparent negative genetic wording: PMID 37431644 did not match homozygous, compound, or recessive title/abstract terms, but it did match biallelic. This is not contrary evidence for biallelic causation because these are different textual descriptors, and no search or fetched record identified another causal gene or a non-DST explanation for the congenital arthrogryposis cases.  [region `functional_genetic`, sources PubMed search: 37431644[pmid] AND (homozygous[tiab] OR compound[tiab] OR recessive[tiab]), PubMed search: 37431644[pmid] AND biallelic[tiab], PMID:37431644]
+  - supports h1: The direct record explicitly matches biallelic, and absence of alternate inheritance words is not a contradiction.
+  - neutral h2: Inheritance-word retrieval does not distinguish disease-name indexing.
+- [o7] Exact current-name searching returned no LCCS12 record, whereas the DST plus arthrogryposis search returned PMID 37431644. Its fetched record identifies humans, pregnancy, arthrogryposis, dystonin, protein isoforms and HSAN; its title gives the alternate phenotype label “neurogenic arthrogryposis multiplex congenita.”  [region `patient_reports`, sources PMID:37431644]
+  - supports h5: The direct DST patient report is indexed under an alternate phenotype label rather than LCCS12.
+  - neutral h6: This is direct clinical/genetic evidence, not indirect biology.
+- [o8] Citation follow-up from the Capri report found three later citing records: a broad AMC review (PMID 42353834), a DST HSAN family report (PMID 41253761), and a fetal-akinesia review (PMID 40356365); no further LCCS12-labelled patient/family paper was found. PMID 40356365 was retained as a disease-spectrum review; PMID 41253761 is indirect HSAN evidence.  [region `patient_reports`, sources PMID:37431644, PMID:40356365, PMID:41253761]
+  - supports h5: The direct report’s citation network did not reveal a second LCCS12-specific patient report.
+  - supports h6: It contains an indirect DST/HSAN family paper and a broader fetal-akinesia review rather than additional explicit LCCS12 cases.
+- [o9] PMID 40497796 is a 2026 human DST-b congenital-myopathy study; its PubMed record is retrieved by an LCCS/arthrogryposis intersection and describes DST isoforms and biallelic pathogenic variants. It is relevant to the DST phenotype spectrum but its title is not LCCS12 and it does not displace the Capri paper as the alternate-label direct report.  [region `functional_genetic`, sources PMID:40497796]
+  - supports h5: This later spectrum paper is not a second alternate-label LCCS12-defining report.
+  - supports h6: It supplies closely related DST isoform/genotype evidence rather than an explicitly named LCCS12 case report.
+- [o10] Functional/related-phenotype retrievals identify DST neuronal-isoform cellular work in HSAN-VI (PMID 30371979), a DST HSAN-VI family with induced-neuron work (PMID 28468842), and a dystonin mouse isoform model (PMID 29982604). Their titles, MeSH terms, and abstracts concern HSAN-VI/dystonin mechanisms, not LCCS12 patients.  [region `functional_genetic`, sources PMID:30371979, PMID:28468842, PMID:29982604]
+  - neutral h5: These papers neither add nor contradict the count of direct LCCS12 reports.
+  - supports h6: They demonstrate the expected indirect DST biology and related neuromuscular literature.
+- [o11] Criteria rechecked: include papers with LCCS12-spectrum patients, DST causal evidence for that phenotype, or a specific review; classify different DST phenotypes as indirect unless their record plausibly connects them to LCCS12. PMID 40497796 is a human DST-b patient study whose title/abstract field matches both arthrogryposis and LCCS, as well as congenital myopathy and “patients.”  [region `patient_reports`, sources PMID:40497796, PubMed search: 40497796[pmid] AND arthrogryposis[tiab], PubMed search: 40497796[pmid] AND (patient[tiab] OR patients[tiab]), PubMed search: 40497796[pmid] AND (congenital myopathy[tiab] OR lethal congenital contracture syndrome[tiab])]
+  - refutes h5: A second human DST patient record explicitly connects the LCCS/arthrogryposis terminology, so the single-paper claim is too exclusive under inclusive screening.
+  - supports h6: Its congenital-myopathy title shows it is a related DST-spectrum phenotype rather than another paper titled as LCCS12.
+- [o12] The direct phenotype search `(DST OR dystonin) AND (lethal congenital OR fetal akinesia OR arthrogryposis)` returned exactly two records: the Capri neurogenic-arthrogryposis paper (PMID 37431644) and the Jacob DST-b congenital-myopathy paper (PMID 40497796). Thus the discriminating phenotype-and-gene query finds a small two-record clinical spectrum, not only one record.  [region `patient_reports`, sources PubMed search: (DST[tiab] OR dystonin[tiab]) AND (lethal congenital[tiab] OR fetal akinesia[tiab] OR arthrogryposis[tiab]), PMID:37431644, PMID:40497796]
+  - refutes h5: The observed gene-plus-phenotype result contains two relevant DST clinical records, contradicting “only through a single” report.
+  - supports h6: The second record is labelled congenital myopathy, supporting a map that separates the alternate-label direct report from related DST phenotypes.
+- [o13] I directly distinguished the older HSAN-VI report from the congenital-contracture spectrum. PMID 22522446 reports four infants with lethal autonomic sensory neuropathy caused by dystonin, but it has no title/abstract match for arthrogryposis, contracture, fetal, or akinesia. Its fetched record is indexed as hereditary sensory/autonomic neuropathy, whereas PMID 37431644 is indexed with arthrogryposis and pregnancy.  [region `functional_genetic`, sources PMID:22522446, PMID:37431644, PubMed search: 22522446[pmid] AND arthrogryposis[tiab], PubMed search: 22522446[pmid] AND contracture[tiab], PubMed search: 22522446[pmid] AND fetal[tiab], PubMed search: 22522446[pmid] AND akinesia[tiab]]
+  - neutral h5: This establishes that the older DST paper is a different phenotype, so it neither adds a second LCCS12 patient report nor undermines Capri’s direct role.
+  - supports h6: It is exactly indirect, related DST/HSAN evidence distinct from the congenital-contracture phenotype.
+- [o14] An exact PubMed search for LCCS12 returned zero records, whereas title/abstract searches pairing DST/dystonin with arthrogryposis, contracture, fetal akinesia, or congenital myopathy identified two focused human clinical records: Capri et al. 2023 (PMID 37431644) and Jacob et al. 2026 (PMID 40497796).  [region `patient_reports`, sources PMID:37431644, PMID:40497796]
+  - supports h9: The direct literature uses neurogenic arthrogryposis and congenital-myopathy wording rather than the LCCS12 acronym.
+  - supports h10: The search identifies a second clinical DST paper in addition to the known neurogenic-arthrogryposis report.
+- [o15] PMID 37431644 is a human Clinical Genetics paper explicitly reporting that DST variants cause neurogenic arthrogryposis multiplex congenita; its abstract defines AMC as multiple joint contractures due to reduced/absent fetal movement, and its indexed terms include Humans, Arthrogryposis, and Dystonin.  [region `patient_reports`, sources PMID:37431644]
+  - supports h9: It supplies direct LCCS-spectrum patient literature under an alternate phenotype label.
+  - neutral h10: It is the known neurogenic-arthrogryposis comparator, not the proposed additional paper.
+- [o16] A PubMed title/abstract query for the full phrase 'lethal congenital contracture syndrome' together with DST returned only PMID 40497796. Its record is a human study of biallelic DST-b variants causing congenital myopathy, with patients spanning newborn through adult ages and indexed mutation/allele and skeletal-muscle terms.  [region `functional_genetic`, sources PMID:40497796]
+  - supports h9: Although its title uses congenital myopathy, the record contains the lethal-congenital-contracture wording, confirming phenotype-label variation; it modestly qualifies the claim because the full phrase, though not LCCS12, is present.
+  - supports h10: It is an additional human DST genetic-causality paper plausibly in the LCCS12 clinical spectrum despite a different disorder label.
+- [o17] Citation-linked and similar DST records retrieved for the two clinical papers included HSAN-VI family/case and functional studies (PMIDs 22522446, 28468842, 30371979, 41253761), plus general fetal-akinesia/arthrogryposis reviews (PMIDs 40356365, 42353834). Their titles/available abstracts describe HSAN-VI or broad reviews rather than LCCS12-spectrum contracture patients, so they were not added to the patient/cause inclusion list.  [region `functional_genetic`, sources PMID:22522446, PMID:28468842, PMID:30371979, PMID:41253761, PMID:40356365, PMID:42353834]
+  - supports h9: The focused direct set remains very small after checking linked DST literature.
+  - neutral h10: These records do not remove the positive evidence from PMID 40497796; they simply do not furnish another qualifying contracture patient paper.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.45 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m reconciling the competing classifications by rechecking the discriminating point: whether the congenital-myopathy DST-b paper itself carries LCCS/contracture language, versus merely being indirect DST background. The screening criterion remains inclusive for a paper that plausibly connects patients and the phenotype.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+for q in [
+'40497796[pmid] AND \"lethal congenital contracture syndrome\"[tiab]',
+'40497796[pmid] AND (arthrogryposis[tiab] OR contracture[tiab] OR \"fetal akinesia\"[tiab])',
+'37431644[pmid] AND \"lethal congenital contracture syndrome\"[tiab]',
+'37431644[pmid] AND \"congenital myopathy\"[tiab]'
+]:
+ print('\\n'+q); print(s.pubmed_search(query=q,max_results=10,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/taaebd20f042475f2--candidate_analysis.batch.1--5e2d5d
+ succeeded in 4888ms:
+
+40497796[pmid] AND "lethal congenital contracture syndrome"[tiab]
+1 PubMed hits for '40497796[pmid] AND "lethal congenital contracture syndrome"[tiab]'; showing 1 (PubMed read it as: 40497796[UID] AND "lethal congenital contracture syndrome"[Title/Abstract])
+{"pmid": "40497796", "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.", "first_author": "Jacob M", "year": "2026", "journal": "Brain", "doi": "10.1093/brain/awaf227", "pubtype": ["Journal Article"]}
+
+40497796[pmid] AND (arthrogryposis[tiab] OR contracture[tiab] OR "fetal akinesia"[tiab])
+1 PubMed hits for '40497796[pmid] AND (arthrogryposis[tiab] OR contracture[tiab] OR "fetal akinesia"[tiab])'; showing 1 (PubMed read it as: 40497796[UID] AND ("arthrogryposis"[Title/Abstract] OR "contracture"[Title/Abstract] OR "fetal akinesia"[Title/Abstract]))
+{"pmid": "40497796", "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.", "first_author": "Jacob M", "year": "2026", "journal": "Brain", "doi": "10.1093/brain/awaf227", "pubtype": ["Journal Article"]}
+
+37431644[pmid] AND "lethal congenital contracture syndrome"[tiab]
+0 PubMed hits for '37431644[pmid] AND "lethal congenital contracture syndrome"[tiab]'; showing 0 (PubMed read it as: 37431644[UID] AND "lethal congenital contracture syndrome"[Title/Abstract])
+
+37431644[pmid] AND "congenital myopathy"[tiab]
+0 PubMed hits for '37431644[pmid] AND "congenital myopathy"[tiab]'; showing 0 (PubMed read it as: 37431644[UID] AND "congenital myopathy"[Title/Abstract])
+
+codex
+{"observations":[{"content":"I directly rechecked the disputed DST-b record rather than inferring relevance from its congenital-myopathy title. PMID 40497796 independently matches both `lethal congenital contracture syndrome[tiab]` and `(arthrogryposis OR contracture OR fetal akinesia)[tiab]`. In contrast, the Capri neurogenic-arthrogryposis record (PMID 37431644) matches neither lethal-congenital-contracture-syndrome nor congenital-myopathy title/abstract wording. Thus these are two differently labelled, non-duplicate clinical-spectrum records; Jacob is not merely generic DST biology.","region":"patient_reports","sources":["PubMed search: 40497796[pmid] AND lethal congenital contracture syndrome[tiab]","PubMed search: 40497796[pmid] AND (arthrogryposis[tiab] OR contracture[tiab] OR fetal akinesia[tiab])","PubMed search: 37431644[pmid] AND lethal congenital contracture syndrome[tiab]","PubMed search: 37431644[pmid] AND congenital myopathy[tiab]","PMID:40497796","PMID:37431644"],"verdicts":[{"hypothesis":"h6","relation":"neutral","why":"This makes PMID 40497796 direct spectrum evidence rather than indirect background, but does not contradict the separately observed indirect DST/HSAN and model literature."},{"hypothesis":"h9","relation":"supports","why":"The two direct records use distinct phenotype labels and neither uses the LCCS12 acronym; the exact LCCS phrase occurs only in the differently titled Jacob record."},{"hypothesis":"h10","relation":"supports","why":"The additional Jacob patient study contains both LCCS and contracture/arthrogryposis-spectrum wording, resolving the ambiguity in favor of inclusion."}]},{"content":"I compared the direct clinical-spectrum evidence with the indirect DST evidence already fetched. PMID 30371979, PMID 28468842, PMID 29982604, and PMID 41253761 concern HSAN-VI, neuronal isoforms, cellular assays, mouse models, or an HSAN family; their records do not supply the contracture-spectrum terminology that PMID 40497796 does. This separates mechanistic/related-DST background from the two-record clinical inclusion set.","region":"functional_genetic","sources":["PMID:30371979","PMID:28468842","PMID:29982604","PMID:41253761","PMID:40497796","PMID:37431644"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"Several additional relevant DST papers are genuinely indirect mechanistic or related-phenotype literature."},{"hypothesis":"h9","relation":"supports","why":"After separating indirect records, the direct patient spectrum remains a very small alternate-label set of two."},{"hypothesis":"h10","relation":"supports","why":"The comparison distinguishes the Jacob paper from indirect DST biology and supports counting it as the additional clinical paper."}]}],"summary":"The discriminating recheck favors h9 and h10 together: PubMed supports a small, two-paper direct DST contracture-spectrum set under alternate labels (PMIDs 37431644 and 40497796). h6 remains compatible but applies to the distinct HSAN/isoform/model background papers, not to PMID 40497796."}
+tokens used
+36,076
+{"observations":[{"content":"I directly rechecked the disputed DST-b record rather than inferring relevance from its congenital-myopathy title. PMID 40497796 independently matches both `lethal congenital contracture syndrome[tiab]` and `(arthrogryposis OR contracture OR fetal akinesia)[tiab]`. In contrast, the Capri neurogenic-arthrogryposis record (PMID 37431644) matches neither lethal-congenital-contracture-syndrome nor congenital-myopathy title/abstract wording. Thus these are two differently labelled, non-duplicate clinical-spectrum records; Jacob is not merely generic DST biology.","region":"patient_reports","sources":["PubMed search: 40497796[pmid] AND lethal congenital contracture syndrome[tiab]","PubMed search: 40497796[pmid] AND (arthrogryposis[tiab] OR contracture[tiab] OR fetal akinesia[tiab])","PubMed search: 37431644[pmid] AND lethal congenital contracture syndrome[tiab]","PubMed search: 37431644[pmid] AND congenital myopathy[tiab]","PMID:40497796","PMID:37431644"],"verdicts":[{"hypothesis":"h6","relation":"neutral","why":"This makes PMID 40497796 direct spectrum evidence rather than indirect background, but does not contradict the separately observed indirect DST/HSAN and model literature."},{"hypothesis":"h9","relation":"supports","why":"The two direct records use distinct phenotype labels and neither uses the LCCS12 acronym; the exact LCCS phrase occurs only in the differently titled Jacob record."},{"hypothesis":"h10","relation":"supports","why":"The additional Jacob patient study contains both LCCS and contracture/arthrogryposis-spectrum wording, resolving the ambiguity in favor of inclusion."}]},{"content":"I compared the direct clinical-spectrum evidence with the indirect DST evidence already fetched. PMID 30371979, PMID 28468842, PMID 29982604, and PMID 41253761 concern HSAN-VI, neuronal isoforms, cellular assays, mouse models, or an HSAN family; their records do not supply the contracture-spectrum terminology that PMID 40497796 does. This separates mechanistic/related-DST background from the two-record clinical inclusion set.","region":"functional_genetic","sources":["PMID:30371979","PMID:28468842","PMID:29982604","PMID:41253761","PMID:40497796","PMID:37431644"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"Several additional relevant DST papers are genuinely indirect mechanistic or related-phenotype literature."},{"hypothesis":"h9","relation":"supports","why":"After separating indirect records, the direct patient spectrum remains a very small alternate-label set of two."},{"hypothesis":"h10","relation":"supports","why":"The comparison distinguishes the Jacob paper from indirect DST biology and supports counting it as the additional clinical paper."}]}],"summary":"The discriminating recheck favors h9 and h10 together: PubMed supports a small, two-paper direct DST contracture-spectrum set under alternate labels (PMIDs 37431644 and 40497796). h6 remains compatible but applies to the distinct HSAN/isoform/model background papers, not to PMID 40497796."}

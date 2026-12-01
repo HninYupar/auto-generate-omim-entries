@@ -1,0 +1,95 @@
+{
+  "id": "r13",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "38337354",
+      "22284682",
+      "31460960"
+    ]
+  },
+  "summary": "fetched 3 of 3 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "38337354",
+      "title": "Natural History of Dilated Cardiomyopathy Due to c.77T>C (p.Val26Ala) in Emerin Protein.",
+      "authors": [
+        "B\u00e1ez-Ferrer N",
+        "D\u00edaz-Flores-Est\u00e9vez F",
+        "P\u00e9rez-Cejas A",
+        "Avanzas P",
+        "Lorca R",
+        "Abreu-Gonz\u00e1lez P",
+        "et al."
+      ],
+      "year": "2024",
+      "journal": "Journal of clinical medicine",
+      "doi": "10.3390/jcm13030660",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [],
+      "abstract": "(1) Introduction: Dilated cardiomyopathy (DCM) mainly affects young individuals and is the main indication of heart transplantation. The variant c.77T>C (p.Val26Ala) of the gene coding for emerin (EMD) in chromosome Xq28 has been catalogued as a pathogenic variant for the development of DCM, exhibiting an X-linked inheritance pattern. (2) Methods: A retrospective study was conducted covering the period 2015-2023 in patients with DCM of genetic origin. The primary endpoint was patient age at onset of the first composite major cardiac event, in the form of a first episode of heart failure, malignant ventricular arrhythmia, or end-stage heart failure, according to the presence of truncating variant in titin gene (TTNtv) versus the p.Val26Ala mutation in the EMD protein. (3) Results: A total of 31 and 22 patients were included in the EMD group and TTNtv group, respectively. The primary endpoint was significantly higher in the EMD group, with a hazard ratio of 4.16 (95% confidence interval: 1.83-9.46; p = 0.001). At 55 years of age, all the patients in the EMD group had already presented heart failure, nine presented malignant ventricular arrhythmia (29%), and 13 required heart transplantation (42%). (4) Conclusions: DCM secondary to the c.77T>C (p.Val26Ala) mutation in the EMD gene is associated to an increased risk of major cardiac events compared to patients with DCM due to TTNtv, with a large proportion of transplanted patients in the fifth decade of life."
+    },
+    {
+      "pmid": "22284682",
+      "title": "[Emery-Dreifuss muscular dystrophy: case report].",
+      "authors": [
+        "Saraiva F",
+        "Rodrigues D",
+        "Andrade H",
+        "Negr\u00e3o L",
+        "Gon\u00e7alves L",
+        "Marinho A",
+        "et al."
+      ],
+      "year": "2012",
+      "journal": "Revista portuguesa de cardiologia : orgao oficial da Sociedade Portuguesa de Cardiologia = Portuguese journal of cardiology : an official journal of the Portuguese Society of Cardiology",
+      "doi": "10.1016/j.repc.2012.01.006",
+      "pubtype": [
+        "Case Reports",
+        "English Abstract",
+        "Journal Article"
+      ],
+      "mesh": [
+        "Adolescent",
+        "Humans",
+        "Male",
+        "Muscular Dystrophy, Emery-Dreifuss"
+      ],
+      "abstract": "Emery-Dreifuss muscular dystrophy type 1 (EDMD1) is a familial disease with X-Linked recessive transmission, caused by a mutation in a nuclear envelope protein, emerin. Clinical manifestations usually occur in adolescence and include contractures, muscle atrophy and weakness, and cardiac conduction disturbances. We describe the case of a young male, aged 16, with first-degree atrioventricular (AV) block and limited extension of both forearms. He had elevated CK, and cardiac monitoring showed severe conduction tissue disease, with significant sinus pauses, chronotropic incompetence and periods of AV dissociation during exercise. Immunohistochemical staining using an emerin antibody showed absence of the protein in a fragment of muscle tissue and genetic study identified a mutation associated with EDMD1. Study of his brother, aged 21, also established a diagnosis of EDMD1. Both individuals received a permanent pacemaker but musculoskeletal manifestations at that time did not warrant any other intervention: Screening for certain genetic diseases, including muscular dystrophies, is mandatory following identification of conduction abnormalities in young people."
+    },
+    {
+      "pmid": "31460960",
+      "title": "Emery-Dreifuss muscular dystrophy: focal point nuclear envelope.",
+      "authors": [
+        "Muchir A",
+        "Worman HJ"
+      ],
+      "year": "2019",
+      "journal": "Current opinion in neurology",
+      "doi": "10.1097/WCO.0000000000000741",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ],
+      "mesh": [
+        "Animals",
+        "Humans",
+        "Lamin Type A",
+        "Membrane Proteins",
+        "Mice",
+        "Muscle, Skeletal",
+        "Muscular Dystrophy, Emery-Dreifuss",
+        "Mutation",
+        "Nuclear Envelope",
+        "Nuclear Proteins",
+        "Phenotype"
+      ],
+      "abstract": "PURPOSE OF REVIEW: Emery-Dreifuss muscular dystrophy (EDMD) is caused by mutations in EMD encoding emerin and LMNA encoding A-type lamins, proteins of the nuclear envelope. In the past decade, there has been an extraordinary burst of research on the nuclear envelope. Discoveries resulting from this basic research have implications for better understanding the pathogenesis and developing treatments for EDMD.\nRECENT FINDINGS: Recent clinical research has confirmed that EDMD is one of several overlapping skeletal muscle phenotypes that can result from mutations in EMD and LMNA with dilated cardiomyopathy as a common feature. Basic research on the nuclear envelope has provided new insights into how A-type lamins and emerin function in force transmission throughout the cell, which may be particularly important in striated muscle. Much of the recent research has focused on the heart and LMNA mutations. Prevalence and outcome studies have confirmed the relative severity of cardiac disease. Robust mouse models of EDMD caused by LMNA mutations has allowed for further insight into pathogenic mechanisms and potentially beneficial therapeutic approaches.\nSUMMARY: Recent clinical and basic research on EDMD is gradually being translated to clinical practice and possibly novel therapies."
+    }
+  ]
+}

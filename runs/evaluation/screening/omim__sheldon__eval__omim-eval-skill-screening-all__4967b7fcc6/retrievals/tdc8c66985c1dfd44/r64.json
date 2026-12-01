@@ -1,0 +1,168 @@
+{
+  "id": "r64",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "37638758",
+      "37590370",
+      "38159447",
+      "37059840",
+      "38866019"
+    ]
+  },
+  "summary": "fetched 5 of 5 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37638758",
+      "title": "DONSON facilitates Cdc45 and GINS chromatin association and is essential for DNA replication initiation.",
+      "authors": [
+        "Kingsley G",
+        "Skagia A",
+        "Passaretti P",
+        "Fernandez-Cuesta C",
+        "Reynolds-Winczura A",
+        "Koscielniak K",
+        "et al."
+      ],
+      "year": "2023",
+      "journal": "Nucleic acids research",
+      "doi": "10.1093/nar/gkad694",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Humans",
+        "Cell Cycle Proteins",
+        "Chromatin",
+        "Congenital Microtia",
+        "Cyclin-Dependent Kinases",
+        "DNA Replication",
+        "Growth Disorders",
+        "Micrognathism",
+        "Minichromosome Maintenance Proteins",
+        "Patella",
+        "Replication Origin",
+        "Saccharomyces cerevisiae",
+        "Saccharomyces cerevisiae Proteins"
+      ],
+      "abstract": "Faithful cell division is the basis for the propagation of life and DNA replication must be precisely regulated. DNA replication stress is a prominent endogenous source of genome instability that not only leads to ageing, but also neuropathology and cancer development in humans. Specifically, the issues of how vertebrate cells select and activate origins of replication are of importance as, for example, insufficient origin firing leads to genomic instability and mutations in replication initiation factors lead to the rare human disease Meier-Gorlin syndrome. The mechanism of origin activation has been well characterised and reconstituted in yeast, however, an equal understanding of this process in higher eukaryotes is lacking. The firing of replication origins is driven by S-phase kinases (CDKs and DDK) and results in the activation of the replicative helicase and generation of two bi-directional replication forks. Our data, generated from cell-free Xenopus laevis egg extracts, show that DONSON is required for assembly of the active replicative helicase (CMG complex) at origins during replication initiation. DONSON has previously been shown to be essential during DNA replication, both in human cells and in Drosophila, but the mechanism of DONSON's action was unknown. Here we show that DONSON's presence is essential for replication initiation as it is required for Cdc45 and GINS association with Mcm2-7 complexes and helicase activation. To fulfil this role, DONSON interacts with the initiation factor, TopBP1, in a CDK-dependent manner. Following its initiation role, DONSON also forms a part of the replisome during the elongation stage of DNA replication. Mutations in DONSON have recently been shown to lead to the Meier-Gorlin syndrome; this novel replication initiation role of DONSON therefore provides the explanation for the phenotypes caused by DONSON mutations in patients."
+    },
+    {
+      "pmid": "37590370",
+      "title": "In silico protein interaction screening uncovers DONSON's role in replication initiation.",
+      "authors": [
+        "Lim Y",
+        "Tamayo-Orrego L",
+        "Schmid E",
+        "Tarnauskaite Z",
+        "Kochenova OV",
+        "Gruar R",
+        "et al."
+      ],
+      "year": "2023",
+      "journal": "Science (New York, N.Y.)",
+      "doi": "10.1126/science.adi3448",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Animals",
+        "Humans",
+        "Mice",
+        "Cell Cycle Proteins",
+        "DNA Replication",
+        "DNA-Binding Proteins",
+        "Minichromosome Maintenance Proteins",
+        "Saccharomyces cerevisiae",
+        "Saccharomyces cerevisiae Proteins",
+        "Protein Interaction Mapping",
+        "Computer Simulation",
+        "Nuclear Proteins",
+        "Dwarfism",
+        "Microcephaly",
+        "Xenopus laevis"
+      ],
+      "abstract": "CDC45-MCM2-7-GINS (CMG) helicase assembly is the central event in eukaryotic replication initiation. In yeast, a multi-subunit \"pre-loading complex\" (pre-LC) accompanies GINS to chromatin-bound MCM2-7, leading to CMG formation. Here, we report that DONSON, a metazoan protein mutated in microcephalic primordial dwarfism, is required for CMG assembly in vertebrates. Using AlphaFold to screen for protein-protein interactions followed by experimental validation, we show that DONSON scaffolds a vertebrate pre-LC containing GINS, TOPBP1, and DNA pol \u03b5. Our evidence suggests that DONSON docks the pre-LC onto MCM2-7, delivering GINS to its binding site in CMG. A patient-derived DONSON mutation compromises CMG assembly and recapitulates microcephalic dwarfism in mice. These results unify our understanding of eukaryotic replication initiation, implicate defective CMG assembly in microcephalic dwarfism, and illustrate how in silico protein-protein interaction screening accelerates mechanistic discovery."
+    },
+    {
+      "pmid": "38159447",
+      "title": "DONSON: Slding in 2 the limelight.",
+      "authors": [
+        "Stewart GS"
+      ],
+      "year": "2024",
+      "journal": "DNA repair",
+      "doi": "10.1016/j.dnarep.2023.103616",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Saccharomyces cerevisiae",
+        "Cell Cycle Proteins",
+        "DNA-Binding Proteins",
+        "Saccharomyces cerevisiae Proteins",
+        "DNA Replication"
+      ],
+      "abstract": "For over a decade, it has been known that yeast Sld2, Dpb11, GINS and Pol\u03b5 form the pre-loading complex (pre-LC), which is recruited to a CDC45-bound MCM2-7 complex by the Sld3/Sld7 heterodimer in a phospho-dependent manner. Whilst functional orthologs of Dbp11 (TOPBP1), Sld3 (TICRR) and Sld7 (MTBP) have been identified in metazoans, controversy has surrounded the identity of the Sld2 ortholog. It was originally proposed that the RECQ helicase, RECQL4, which is mutated in Rothmund-Thomson syndrome, represented the closest vertebrate ortholog of Sld2 due to a small region of sequence homology at its N-Terminus. However, there is no clear evidence that RECQL4 is required for CMG loading. Recently, new findings suggest that the functional ortholog of Sld2 is actually DONSON, a replication fork stability factor mutated in a range of neurodevelopmental disorders characterised by microcephaly, short stature and limb abnormalities. These studies show that DONSON forms a complex with TOPBP1, GINS and Pol\u03b5 analogous to the pre-LC in yeast, which is required to position the GINS complex on the MCM complex and initiate DNA replication. Taken together with previously published functions for DONSON, these observations indicate that DONSON plays two roles in regulating DNA replication, one in promoting replication initiation and one in stabilising the fork during elongation. Combined, these findings may help to uncover why DONSON mutations are associated with such a wide range of clinical deficits."
+    },
+    {
+      "pmid": "37059840",
+      "title": "The expanding genetic and clinical landscape associated with Meier-Gorlin syndrome.",
+      "authors": [
+        "Nielsen-Dandoroff E",
+        "Ruegg MSG",
+        "Bicknell LS"
+      ],
+      "year": "2023",
+      "journal": "European journal of human genetics : EJHG",
+      "doi": "10.1038/s41431-023-01359-z",
+      "pubtype": [
+        "Journal Article",
+        "Review",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Micrognathism",
+        "Growth Disorders",
+        "Musculoskeletal Abnormalities",
+        "Female",
+        "Patella",
+        "Humans",
+        "Congenital Microtia"
+      ],
+      "abstract": "High-throughput sequencing has become a standard first-tier approach for both diagnostics and research-based genetic testing. Consequently, this hypothesis-free testing\u00a0manner has revealed the true breadth of clinical features for many established genetic disorders, including Meier-Gorlin syndrome (MGORS). Previously known as ear-patella short stature syndrome, MGORS is characterized by growth delay, microtia, and patella hypo/aplasia, as well as genital abnormalities, and breast agenesis in females. Following the initial identification of genetic causes in 2011, a total of 13 genes have been identified to date associated with MGORS. In this review, we summarise the genetic and clinical findings of each gene associated with MGORS and highlight molecular insights that have been made through studying patient variants. We note interesting observations arising across this group of genes as the number of patients has increased, such as the unusually high number of synonymous variants affecting splicing in CDC45 and a subgroup of genes that also cause craniosynostosis. We focus on the complicated molecular genetics for DONSON, where we examine potential genotype-phenotype patterns using the first 3D structural model of DONSON. The canonical role of all proteins associated with MGORS are involved in different stages of DNA replication and in addition to summarising how patient variants impact on this process, we discuss the potential contribution of non-canonical roles of these proteins to the pathophysiology of MGORS."
+    },
+    {
+      "pmid": "38866019",
+      "title": "Single-molecule imaging reveals the mechanism of bidirectional replication initiation in metazoa.",
+      "authors": [
+        "Terui R",
+        "Berger SE",
+        "Sambel LA",
+        "Song D",
+        "Chistol G"
+      ],
+      "year": "2024",
+      "journal": "Cell",
+      "doi": "10.1016/j.cell.2024.05.024",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "DNA Replication",
+        "Humans",
+        "Single Molecule Imaging",
+        "Cell Cycle Proteins",
+        "Replication Origin",
+        "Animals",
+        "DNA Helicases",
+        "RecQ Helicases",
+        "DNA-Binding Proteins"
+      ],
+      "abstract": "Metazoan genomes are copied bidirectionally from thousands of replication origins. Replication initiation entails the assembly and activation of two CMG helicases (Cdc45\u22c5Mcm2-7\u22c5GINS) at each origin. This requires several replication firing factors (including TopBP1, RecQL4, and DONSON) whose exact roles are still under debate. How two helicases are correctly assembled and activated at each origin is a long-standing question. By visualizing the recruitment of GINS, Cdc45, TopBP1, RecQL4, and DONSON in real time, we uncovered that replication initiation is surprisingly dynamic. First, TopBP1 transiently binds to the origin and dissociates before the start of DNA synthesis. Second, two Cdc45 are recruited together, even though Cdc45 alone cannot dimerize. Next, two copies of DONSON and two GINS simultaneously arrive at the origin, completing the assembly of two CMG helicases. Finally, RecQL4 is recruited to the CMG\u22c5DONSON\u22c5DONSON\u22c5CMG complex and promotes DONSON dissociation and CMG activation via its ATPase activity."
+    }
+  ]
+}

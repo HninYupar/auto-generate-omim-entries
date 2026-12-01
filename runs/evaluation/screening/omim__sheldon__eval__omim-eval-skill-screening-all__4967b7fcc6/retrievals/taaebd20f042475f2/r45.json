@@ -1,0 +1,24 @@
+{
+  "id": "r45",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"dystonin\"[tiab] OR DST[tiab]) AND \"lethal congenital contracture syndrome\"[tiab]",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '(\"dystonin\"[tiab] OR DST[tiab]) AND \"lethal congenital contracture syndrome\"[tiab]'; showing 1 (PubMed read it as: (\"dystonin\"[Title/Abstract] OR \"DST\"[Title/Abstract]) AND \"lethal congenital contracture syndrome\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40497796",
+      "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.",
+      "first_author": "Jacob M",
+      "year": "2026",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awaf227",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "r7",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TUBB3 CCDD review",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for 'TUBB3 CCDD review'; showing 2 (PubMed read it as: (\"tubb3 protein human\"[Supplementary Concept] OR \"tubb3 protein human\"[All Fields] OR \"tubb3\"[All Fields]) AND \"CCDD\"[All Fields] AND (\"review\"[Publication Type] OR \"review literature as topic\"[MeSH Terms] OR \"review\"[All Fields]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41870107",
+      "title": "Update on Congenital Cranial Dysinnervation Disorders (CCDDs).",
+      "first_author": "Aufderheide K",
+      "year": "2026",
+      "journal": "Int Ophthalmol Clin",
+      "doi": "10.1097/IIO.0000000000000602",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "25173900",
+      "title": "The ECEL1-related strabismus phenotype is consistent with congenital cranial dysinnervation disorder.",
+      "first_author": "Khan AO",
+      "year": "2014",
+      "journal": "J AAPOS",
+      "doi": "10.1016/j.jaapos.2014.03.005",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    }
+  ]
+}

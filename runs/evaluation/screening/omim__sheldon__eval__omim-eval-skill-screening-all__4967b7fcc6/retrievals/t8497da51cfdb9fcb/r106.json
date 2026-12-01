@@ -1,0 +1,27 @@
+{
+  "id": "r106",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "NRAP[tiab] AND Review[pt] AND cardiomyopathy[tiab]",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for 'NRAP[tiab] AND Review[pt] AND cardiomyopathy[tiab]'; showing 1 (PubMed read it as: \"NRAP\"[Title/Abstract] AND \"Review\"[Publication Type] AND \"cardiomyopathy\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "26321576",
+      "title": "Roles of Nebulin Family Members in the Heart.",
+      "first_author": "Bang ML",
+      "year": "2015",
+      "journal": "Circ J",
+      "doi": "10.1253/circj.CJ-15-0854",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    }
+  ]
+}

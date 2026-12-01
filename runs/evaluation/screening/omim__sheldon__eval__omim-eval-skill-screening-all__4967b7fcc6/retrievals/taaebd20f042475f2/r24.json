@@ -1,0 +1,25 @@
+{
+  "id": "r24",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"neurogenic arthrogryposis multiplex congenita\"[tiab]) AND (DST[tiab] OR dystonin[tiab])",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '(\"neurogenic arthrogryposis multiplex congenita\"[tiab]) AND (DST[tiab] OR dystonin[tiab])'; showing 1 (PubMed read it as: \"neurogenic arthrogryposis multiplex congenita\"[Title/Abstract] AND (\"DST\"[Title/Abstract] OR \"dystonin\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37431644",
+      "title": "DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy.",
+      "first_author": "Capri Y",
+      "year": "2023",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.14397",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

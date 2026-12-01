@@ -1,0 +1,70 @@
+{
+  "id": "r37",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "SNX27[tiab] AND (\"copy number\"[tiab] OR \"de novo\"[tiab] OR haploinsufficien*[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "5 PubMed hits for 'SNX27[tiab] AND (\"copy number\"[tiab] OR \"de novo\"[tiab] OR haploinsufficien*[tiab])'; showing 5 (PubMed read it as: \"SNX27\"[Title/Abstract] AND (\"copy number\"[Title/Abstract] OR \"de novo\"[Title/Abstract] OR \"haploinsufficien*\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "32877683",
+      "title": "An Epilepsy-Associated GRIN2A Rare Variant Disrupts CaMKII\u03b1 Phosphorylation of GluN2A and NMDA Receptor Trafficking.",
+      "first_author": "Mota Vieira M",
+      "year": "2020",
+      "journal": "Cell Rep",
+      "doi": "10.1016/j.celrep.2020.108104",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31721175",
+      "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.",
+      "first_author": "Parente DJ",
+      "year": "2020",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.13675",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26973516",
+      "title": "Role of the Retromer Complex in Neurodegenerative Diseases.",
+      "first_author": "Li C",
+      "year": "2016",
+      "journal": "Front Aging Neurosci",
+      "doi": "10.3389/fnagi.2016.00042",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "30619032",
+      "title": "Snx27 Deletion Promotes Recovery From Spinal Cord Injury by Neuroprotection and Reduces Macrophage/Microglia Proliferation.",
+      "first_author": "Zeng Y",
+      "year": "2018",
+      "journal": "Front Neurol",
+      "doi": "10.3389/fneur.2018.01059",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40672094",
+      "title": "Expression of PDZ domain-containing proteins is correlated with prognosis and immune infiltration in hepatocellular carcinoma.",
+      "first_author": "Song X",
+      "year": "2025",
+      "journal": "J Gastrointest Oncol",
+      "doi": "10.21037/jgo-2024-1018",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

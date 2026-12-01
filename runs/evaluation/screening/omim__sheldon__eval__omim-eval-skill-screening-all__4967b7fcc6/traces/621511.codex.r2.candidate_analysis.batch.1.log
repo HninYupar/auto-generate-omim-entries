@@ -1,0 +1,354 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/taaebd20f042475f2--candidate_analysis.batch.1--5019fc
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22f30-e03b-7000-8c4f-e55c62987c5d
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: LETHAL CONGENITAL CONTRACTURE SYNDROME 12
+Symbol: LCCS12
+Phenotype MIM number: 621511
+Gene: DST
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**What counts.** A paper belongs in the literature of a disease if it does any of these:
+- reports one or more patients with the disease, including in a case report, a family study, or a larger sequencing or cohort study in which affected patients appear, even when the title names neither the gene nor the disease;
+- establishes or supports the cause of the disease, including functional, cellular or animal-model studies of the gene or its variants that bear on the disease;
+- describes or reviews the disease, its features, or its range of presentations.
+
+**Write the criteria first.** Before judging any paper, restate these criteria for this task in your own words. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Screen inclusively.** Judge each candidate on its title, abstract and record. When a paper plausibly meets a criterion, include it; when you are unsure, look again rather than leaving it out by default, and include it if it still plausibly qualifies. Exclude a paper only on clear evidence that it is about something else: a different disorder, or a topic unrelated to this disease. A paper that covers several genes or conditions is included if it covers this one. A paper that describes this disease under an older or different name is included. Record one line of why for each decision.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a paper that was judged include because it seems minor, indirect or old, and do not add one that was not checked.
+
+**Hypotheses under test**
+
+### h5
+
+- [h5] LCCS12 is reported in PubMed only through a single patient/family paper that uses an alternate phenotype label and is the key disease-defining report for DST.  (pending, region `alt-name-spectrum`)
+  - rationale: Current evidence suggests the literature may be extremely small; this tests whether the publication set is centered on one defining clinical report rather than multiple independent reports.
+
+### h6
+
+- [h6] Additional PubMed papers relevant to LCCS12 exist but are indirect: they concern DST biology, dystonin isoforms, or related neuromuscular phenotypes rather than explicit LCCS12 patients.  (pending, region `DST-isoform-causation`)
+  - rationale: If true, the literature map should separate direct disease reports from mechanistic background papers.
+
+**Observation regions** (kinds of evidence)
+
+2 of 10 regions (room for more)
+- axis `pubmed evidence type`  [2 regions, 6 observations]
+  - `patient_reports`: PubMed records that report affected patients/families/cases, including cohort papers and case reports with DST variants or LCCS12/related names.  [3 observations]
+  - `functional_genetic`: PubMed records that establish or support causality/mechanism via DST variant studies, functional assays, models, or review of the disease-gene link.  [3 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.82 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll apply the screening criteria consistently, search PubMed broadly by disease aliases and DST, then verify every plausible record from its PubMed metadata and citation links.
+exec
+/bin/zsh -lc "rg --files -g 'sheldon_probes.py' -g 'AGENTS.md' -g 'README*' && sed -n '1,240p' sheldon_probes.py" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/taaebd20f042475f2--candidate_analysis.batch.1--5019fc
+ succeeded in 0ms:
+sheldon_probes.py
+"""The harness's probes, callable from this workspace.
+
+Each function forwards to the running sheldon process and returns the probe's
+result as text. They are the same probe objects every other method is offered —
+the same per-task budgets, the same recorded retrievals — so a call here counts
+exactly as it would anywhere else.
+
+    python3 sheldon_probes.py <name> '<json arguments>'
+"""
+
+import json
+import sys
+import urllib.request
+
+URL = 'http://127.0.0.1:49845/mcp'
+TIMEOUT = 600.0
+
+
+def call(name, **arguments):
+    """Invoke a probe by name. Returns its result as a string."""
+    request = {
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": name, "arguments": arguments},
+    }
+    body = json.dumps(request).encode()
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    with urllib.request.urlopen(
+        urllib.request.Request(URL, data=body, headers=headers), timeout=TIMEOUT
+    ) as response:
+        payload = json.load(response)
+    if "error" in payload:
+        return "probe error: " + json.dumps(payload["error"])
+    content = (payload.get("result") or {}).get("content") or []
+    return "\n".join(part.get("text", "") for part in content)
+
+
+def pubmed_fetch(pmids=None):
+    """Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms and variants for further searches."""
+    arguments = {k: v for k, v in dict(pmids=pmids).items() if v is not None}
+    return call("pubmed_fetch", **arguments)
+
+def pubmed_search(query=None, max_results=None, sort=None):
+    """Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary the angle (disease name, synonyms, gene symbol, phenotype terms, variant notation) to find reports that do not use the current name."""
+    arguments = {k: v for k, v in dict(query=query, max_results=max_results, sort=sort).items() if v is not None}
+    return call("pubmed_search", **arguments)
+
+def related_papers(pmid=None, relation=None, max_results=None):
+    """Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID, title, year, journal."""
+    arguments = {k: v for k, v in dict(pmid=pmid, relation=relation, max_results=max_results).items() if v is not None}
+    return call("related_papers", **arguments)
+
+
+if __name__ == "__main__":
+    name = sys.argv[1]
+    arguments = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+    print(call(name, **arguments))
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+criteria = '''Screening criteria: include a PubMed paper if it reports an LCCS12-affected patient/family (including under an alternate name), supports DST as its cause through variant/genetic or functional evidence, or describes/reviews the disorder or its clinical spectrum. Exclude only clear records about a different disorder or unrelated DST topic.'''
+print(criteria)
+for q in ['\"lethal congenital contracture syndrome 12\"', 'LCCS12', 'DST[tiab] AND (\"congenital contracture\"[tiab] OR arthrogryposis[tiab] OR \"lethal congenital\"[tiab])', 'DST[tiab] AND (dystonin[tiab] OR \"hereditary sensory\"[tiab] OR neuropathy[tiab])']:
+ print('\\nQUERY:',q)
+ print(s.pubmed_search(query=q,max_results=30,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/taaebd20f042475f2--candidate_analysis.batch.1--5019fc
+ succeeded in 7182ms:
+Screening criteria: include a PubMed paper if it reports an LCCS12-affected patient/family (including under an alternate name), supports DST as its cause through variant/genetic or functional evidence, or describes/reviews the disorder or its clinical spectrum. Exclude only clear records about a different disorder or unrelated DST topic.
+
+QUERY: "lethal congenital contracture syndrome 12"
+18 PubMed hits for '"lethal congenital contracture syndrome 12"'; showing 18 (PubMed read it as: ("lethal"[All Fields] OR "lethalities"[All Fields] OR "lethality"[All Fields] OR "lethals"[All Fields]) AND ("congenital"[MeSH Subheading] OR "congenital"[All Fields] OR "congenitally"[All Fields]) AND ("contractural"[All Fields] OR "contracture"[MeSH Terms] OR "contracture"[All Fields] OR "contractures"[All Fields] OR "contractured"[All Fields]) AND ("syndrom"[All Fields] OR "syndromal"[All Fields] OR "syndromally"[All Fields] OR "syndrome"[MeSH Terms] OR "syndrome"[All Fields] OR "syndromes"[All Fields] OR "syndrome s"[All Fields] OR "syndromic"[All Fields] OR "syndroms"[All Fields]) AND "12"[All Fields])
+{"pmid": "34203046", "title": "Models of Distal Arthrogryposis and Lethal Congenital Contracture Syndrome.", "first_author": "Whittle J", "year": "2021", "journal": "Genes (Basel)", "doi": "10.3390/genes12060943", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "21290788", "title": "NSDHL-Related Disorders.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "35806855", "title": "Lethal Congenital Contracture Syndrome 11: A Case Report and Literature Review.", "first_author": "Potrony M", "year": "2022", "journal": "J Clin Med", "doi": "10.3390/jcm11133570", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "31068350", "title": "Lethal multiple pterygium syndrome.", "first_author": "Mohtisham FS", "year": "2019", "journal": "BMJ Case Rep", "doi": "10.1136/bcr-2018-229045", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "16892327", "title": "Lethal congenital contracture syndrome (LCCS) and other lethal arthrogryposes in Finland--an epidemiological study.", "first_author": "Pakkasj\u00e4rvi N", "year": "2006", "journal": "Am J Med Genet A", "doi": "10.1002/ajmg.a.31381", "pubtype": ["Journal Article"]}
+
+QUERY: LCCS12
+0 PubMed hits for 'LCCS12'; showing 0 (PubMed read it as: LCCS12)
+
+QUERY: DST[tiab] AND ("congenital contracture"[tiab] OR arthrogryposis[tiab] OR "lethal congenital"[tiab])
+2 PubMed hits for 'DST[tiab] AND ("congenital contracture"[tiab] OR arthrogryposis[tiab] OR "lethal congenital"[tiab])'; showing 2 (PubMed read it as: "DST"[Title/Abstract] AND ("congenital contracture"[Title/Abstract] OR "arthrogryposis"[Title/Abstract] OR "lethal congenital"[Title/Abstract]))
+{"pmid": "37431644", "title": "DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy.", "first_author": "Capri Y", "year": "2023", "journal": "Clin Genet", "doi": "10.1111/cge.14397", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40497796", "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.", "first_author": "Jacob M", "year": "2026", "journal": "Brain", "doi": "10.1093/brain/awaf227", "pubtype": ["Journal Article"]}
+
+QUERY: DST[tiab] AND (dystonin[tiab] OR "hereditary sensory"[tiab] OR neuropathy[tiab])
+69 PubMed hits for 'DST[tiab] AND (dystonin[tiab] OR "hereditary sensory"[tiab] OR neuropathy[tiab])'; showing 30 (PubMed read it as: "DST"[Title/Abstract] AND ("dystonin"[Title/Abstract] OR "hereditary sensory"[Title/Abstract] OR "neuropathy"[Title/Abstract]))
+{"pmid": "38465459", "title": "The DST gene in neurobiology.", "first_author": "Lalonde R", "year": "2023", "journal": "J Neurogenet", "doi": "10.1080/01677063.2024.2319880", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "39153481", "title": "The desmosome-intermediate filament system facilitates mechanotransduction at adherens junctions for epithelial homeostasis.", "first_author": "Nanavati BN", "year": "2024", "journal": "Curr Biol", "doi": "10.1016/j.cub.2024.07.074", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "20301543", "title": "Epidermolysis Bullosa Simplex.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "32802955", "title": "Isoform-specific loss of dystonin causes hereditary motor and sensory neuropathy.", "first_author": "Motley WW", "year": "2020", "journal": "Neurol Genet", "doi": "10.1212/NXG.0000000000000496", "pubtype": ["Journal Article"]}
+{"pmid": "33347391", "title": "Dystonin loss-of-function leads to impaired autophagosome-endolysosome pathway dynamics.", "first_author": "Lynch-Godrei A", "year": "2021", "journal": "Biochem Cell Biol", "doi": "10.1139/bcb-2020-0557", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['37431644','40497796','34203046','38465459','32802955','33347391']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/taaebd20f042475f2--candidate_analysis.batch.1--5019fc
+ succeeded in 1153ms:
+fetched 6 of 6 PMIDs
+{"pmid": "37431644", "title": "DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy.", "authors": ["Capri Y", "Bourmance L", "Dupont C", "Saint-Frison MH", "Guimiot F", "Grotto S", "et al."], "year": "2023", "journal": "Clinical genetics", "doi": "10.1111/cge.14397", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adult", "Humans", "Pregnancy", "Female", "Arthrogryposis", "Dystonin", "Hereditary Sensory and Autonomic Neuropathies", "Protein Isoforms"], "abstract": "Arthrogryposis multiplex congenita (AMC) is a developmental condition characterized by multiple joint contractures resulting from reduced or absent fetal movements. Through whole-exome sequencing comb
+{"pmid": "40497796", "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.", "authors": ["Jacob M", "K\u00f6lbel H", "Harrer P", "Kopajtich R", "Munot P", "Achleitner MT", "et al."], "year": "2026", "journal": "Brain : a journal of neurology", "doi": "10.1093/brain/awaf227", "pubtype": ["Journal Article"], "mesh": ["Humans", "Male", "Female", "Child, Preschool", "Infant", "Child", "Adult", "Muscle, Skeletal", "Adolescent", "Infant, Newborn", "Alleles", "Young Adult", "Muscular Diseases", "Protein Isoforms", "Mutation"], "abstract": "The dystonin gene (DST) encodes three major isoforms, DST-a, DST-b and DST-e. Biallelic pathogenic variants in DST have previously been associated with two allelic monogenic disorders: hereditary sensory
+{"pmid": "34203046", "title": "Models of Distal Arthrogryposis and Lethal Congenital Contracture Syndrome.", "authors": ["Whittle J", "Johnson A", "Dobbs MB", "Gurnett CA"], "year": "2021", "journal": "Genes", "doi": "10.3390/genes12060943", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Review"], "mesh": ["Animals", "Arthrogryposis", "Disease Models, Animal", "Drosophila melanogaster", "Genetic Loci", "Mice", "Mutation", "Zebrafish"], "abstract": "Distal arthrogryposis and lethal congenital contracture syndromes describe a broad group of disorders that share congenital limb contractures in common. While skeletal muscle sarcomeric genes comprise many of the first genes identified for Distal Arthrogyposis, other mechanisms of dise
+{"pmid": "38465459", "title": "The DST gene in neurobiology.", "authors": ["Lalonde R", "Strazielle C"], "year": "2023", "journal": "Journal of neurogenetics", "doi": "10.1080/01677063.2024.2319880", "pubtype": ["Journal Article", "Review"], "mesh": ["Animals", "Humans", "Mice", "Dystonia", "Mice, Knockout", "Mice, Transgenic", "Neurobiology", "Neurons", "Protein Isoforms", "Dystonin"], "abstract": "DST is a gene whose alternative splicing yields epithelial, neuronal, and muscular isoforms. The autosomal recessive Dstdt (dystonia musculorum) spontaneous mouse mutation causes degeneration of spinocerebellar tracts as well as peripheral sensory nerves, dorsal root ganglia, and cranial nerve ganglia. In addition to Dstdt mutants, axonopathy and neurofilament accumulation in perikarya are feat
+{"pmid": "32802955", "title": "Isoform-specific loss of dystonin causes hereditary motor and sensory neuropathy.", "authors": ["Motley WW", "Z\u00fcchner S", "Scherer SS"], "year": "2020", "journal": "Neurology. Genetics", "doi": "10.1212/NXG.0000000000000496", "pubtype": ["Journal Article"], "mesh": [], "abstract": "OBJECTIVE: To determine the genetic cause of axonal Charcot-Marie-Tooth disease in a small family with 2 affected siblings, one of whom had cerebellar features on examination.\nMETHODS: Whole-exome sequencing of genomic DNA and analysis for recessively inherited mutations; PCR-based messenger RNA/complementary DNA analysis of transcripts to characterize the effects of variants identified by exome sequencing.\nRESULTS: We identified compound heterozygous mutations in dystonin (
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+for q in ['\"neurogenic arthrogryposis multiplex congenita\"','DST[tiab] AND (fetal[tiab] OR prenatal[tiab] OR neonatal[tiab] OR congenital[tiab])','dystonin[tiab] AND arthrogryposis[tiab]','DST[gene]']:
+ print('\\n',q); print(s.pubmed_search(query=q,max_results=100,sort='date'))
+print('\\nDETAIL'); print(s.pubmed_fetch(pmids=['37431644']))
+print('\\nCITED'); print(s.related_papers(pmid='37431644',relation='cited_by',max_results=100))
+print('\\nSIMILAR'); print(s.related_papers(pmid='37431644',relation='similar',max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/taaebd20f042475f2--candidate_analysis.batch.1--5019fc
+ succeeded in 10343ms:
+
+ "neurogenic arthrogryposis multiplex congenita"
+11 PubMed hits for '"neurogenic arthrogryposis multiplex congenita"'; showing 11 (PubMed read it as: "neurogenic arthrogryposis multiplex congenita"[All Fields])
+{"pmid": "8292208", "title": "Neurogenic arthrogryposis multiplex congenita: clinical and MRI findings.", "first_author": "Fedrizzi E", "year": "1993", "journal": "Pediatr Neurol", "doi": "10.1016/0887-8994(93)90102-i", "pubtype": ["Journal Article"]}
+{"pmid": "3251214", "title": "Neurogenic arthrogryposis multiplex congenita: clinical and muscle biopsy findings.", "first_author": "Adams C", "year": "1988", "journal": "Pediatr Neurosci", "doi": "10.1159/000120370", "pubtype": ["Journal Article"]}
+{"pmid": "37431644", "title": "DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy.", "first_author": "Capri Y", "year": "2023", "journal": "Clin Genet", "doi": "10.1111/cge.14397", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38469000", "title": "A Case Report: Can Prioritizing Sensory Integration Therapy Help Improve Gross Motor Function in a Rare Case of Neurogenic Arthrogryposis Multiplex Congenita?", "first_author": "Sawant N", "year": "2024", "journal": "Cureus", "doi": "10.7759/cureus.53965", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "15791927", "title": "Neurogenic arthrogryposis multiplex congenita and velopharyngeal incompetence associated with chromosome 22q11.2 deletion.", "first_author": "Castro-Gago M", "year": "2005", "journal": "J Child Neurol", "doi": "10.1177/08830738050200011301", "pubtype": ["Case Reports", "Journal Article"]}
+
+ DST[tiab] AND (fetal[tiab] OR prenatal[tiab] OR neonatal[tiab] OR congenital[tiab])
+68 PubMed hits for 'DST[tiab] AND (fetal[tiab] OR prenatal[tiab] OR neonatal[tiab] OR congenital[tiab])'; showing 68 (PubMed read it as: "DST"[Title/Abstract] AND ("fetal"[Title/Abstract] OR "prenatal"[Title/Abstract] OR "neonatal"[Title/Abstract] OR "congenital"[Title/Abstract]))
+{"pmid": "33107481", "title": "Epidemiology, diagnosis & treatment of non-tuberculous mycobacterial diseases.", "first_author": "Sharma SK", "year": "2020", "journal": "Indian J Med Res", "doi": "10.4103/ijmr.IJMR_902_20", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "20301543", "title": "Epidermolysis Bullosa Simplex.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "33219698", "title": "Fetal dural sinus thrombosis: A systematic review.", "first_author": "Sacco A", "year": "2021", "journal": "Prenat Diagn", "doi": "10.1002/pd.5869", "pubtype": ["Journal Article", "Systematic Review"]}
+{"pmid": "34949667", "title": "Gene by environment interaction mouse model reveals a functional role for 5-hydroxymethylcytosine in neurodevelopmental disorders.", "first_author": "Papale LA", "year": "2022", "journal": "Genome Res", "doi": "10.1101/gr.276137.121", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35263888", "title": "Hereditary Sensory and Autonomic Neuropathy: A Case Series of Six Children.", "first_author": "Suthar R", "year": "2022", "journal": "Neurol India", "doi": "10.4103/0028-3886.338691", "pubtype": ["Journal Article"]}
+
+ dystonin[tiab] AND arthrogryposis[tiab]
+2 PubMed hits for 'dystonin[tiab] AND arthrogryposis[tiab]'; showing 2 (PubMed read it as: "dystonin"[Title/Abstract] AND "arthrogryposis"[Title/Abstract])
+{"pmid": "37431644", "title": "DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy.", "first_author": "Capri Y", "year": "2023", "journal": "Clin Genet", "doi": "10.1111/cge.14397", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40497796", "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.", "first_author": "Jacob M", "year": "2026", "journal": "Brain", "doi": "10.1093/brain/awaf227", "pubtype": ["Journal Article"]}
+
+ DST[gene]
+18402 PubMed hits for 'DST[gene]'; showing 100 (PubMed read it as: "j diabetes sci technol"[Journal] OR "j bras doencas sex transm"[Journal] OR "dst"[All Fields])
+{"pmid": "36825572", "title": "Frameworks for Developing Machine Learning Models.", "first_author": "Cichosz SL", "year": "2023", "journal": "J Diabetes Sci Technol", "doi": "10.1177/19322968231158399", "pubtype": ["Letter"]}
+{"pmid": "28627221", "title": "Retraction.", "first_author": "", "year": "2026", "journal": "J Diabetes Sci Technol", "doi": "10.1177/1932296817693255", "pubtype": ["Journal Article", "Retraction Notice"]}
+{"pmid": "34911371", "title": "Bruising-An Ignored Issue?", "first_author": "Heinemann L", "year": "2022", "journal": "J Diabetes Sci Technol", "doi": "10.1177/19322968211065066", "pubtype": ["Editorial"]}
+{"pmid": "27460626", "title": "Corrigendum.", "first_author": "", "year": "2016", "journal": "J Diabetes Sci Technol", "doi": "10.1177/1932296816647813", "pubtype": ["Journal Article", "Published Erratum"]}
+{"pmid": "24876435", "title": "Help! Someone is beeping..", "first_author": "Roberts R", "year": "2014", "journal": "J Diabetes Sci Technol", "doi": "10.1177/1932296814532882", "pubtype": ["Editorial"]}
+
+DETAIL
+fetched 1 of 1 PMIDs
+{"pmid": "37431644", "title": "DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy.", "authors": ["Capri Y", "Bourmance L", "Dupont C", "Saint-Frison MH", "Guimiot F", "Grotto S", "et al."], "year": "2023", "journal": "Clinical genetics", "doi": "10.1111/cge.14397", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adult", "Humans", "Pregnancy", "Female", "Arthrogryposis", "Dystonin", "Hereditary Sensory and Autonomic Neuropathies", "Protein Isoforms"], "abstract": "Arthrogryposis multiplex congenita (AMC) is a developmental condition characterized by multiple joint contractures resulting from reduced or absent fetal movements. Through whole-exome sequencing comb
+
+CITED
+3 'cited_by' links for PMID 37431644; showing 3
+{"pmid": "42353834", "title": "Arthrogryposis Multiplex Congenita: Comprehensive Review from a Neuromuscular Standpoint.", "first_author": "Seneor DD", "year": "2026", "journal": "Genes (Basel)", "doi": "10.3390/genes17060675", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "41253761", "title": "A novel homozygous DST variant causes hereditary sensory and autonomic neuropathy in a Pakistani family.", "first_author": "Munir A", "year": "2025", "journal": "Hum Genome Var", "doi": "10.1038/s41439-025-00330-2", "pubtype": ["Journal Article"]}
+{"pmid": "40356365", "title": "The evolving genetic landscape of neuromuscular fetal akinesias.", "first_author": "Halilo\u011flu G", "year": "2025", "journal": "J Neuromuscul Dis", "doi": "10.1177/22143602251339357", "pubtype": ["Journal Article", "Review"]}
+
+SIMILAR
+103 'similar' links for PMID 37431644; showing 30
+{"pmid": "29982604", "title": "Dystonin-A3 upregulation is responsible for maintenance of tubulin acetylation in a less severe dystonia musculorum mouse model for hereditary sensory and autonomic neuropathy type VI.", "first_author": "Lynch-Godrei A", "year": "2018", "journal": "Hum Mol Genet", "doi": "10.1093/hmg/ddy250", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "28318499", "title": "Loss-of-Function Mutations in LGI4, a Secreted Ligand Involved in Schwann Cell Myelination, Are Responsible for Arthrogryposis Multiplex Congenita.", "first_author": "Xue S", "year": "2017", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2017.02.006", "pubtype": ["Journal Article"]}
+{"pmid": "30371979", "title": "Recessive mutations in the neuronal isoforms of DST, encoding dystonin, lead to abnormal actin cytoskeleton organization and HSAN type VI.", "first_author": "Fortugno P", "year": "2019", "journal": "Hum Mutat", "doi": "10.1002/humu.23678", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "28468842", "title": "Novel mutations in dystonin provide clues to the pathomechanisms of HSAN-VI.", "first_author": "Manganelli F", "year": "2017", "journal": "Neurology", "doi": "10.1212/WNL.0000000000003992", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "35942699", "title": "Isoform-specific mutation in Dystonin-b gene causes late-onset protein aggregate myopathy and cardiomyopathy.", "first_author": "Yoshioka N", "year": "2022", "journal": "Elife", "doi": "10.7554/eLife.78419", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+for pmid,rel in [('37431644','references'),('40497796','references'),('40497796','cited_by')]:
+ print('\\n',pmid,rel); print(s.related_papers(pmid=pmid,relation=rel,max_results=100))
+print('\\nFETCH indirect and citations')
+print(s.pubmed_fetch(pmids=['30371979','28468842','29982604','41253761','40356365','42353834']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/taaebd20f042475f2--candidate_analysis.batch.1--5019fc
+ succeeded in 4169ms:
+
+ 37431644 references
+0 'references' links for PMID 37431644; showing 0
+
+ 40497796 references
+0 'references' links for PMID 40497796; showing 0
+
+ 40497796 cited_by
+3 'cited_by' links for PMID 40497796; showing 3
+{"pmid": "42799506", "title": "Nanopore direct RNA sequencing and the epitranscriptome: Advances in mapping native RNA landscapes.", "first_author": "Zhang T", "year": "2026", "journal": "Imeta", "doi": "10.1002/imt2.70136", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42028226", "title": "Disruption of afferent neural circuits leads to arrhythmia in the animal model of hereditary sensory and autonomic neuropathy 6.", "first_author": "Yoshioka N", "year": "2026", "journal": "Front Neural Circuits", "doi": "10.3389/fncir.2026.1777115", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41518464", "title": "Dystonia: Insights into Mechanisms and Novel Therapeutics.", "first_author": "Dzinovic I", "year": "2026", "journal": "Curr Neurol Neurosci Rep", "doi": "10.1007/s11910-025-01479-7", "pubtype": ["Journal Article", "Review"]}
+
+FETCH indirect and citations
+fetched 6 of 6 PMIDs
+{"pmid": "30371979", "title": "Recessive mutations in the neuronal isoforms of DST, encoding dystonin, lead to abnormal actin cytoskeleton organization and HSAN type VI.", "authors": ["Fortugno P", "Angelucci F", "Cestra G", "Camerota L", "Ferraro AS", "Cordisco S", "et al."], "year": "2019", "journal": "Human mutation", "doi": "10.1002/humu.23678", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Actin Cytoskeleton", "Actins", "Adult", "Aged", "Amino Acid Sequence", "Animals", "COS Cells", "Cell Adhesion", "Cell Movement", "Chlorocebus aethiops", "Dermis", "Dystonin", "Family", "Female", "Fibroblasts", "Genes, Recessive", "HEK293 Cells", "Hereditary Sensory and Autonomic Neuropathies", "Humans", "Male", "Middle Aged", "Mutation", "Neurons", "Protein Binding", 
+{"pmid": "28468842", "title": "Novel mutations in dystonin provide clues to the pathomechanisms of HSAN-VI.", "authors": ["Manganelli F", "Parisi S", "Nolano M", "Tao F", "Paladino S", "Pisciotta C", "et al."], "year": "2017", "journal": "Neurology", "doi": "10.1212/WNL.0000000000003992", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Adult", "Dystonin", "Hereditary Sensory and Autonomic Neuropathies", "Heterozygote", "Humans", "Induced Pluripotent Stem Cells", "Male", "Middle Aged", "Mutation", "Neurons", "RNA, Messenger", "Siblings"], "abstract": "OBJECTIVE: To describe a second hereditary sensory autonomic neuropathy type VI (HSAN-VI) family harboring 2 novel heterozygous mutations in the dystonin (DST) gene and to evaluate their effect on neurons derived from induced pluripo
+{"pmid": "29982604", "title": "Dystonin-A3 upregulation is responsible for maintenance of tubulin acetylation in a less severe dystonia musculorum mouse model for hereditary sensory and autonomic neuropathy type VI.", "authors": ["Lynch-Godrei A", "De Repentigny Y", "Gagnon S", "Trung MT", "Kothary R"], "year": "2018", "journal": "Human molecular genetics", "doi": "10.1093/hmg/ddy250", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Acetylation", "Animals", "Cell Line", "Cytoskeletal Proteins", "Disease Models, Animal", "Dystonic Disorders", "Dystonin", "Gene Expression Regulation", "Hereditary Sensory and Autonomic Neuropathies", "Mice", "Microtubules", "Nerve Tissue Proteins", "Neurons", "Protein Isoforms", "Protein Processing, Post-Translational", "Tubulin"
+{"pmid": "41253761", "title": "A novel homozygous DST variant causes hereditary sensory and autonomic neuropathy in a Pakistani family.", "authors": ["Munir A", "Frederiksen HN", "Ali F", "Shah S", "Rashid A", "Oreshkov S", "et al."], "year": "2025", "journal": "Human genome variation", "doi": "10.1038/s41439-025-00330-2", "pubtype": ["Journal Article"], "mesh": [], "abstract": "Hereditary sensory and autonomic neuropathy type 6 (HSAN-VI) is a rare autosomal recessive neurological disorder that affects fewer than 1 in 1,000,000 individuals worldwide and is characterized by neonatal hypotonia, respiratory and feeding difficulties, impaired motor development and autonomic abnormalities with highly variable age of onset and severity. Here we report a novel homozygous DST variant in associatio
+{"pmid": "40356365", "title": "The evolving genetic landscape of neuromuscular fetal akinesias.", "authors": ["Halilo\u011flu G", "Ravenscroft G"], "year": "2025", "journal": "Journal of neuromuscular diseases", "doi": "10.1177/22143602251339357", "pubtype": ["Journal Article", "Review"], "mesh": ["Humans", "Arthrogryposis", "Female", "Pregnancy", "Abnormalities, Multiple", "Malignant Hyperthermia", "Skin Abnormalities"], "abstract": "Fetal akinesia is a broad term used to describe absent (or reduced, fetal hypokinesia) fetal movements, and it can be detected as early as the first trimester. Depending on the developmental age of onset, anything that interferes or limits the normal in utero movement results in a range of deformations affecting multiple organs and organ systems. Arthrogrypos
+
+codex
+The direct alias search has isolated one DST/arthrogryposis patient paper (PMID 37431644) and a later DST congenital-myopathy paper; I’m now distinguishing LCCS12-specific evidence from related HSAN/isoform biology so the final list does not overstate indirect work.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries=['34203046[pmid] AND (DST OR dystonin)','37431644[pmid] AND (\"lethal congenital contracture\" OR LCCS OR \"congenital myopathy\")','40497796[pmid] AND (arthrogryposis OR \"lethal congenital contracture\" OR LCCS)','(DST[tiab] OR dystonin[tiab]) AND \"fetal akinesia\"[tiab]','(\"dystonin\"[tiab] OR DST[tiab]) AND \"lethal congenital contracture syndrome\"[tiab]']
+for q in queries:
+ print('\\nQUERY',q); print(s.pubmed_search(query=q,max_results=30,sort='relevance'))
+print('\\nDETAIL 404');print(s.pubmed_fetch(pmids=['40497796']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/taaebd20f042475f2--candidate_analysis.batch.1--5019fc
+ succeeded in 8514ms:
+
+QUERY 34203046[pmid] AND (DST OR dystonin)
+0 PubMed hits for '34203046[pmid] AND (DST OR dystonin)'; showing 0 (PubMed read it as: 34203046[UID] AND ("j diabetes sci technol"[Journal] OR "j bras doencas sex transm"[Journal] OR "dst"[All Fields] OR ("dystonin"[Supplementary Concept] OR "dystonin"[All Fields] OR "dst protein human"[Supplementary Concept] OR "dst protein human"[All Fields] OR "dystonin"[MeSH Terms])))
+
+QUERY 37431644[pmid] AND ("lethal congenital contracture" OR LCCS OR "congenital myopathy")
+0 PubMed hits for '37431644[pmid] AND ("lethal congenital contracture" OR LCCS OR "congenital myopathy")'; showing 0 (PubMed read it as: 37431644[UID] AND ("lethal congenital contracture"[All Fields] OR ("lethal congenital contracture syndrome 1"[Supplementary Concept] OR "lethal congenital contracture syndrome 1"[All Fields] OR "lccs"[All Fields]) OR "congenital myopathy"[All Fields]))
+
+QUERY 40497796[pmid] AND (arthrogryposis OR "lethal congenital contracture" OR LCCS)
+1 PubMed hits for '40497796[pmid] AND (arthrogryposis OR "lethal congenital contracture" OR LCCS)'; showing 1 (PubMed read it as: 40497796[UID] AND ("arthrogryposis"[MeSH Terms] OR "arthrogryposis"[All Fields] OR "arthrogryposes"[All Fields] OR "lethal congenital contracture"[All Fields] OR ("lethal congenital contracture syndrome 1"[Supplementary Concept] OR "lethal congenital contracture syndrome 1"[All Fields] OR "lccs"[All Fields])))
+{"pmid": "40497796", "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.", "first_author": "Jacob M", "year": "2026", "journal": "Brain", "doi": "10.1093/brain/awaf227", "pubtype": ["Journal Article"]}
+
+QUERY (DST[tiab] OR dystonin[tiab]) AND "fetal akinesia"[tiab]
+0 PubMed hits for '(DST[tiab] OR dystonin[tiab]) AND "fetal akinesia"[tiab]'; showing 0 (PubMed read it as: ("DST"[Title/Abstract] OR "dystonin"[Title/Abstract]) AND "fetal akinesia"[Title/Abstract])
+
+QUERY ("dystonin"[tiab] OR DST[tiab]) AND "lethal congenital contracture syndrome"[tiab]
+1 PubMed hits for '("dystonin"[tiab] OR DST[tiab]) AND "lethal congenital contracture syndrome"[tiab]'; showing 1 (PubMed read it as: ("dystonin"[Title/Abstract] OR "DST"[Title/Abstract]) AND "lethal congenital contracture syndrome"[Title/Abstract])
+{"pmid": "40497796", "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.", "first_author": "Jacob M", "year": "2026", "journal": "Brain", "doi": "10.1093/brain/awaf227", "pubtype": ["Journal Article"]}
+
+DETAIL 404
+fetched 1 of 1 PMIDs
+{"pmid": "40497796", "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.", "authors": ["Jacob M", "K\u00f6lbel H", "Harrer P", "Kopajtich R", "Munot P", "Achleitner MT", "et al."], "year": "2026", "journal": "Brain : a journal of neurology", "doi": "10.1093/brain/awaf227", "pubtype": ["Journal Article"], "mesh": ["Humans", "Male", "Female", "Child, Preschool", "Infant", "Child", "Adult", "Muscle, Skeletal", "Adolescent", "Infant, Newborn", "Alleles", "Young Adult", "Muscular Diseases", "Protein Isoforms", "Mutation"], "abstract": "The dystonin gene (DST) encodes three major isoforms, DST-a, DST-b and DST-e. Biallelic pathogenic variants in DST have previously been associated with two allelic monogenic disorders: hereditary sensory
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Criteria fixed: include LCCS12 papers reporting affected people (including alternate names), supporting DST causation, or specifically reviewing the disorder; exclude clearly different disorders/unrelated DST work. Inclusion list: PMID 37431644 (Capri 2023), the key direct alternate-label report of DST-associated neurogenic arthrogryposis; PMID 40497796 (Jacob 2026), a DST-b congenital-myopathy/arthrogryposis spectrum study that explicitly indexes LCCS; PMID 40356365 (Haliloglu 2025), fetal-akinesia review citing the direct report. PMID 34203046 was excluded: broad LCCS review with no DST/dystonin PubMed match. Other retrieved neurogenic-arthrogryposis records concerned other etiologies.","hypothesis":"h5","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked related DST literature. Indirect but relevant background includes PMID 30371979 (DST neuronal isoforms, cellular mechanism in HSAN-VI), PMID 28468842 (DST HSAN-VI family plus neuron assays), PMID 29982604 (dystonin mouse/isoform model), and PMID 41253761 (DST HSAN family). These establish DST isoform/neuromuscular biology but do not report LCCS12-labelled patients. PMID 40497796 is the closest newer clinical-spectrum paper and was retained in the inclusive list.","hypothesis":"h6","done":true}],"observations":[{"content":"Exact current-name searching returned no LCCS12 record, whereas the DST plus arthrogryposis search returned PMID 37431644. Its fetched record identifies humans, pregnancy, arthrogryposis, dystonin, protein isoforms and HSAN; its title gives the alternate phenotype label “neurogenic arthrogryposis multiplex congenita.”","region":"patient_reports","sources":["PMID:37431644"],"verdicts":[{"hypothesis":"h5","relation":"supports","why":"The direct DST patient report is indexed under an alternate phenotype label rather than LCCS12."},{"hypothesis":"h6","relation":"neutral","why":"This is direct clinical/genetic evidence, not indirect biology."}]},{"content":"Citation follow-up from the Capri report found three later citing records: a broad AMC review (PMID 42353834), a DST HSAN family report (PMID 41253761), and a fetal-akinesia review (PMID 40356365); no further LCCS12-labelled patient/family paper was found. PMID 40356365 was retained as a disease-spectrum review; PMID 41253761 is indirect HSAN evidence.","region":"patient_reports","sources":["PMID:37431644","PMID:40356365","PMID:41253761"],"verdicts":[{"hypothesis":"h5","relation":"supports","why":"The direct report’s citation network did not reveal a second LCCS12-specific patient report."},{"hypothesis":"h6","relation":"supports","why":"It contains an indirect DST/HSAN family paper and a broader fetal-akinesia review rather than additional explicit LCCS12 cases."}]},{"content":"PMID 40497796 is a 2026 human DST-b congenital-myopathy study; its PubMed record is retrieved by an LCCS/arthrogryposis intersection and describes DST isoforms and biallelic pathogenic variants. It is relevant to the DST phenotype spectrum but its title is not LCCS12 and it does not displace the Capri paper as the alternate-label direct report.","region":"functional_genetic","sources":["PMID:40497796"],"verdicts":[{"hypothesis":"h5","relation":"supports","why":"This later spectrum paper is not a second alternate-label LCCS12-defining report."},{"hypothesis":"h6","relation":"supports","why":"It supplies closely related DST isoform/genotype evidence rather than an explicitly named LCCS12 case report."}]},{"content":"Functional/related-phenotype retrievals identify DST neuronal-isoform cellular work in HSAN-VI (PMID 30371979), a DST HSAN-VI family with induced-neuron work (PMID 28468842), and a dystonin mouse isoform model (PMID 29982604). Their titles, MeSH terms, and abstracts concern HSAN-VI/dystonin mechanisms, not LCCS12 patients.","region":"functional_genetic","sources":["PMID:30371979","PMID:28468842","PMID:29982604"],"verdicts":[{"hypothesis":"h5","relation":"neutral","why":"These papers neither add nor contradict the count of direct LCCS12 reports."},{"hypothesis":"h6","relation":"supports","why":"They demonstrate the expected indirect DST biology and related neuromuscular literature."}]}]}
+tokens used
+28,260
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Criteria fixed: include LCCS12 papers reporting affected people (including alternate names), supporting DST causation, or specifically reviewing the disorder; exclude clearly different disorders/unrelated DST work. Inclusion list: PMID 37431644 (Capri 2023), the key direct alternate-label report of DST-associated neurogenic arthrogryposis; PMID 40497796 (Jacob 2026), a DST-b congenital-myopathy/arthrogryposis spectrum study that explicitly indexes LCCS; PMID 40356365 (Haliloglu 2025), fetal-akinesia review citing the direct report. PMID 34203046 was excluded: broad LCCS review with no DST/dystonin PubMed match. Other retrieved neurogenic-arthrogryposis records concerned other etiologies.","hypothesis":"h5","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked related DST literature. Indirect but relevant background includes PMID 30371979 (DST neuronal isoforms, cellular mechanism in HSAN-VI), PMID 28468842 (DST HSAN-VI family plus neuron assays), PMID 29982604 (dystonin mouse/isoform model), and PMID 41253761 (DST HSAN family). These establish DST isoform/neuromuscular biology but do not report LCCS12-labelled patients. PMID 40497796 is the closest newer clinical-spectrum paper and was retained in the inclusive list.","hypothesis":"h6","done":true}],"observations":[{"content":"Exact current-name searching returned no LCCS12 record, whereas the DST plus arthrogryposis search returned PMID 37431644. Its fetched record identifies humans, pregnancy, arthrogryposis, dystonin, protein isoforms and HSAN; its title gives the alternate phenotype label “neurogenic arthrogryposis multiplex congenita.”","region":"patient_reports","sources":["PMID:37431644"],"verdicts":[{"hypothesis":"h5","relation":"supports","why":"The direct DST patient report is indexed under an alternate phenotype label rather than LCCS12."},{"hypothesis":"h6","relation":"neutral","why":"This is direct clinical/genetic evidence, not indirect biology."}]},{"content":"Citation follow-up from the Capri report found three later citing records: a broad AMC review (PMID 42353834), a DST HSAN family report (PMID 41253761), and a fetal-akinesia review (PMID 40356365); no further LCCS12-labelled patient/family paper was found. PMID 40356365 was retained as a disease-spectrum review; PMID 41253761 is indirect HSAN evidence.","region":"patient_reports","sources":["PMID:37431644","PMID:40356365","PMID:41253761"],"verdicts":[{"hypothesis":"h5","relation":"supports","why":"The direct report’s citation network did not reveal a second LCCS12-specific patient report."},{"hypothesis":"h6","relation":"supports","why":"It contains an indirect DST/HSAN family paper and a broader fetal-akinesia review rather than additional explicit LCCS12 cases."}]},{"content":"PMID 40497796 is a 2026 human DST-b congenital-myopathy study; its PubMed record is retrieved by an LCCS/arthrogryposis intersection and describes DST isoforms and biallelic pathogenic variants. It is relevant to the DST phenotype spectrum but its title is not LCCS12 and it does not displace the Capri paper as the alternate-label direct report.","region":"functional_genetic","sources":["PMID:40497796"],"verdicts":[{"hypothesis":"h5","relation":"supports","why":"This later spectrum paper is not a second alternate-label LCCS12-defining report."},{"hypothesis":"h6","relation":"supports","why":"It supplies closely related DST isoform/genotype evidence rather than an explicitly named LCCS12 case report."}]},{"content":"Functional/related-phenotype retrievals identify DST neuronal-isoform cellular work in HSAN-VI (PMID 30371979), a DST HSAN-VI family with induced-neuron work (PMID 28468842), and a dystonin mouse isoform model (PMID 29982604). Their titles, MeSH terms, and abstracts concern HSAN-VI/dystonin mechanisms, not LCCS12 patients.","region":"functional_genetic","sources":["PMID:30371979","PMID:28468842","PMID:29982604"],"verdicts":[{"hypothesis":"h5","relation":"neutral","why":"These papers neither add nor contradict the count of direct LCCS12 reports."},{"hypothesis":"h6","relation":"supports","why":"They demonstrate the expected indirect DST biology and related neuromuscular literature."}]}]}

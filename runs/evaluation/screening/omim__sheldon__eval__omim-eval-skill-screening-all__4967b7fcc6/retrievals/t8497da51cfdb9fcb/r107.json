@@ -1,0 +1,24 @@
+{
+  "id": "r107",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "NRAP[tiab] AND (\"gene-disease\"[tiab] OR \"gene disease\"[tiab] OR curation[tiab] OR validity[tiab] OR assessment[tiab]) AND cardiomyopathy[tiab]",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for 'NRAP[tiab] AND (\"gene-disease\"[tiab] OR \"gene disease\"[tiab] OR curation[tiab] OR validity[tiab] OR assessment[tiab]) AND cardiomyopathy[tiab]'; showing 1 (PubMed read it as: \"NRAP\"[Title/Abstract] AND (\"gene-disease\"[Title/Abstract] OR \"gene-disease\"[Title/Abstract] OR \"curation\"[Title/Abstract] OR \"validity\"[Title/Abstract] OR \"assessment\"[Title/Abstract]) AND \"cardiomyopathy\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42708185",
+      "title": "An Updated Evidence Assessment of the Genetic Causes of Dilated Cardiomyopathy.",
+      "first_author": "Jordan E",
+      "year": "2026",
+      "journal": "Circulation",
+      "doi": "10.1161/CIRCULATIONAHA.126.080302",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

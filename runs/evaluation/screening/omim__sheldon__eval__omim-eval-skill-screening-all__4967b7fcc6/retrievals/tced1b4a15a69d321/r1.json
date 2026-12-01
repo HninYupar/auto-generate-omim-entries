@@ -1,0 +1,135 @@
+{
+  "id": "r1",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TUBB3[gene] AND (CFEOM OR \"congenital fibrosis of extraocular muscles\" OR oculomotor neuropathy OR strabismus OR anosmia OR developmental delay)",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "74 PubMed hits for 'TUBB3[gene] AND (CFEOM OR \"congenital fibrosis of extraocular muscles\" OR oculomotor neuropathy OR strabismus OR anosmia OR developmental delay)'; showing 10 (PubMed read it as: (\"tubb3 protein human\"[Supplementary Concept] OR \"tubb3 protein human\"[All Fields] OR \"tubb3\"[All Fields]) AND (\"congenital fibrosis of the extraocular muscles\"[Supplementary Concept] OR \"congenital fibrosis of the extraocular muscles\"[All Fields] OR \"cfeom\"[All Fields] OR \"congenital fibrosis of extraocular muscles\"[All Fields] OR (\"oculomotor nerve diseases\"[MeSH Terms] OR (\"oculomotor\"[All Fields] AND \"nerve\"[All Fields] AND \"diseases\"[All Fields]) OR \"oculomotor nerve diseases\"[All Fields] OR (\"oculomotor\"[All Fields] AND \"neuropathy\"[All Fields]) OR \"oculomotor neuropathy\"[All Fields]) OR (\"strabismus\"[MeSH Terms] OR \"strabismus\"[All Fields]) OR (\"anosmia\"[MeSH Terms] OR \"anosmia\"[All Fields] OR \"anosmias\"[All Fields]) OR ((\"developmental\"[All Fields] OR \"developmentally\"[All Fields]) AND (\"delay\"[All Fields] OR \"delayed\"[All Fields] OR \"delaying\"[All Fields] OR \"delays\"[All Fields]))))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "22398400",
+      "title": "Human disorders of axon guidance.",
+      "first_author": "Nugent AA",
+      "year": "2012",
+      "journal": "Curr Opin Neurobiol",
+      "doi": "10.1016/j.conb.2012.02.006",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "37600020",
+      "title": "TUBB3 and KIF21A in neurodevelopment and disease.",
+      "first_author": "Puri D",
+      "year": "2023",
+      "journal": "Front Neurosci",
+      "doi": "10.3389/fnins.2023.1226181",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "33921132",
+      "title": "TUBB3 M323V Syndrome Presents with Infantile Nystagmus.",
+      "first_author": "Jin S",
+      "year": "2021",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes12040575",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "20301522",
+      "title": "Congenital Fibrosis of the Extraocular Muscles Overview.",
+      "first_author": "Adam MP",
+      "year": "1993",
+      "journal": "",
+      "doi": "",
+      "pubtype": [
+        "Review"
+      ]
+    },
+    {
+      "pmid": "40238785",
+      "title": "Identifying putative substrates of Calpain-15 in neurodevelopment.",
+      "first_author": "Zha C",
+      "year": "2025",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0319489",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34435630",
+      "title": "TUBB3 E410K Syndrome With Childhood-Onset Nonalcoholic Steatohepatitis.",
+      "first_author": "Mori J",
+      "year": "2022",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/clinem/dgab628",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40362454",
+      "title": "The Etiology of Moebius Syndrome-Making the Case for Animal Models.",
+      "first_author": "Tracicaru MP",
+      "year": "2025",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms26094217",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "39148141",
+      "title": "Clinical and genetic characteristics of Chinese patients with congenital fibrosis of the extraocular muscles.",
+      "first_author": "Wu J",
+      "year": "2024",
+      "journal": "Orphanet J Rare Dis",
+      "doi": "10.1186/s13023-024-03206-w",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41870107",
+      "title": "Update on Congenital Cranial Dysinnervation Disorders (CCDDs).",
+      "first_author": "Aufderheide K",
+      "year": "2026",
+      "journal": "Int Ophthalmol Clin",
+      "doi": "10.1097/IIO.0000000000000602",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "42472988",
+      "title": "Genotypic and phenotypic heterogeneity in tubulinopathies: insights from a Turkish multicenter cohort.",
+      "first_author": "Alt\u0131nta\u015f M",
+      "year": "2026",
+      "journal": "Neurol Sci",
+      "doi": "10.1007/s10072-026-09258-z",
+      "pubtype": [
+        "Journal Article",
+        "Multicenter Study"
+      ]
+    }
+  ]
+}

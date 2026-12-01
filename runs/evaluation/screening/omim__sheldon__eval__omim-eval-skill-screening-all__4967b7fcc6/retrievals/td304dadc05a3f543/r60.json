@@ -1,0 +1,49 @@
+{
+  "id": "r60",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "\"SNX27\"[tiab] AND (\"myoclonic epilepsy\"[tiab] OR neurodegeneration[tiab] OR \"subcortical brain\"[tiab])",
+    "max_results": 50,
+    "sort": "date"
+  },
+  "summary": "3 PubMed hits for '\"SNX27\"[tiab] AND (\"myoclonic epilepsy\"[tiab] OR neurodegeneration[tiab] OR \"subcortical brain\"[tiab])'; showing 3 (PubMed read it as: \"SNX27\"[Title/Abstract] AND (\"myoclonic epilepsy\"[Title/Abstract] OR \"neurodegeneration\"[Title/Abstract] OR \"subcortical brain\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "31721175",
+      "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.",
+      "first_author": "Parente DJ",
+      "year": "2020",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.13675",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40920104",
+      "title": "PI(3)P coordinates SNX17- and SNX27-dependent protein recycling for long-term synaptic plasticity.",
+      "first_author": "Rivero-R\u00edos P",
+      "year": "2025",
+      "journal": "J Cell Biol",
+      "doi": "10.1083/jcb.202411198",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "25894286",
+      "title": "A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.",
+      "first_author": "Damseh N",
+      "year": "2015",
+      "journal": "Neurogenetics",
+      "doi": "10.1007/s10048-015-0446-0",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

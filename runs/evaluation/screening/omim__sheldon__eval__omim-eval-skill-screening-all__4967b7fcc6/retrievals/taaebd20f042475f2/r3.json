@@ -1,0 +1,36 @@
+{
+  "id": "r3",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "\"lethal congenital contracture syndrome\"[tiab] OR \"fetal akinesia\"[tiab] OR arthrogryposis[tiab] AND DST",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for '\"lethal congenital contracture syndrome\"[tiab] OR \"fetal akinesia\"[tiab] OR arthrogryposis[tiab] AND DST'; showing 2 (PubMed read it as: (\"lethal congenital contracture syndrome\"[Title/Abstract] OR \"fetal akinesia\"[Title/Abstract] OR \"arthrogryposis\"[Title/Abstract]) AND (\"j diabetes sci technol\"[Journal] OR \"j bras doencas sex transm\"[Journal] OR \"dst\"[All Fields]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40497796",
+      "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.",
+      "first_author": "Jacob M",
+      "year": "2026",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awaf227",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37431644",
+      "title": "DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy.",
+      "first_author": "Capri Y",
+      "year": "2023",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.14397",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

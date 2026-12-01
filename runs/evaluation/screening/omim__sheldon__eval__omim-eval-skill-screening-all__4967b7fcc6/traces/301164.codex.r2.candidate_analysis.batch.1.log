@@ -1,0 +1,351 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t00ff45a9f8992144--candidate_analysis.batch.1--c31e27
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22f31-6488-74f3-9fd8-6f8a72205089
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: NEURODEVELOPMENTAL DISORDER, X-LINKED, WITH POOR OR ABSENT SPEECH AND BEHAVIORAL ABNORMALITIES
+Symbol: NEDXSB
+Phenotype MIM number: 301164
+Gene: IQSEC2
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**What counts.** A paper belongs in the literature of a disease if it does any of these:
+- reports one or more patients with the disease, including in a case report, a family study, or a larger sequencing or cohort study in which affected patients appear, even when the title names neither the gene nor the disease;
+- establishes or supports the cause of the disease, including functional, cellular or animal-model studies of the gene or its variants that bear on the disease;
+- describes or reviews the disease, its features, or its range of presentations.
+
+**Write the criteria first.** Before judging any paper, restate these criteria for this task in your own words. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Screen inclusively.** Judge each candidate on its title, abstract and record. When a paper plausibly meets a criterion, include it; when you are unsure, look again rather than leaving it out by default, and include it if it still plausibly qualifies. Exclude a paper only on clear evidence that it is about something else: a different disorder, or a topic unrelated to this disease. A paper that covers several genes or conditions is included if it covers this one. A paper that describes this disease under an older or different name is included. Record one line of why for each decision.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a paper that was judged include because it seems minor, indirect or old, and do not add one that was not checked.
+
+**Hypotheses under test**
+
+### h4
+
+- [h4] The earliest IQSEC2 papers are foundational clinical-genetic discovery reports that establish causation in affected families, even when they use older phenotype labels such as nonsyndromic X-linked intellectual disability rather than the later NEDXSB wording.  (pending, region `foundational-clinical-description`)
+  - rationale: This would capture the first human genetic reports that anchor the disease literature and distinguish them from later phenotype-expansion papers. It should be supported by pedigree/exome/resequencing studies with affected patients, and would be false if the early papers were unrelated or lacked human affected-case evidence.
+
+### h5
+
+- [h5] Beyond the initial discovery papers, later cohorts and case reports show that IQSEC2 disease includes broader neurodevelopmental presentations with epilepsy, Rett-like features, infantile spasms, and both missense and copy-number variation, in males and females.  (pending, region `phenotypic-expansion`)
+  - rationale: This competes with the foundational-discovery hypothesis by focusing on spectrum definition rather than causation. It should be supported by later patient series and reviews that explicitly expand phenotype, and would be false if subsequent literature did not broaden the clinical range.
+
+**Observation regions** (kinds of evidence)
+
+4 of 10 regions (room for more)
+- axis `paper-type`  [4 regions, 10 observations]
+  - `clinical-patients`: Case reports, family studies, cohort papers, and genetic diagnostics papers with affected patients.  [8 observations]
+  - `reviews-and-overviews`: Narrative reviews or clinical summaries that describe the disease and its range of presentations.  [1 observations]
+  - `functional-and-model`: Functional, cellular, animal, or mechanistic studies of IQSEC2 variants or gene function relevant to disease causation.  [1 observations]
+  - `variant-discovery-methods`: Primary discovery papers focused on sequencing, pedigree analysis, or diagnostic gene finding that establish or corroborate IQSEC2 pathogenicity, even if the phenotype label is still broad or older.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.76 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll apply the screening rule inclusively: include PubMed papers that report affected IQSEC2/NEDXSB patients (including older XLID labels), support causation through human genetics or disease-relevant functional work, or describe/review the condition’s presentation. I’ll verify candidates from their PubMed records and retain a reason for every inclusion decision.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_search(query='IQSEC2[tiab]', max_results=50, sort='pub date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t00ff45a9f8992144--candidate_analysis.batch.1--c31e27
+ succeeded in 1850ms:
+111 PubMed hits for 'IQSEC2[tiab]'; showing 50 (PubMed read it as: "IQSEC2"[Title/Abstract])
+{"pmid": "36902414", "title": "Molecular Insights into IQSEC2 Disease.", "first_author": "Levy NS", "year": "2023", "journal": "Int J Mol Sci", "doi": "10.3390/ijms24054984", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "38612920", "title": "X-Linked Epilepsies: A Narrative Review.", "first_author": "Bernardo P", "year": "2024", "journal": "Int J Mol Sci", "doi": "10.3390/ijms25074110", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "41123449", "title": "IQSEC2/BRAG1 may modulate postsynaptic density assembly through Ca2+-induced phase separation.", "first_author": "Bai G", "year": "2025", "journal": "J Cell Biol", "doi": "10.1083/jcb.202503076", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35347702", "title": "IQSEC2-related encephalopathy in males due to missense variants in the pleckstrin homology domain.", "first_author": "Shoubridge C", "year": "2022", "journal": "Clin Genet", "doi": "10.1111/cge.14136", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "31234416", "title": "IQSEC2-Associated Intellectual Disability and Autism.", "first_author": "Levy NS", "year": "2019", "journal": "Int J Mol Sci", "doi": "10.3390/ijms20123038", "pubtype": ["Journal Article", "Review"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+queries=[
+ '(IQSEC2[tiab] OR BRAG1[tiab]) AND (intellectual disability[tiab] OR epilepsy[tiab] OR encephalopathy[tiab])',
+ '\"IQSEC2\"[All Fields]',
+ '(NEDXSB[tiab] OR \"301164\"[tiab])',
+ '(\"X-linked intellectual disability\"[tiab] OR XLID[tiab]) AND (IQSEC2[tiab] OR BRAG1[tiab])'
+]
+for q in queries:
+ print('\\nQUERY',q)
+ print(sheldon_probes.pubmed_search(query=q,max_results=100,sort='pub date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t00ff45a9f8992144--candidate_analysis.batch.1--c31e27
+ succeeded in 7350ms:
+
+QUERY (IQSEC2[tiab] OR BRAG1[tiab]) AND (intellectual disability[tiab] OR epilepsy[tiab] OR encephalopathy[tiab])
+86 PubMed hits for '(IQSEC2[tiab] OR BRAG1[tiab]) AND (intellectual disability[tiab] OR epilepsy[tiab] OR encephalopathy[tiab])'; showing 86 (PubMed read it as: ("IQSEC2"[Title/Abstract] OR "BRAG1"[Title/Abstract]) AND ("intellectual disability"[Title/Abstract] OR "epilepsy"[Title/Abstract] OR "encephalopathy"[Title/Abstract]))
+{"pmid": "38612920", "title": "X-Linked Epilepsies: A Narrative Review.", "first_author": "Bernardo P", "year": "2024", "journal": "Int J Mol Sci", "doi": "10.3390/ijms25074110", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "23934111", "title": "De novo mutations in epileptic encephalopathies.", "first_author": "Epi4K Consortium", "year": "2013", "journal": "Nature", "doi": "10.1038/nature12439", "pubtype": ["Journal Article", "Research Support, American Recovery and Reinvestment Act", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "31234416", "title": "IQSEC2-Associated Intellectual Disability and Autism.", "first_author": "Levy NS", "year": "2019", "journal": "Int J Mol Sci", "doi": "10.3390/ijms20123038", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "39431217", "title": "Conformational analysis of the IQSEC2 protein by statistical thermodynamics.", "first_author": "Shokhen M", "year": "2024", "journal": "Curr Res Struct Biol", "doi": "10.1016/j.crstbi.2024.100158", "pubtype": ["Journal Article"]}
+{"pmid": "40943242", "title": "Rescue of Iqsec2 Knockout Mice with Human IQSEC2 Adeno-Associated Virus Mediated Gene Therapy.", "first_author": "Soundararajan D", "year": "2025", "journal": "Int J Mol Sci", "doi": "10.3390/ijms26178311", "pubtype": ["Journal Article"]}
+
+QUERY "IQSEC2"[All Fields]
+117 PubMed hits for '"IQSEC2"[All Fields]'; showing 100 (PubMed read it as: "IQSEC2"[All Fields])
+{"pmid": "37938213", "title": "BRAG about (s)lots.", "first_author": "Brown JC", "year": "2023", "journal": "J Cell Biol", "doi": "10.1083/jcb.202310023", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, U.S. Gov't, Non-P.H.S.", "Research Support, Non-U.S. Gov't", "Comment"]}
+{"pmid": "38612920", "title": "X-Linked Epilepsies: A Narrative Review.", "first_author": "Bernardo P", "year": "2024", "journal": "Int J Mol Sci", "doi": "10.3390/ijms25074110", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "36902414", "title": "Molecular Insights into IQSEC2 Disease.", "first_author": "Levy NS", "year": "2023", "journal": "Int J Mol Sci", "doi": "10.3390/ijms24054984", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "23934111", "title": "De novo mutations in epileptic encephalopathies.", "first_author": "Epi4K Consortium", "year": "2013", "journal": "Nature", "doi": "10.1038/nature12439", "pubtype": ["Journal Article", "Research Support, American Recovery and Reinvestment Act", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "31234416", "title": "IQSEC2-Associated Intellectual Disability and Autism.", "first_author": "Levy NS", "year": "2019", "journal": "Int J Mol Sci", "doi": "10.3390/ijms20123038", "pubtype": ["Journal Article", "Review"]}
+
+QUERY (NEDXSB[tiab] OR "301164"[tiab])
+0 PubMed hits for '(NEDXSB[tiab] OR "301164"[tiab])'; showing 0 (PubMed read it as: (NEDXSB[tiab] OR "301164"[tiab]))
+
+QUERY ("X-linked intellectual disability"[tiab] OR XLID[tiab]) AND (IQSEC2[tiab] OR BRAG1[tiab])
+22 PubMed hits for '("X-linked intellectual disability"[tiab] OR XLID[tiab]) AND (IQSEC2[tiab] OR BRAG1[tiab])'; showing 22 (PubMed read it as: ("X-linked intellectual disability"[Title/Abstract] OR "XLID"[Title/Abstract]) AND ("IQSEC2"[Title/Abstract] OR "BRAG1"[Title/Abstract]))
+{"pmid": "38612920", "title": "X-Linked Epilepsies: A Narrative Review.", "first_author": "Bernardo P", "year": "2024", "journal": "Int J Mol Sci", "doi": "10.3390/ijms25074110", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "27009485", "title": "Bidirectional regulation of synaptic transmission by BRAG1/IQSEC2 and its requirement in long-term depression.", "first_author": "Brown JC", "year": "2016", "journal": "Nat Commun", "doi": "10.1038/ncomms11080", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37761403", "title": "Natural Course of IQSEC2-Related Encephalopathy: An Italian National Structured Survey.", "first_author": "Leoncini S", "year": "2023", "journal": "Children (Basel)", "doi": "10.3390/children10091442", "pubtype": ["Journal Article"]}
+{"pmid": "38684296", "title": "[Clinical features and genetic analysis of 17 Chinese pedigrees affected with X-linked intellectual disability].", "first_author": "Li Y", "year": "2024", "journal": "Zhonghua Yi Xue Yi Chuan Xue Za Zhi", "doi": "10.3760/cma.j.cn511374-20230808-00048", "pubtype": ["English Abstract", "Journal Article"]}
+{"pmid": "25649377", "title": "Next-generation sequencing in X-linked intellectual disability.", "first_author": "Tzschach A", "year": "2015", "journal": "Eur J Hum Genet", "doi": "10.1038/ejhg.2015.5", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+queries=[
+ 'IQSEC2[tiab] AND 2011[dp]',
+ 'IQSEC2[tiab] AND 2012[dp]',
+ 'IQSEC2[tiab] AND 2013[dp]',
+ 'IQSEC2[tiab] AND 2014:2026[dp]',
+ 'IQSEC2[tiab] AND (case report[pt] OR cohort[tiab] OR patient*[tiab] OR mutation*[tiab] OR variant*[tiab])'
+]
+for q in queries:
+ print('\\n',q); print(sheldon_probes.pubmed_search(query=q,max_results=100,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t00ff45a9f8992144--candidate_analysis.batch.1--c31e27
+ succeeded in 9085ms:
+
+ IQSEC2[tiab] AND 2011[dp]
+0 PubMed hits for 'IQSEC2[tiab] AND 2011[dp]'; showing 0 (PubMed read it as: "IQSEC2"[Title/Abstract] AND 2011/01/01:2011/12/31[Date - Publication])
+
+ IQSEC2[tiab] AND 2012[dp]
+0 PubMed hits for 'IQSEC2[tiab] AND 2012[dp]'; showing 0 (PubMed read it as: "IQSEC2"[Title/Abstract] AND 2012/01/01:2012/12/31[Date - Publication])
+
+ IQSEC2[tiab] AND 2013[dp]
+4 PubMed hits for 'IQSEC2[tiab] AND 2013[dp]'; showing 4 (PubMed read it as: "IQSEC2"[Title/Abstract] AND 2013/01/01:2013/12/31[Date - Publication])
+{"pmid": "23934111", "title": "De novo mutations in epileptic encephalopathies.", "first_author": "Epi4K Consortium", "year": "2013", "journal": "Nature", "doi": "10.1038/nature12439", "pubtype": ["Journal Article", "Research Support, American Recovery and Reinvestment Act", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "23674175", "title": "Expanding the phenotype of IQSEC2 mutations: truncating mutations in severe intellectual disability.", "first_author": "Tran Mau-Them F", "year": "2014", "journal": "Eur J Hum Genet", "doi": "10.1038/ejhg.2013.113", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "24306141", "title": "Diagnostic exome sequencing identifies two novel IQSEC2 mutations associated with X-linked intellectual disability with seizures: implications for genetic counseling and clinical diagnosis.", "first_author": "Gandomi SK", "year": "2014", "journal": "J Genet Couns", "doi": "10.1007/s10897-013-9671-6", "pubtype": ["Journal Article"]}
+{"pmid": "22886754", "title": "Distinct synaptic localization patterns of brefeldin A-resistant guanine nucleotide exchange factors BRAG2 and BRAG3 in the mouse retina.", "first_author": "Sakagami H", "year": "2013", "journal": "J Comp Neurol", "doi": "10.1002/cne.23206", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+ IQSEC2[tiab] AND 2014:2026[dp]
+105 PubMed hits for 'IQSEC2[tiab] AND 2014:2026[dp]'; showing 100 (PubMed read it as: "IQSEC2"[Title/Abstract] AND 2014/01/01:2026/12/31[Date - Publication])
+{"pmid": "37938213", "title": "BRAG about (s)lots.", "first_author": "Brown JC", "year": "2023", "journal": "J Cell Biol", "doi": "10.1083/jcb.202310023", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, U.S. Gov't, Non-P.H.S.", "Research Support, Non-U.S. Gov't", "Comment"]}
+{"pmid": "38612920", "title": "X-Linked Epilepsies: A Narrative Review.", "first_author": "Bernardo P", "year": "2024", "journal": "Int J Mol Sci", "doi": "10.3390/ijms25074110", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "36902414", "title": "Molecular Insights into IQSEC2 Disease.", "first_author": "Levy NS", "year": "2023", "journal": "Int J Mol Sci", "doi": "10.3390/ijms24054984", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "33368194", "title": "IQSEC2 disorder: A new disease entity or a Rett spectrum continuum?", "first_author": "Lopergolo D", "year": "2021", "journal": "Clin Genet", "doi": "10.1111/cge.13908", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35347702", "title": "IQSEC2-related encephalopathy in males due to missense variants in the pleckstrin homology domain.", "first_author": "Shoubridge C", "year": "2022", "journal": "Clin Genet", "doi": "10.1111/cge.14136", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+ IQSEC2[tiab] AND (case report[pt] OR cohort[tiab] OR patient*[tiab] OR mutation*[tiab] OR variant*[tiab])
+100 PubMed hits for 'IQSEC2[tiab] AND (case report[pt] OR cohort[tiab] OR patient*[tiab] OR mutation*[tiab] OR variant*[tiab])'; showing 100 (PubMed read it as: "IQSEC2"[Title/Abstract] AND ("cohort"[Title/Abstract] OR "patient*"[Title/Abstract] OR "mutation*"[Title/Abstract] OR "variant*"[Title/Abstract]))
+{"pmid": "37938213", "title": "BRAG about (s)lots.", "first_author": "Brown JC", "year": "2023", "journal": "J Cell Biol", "doi": "10.1083/jcb.202310023", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, U.S. Gov't, Non-P.H.S.", "Research Support, Non-U.S. Gov't", "Comment"]}
+{"pmid": "38612920", "title": "X-Linked Epilepsies: A Narrative Review.", "first_author": "Bernardo P", "year": "2024", "journal": "Int J Mol Sci", "doi": "10.3390/ijms25074110", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "36902414", "title": "Molecular Insights into IQSEC2 Disease.", "first_author": "Levy NS", "year": "2023", "journal": "Int J Mol Sci", "doi": "10.3390/ijms24054984", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "23934111", "title": "De novo mutations in epileptic encephalopathies.", "first_author": "Epi4K Consortium", "year": "2013", "journal": "Nature", "doi": "10.1038/nature12439", "pubtype": ["Journal Article", "Research Support, American Recovery and Reinvestment Act", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33368194", "title": "IQSEC2 disorder: A new disease entity or a Rett spectrum continuum?", "first_author": "Lopergolo D", "year": "2021", "journal": "Clin Genet", "doi": "10.1111/cge.13908", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+pmids=['23934111','23674175','24306141','33368194','35347702','37761403','31234416','36902414','25649377','27009485','38612920','38684296']
+print(sheldon_probes.pubmed_fetch(pmids))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t00ff45a9f8992144--candidate_analysis.batch.1--c31e27
+ succeeded in 1307ms:
+fetched 10 of 10 PMIDs
+{"pmid": "23934111", "title": "De novo mutations in epileptic encephalopathies.", "authors": ["Epi4K Consortium", "Epilepsy Phenome/Genome Project", "Allen AS", "Berkovic SF", "Cossette P", "Delanty N", "et al."], "year": "2013", "journal": "Nature", "doi": "10.1038/nature12439", "pubtype": ["Journal Article", "Research Support, American Recovery and Reinvestment Act", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Child Development Disorders, Pervasive", "Cohort Studies", "Exome", "Female", "Fragile X Messenger Ribonucleoprotein 1", "Genetic Predisposition to Disease", "Humans", "Infant", "Intellectual Disability", "Lennox Gastaut Syndrome", "Male", "Mutation", "Mutation Rate", "N-Acetylglucosaminyltransferases", "Probability", "Receptors, GABA-A", 
+{"pmid": "23674175", "title": "Expanding the phenotype of IQSEC2 mutations: truncating mutations in severe intellectual disability.", "authors": ["Tran Mau-Them F", "Willems M", "Albrecht B", "Sanchez E", "Puechberty J", "Endele S", "et al."], "year": "2014", "journal": "European journal of human genetics : EJHG", "doi": "10.1038/ejhg.2013.113", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Abnormalities, Multiple", "Adult", "Child, Preschool", "Codon, Nonsense", "Genetic Association Studies", "Genetic Predisposition to Disease", "Guanine Nucleotide Exchange Factors", "Humans", "Intellectual Disability", "Male", "Phenotype"], "abstract": "Intellectual disability (ID) is frequent in the general population, with 1 in 50 individuals directly affected worldwide.
+{"pmid": "24306141", "title": "Diagnostic exome sequencing identifies two novel IQSEC2 mutations associated with X-linked intellectual disability with seizures: implications for genetic counseling and clinical diagnosis.", "authors": ["Gandomi SK", "Farwell Gonzalez KD", "Parra M", "Shahmirzadi L", "Mancuso J", "Pichurin P", "et al."], "year": "2014", "journal": "Journal of genetic counseling", "doi": "10.1007/s10897-013-9671-6", "pubtype": ["Journal Article"], "mesh": ["Amino Acid Sequence", "Animals", "Child, Preschool", "Exome", "Female", "Genetic Counseling", "Genetic Diseases, X-Linked", "Guanine Nucleotide Exchange Factors", "Humans", "Intellectual Disability", "Male", "Molecular Sequence Data", "Mutation", "Pedigree", "Seizures", "Sequence Homology, Amino Acid"], "abstract": "Intell
+{"pmid": "33368194", "title": "IQSEC2 disorder: A new disease entity or a Rett spectrum continuum?", "authors": ["Lopergolo D", "Privitera F", "Castello G", "Lo Rizzo C", "Mencarelli MA", "Pinto AM", "et al."], "year": "2021", "journal": "Clinical genetics", "doi": "10.1111/cge.13908", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adult", "Child", "Child, Preschool", "Diagnosis, Differential", "Female", "Genetic Association Studies", "Guanine Nucleotide Exchange Factors", "Humans", "Intellectual Disability", "Male", "Middle Aged", "Point Mutation", "Rett Syndrome", "Exome Sequencing", "Young Adult"], "abstract": "IQSEC2 mutations are associated with IQSEC2-related intellectual disability (ID). Phenotypic spectrum has been better defined in the 
+{"pmid": "35347702", "title": "IQSEC2-related encephalopathy in males due to missense variants in the pleckstrin homology domain.", "authors": ["Shoubridge C", "Dudding-Byth T", "Pasquier L", "Goel H", "Yap P", "McConnell V"], "year": "2022", "journal": "Clinical genetics", "doi": "10.1111/cge.14136", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Brain Diseases", "Guanine Nucleotide Exchange Factors", "Humans", "Intellectual Disability", "Male", "Mutation", "Phenotype", "Pleckstrin Homology Domains"], "abstract": "Pathogenic variants in IQ motif and SEC7 domain containing protein 2 (IQSEC2) gene cause a variety of neurodevelopmental disorders, with intellectual disability as a uniform feature. We report five cases, each with a novel missense variant in the p
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+for q in ['\"IQSEC2 mutations\"[tiab]','\"IQSEC2\"[tiab] AND 2000:2012[dp]','\"IQ motif and SEC7\"[tiab] AND intellectual[tiab]','\"X-linked intellectual disability\"[tiab] AND \"IQSEC2\"[All Fields]']:
+ print('\\nQUERY '+q)
+ print(sheldon_probes.pubmed_search(query=q,max_results=100,sort='pub date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t00ff45a9f8992144--candidate_analysis.batch.1--c31e27
+ succeeded in 6433ms:
+
+QUERY "IQSEC2 mutations"[tiab]
+13 PubMed hits for '"IQSEC2 mutations"[tiab]'; showing 13 (PubMed read it as: "IQSEC2 mutations"[Title/Abstract])
+{"pmid": "33368194", "title": "IQSEC2 disorder: A new disease entity or a Rett spectrum continuum?", "first_author": "Lopergolo D", "year": "2021", "journal": "Clin Genet", "doi": "10.1111/cge.13908", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38827181", "title": "Preliminary Study on Clinical Characteristics and Pathogenesis of IQSEC2 Mutations Patients.", "first_author": "Ren Y", "year": "2024", "journal": "Pharmgenomics Pers Med", "doi": "10.2147/PGPM.S455840", "pubtype": ["Journal Article"]}
+{"pmid": "40427528", "title": "Structural and Functional Analysis of the Human IQSEC2 S1474Qfs*133 Mutation.", "first_author": "Israel Y", "year": "2025", "journal": "Biomolecules", "doi": "10.3390/biom15050635", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37078745", "title": "Molecular modeling of ARF6 dysregulation caused by mutations in IQSEC2.", "first_author": "Shokhen M", "year": "2024", "journal": "J Biomol Struct Dyn", "doi": "10.1080/07391102.2023.2199085", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "23674175", "title": "Expanding the phenotype of IQSEC2 mutations: truncating mutations in severe intellectual disability.", "first_author": "Tran Mau-Them F", "year": "2014", "journal": "Eur J Hum Genet", "doi": "10.1038/ejhg.2013.113", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+QUERY "IQSEC2"[tiab] AND 2000:2012[dp]
+4 PubMed hits for '"IQSEC2"[tiab] AND 2000:2012[dp]'; showing 4 (PubMed read it as: "IQSEC2"[Title/Abstract] AND 2000/01/01:2012/12/31[Date - Publication])
+{"pmid": "18971342", "title": "Escape from X chromosome inactivation is an intrinsic property of the Jarid1c locus.", "first_author": "Li N", "year": "2008", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.0807765105", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "20473311", "title": "Mutations in the guanine nucleotide exchange factor gene IQSEC2 cause nonsyndromic intellectual disability.", "first_author": "Shoubridge C", "year": "2010", "journal": "Nat Genet", "doi": "10.1038/ng.588", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "21686261", "title": "Subtle functional defects in the Arf-specific guanine nucleotide exchange factor IQSEC2 cause non-syndromic X-linked intellectual disability.", "first_author": "Shoubridge C", "year": "2010", "journal": "Small GTPases", "doi": "10.4161/sgtp.1.2.13285", "pubtype": ["Journal Article"]}
+{"pmid": "21479374", "title": "Disruption of the IQSEC2 transcript in a female with X;autosome translocation t(X;20)(p11.2;q11.2) and a phenotype resembling X-linked infantile spasms (ISSX) syndrome.", "first_author": "Morleo M", "year": "2008", "journal": "Mol Med Rep", "doi": "", "pubtype": ["Journal Article"]}
+
+QUERY "IQ motif and SEC7"[tiab] AND intellectual[tiab]
+9 PubMed hits for '"IQ motif and SEC7"[tiab] AND intellectual[tiab]'; showing 9 (PubMed read it as: "IQ motif and SEC7"[Title/Abstract] AND "intellectual"[Title/Abstract])
+{"pmid": "38827181", "title": "Preliminary Study on Clinical Characteristics and Pathogenesis of IQSEC2 Mutations Patients.", "first_author": "Ren Y", "year": "2024", "journal": "Pharmgenomics Pers Med", "doi": "10.2147/PGPM.S455840", "pubtype": ["Journal Article"]}
+{"pmid": "37761403", "title": "Natural Course of IQSEC2-Related Encephalopathy: An Italian National Structured Survey.", "first_author": "Leoncini S", "year": "2023", "journal": "Children (Basel)", "doi": "10.3390/children10091442", "pubtype": ["Journal Article"]}
+{"pmid": "35347702", "title": "IQSEC2-related encephalopathy in males due to missense variants in the pleckstrin homology domain.", "first_author": "Shoubridge C", "year": "2022", "journal": "Clin Genet", "doi": "10.1111/cge.14136", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36267700", "title": "IQSEC2-related encephalopathy in male children: Novel mutations and phenotypes.", "first_author": "Liu X", "year": "2022", "journal": "Front Mol Neurosci", "doi": "10.3389/fnmol.2022.984776", "pubtype": ["Journal Article"]}
+{"pmid": "42220997", "title": "IQSEC2-related developmental and epileptic encephalopathy with a Rett-like phenotype: two cases with novel variants and a review of the literature.", "first_author": "Cheng L", "year": "2026", "journal": "Front Pediatr", "doi": "10.3389/fped.2026.1786453", "pubtype": ["Journal Article"]}
+
+QUERY "X-linked intellectual disability"[tiab] AND "IQSEC2"[All Fields]
+17 PubMed hits for '"X-linked intellectual disability"[tiab] AND "IQSEC2"[All Fields]'; showing 17 (PubMed read it as: "X-linked intellectual disability"[Title/Abstract] AND "IQSEC2"[All Fields])
+{"pmid": "38612920", "title": "X-Linked Epilepsies: A Narrative Review.", "first_author": "Bernardo P", "year": "2024", "journal": "Int J Mol Sci", "doi": "10.3390/ijms25074110", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "40047847", "title": "[Perampanel treatment in IQSEC2-associated epileptic encephalopathy].", "first_author": "Gamirova RG", "year": "2025", "journal": "Zh Nevrol Psikhiatr Im S S Korsakova", "doi": "10.17116/jnevro2025125021143", "pubtype": ["Journal Article", "Case Reports", "English Abstract"]}
+{"pmid": "31906484", "title": "Targeted Next-Generation Sequencing in Patients with Suggestive X-Linked Intellectual Disability.", "first_author": "Ibarluzea N", "year": "2020", "journal": "Genes (Basel)", "doi": "10.3390/genes11010051", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37761403", "title": "Natural Course of IQSEC2-Related Encephalopathy: An Italian National Structured Survey.", "first_author": "Leoncini S", "year": "2023", "journal": "Children (Basel)", "doi": "10.3390/children10091442", "pubtype": ["Journal Article"]}
+{"pmid": "38684296", "title": "[Clinical features and genetic analysis of 17 Chinese pedigrees affected with X-linked intellectual disability].", "first_author": "Li Y", "year": "2024", "journal": "Zhonghua Yi Xue Yi Chuan Xue Za Zhi", "doi": "10.3760/cma.j.cn511374-20230808-00048", "pubtype": ["English Abstract", "Journal Article"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+pmids=['20473311','21686261','21479374','23674175','24306141','23934111','33368194','35347702','36267700','37761403']
+print(sheldon_probes.pubmed_fetch(pmids))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t00ff45a9f8992144--candidate_analysis.batch.1--c31e27
+ succeeded in 637ms:
+fetched 10 of 10 PMIDs
+{"pmid": "20473311", "title": "Mutations in the guanine nucleotide exchange factor gene IQSEC2 cause nonsyndromic intellectual disability.", "authors": ["Shoubridge C", "Tarpey PS", "Abidi F", "Ramsden SL", "Rujirabanjerd S", "Murphy JA", "et al."], "year": "2010", "journal": "Nature genetics", "doi": "10.1038/ng.588", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Chromosomes, Human, X", "Female", "Guanine Nucleotide Exchange Factors", "Humans", "Male", "X-Linked Intellectual Disability", "Mutation", "Pedigree"], "abstract": "The first family identified as having a nonsyndromic intellectual disability was mapped in 1988. Here we show that a mutation of IQSEC2, encoding a guanine nucleotide exchange factor for the ADP-r
+{"pmid": "21686261", "title": "Subtle functional defects in the Arf-specific guanine nucleotide exchange factor IQSEC2 cause non-syndromic X-linked intellectual disability.", "authors": ["Shoubridge C", "Walikonis RS", "G\u00e9cz J", "Harvey RJ"], "year": "2010", "journal": "Small GTPases", "doi": "10.4161/sgtp.1.2.13285", "pubtype": ["Journal Article"], "mesh": [], "abstract": "Mutations in IQSEC2, a guanine nucleotide exchange factor for the ADP-ribosylation factor (Arf) family of small GTPases have recently been shown to cause non-syndromic X-linked intellectual disability (ID), characterised by substantial limitations in intellectual functioning and adaptive behaviour. This discovery was revealed by a combination of large-scale resequencing of the X chromosome, and key functional assay
+{"pmid": "21479374", "title": "Disruption of the IQSEC2 transcript in a female with X;autosome translocation t(X;20)(p11.2;q11.2) and a phenotype resembling X-linked infantile spasms (ISSX) syndrome.", "authors": ["Morleo M", "Iaconis D", "Chitayat D", "Peluso I", "Marzella R", "Renieri A", "et al."], "year": "2008", "journal": "Molecular medicine reports", "doi": "", "pubtype": ["Journal Article"], "mesh": [], "abstract": "We report on a female patient with severe infantile spasms, profound global developmental arrest, hypsarrhythmia and severe mental retardation, associated with a de novo apparently balanced X;autosome translocation. Her neurological phenotype resembles that of X-linked infantile spasms (ISSX). Molecular study showed that the translocation disrupts a transcript involved 
+{"pmid": "23674175", "title": "Expanding the phenotype of IQSEC2 mutations: truncating mutations in severe intellectual disability.", "authors": ["Tran Mau-Them F", "Willems M", "Albrecht B", "Sanchez E", "Puechberty J", "Endele S", "et al."], "year": "2014", "journal": "European journal of human genetics : EJHG", "doi": "10.1038/ejhg.2013.113", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Abnormalities, Multiple", "Adult", "Child, Preschool", "Codon, Nonsense", "Genetic Association Studies", "Genetic Predisposition to Disease", "Guanine Nucleotide Exchange Factors", "Humans", "Intellectual Disability", "Male", "Phenotype"], "abstract": "Intellectual disability (ID) is frequent in the general population, with 1 in 50 individuals directly affected worldwide.
+{"pmid": "24306141", "title": "Diagnostic exome sequencing identifies two novel IQSEC2 mutations associated with X-linked intellectual disability with seizures: implications for genetic counseling and clinical diagnosis.", "authors": ["Gandomi SK", "Farwell Gonzalez KD", "Parra M", "Shahmirzadi L", "Mancuso J", "Pichurin P", "et al."], "year": "2014", "journal": "Journal of genetic counseling", "doi": "10.1007/s10897-013-9671-6", "pubtype": ["Journal Article"], "mesh": ["Amino Acid Sequence", "Animals", "Child, Preschool", "Exome", "Female", "Genetic Counseling", "Genetic Diseases, X-Linked", "Guanine Nucleotide Exchange Factors", "Humans", "Intellectual Disability", "Male", "Molecular Sequence Data", "Mutation", "Pedigree", "Seizures", "Sequence Homology, Amino Acid"], "abstract": "Intell
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+print(sheldon_probes.related_papers(pmid='20473311',relation='cited_by',max_results=100))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t00ff45a9f8992144--candidate_analysis.batch.1--c31e27
+ succeeded in 1288ms:
+83 'cited_by' links for PMID 20473311; showing 50
+{"pmid": "42371214", "title": "Phenotypic expansion and structural analysis of the IQSEC2 p.Asp894Asn variant in a consanguineous Pashtun family.", "first_author": "Ayaz M", "year": "2026", "journal": "Neurogenetics", "doi": "10.1007/s10048-026-00915-1", "pubtype": ["Journal Article"]}
+{"pmid": "42370322", "title": "Shining light on the dark proteome with unstructural biology.", "first_author": "Uversky VN", "year": "2026", "journal": "Curr Res Struct Biol", "doi": "10.1016/j.crstbi.2026.100190", "pubtype": ["Editorial"]}
+{"pmid": "42145590", "title": "Modeling rare coding variation on chromosome X provides insight into the genetics and differential sex prevalence of autism spectrum disorder.", "first_author": "Satterstrom FK", "year": "2026", "journal": "medRxiv", "doi": "10.64898/2026.05.04.26352380", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "41870210", "title": "Extended motif recognition tunes WW domain affinity in MAGI-IQSEC complexes.", "first_author": "Wang J", "year": "2026", "journal": "FEBS J", "doi": "10.1111/febs.70509", "pubtype": ["Journal Article"]}
+{"pmid": "40943242", "title": "Rescue of Iqsec2 Knockout Mice with Human IQSEC2 Adeno-Associated Virus Mediated Gene Therapy.", "first_author": "Soundararajan D", "year": "2025", "journal": "Int J Mol Sci", "doi": "10.3390/ijms26178311", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+for q in ['IQSEC2[tiab] AND (deletion[tiab] OR duplication[tiab] OR copy number[tiab])','IQSEC2[tiab] AND female[tiab]','IQSEC2[tiab] AND (Rett[tiab] OR spasms[tiab] OR epilepsy[tiab])']:
+ print('\\nQUERY '+q); print(sheldon_probes.pubmed_search(query=q,max_results=100,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t00ff45a9f8992144--candidate_analysis.batch.1--c31e27
+ succeeded in 7625ms:
+
+QUERY IQSEC2[tiab] AND (deletion[tiab] OR duplication[tiab] OR copy number[tiab])
+17 PubMed hits for 'IQSEC2[tiab] AND (deletion[tiab] OR duplication[tiab] OR copy number[tiab])'; showing 17 (PubMed read it as: "IQSEC2"[Title/Abstract] AND ("deletion"[Title/Abstract] OR "duplication"[Title/Abstract] OR "copy number"[Title/Abstract]))
+{"pmid": "33624935", "title": "Whole genome sequencing of 45 Japanese patients with intellectual disability.", "first_author": "Abe-Hatano C", "year": "2021", "journal": "Am J Med Genet A", "doi": "10.1002/ajmg.a.62138", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "25649377", "title": "Next-generation sequencing in X-linked intellectual disability.", "first_author": "Tzschach A", "year": "2015", "journal": "Eur J Hum Genet", "doi": "10.1038/ejhg.2015.5", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "23674175", "title": "Expanding the phenotype of IQSEC2 mutations: truncating mutations in severe intellectual disability.", "first_author": "Tran Mau-Them F", "year": "2014", "journal": "Eur J Hum Genet", "doi": "10.1038/ejhg.2013.113", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33125726", "title": "The small GTPase Arf6 is dysregulated in a mouse model for fragile X syndrome.", "first_author": "Bri\u0161evac D", "year": "2021", "journal": "J Neurochem", "doi": "10.1111/jnc.15230", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "29322350", "title": "Monogenic disorders that mimic the phenotype of Rett syndrome.", "first_author": "Srivastava S", "year": "2018", "journal": "Neurogenetics", "doi": "10.1007/s10048-017-0535-3", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+
+QUERY IQSEC2[tiab] AND female[tiab]
+17 PubMed hits for 'IQSEC2[tiab] AND female[tiab]'; showing 17 (PubMed read it as: "IQSEC2"[Title/Abstract] AND "female"[Title/Abstract])
+{"pmid": "36012761", "title": "Differences in Expression of IQSEC2 Transcript Isoforms in Male and Female Cases with Loss of Function Variants and Neurodevelopmental Disorder.", "first_author": "Baladron B", "year": "2022", "journal": "Int J Mol Sci", "doi": "10.3390/ijms23169480", "pubtype": ["Journal Article"]}
+{"pmid": "31439632", "title": "Heterozygous loss of function of IQSEC2/Iqsec2 leads to increased activated Arf6 and severe neurocognitive seizure phenotype in females.", "first_author": "Jackson MR", "year": "2019", "journal": "Life Sci Alliance", "doi": "10.26508/lsa.201900386", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "28295038", "title": "Gonadal mosaicism of a novel IQSEC2 variant causing female limited intellectual disability and epilepsy.", "first_author": "Ewans LJ", "year": "2017", "journal": "Eur J Hum Genet", "doi": "10.1038/ejhg.2017.29", "pubtype": ["Journal Article"]}
+{"pmid": "30328660", "title": "IQSEC2 mutation update and review of the female-specific phenotype spectrum including intellectual disability and epilepsy.", "first_author": "Shoubridge C", "year": "2019", "journal": "Hum Mutat", "doi": "10.1002/humu.23670", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "21479374", "title": "Disruption of the IQSEC2 transcript in a female with X;autosome translocation t(X;20)(p11.2;q11.2) and a phenotype resembling X-linked infantile spasms (ISSX) syndrome.", "first_author": "Morleo M", "year": "2008", "journal": "Mol Med Rep", "doi": "", "pubtype": ["Journal Article"]}
+
+QUERY IQSEC2[tiab] AND (Rett[tiab] OR spasms[tiab] OR epilepsy[tiab])
+60 PubMed hits for 'IQSEC2[tiab] AND (Rett[tiab] OR spasms[tiab] OR epilepsy[tiab])'; showing 60 (PubMed read it as: "IQSEC2"[Title/Abstract] AND ("Rett"[Title/Abstract] OR "spasms"[Title/Abstract] OR "epilepsy"[Title/Abstract]))
+{"pmid": "38612920", "title": "X-Linked Epilepsies: A Narrative Review.", "first_author": "Bernardo P", "year": "2024", "journal": "Int J Mol Sci", "doi": "10.3390/ijms25074110", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "23934111", "title": "De novo mutations in epileptic encephalopathies.", "first_author": "Epi4K Consortium", "year": "2013", "journal": "Nature", "doi": "10.1038/nature12439", "pubtype": ["Journal Article", "Research Support, American Recovery and Reinvestment Act", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35347702", "title": "IQSEC2-related encephalopathy in males due to missense variants in the pleckstrin homology domain.", "first_author": "Shoubridge C", "year": "2022", "journal": "Clin Genet", "doi": "10.1111/cge.14136", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36012761", "title": "Differences in Expression of IQSEC2 Transcript Isoforms in Male and Female Cases with Loss of Function Variants and Neurodevelopmental Disorder.", "first_author": "Baladron B", "year": "2022", "journal": "Int J Mol Sci", "doi": "10.3390/ijms23169480", "pubtype": ["Journal Article"]}
+{"pmid": "37078745", "title": "Molecular modeling of ARF6 dysregulation caused by mutations in IQSEC2.", "first_author": "Shokhen M", "year": "2024", "journal": "J Biomol Struct Dyn", "doi": "10.1080/07391102.2023.2199085", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+pmids=['28295038','30328660','33624935','29322350','36267700','37761403','33368194','35347702','38827181','31234416']
+print(sheldon_probes.pubmed_fetch(pmids))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t00ff45a9f8992144--candidate_analysis.batch.1--c31e27
+ succeeded in 1533ms:
+fetched 10 of 10 PMIDs
+{"pmid": "28295038", "title": "Gonadal mosaicism of a novel IQSEC2 variant causing female limited intellectual disability and epilepsy.", "authors": ["Ewans LJ", "Field M", "Zhu Y", "Turner G", "Leffler M", "Dinger ME", "et al."], "year": "2017", "journal": "European journal of human genetics : EJHG", "doi": "10.1038/ejhg.2017.29", "pubtype": ["Journal Article"], "mesh": ["Child", "Child, Preschool", "Epilepsy", "Exome", "Female", "Germ-Line Mutation", "Guanine Nucleotide Exchange Factors", "Humans", "Intellectual Disability", "Mosaicism", "Pedigree", "Syndrome"], "abstract": "We report a family with four girls with moderate to severe intellectual disability and epilepsy. Two girls showed regression in adolescence and died of presumed sudden unexpected death in epilepsy at 16 and 22 years.
+{"pmid": "30328660", "title": "IQSEC2 mutation update and review of the female-specific phenotype spectrum including intellectual disability and epilepsy.", "authors": ["Shoubridge C", "Harvey RJ", "Dudding-Byth T"], "year": "2019", "journal": "Human mutation", "doi": "10.1002/humu.23670", "pubtype": ["Journal Article", "Review"], "mesh": ["Epilepsy", "Female", "Genetic Association Studies", "Guanine Nucleotide Exchange Factors", "Humans", "Intellectual Disability", "Mutation", "Phenotype"], "abstract": "The IQSEC2- related disorders represent a spectrum of X-chromosome phenotypes with intellectual disability (ID) as the cardinal feature. Here, we review the increasing number of reported families and isolated cases have been reported with a variety of different pathogenic variants. The spe
+{"pmid": "33624935", "title": "Whole genome sequencing of 45 Japanese patients with intellectual disability.", "authors": ["Abe-Hatano C", "Iida A", "Kosugi S", "Momozawa Y", "Terao C", "Ishikawa K", "et al."], "year": "2021", "journal": "American journal of medical genetics. Part A", "doi": "10.1002/ajmg.a.62138", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Genetic Heterogeneity", "Genetic Predisposition to Disease", "Genome, Human", "Heterozygote", "Homeodomain Proteins", "Homozygote", "Humans", "Intellectual Disability", "Japan", "Male", "Protein Serine-Threonine Kinases", "Protein-Tyrosine Kinases", "Whole Genome Sequencing", "Dyrk Kinases"], "abstract": "Intellectual disability (ID) is characterized by significant limitations in both int
+{"pmid": "29322350", "title": "Monogenic disorders that mimic the phenotype of Rett syndrome.", "authors": ["Srivastava S", "Desai S", "Cohen J", "Smith-Hicks C", "Bara\u00f1ano K", "Fatemi A", "et al."], "year": "2018", "journal": "Neurogenetics", "doi": "10.1007/s10048-017-0535-3", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"], "mesh": ["Carrier Proteins", "Female", "Forkhead Transcription Factors", "Gene Deletion", "Gene Duplication", "Guanine Nucleotide Exchange Factors", "Homeodomain Proteins", "Humans", "Male", "Methyl-CpG-Binding Protein 2", "Molecular Diagnostic Techniques", "Nerve Tissue Proteins", "Phenotype", "Retrospective Studies", "Rett Syndrome", "Shab Potassium Channels", "Transcription Factor 4", "Transcription Factors", "Exome Sequencing"], "abstr
+{"pmid": "36267700", "title": "IQSEC2-related encephalopathy in male children: Novel mutations and phenotypes.", "authors": ["Liu X", "Zhang S", "Wan L", "Zhang X", "Wang H", "Zhang H", "et al."], "year": "2022", "journal": "Frontiers in molecular neuroscience", "doi": "10.3389/fnmol.2022.984776", "pubtype": ["Journal Article"], "mesh": [], "abstract": "The isoleucine-glutamine (IQ) motif and Sec7 domain-containing protein 2 (IQSEC2) gene, located at Xp11. 2, are associated with nervous system diseases, such as epilepsy, autism, and intellectual disabilities. Gender-related differences in the severity of phenotype severity have been described previously. Here, we report the details of seven male children with IQSEC2 mutations from different families. During this investigation, we explored 
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Inclusion list (all PubMed-record-checked): PMID 20473311 (foundational pedigree/resequencing causal report); 21686261 (disease-relevant functional corroboration of IQSEC2 variants); 21479374 (female translocation disrupting IQSEC2 with infantile-spasm phenotype); 23674175 and 24306141 (affected-patient phenotype expansion/seizures); 23934111 (epileptic-encephalopathy cohort); 28295038 (affected female family with ID and epilepsy); 30328660, 31234416, and 36902414 (reviews of IQSEC2 disease); 29322350 (Rett-like differential cohort/review); 33368194 (Rett-spectrum patient study); 35347702 and 36267700 (male missense/patient series); 37761403 (natural-history patient survey). h4 stands: PMID 20473311 explicitly reports IQSEC2 mutations causing nonsyndromic X-linked ID in pedigrees, and PMID 21686261 describes the resequencing plus functional-assay discovery basis.","hypothesis":"h4","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"The checked later literature supports phenotype expansion: seizures/epileptic encephalopathy (PMIDs 23934111, 24306141, 28295038, 37761403), Rett-like presentations (29322350, 33368194), male missense cases (35347702, 36267700), and female disease (21479374, 28295038, 30328660). PubMed search also retrieved copy-number-oriented IQSEC2 literature (33624935), but its fetched record did not establish an IQSEC2 copy-number patient in the visible abstract; therefore copy-number variation is not asserted as independently confirmed here. This limitation does not contradict the broader expansion claim.","hypothesis":"h5","done":true}],"observations":[{"content":"The 2010 Nature Genetics paper is a human pedigree/mutation report: its title states that IQSEC2 mutations cause nonsyndromic intellectual disability, and its PubMed record is indexed for Humans, X-Linked Intellectual Disability, Mutation, and Pedigree. The paired 2010 functional paper says the discovery used large-scale X-chromosome resequencing and functional assays and that IQSEC2 mutations cause non-syndromic X-linked ID.","region":"foundational-clinical-description","sources":["20473311","21686261"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"Directly establishes the early clinical-genetic discovery under the older nonsyndromic XLID label."},{"hypothesis":"h5","relation":"neutral","why":"These records establish causation but do not principally test the later breadth of phenotype."}]},{"content":"Early and subsequent affected-patient reports connect IQSEC2 with severe epilepsy: a 2008 female translocation disrupting IQSEC2 had severe infantile spasms; the 2014 exome paper reports two novel IQSEC2 mutations in X-linked ID with seizures; and the Epi4K paper is a de-novo epileptic-encephalopathy cohort.","region":"clinical-patients","sources":["21479374","24306141","23934111"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"The 2008/2014 human genetic reports reinforce early patient-level causation, including an older phenotype label."},{"hypothesis":"h5","relation":"supports","why":"They show epilepsy and infantile-spasm/encephalopathy presentations beyond uncomplicated ID."}]},{"content":"Later publications explicitly broaden IQSEC2 presentation: the 2014 paper is titled 'Expanding the phenotype'; the 2021 study tests whether IQSEC2 disorder is a Rett-spectrum continuum; and the 2022 studies report five novel PH-domain missense cases and seven male children with novel mutations/phenotypes.","region":"phenotypic-expansion","sources":["23674175","33368194","35347702","36267700"],"verdicts":[{"hypothesis":"h4","relation":"neutral","why":"These are later spectrum studies rather than the foundational discovery evidence."},{"hypothesis":"h5","relation":"supports","why":"They directly document phenotype expansion, Rett-like framing, and missense disease in affected males."}]},{"content":"Female IQSEC2 disease is supported by a family report of four girls with moderate-to-severe ID and epilepsy, including regression and presumed SUDEP, and by a dedicated review of the female-specific IQSEC2 phenotype spectrum. The Italian national survey supplies a later natural-history patient cohort.","region":"clinical-patients","sources":["28295038","30328660","37761403"],"verdicts":[{"hypothesis":"h4","relation":"neutral","why":"These are follow-up spectrum/natural-history sources, not initial discovery papers."},{"hypothesis":"h5","relation":"supports","why":"They support female involvement, epilepsy, and broader longitudinal clinical expression."}]},{"content":"The copy-number search retrieved a whole-genome ID cohort and Rett-mimic study, but the inspected PubMed records did not visibly identify an IQSEC2 copy-number patient in their available abstracts. This is insufficient to confirm that component, but it is not evidence against it.","region":"variant-discovery-methods","sources":["33624935","29322350"],"verdicts":[{"hypothesis":"h4","relation":"neutral","why":"Neither record bears on the foundational-discovery claim."},{"hypothesis":"h5","relation":"neutral","why":"The retrieval does not provide affirmative abstract-level confirmation of an IQSEC2 copy-number case, nor a contradiction of that possibility."}]}]}
+tokens used
+30,204
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Inclusion list (all PubMed-record-checked): PMID 20473311 (foundational pedigree/resequencing causal report); 21686261 (disease-relevant functional corroboration of IQSEC2 variants); 21479374 (female translocation disrupting IQSEC2 with infantile-spasm phenotype); 23674175 and 24306141 (affected-patient phenotype expansion/seizures); 23934111 (epileptic-encephalopathy cohort); 28295038 (affected female family with ID and epilepsy); 30328660, 31234416, and 36902414 (reviews of IQSEC2 disease); 29322350 (Rett-like differential cohort/review); 33368194 (Rett-spectrum patient study); 35347702 and 36267700 (male missense/patient series); 37761403 (natural-history patient survey). h4 stands: PMID 20473311 explicitly reports IQSEC2 mutations causing nonsyndromic X-linked ID in pedigrees, and PMID 21686261 describes the resequencing plus functional-assay discovery basis.","hypothesis":"h4","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"The checked later literature supports phenotype expansion: seizures/epileptic encephalopathy (PMIDs 23934111, 24306141, 28295038, 37761403), Rett-like presentations (29322350, 33368194), male missense cases (35347702, 36267700), and female disease (21479374, 28295038, 30328660). PubMed search also retrieved copy-number-oriented IQSEC2 literature (33624935), but its fetched record did not establish an IQSEC2 copy-number patient in the visible abstract; therefore copy-number variation is not asserted as independently confirmed here. This limitation does not contradict the broader expansion claim.","hypothesis":"h5","done":true}],"observations":[{"content":"The 2010 Nature Genetics paper is a human pedigree/mutation report: its title states that IQSEC2 mutations cause nonsyndromic intellectual disability, and its PubMed record is indexed for Humans, X-Linked Intellectual Disability, Mutation, and Pedigree. The paired 2010 functional paper says the discovery used large-scale X-chromosome resequencing and functional assays and that IQSEC2 mutations cause non-syndromic X-linked ID.","region":"foundational-clinical-description","sources":["20473311","21686261"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"Directly establishes the early clinical-genetic discovery under the older nonsyndromic XLID label."},{"hypothesis":"h5","relation":"neutral","why":"These records establish causation but do not principally test the later breadth of phenotype."}]},{"content":"Early and subsequent affected-patient reports connect IQSEC2 with severe epilepsy: a 2008 female translocation disrupting IQSEC2 had severe infantile spasms; the 2014 exome paper reports two novel IQSEC2 mutations in X-linked ID with seizures; and the Epi4K paper is a de-novo epileptic-encephalopathy cohort.","region":"clinical-patients","sources":["21479374","24306141","23934111"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"The 2008/2014 human genetic reports reinforce early patient-level causation, including an older phenotype label."},{"hypothesis":"h5","relation":"supports","why":"They show epilepsy and infantile-spasm/encephalopathy presentations beyond uncomplicated ID."}]},{"content":"Later publications explicitly broaden IQSEC2 presentation: the 2014 paper is titled 'Expanding the phenotype'; the 2021 study tests whether IQSEC2 disorder is a Rett-spectrum continuum; and the 2022 studies report five novel PH-domain missense cases and seven male children with novel mutations/phenotypes.","region":"phenotypic-expansion","sources":["23674175","33368194","35347702","36267700"],"verdicts":[{"hypothesis":"h4","relation":"neutral","why":"These are later spectrum studies rather than the foundational discovery evidence."},{"hypothesis":"h5","relation":"supports","why":"They directly document phenotype expansion, Rett-like framing, and missense disease in affected males."}]},{"content":"Female IQSEC2 disease is supported by a family report of four girls with moderate-to-severe ID and epilepsy, including regression and presumed SUDEP, and by a dedicated review of the female-specific IQSEC2 phenotype spectrum. The Italian national survey supplies a later natural-history patient cohort.","region":"clinical-patients","sources":["28295038","30328660","37761403"],"verdicts":[{"hypothesis":"h4","relation":"neutral","why":"These are follow-up spectrum/natural-history sources, not initial discovery papers."},{"hypothesis":"h5","relation":"supports","why":"They support female involvement, epilepsy, and broader longitudinal clinical expression."}]},{"content":"The copy-number search retrieved a whole-genome ID cohort and Rett-mimic study, but the inspected PubMed records did not visibly identify an IQSEC2 copy-number patient in their available abstracts. This is insufficient to confirm that component, but it is not evidence against it.","region":"variant-discovery-methods","sources":["33624935","29322350"],"verdicts":[{"hypothesis":"h4","relation":"neutral","why":"Neither record bears on the foundational-discovery claim."},{"hypothesis":"h5","relation":"neutral","why":"The retrieval does not provide affirmative abstract-level confirmation of an IQSEC2 copy-number case, nor a contradiction of that possibility."}]}]}

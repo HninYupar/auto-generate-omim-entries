@@ -1,0 +1,314 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tced1b4a15a69d321--candidate_analysis.batch.1--c49e1f
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22f39-69ff-7251-8c9d-17d00851cad3
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: CONGENITAL FIBROSIS OF EXTRAOCULAR MUSCLES 3A, SYNDROMIC 1, WITH ANOSMIA AND DEVELOPMENTAL DELAY
+Symbol: CFEOM3A1
+Phenotype MIM number: 621655
+Gene: TUBB3
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills**
+
+Apply these skills to this task, in this stage and every other.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**What counts.** A paper belongs in the literature of a disease if it does any of these:
+- reports one or more patients with the disease, including in a case report, a family study, or a larger sequencing or cohort study in which affected patients appear, even when the title names neither the gene nor the disease;
+- establishes or supports the cause of the disease, including functional, cellular or animal-model studies of the gene or its variants that bear on the disease;
+- describes or reviews the disease, its features, or its range of presentations.
+
+**Write the criteria first.** Before judging any paper, restate these criteria for this task in your own words. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Screen inclusively.** Judge each candidate on its title, abstract and record. When a paper plausibly meets a criterion, include it; when you are unsure, look again rather than leaving it out by default, and include it if it still plausibly qualifies. Exclude a paper only on clear evidence that it is about something else: a different disorder, or a topic unrelated to this disease. A paper that covers several genes or conditions is included if it covers this one. A paper that describes this disease under an older or different name is included. Record one line of why for each decision.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a paper that was judged include because it seems minor, indirect or old, and do not add one that was not checked.
+
+**Hypotheses under test**
+
+### h8
+
+- [h8] The CFEOM3A1 literature is centered on direct patient/family reports of TUBB3-associated syndromic CFEOM, especially papers describing the E410K syndrome with anosmia and developmental delay.  (pending, region `direct_case_family_mechanism`)
+  - rationale: This phenotype is rare and is likely defined first by case reports and family studies that identify the causal TUBB3 variant and associated neurologic features.
+
+### h9
+
+- [h9] The published literature for CFEOM3A1 is reconstructed first from variant-specific E410K/CFEOM3A patient reports; broader CCDD/CFEOM reviews and cohorts should be added as supplementary, carefully screened context for phenotypic range and disorder placement.  (pending, region `mixed_syndrome_context`)
+  - rationale: Variant-specific reports define the syndrome and broad cohort/review papers place it within the wider congenital cranial dysinnervation disorder spectrum; this combination is the most complete map of the available literature.
+
+**Observation regions** (kinds of evidence)
+
+5 of 10 regions (room for more)
+- axis `evidence form`  [5 regions, 14 observations]
+  - `direct_patient_reports`: Primary papers reporting patients or families with CFEOM3A1/TUBB3-related phenotypes, including case reports and clinical series.  [5 observations]
+  - `review_or_overview`: Reviews or overview articles that describe the disease, its phenotype, inheritance, or gene cause.  [2 observations]
+  - `cohort_genetic_screening`: Cohort/genetic screening studies of CCDDs, CFEOM, or related ocular motility disorders that identify TUBB3 variants or affected patients.  [3 observations]
+  - `variant_specific_patient_reports`: Primary papers that report patients or families with the exact TUBB3 variant/phenotype combination, especially E410K and related syndromic CFEOM3A1 features such as anosmia and developmental delay.  [2 observations]
+  - `broad_cohort_or_review_context`: Reviews, overviews, or cohorts that mention CFEOM/TUBB3/CCDD more generally and provide context, variant range, or disease summaries rather than single-family syndrome definition.  [2 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.55 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll screen PubMed records inclusively: papers qualify if they report affected TUBB3/CFEOM3A1 patients or families, support its cause with relevant biology, or describe/review its phenotype. I’ll search E410K and broader TUBB3/CFEOM terms, then confirm candidates from PubMed records.
+exec
+/bin/zsh -lc "rg --files -g 'sheldon_probes.py' -g 'AGENTS.md' -g 'README*' && sed -n '1,240p' sheldon_probes.py" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tced1b4a15a69d321--candidate_analysis.batch.1--c49e1f
+ succeeded in 0ms:
+sheldon_probes.py
+"""The harness's probes, callable from this workspace.
+
+Each function forwards to the running sheldon process and returns the probe's
+result as text. They are the same probe objects every other method is offered —
+the same per-task budgets, the same recorded retrievals — so a call here counts
+exactly as it would anywhere else.
+
+    python3 sheldon_probes.py <name> '<json arguments>'
+"""
+
+import json
+import sys
+import urllib.request
+
+URL = 'http://127.0.0.1:52008/mcp'
+TIMEOUT = 600.0
+
+
+def call(name, **arguments):
+    """Invoke a probe by name. Returns its result as a string."""
+    request = {
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": name, "arguments": arguments},
+    }
+    body = json.dumps(request).encode()
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    with urllib.request.urlopen(
+        urllib.request.Request(URL, data=body, headers=headers), timeout=TIMEOUT
+    ) as response:
+        payload = json.load(response)
+    if "error" in payload:
+        return "probe error: " + json.dumps(payload["error"])
+    content = (payload.get("result") or {}).get("content") or []
+    return "\n".join(part.get("text", "") for part in content)
+
+
+def pubmed_fetch(pmids=None):
+    """Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms and variants for further searches."""
+    arguments = {k: v for k, v in dict(pmids=pmids).items() if v is not None}
+    return call("pubmed_fetch", **arguments)
+
+def pubmed_search(query=None, max_results=None, sort=None):
+    """Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary the angle (disease name, synonyms, gene symbol, phenotype terms, variant notation) to find reports that do not use the current name."""
+    arguments = {k: v for k, v in dict(query=query, max_results=max_results, sort=sort).items() if v is not None}
+    return call("pubmed_search", **arguments)
+
+def related_papers(pmid=None, relation=None, max_results=None):
+    """Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID, title, year, journal."""
+    arguments = {k: v for k, v in dict(pmid=pmid, relation=relation, max_results=max_results).items() if v is not None}
+    return call("related_papers", **arguments)
+
+
+if __name__ == "__main__":
+    name = sys.argv[1]
+    arguments = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+    print(call(name, **arguments))
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries = [
+ '(TUBB3[tiab] AND (E410K[tiab] OR Glu410Lys[tiab] OR \"E410K syndrome\"[tiab]))',
+ '(TUBB3[tiab] AND (CFEOM[tiab] OR \"congenital fibrosis of the extraocular muscles\"[tiab] OR CCDD[tiab]))',
+ '(\"congenital fibrosis of extraocular muscles 3\"[tiab] OR CFEOM3[tiab])'
+]
+for q in queries:
+ print('QUERY',q)
+ print(s.pubmed_search(query=q,max_results=30,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tced1b4a15a69d321--candidate_analysis.batch.1--c49e1f
+ succeeded in 3345ms:
+QUERY (TUBB3[tiab] AND (E410K[tiab] OR Glu410Lys[tiab] OR "E410K syndrome"[tiab]))
+10 PubMed hits for '(TUBB3[tiab] AND (E410K[tiab] OR Glu410Lys[tiab] OR "E410K syndrome"[tiab]))'; showing 10 (PubMed read it as: "TUBB3"[Title/Abstract] AND ("E410K"[Title/Abstract] OR "Glu410Lys"[Title/Abstract] OR "E410K syndrome"[Title/Abstract]))
+{"pmid": "32573066", "title": "TUBB3 E410K syndrome: Case report and review of the clinical spectrum of TUBB3 mutations.", "first_author": "Dentici ML", "year": "2020", "journal": "Am J Med Genet A", "doi": "10.1002/ajmg.a.61719", "pubtype": ["Case Reports", "Research Support, Non-U.S. Gov't", "Journal Article"]}
+{"pmid": "30272120", "title": "Altered White Matter Organization in the TUBB3 E410K Syndrome.", "first_author": "Grant PE", "year": "2019", "journal": "Cereb Cortex", "doi": "10.1093/cercor/bhy231", "pubtype": ["Journal Article"]}
+{"pmid": "29289389", "title": "TUBB3 E410K syndrome with osteoporosis and cough syncope in a patient previously diagnosed with atypical Moebius syndrome.", "first_author": "Nakamura Y", "year": "2018", "journal": "Brain Dev", "doi": "10.1016/j.braindev.2017.12.006", "pubtype": ["Journal Article"]}
+{"pmid": "34435630", "title": "TUBB3 E410K Syndrome With Childhood-Onset Nonalcoholic Steatohepatitis.", "first_author": "Mori J", "year": "2022", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/clinem/dgab628", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "36494820", "title": "Clinical and genetic characteristics of Chinese patients with congenital cranial dysinnervation disorders.", "first_author": "Jia H", "year": "2022", "journal": "Orphanet J Rare Dis", "doi": "10.1186/s13023-022-02582-5", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+QUERY (TUBB3[tiab] AND (CFEOM[tiab] OR "congenital fibrosis of the extraocular muscles"[tiab] OR CCDD[tiab]))
+44 PubMed hits for '(TUBB3[tiab] AND (CFEOM[tiab] OR "congenital fibrosis of the extraocular muscles"[tiab] OR CCDD[tiab]))'; showing 30 (PubMed read it as: "TUBB3"[Title/Abstract] AND ("CFEOM"[Title/Abstract] OR "congenital fibrosis of the extraocular muscles"[Title/Abstract] OR "CCDD"[Title/Abstract]))
+{"pmid": "20301522", "title": "Congenital Fibrosis of the Extraocular Muscles Overview.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "37600020", "title": "TUBB3 and KIF21A in neurodevelopment and disease.", "first_author": "Puri D", "year": "2023", "journal": "Front Neurosci", "doi": "10.3389/fnins.2023.1226181", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "39148141", "title": "Clinical and genetic characteristics of Chinese patients with congenital fibrosis of the extraocular muscles.", "first_author": "Wu J", "year": "2024", "journal": "Orphanet J Rare Dis", "doi": "10.1186/s13023-024-03206-w", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36494820", "title": "Clinical and genetic characteristics of Chinese patients with congenital cranial dysinnervation disorders.", "first_author": "Jia H", "year": "2022", "journal": "Orphanet J Rare Dis", "doi": "10.1186/s13023-022-02582-5", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "34652576", "title": "TUBB3 Arg262His causes a recognizable syndrome including CFEOM3, facial palsy, joint contractures, and early-onset peripheral neuropathy.", "first_author": "Whitman MC", "year": "2021", "journal": "Hum Genet", "doi": "10.1007/s00439-021-02379-9", "pubtype": ["Journal Article"]}
+QUERY ("congenital fibrosis of extraocular muscles 3"[tiab] OR CFEOM3[tiab])
+38 PubMed hits for '("congenital fibrosis of extraocular muscles 3"[tiab] OR CFEOM3[tiab])'; showing 30 (PubMed read it as: "CFEOM3"[Title/Abstract])
+{"pmid": "32573066", "title": "TUBB3 E410K syndrome: Case report and review of the clinical spectrum of TUBB3 mutations.", "first_author": "Dentici ML", "year": "2020", "journal": "Am J Med Genet A", "doi": "10.1002/ajmg.a.61719", "pubtype": ["Case Reports", "Research Support, Non-U.S. Gov't", "Journal Article"]}
+{"pmid": "31313749", "title": "Congenital fibrosis of the extraocular muscles: review of recent literature.", "first_author": "Price JM", "year": "2019", "journal": "Curr Opin Ophthalmol", "doi": "10.1097/ICU.0000000000000592", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "10393037", "title": "CFEOM3: a new extraocular congenital fibrosis syndrome that maps to 16q24.2-q24.3.", "first_author": "Doherty EJ", "year": "1999", "journal": "Invest Ophthalmol Vis Sci", "doi": "", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, P.H.S."]}
+{"pmid": "15223798", "title": "Identification of KIF21A mutations as a rare cause of congenital fibrosis of the extraocular muscles type 3 (CFEOM3).", "first_author": "Yamada K", "year": "2004", "journal": "Invest Ophthalmol Vis Sci", "doi": "10.1167/iovs.03-1413", "pubtype": ["Journal Article", "Research Support, U.S. Gov't, P.H.S."]}
+{"pmid": "33251926", "title": "KIF21A pathogenic variants cause congenital fibrosis of extraocular muscles type 3.", "first_author": "Al-Haddad C", "year": "2021", "journal": "Ophthalmic Genet", "doi": "10.1080/13816810.2020.1852576", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries=[
+ 'TUBB3[tiab] AND (anosmia[tiab] OR \"developmental delay\"[tiab] OR hypogonadism[tiab])',
+ 'TUBB3[tiab] AND CFEOM[tiab] AND 2008:2015[dp]',
+ '\"TUBB3 mutations\"[tiab] AND (ocular motility[tiab] OR CFEOM[tiab])'
+]
+for q in queries:
+ print('QUERY',q); print(s.pubmed_search(query=q,max_results=30,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tced1b4a15a69d321--candidate_analysis.batch.1--c49e1f
+ succeeded in 2228ms:
+QUERY TUBB3[tiab] AND (anosmia[tiab] OR "developmental delay"[tiab] OR hypogonadism[tiab])
+22 PubMed hits for 'TUBB3[tiab] AND (anosmia[tiab] OR "developmental delay"[tiab] OR hypogonadism[tiab])'; showing 22 (PubMed read it as: "TUBB3"[Title/Abstract] AND ("anosmia"[Title/Abstract] OR "developmental delay"[Title/Abstract] OR "hypogonadism"[Title/Abstract]))
+{"pmid": "32573066", "title": "TUBB3 E410K syndrome: Case report and review of the clinical spectrum of TUBB3 mutations.", "first_author": "Dentici ML", "year": "2020", "journal": "Am J Med Genet A", "doi": "10.1002/ajmg.a.61719", "pubtype": ["Case Reports", "Research Support, Non-U.S. Gov't", "Journal Article"]}
+{"pmid": "40238785", "title": "Identifying putative substrates of Calpain-15 in neurodevelopment.", "first_author": "Zha C", "year": "2025", "journal": "PLoS One", "doi": "10.1371/journal.pone.0319489", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41152456", "title": "Expanding genetic and clinical spectra of \u03b2-tubulinopathies: A Korean study.", "first_author": "Hwang S", "year": "2026", "journal": "J Hum Genet", "doi": "10.1038/s10038-025-01421-2", "pubtype": ["Journal Article"]}
+{"pmid": "23378218", "title": "A novel syndrome caused by the E410K amino acid substitution in the neuronal \u03b2-tubulin isotype 3.", "first_author": "Chew S", "year": "2013", "journal": "Brain", "doi": "10.1093/brain/aws345", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40381797", "title": "Evaluating the clinical utility and strategy of whole-exome sequencing testing for fetuses with increased nuchal translucency.", "first_author": "Zhou F", "year": "2025", "journal": "Am J Obstet Gynecol", "doi": "10.1016/j.ajog.2025.05.003", "pubtype": ["Journal Article"]}
+QUERY TUBB3[tiab] AND CFEOM[tiab] AND 2008:2015[dp]
+9 PubMed hits for 'TUBB3[tiab] AND CFEOM[tiab] AND 2008:2015[dp]'; showing 9 (PubMed read it as: "TUBB3"[Title/Abstract] AND "CFEOM"[Title/Abstract] AND 2008/01/01:2015/12/31[Date - Publication])
+{"pmid": "21449832", "title": "The optic nerve head in congenital fibrosis of the extraocular muscles.", "first_author": "Khan AO", "year": "2011", "journal": "Ophthalmic Genet", "doi": "10.3109/13816810.2011.567318", "pubtype": ["Journal Article"]}
+{"pmid": "23001566", "title": "An inherited TUBB2B mutation alters a kinesin-binding site and causes polymicrogyria, CFEOM and axon dysinnervation.", "first_author": "Cederquist GY", "year": "2012", "journal": "Hum Mol Genet", "doi": "10.1093/hmg/dds393", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "27625884", "title": "Genetics of strabismus and lid diseases.", "first_author": "Sadiq MA", "year": "2014", "journal": "J Pediatr Genet", "doi": "10.3233/PGE-14109", "pubtype": ["Journal Article"]}
+{"pmid": "25559402", "title": "Expanding the phenotypic spectrum and variability of endocrine abnormalities associated with TUBB3 E410K syndrome.", "first_author": "Balasubramanian R", "year": "2015", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/jc.2014-4107", "pubtype": ["Case Reports", "Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "26639658", "title": "Two unique TUBB3 mutations cause both CFEOM3 and malformations of cortical development.", "first_author": "Whitman MC", "year": "2016", "journal": "Am J Med Genet A", "doi": "10.1002/ajmg.a.37362", "pubtype": ["Case Reports", "Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+QUERY "TUBB3 mutations"[tiab] AND (ocular motility[tiab] OR CFEOM[tiab])
+5 PubMed hits for '"TUBB3 mutations"[tiab] AND (ocular motility[tiab] OR CFEOM[tiab])'; showing 5 (PubMed read it as: "TUBB3 mutations"[Title/Abstract] AND ("ocular motility"[Title/Abstract] OR "CFEOM"[Title/Abstract]))
+{"pmid": "35765833", "title": "Infantile esotropia in a family with TUBB3 mutation associated congenital fibrosis of extraocular muscles.", "first_author": "Jang Y", "year": "2022", "journal": "Ophthalmic Genet", "doi": "10.1080/13816810.2022.2092753", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "20074521", "title": "Human TUBB3 mutations perturb microtubule dynamics, kinesin interactions, and axon guidance.", "first_author": "Tischfield MA", "year": "2010", "journal": "Cell", "doi": "10.1016/j.cell.2009.12.011", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S."]}
+{"pmid": "26639658", "title": "Two unique TUBB3 mutations cause both CFEOM3 and malformations of cortical development.", "first_author": "Whitman MC", "year": "2016", "journal": "Am J Med Genet A", "doi": "10.1002/ajmg.a.37362", "pubtype": ["Case Reports", "Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "26775887", "title": "Reversal of axonal growth defects in an extraocular fibrosis model by engineering the kinesin-microtubule interface.", "first_author": "Minoura I", "year": "2016", "journal": "Nat Commun", "doi": "10.1038/ncomms10058", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "24612975", "title": "Diagnostic distinctions and genetic analysis of patients diagnosed with moebius syndrome.", "first_author": "MacKinnon S", "year": "2014", "journal": "Ophthalmology", "doi": "10.1016/j.ophtha.2014.01.006", "pubtype": ["Journal Article", "Observational Study", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+pmids=['23378218','20074521','25559402','29289389','30272120','32573066','34435630','36494820','39148141','31313749','20301522','37600020','26639658','26775887','35765833']
+print(s.pubmed_fetch(pmids=pmids))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tced1b4a15a69d321--candidate_analysis.batch.1--c49e1f
+ succeeded in 393ms:
+fetched 10 of 10 PMIDs
+{"pmid": "23378218", "title": "A novel syndrome caused by the E410K amino acid substitution in the neuronal \u03b2-tubulin isotype 3.", "authors": ["Chew S", "Balasubramanian R", "Chan WM", "Kang PB", "Andrews C", "Webb BD", "et al."], "year": "2013", "journal": "Brain : a journal of neurology", "doi": "10.1093/brain/aws345", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adult", "Amino Acid Substitution", "Child", "Female", "Humans", "Kallmann Syndrome", "Male", "Mobius Syndrome", "Mutation, Missense", "Neurons", "Pedigree", "Tubulin", "Vomiting", "Young Adult"], "abstract": "Missense mutations in TUBB3, the gene that encodes the neuronal-specific protein \u03b2-tubulin isotype 3, can cause isolated or sy
+{"pmid": "20074521", "title": "Human TUBB3 mutations perturb microtubule dynamics, kinesin interactions, and axon guidance.", "authors": ["Tischfield MA", "Baris HN", "Wu C", "Rudolph G", "Van Maldergem L", "He W", "et al."], "year": "2010", "journal": "Cell", "doi": "10.1016/j.cell.2009.12.011", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S."], "mesh": ["Amino Acid Sequence", "Animals", "Axons", "Brain", "Cell Survival", "Child", "Developmental Disabilities", "Female", "Humans", "Kinesins", "Male", "Mice", "Mice, Inbred C57BL", "Microtubules", "Models, Molecular", "Molecular Sequence Data", "Mutation, Missense", "Protein Transport", "Tubulin"], "abstract": "We report that eight heterozygo
+{"pmid": "25559402", "title": "Expanding the phenotypic spectrum and variability of endocrine abnormalities associated with TUBB3 E410K syndrome.", "authors": ["Balasubramanian R", "Chew S", "MacKinnon SE", "Kang PB", "Andrews C", "Chan WM", "et al."], "year": "2015", "journal": "The Journal of clinical endocrinology and metabolism", "doi": "10.1210/jc.2014-4107", "pubtype": ["Case Reports", "Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Adult", "Aged", "Amino Acid Substitution", "Child", "Child, Preschool", "Developmental Disabilities", "Endocrine System Diseases", "Eye Diseases, Hereditary", "Female", "Fibrosis", "Glutamic Acid", "Humans", "Kallmann Syndrome", "Lysine", "Male", "Ophthalmoplegia", "Pedigree", "Phenotype", "Syndrom
+{"pmid": "29289389", "title": "TUBB3 E410K syndrome with osteoporosis and cough syncope in a patient previously diagnosed with atypical Moebius syndrome.", "authors": ["Nakamura Y", "Matsumoto H", "Zaha K", "Uematsu K", "Nonoyama S"], "year": "2018", "journal": "Brain & development", "doi": "10.1016/j.braindev.2017.12.006", "pubtype": ["Journal Article"], "mesh": ["Adult", "Corpus Callosum", "Eye Movements", "Female", "Glutamic Acid", "Humans", "Japan", "Lysine", "Magnetic Resonance Imaging", "Mobius Syndrome", "Mutation", "Osteoporosis", "Pons", "Syncope", "Tubulin"], "abstract": "BACKGROUND: A heterozygous c.1228G\u202f>\u202fA p.E410K mutation in TUBB3 encoding neuronal-specific \u03b2-tubulin isotype 3 causes TUBB3 E410K syndrome, which exhibits a wide range of neurological and endocri
+{"pmid": "30272120", "title": "Altered White Matter Organization in the TUBB3 E410K Syndrome.", "authors": ["Grant PE", "Im K", "Ahtam B", "Laurentys CT", "Chan WM", "Brainard M", "et al."], "year": "2019", "journal": "Cerebral cortex (New York, N.Y. : 1991)", "doi": "10.1093/cercor/bhy231", "pubtype": ["Journal Article"], "mesh": ["Adult", "Age Factors", "Anisotropy", "Autism Spectrum Disorder", "Brain", "Case-Control Studies", "Cerebral Cortex", "Child", "Corpus Callosum", "Diffusion Magnetic Resonance Imaging", "Diffusion Tensor Imaging", "Endophenotypes", "Female", "Fibrosis", "Heterozygote", "Humans", "Intellectual Disability", "Kallmann Syndrome", "Male", "Mutation", "Neural Pathways", "Neuropsychological Tests", "Ophthalmoplegia", "Organ Size", "Pyramidal Tracts", "Syndrome", "Tubul
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+for batch in [
+ ['32573066','34435630','36494820','39148141','31313749'],
+ ['20301522','37600020','26639658','26775887','35765833'],
+ ['21449832','27625884','24612975']
+]:
+ print(s.pubmed_fetch(pmids=batch))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tced1b4a15a69d321--candidate_analysis.batch.1--c49e1f
+ succeeded in 1051ms:
+fetched 5 of 5 PMIDs
+{"pmid": "32573066", "title": "TUBB3 E410K syndrome: Case report and review of the clinical spectrum of TUBB3 mutations.", "authors": ["Dentici ML", "Maglione V", "Agolini E", "Catena G", "Capolino R", "Lanari V", "et al."], "year": "2020", "journal": "American journal of medical genetics. Part A", "doi": "10.1002/ajmg.a.61719", "pubtype": ["Case Reports", "Research Support, Non-U.S. Gov't", "Journal Article"], "mesh": ["Brain", "Child, Preschool", "Fibrosis", "Gene Expression Regulation, Developmental", "Genetic Association Studies", "Genetic Predisposition to Disease", "Humans", "Intellectual Disability", "Male", "Malformations of Cortical Development", "Neurons", "Ophthalmoplegia", "Tubulin", "Exome Sequencing", "Congenital Cranial Dysinnervation Disorders"], "abstract": "The tubulinopa
+{"pmid": "34435630", "title": "TUBB3 E410K Syndrome With Childhood-Onset Nonalcoholic Steatohepatitis.", "authors": ["Mori J", "Umemura A", "Satake W", "Cha PC", "Suzuki Y", "Itoh K", "et al."], "year": "2022", "journal": "The Journal of clinical endocrinology and metabolism", "doi": "10.1210/clinem/dgab628", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Age of Onset", "Child", "Female", "Humans", "Mutation", "Non-alcoholic Fatty Liver Disease", "Prognosis", "Tubulin", "Exome Sequencing"], "abstract": "CONTEXT: Nonalcoholic fatty liver disease (NAFLD) is becoming a major issue worldwide, even in children. Multiple parallel hits hypothesis has been suggested as progress of NAFLD, but the mechanism of NAFLD is not completely understood. \u03b2-Tubulin is essential in mitoses, neu
+{"pmid": "36494820", "title": "Clinical and genetic characteristics of Chinese patients with congenital cranial dysinnervation disorders.", "authors": ["Jia H", "Ma Q", "Liang Y", "Wang D", "Chang Q", "Zhao B", "et al."], "year": "2022", "journal": "Orphanet journal of rare diseases", "doi": "10.1186/s13023-022-02582-5", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Congenital Cranial Dysinnervation Disorders", "East Asian People", "Duane Retraction Syndrome", "Mobius Syndrome", "Ophthalmoplegia", "Fibrosis"], "abstract": "BACKGROUND: Congenital cranial dysinnervation disorders (CCDDs) are a group of diseases with high clinical and genetic heterogeneity. Clinical examinations combined with Magnetic resonance imaging (MRI) and whole exome sequencing
+{"pmid": "39148141", "title": "Clinical and genetic characteristics of Chinese patients with congenital fibrosis of the extraocular muscles.", "authors": ["Wu J", "Huang L", "Zhou Y", "Xie Y", "Mo T", "Li N"], "year": "2024", "journal": "Orphanet journal of rare diseases", "doi": "10.1186/s13023-024-03206-w", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adult", "Child", "Child, Preschool", "Female", "Humans", "Infant", "Male", "Young Adult", "Congenital Cranial Dysinnervation Disorders", "East Asian People", "Fibrosis", "Kinesins", "Magnetic Resonance Imaging", "Mutation", "Oculomotor Muscles", "Ophthalmoplegia", "Retrospective Studies", "Tubulin"], "abstract": "OBJECTIVE: This study aimed to describe the clinical and genetic characteristics o
+{"pmid": "31313749", "title": "Congenital fibrosis of the extraocular muscles: review of recent literature.", "authors": ["Price JM", "Boparai RS", "Wasserman BN"], "year": "2019", "journal": "Current opinion in ophthalmology", "doi": "10.1097/ICU.0000000000000592", "pubtype": ["Journal Article", "Review"], "mesh": ["Blepharoptosis", "Eye Diseases, Hereditary", "Fibrosis", "Humans", "Ocular Motility Disorders", "Ophthalmoplegia", "Phenotype", "Congenital Cranial Dysinnervation Disorders"], "abstract": "PURPOSE OF REVIEW: Congenital fibrosis of the extraocular muscles (CFEOM) is caused by abnormal development of the innervation of extraocular muscles. We update the recent literature regarding the clinical, anatomic, genetic, and molecular characteristics of CFEOM. Surgical considerations ar
+fetched 4 of 5 PMIDs
+{"pmid": "37600020", "title": "TUBB3 and KIF21A in neurodevelopment and disease.", "authors": ["Puri D", "Barry BJ", "Engle EC"], "year": "2023", "journal": "Frontiers in neuroscience", "doi": "10.3389/fnins.2023.1226181", "pubtype": ["Journal Article", "Review"], "mesh": [], "abstract": "Neuronal migration and axon growth and guidance require precise control of microtubule dynamics and microtubule-based cargo transport. TUBB3 encodes the neuronal-specific \u03b2-tubulin isotype III, TUBB3, a component of neuronal microtubules expressed throughout the life of central and peripheral neurons. Human pathogenic TUBB3 missense variants result in altered TUBB3 function and cause errors either in the growth and guidance of cranial and, to a lesser extent, central axons, or in cortical neuronal mi
+{"pmid": "26639658", "title": "Two unique TUBB3 mutations cause both CFEOM3 and malformations of cortical development.", "authors": ["Whitman MC", "Andrews C", "Chan WM", "Tischfield MA", "Stasheff SF", "Brancati F", "et al."], "year": "2016", "journal": "American journal of medical genetics. Part A", "doi": "10.1002/ajmg.a.37362", "pubtype": ["Case Reports", "Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Adult", "Amino Acid Sequence", "Amino Acid Substitution", "Child", "Child, Preschool", "Eye Diseases, Hereditary", "Female", "Fibrosis", "Humans", "Male", "Malformations of Cortical Development", "Molecular Sequence Data", "Mutation", "Ophthalmoplegia", "Pedigree", "Phenotype", "Sequence Homology, Amino Acid", "Tubulin", "Young Ad
+{"pmid": "26775887", "title": "Reversal of axonal growth defects in an extraocular fibrosis model by engineering the kinesin-microtubule interface.", "authors": ["Minoura I", "Takazaki H", "Ayukawa R", "Saruta C", "Hachikubo Y", "Uchimura S", "et al."], "year": "2016", "journal": "Nature communications", "doi": "10.1038/ncomms10058", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adenosine Triphosphatases", "Animals", "Axons", "Cells, Cultured", "Cerebral Cortex", "Female", "Fibrosis", "Immunohistochemistry", "Kinesins", "Mice", "Microtubules", "Mutation", "Pregnancy"], "abstract": "Mutations in human \u03b23-tubulin (TUBB3) cause an ocular motility disorder termed congenital fibrosis of the extraocular muscles type 3 (CFEOM3). In CFEOM3, the oculomotor nervo
+{"pmid": "35765833", "title": "Infantile esotropia in a family with TUBB3 mutation associated congenital fibrosis of extraocular muscles.", "authors": ["Jang Y", "Kwak E", "An JY", "Jung JH"], "year": "2022", "journal": "Ophthalmic genetics", "doi": "10.1080/13816810.2022.2092753", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Esotropia", "Female", "Fibrosis", "Humans", "Mutation", "Oculomotor Muscles", "Ophthalmoplegia", "Pedigree", "Retrospective Studies", "Tubulin", "Congenital Cranial Dysinnervation Disorders"], "abstract": "BACKGROUND: The TUBB3 gene has been reported to be associated with type 3 congenital fibrosis of the extraocular muscles (CFEOM). The clinical features of CFEOM3 that are linked to TUBB3 mutations are diverse, ranging
+fetched 3 of 3 PMIDs
+{"pmid": "21449832", "title": "The optic nerve head in congenital fibrosis of the extraocular muscles.", "authors": ["Khan AO", "Shinwari J", "Omar A", "Khalil D", "Al-Anazi M", "Al-Amri A", "et al."], "year": "2011", "journal": "Ophthalmic genetics", "doi": "10.3109/13816810.2011.567318", "pubtype": ["Journal Article"], "mesh": ["Adolescent", "Child", "Child, Preschool", "Consanguinity", "Female", "Fibrosis", "Humans", "Kinesins", "Male", "Mutation", "Oculomotor Muscles", "Optic Disk", "Optic Nerve Diseases", "Strabismus", "Young Adult"], "abstract": "OBJECTIVE: Optic nerve head abnormalities have been reported in some patients with congenital fibrosis of the extraocular muscles (CFEOM). This study prospectively assesses optic nerve head appearance in a consecutive CFEOM cohort.\nMETHODS:
+{"pmid": "27625884", "title": "Genetics of strabismus and lid diseases.", "authors": ["Sadiq MA", "Ur Rehman M"], "year": "2014", "journal": "Journal of pediatric genetics", "doi": "10.3233/PGE-14109", "pubtype": ["Journal Article"], "mesh": [], "abstract": "The prevalence of congenital ocular malformations has been described to vary from 0.04 to 6.8 per 10,000 live births. The nuclear mutations identified in chronic progressive external ophthalmoplegia harbor multiple mtDNA deletions that include POLG mutations, PEO1 mutations, OPA1 mutations and RRM2B mutations. In Kearns-Sayre syndrome, the spontaneous mitochondrial deletions vary from 1.3 to 8.0 kb subunits of the oxidative phosphorylation enzymes and several t-RNA genes are affected. Oculopharyngeal muscle dystrophy is both autosomal 
+{"pmid": "24612975", "title": "Diagnostic distinctions and genetic analysis of patients diagnosed with moebius syndrome.", "authors": ["MacKinnon S", "Oystreck DT", "Andrews C", "Chan WM", "Hunter DG", "Engle EC"], "year": "2014", "journal": "Ophthalmology", "doi": "10.1016/j.ophtha.2014.01.006", "pubtype": ["Journal Article", "Observational Study", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adult", "Blepharoptosis", "Child", "Child, Preschool", "DNA Mutational Analysis", "Exotropia", "Eye Diseases, Hereditary", "Eye Movements", "Female", "Fibrosis", "Homeodomain Proteins", "Humans", "Infant", "Male", "Middle Aged", "Mobius Syndrome", "Mutation", "Ocular Motility Disorders", "Polymerase Chain Reaction", "Prospective Studies", "Trans
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print('CITED_BY CHEW'); print(s.related_papers(pmid='23378218',relation='cited_by',max_results=30))
+print('REFERENCES DENTICI'); print(s.related_papers(pmid='32573066',relation='references',max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tced1b4a15a69d321--candidate_analysis.batch.1--c49e1f
+ succeeded in 994ms:
+CITED_BY CHEW
+56 'cited_by' links for PMID 23378218; showing 30
+{"pmid": "42222555", "title": "An Autosomal Dominant TUBB3 Mutation Associated With Congenital Fibrosis of the Extraocular Muscles Type 3 in an Iranian Family.", "first_author": "Rashidi FS", "year": "2026", "journal": "Basic Clin Neurosci", "doi": "10.32598/bcn.2026.8492.1", "pubtype": ["Journal Article"]}
+{"pmid": "41756856", "title": "A molecular and spatial resource defining tubulin isotype organization during corneal development.", "first_author": "Ramarapu R", "year": "2026", "journal": "bioRxiv", "doi": "10.64898/2026.02.19.706651", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "41152456", "title": "Expanding genetic and clinical spectra of \u03b2-tubulinopathies: A Korean study.", "first_author": "Hwang S", "year": "2026", "journal": "J Hum Genet", "doi": "10.1038/s10038-025-01421-2", "pubtype": ["Journal Article"]}
+{"pmid": "40847091", "title": "Clinical and MRI differences in congenital fibrosis of extraocular muscles patients with KIF21A and TUBB3 variants.", "first_author": "Wang D", "year": "2026", "journal": "Jpn J Ophthalmol", "doi": "10.1007/s10384-025-01263-7", "pubtype": ["Journal Article", "Observational Study"]}
+{"pmid": "40611650", "title": "Multimodality Craniofacial Phenotyping of Congenital Facial Weakness Disorders.", "first_author": "Almpani K", "year": "2026", "journal": "Cleft Palate Craniofac J", "doi": "10.1177/10556656251344128", "pubtype": ["Journal Article"]}
+REFERENCES DENTICI
+0 'references' links for PMID 32573066; showing 0
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Applied fixed inclusive criteria and screened PubMed searches for E410K, TUBB3/CFEOM/CCDD, and citation links. The direct E410K patient literature is substantial: Chew 2013 (PMID 23378218), Balasubramanian 2015 (25559402), Nakamura 2018 (29289389), Grant 2019 (30272120), Dentici 2020 (32573066), and Mori 2022 (34435630). Foundational TUBB3 patient/genetic-mechanism work is Tischfield 2010 (20074521). Included direct/broad TUBB3-CFEOM patient or mechanism reports: Whitman 2016 (26639658), Minoura 2016 (26775887), Jang 2022 (35765833), Jia 2022 (36494820), and Wu 2024 (39148141). Included disease/context reviews: Adam/GeneReviews CFEOM Overview (20301522), Price 2019 (31313749), Puri 2023 (37600020), and Sadiq 2014 (27625884). Included MacKinnon 2014 (24612975), as its Moebius diagnostic cohort includes genetic analysis relevant to misclassified TUBB3 CFEOM. Excluded Doherty 1999 and KIF21A-only papers as different genetic causes; excluded Cederquist 2012 as TUBB2B; excluded Khan 2011 because its retrieved record is KIF21A/CFEOM optic-disc work, not TUBB3 disease literature. Done: the searched direct and contextual record set supports the claim.","hypothesis":"h8","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked the proposed reconstruction order against the same PubMed evidence. Exact E410K searching retrieved five later syndrome reports plus the defining Chew paper, while broad TUBB3/CFEOM searches retrieved cohorts, functional work, and reviews that add phenotypic range and placement. The inclusion list above therefore contains both the E410K core and carefully screened supplementary context; no claim revision needed.","hypothesis":"h9","done":true}],"observations":[{"content":"Exact E410K PubMed retrieval identified a coherent direct-patient sequence: Chew et al. 2013 describes the novel E410K TUBB3 syndrome; later records explicitly report E410K cases or their neurologic/endocrine/imaging spectrum (Balasubramanian 2015; Nakamura 2018; Grant 2019; Dentici 2020; Mori 2022). These are included because they report the exact variant/syndrome or affected patients.","region":"variant_specific_patient_reports","sources":["23378218","25559402","29289389","30272120","32573066","34435630"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"Multiple direct E410K patient reports, including the defining 2013 report, center the literature on the proposed syndrome."},{"hypothesis":"h9","relation":"supports","why":"Variant-specific reports provide a clear primary core from which to reconstruct the literature."}]},{"content":"Tischfield et al. 2010 reports heterozygous human TUBB3 mutations and tests microtubule dynamics, kinesin interactions, and axon guidance; Minoura et al. 2016 explicitly uses a TUBB3 CFEOM3 model and reports reversal of axonal growth defects. Both are included as genetic-cause/mechanistic literature rather than merely general CFEOM papers.","region":"direct_case_family_mechanism","sources":["20074521","26775887"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"The direct patient/genetic and disease-relevant functional evidence supports TUBB3 as causal while complementing the case literature."},{"hypothesis":"h9","relation":"supports","why":"These papers are appropriate supplementary causal evidence around the variant-specific patient core."}]},{"content":"Broader TUBB3/CFEOM patient records include families or cases with non-E410K TUBB3 variants (Whitman 2016; Jang 2022), CCDD/CFEOM genetic cohorts (Jia 2022; Wu 2024), and the Moebius diagnostic cohort (MacKinnon 2014). They are included under the inclusive criteria because they report TUBB3-associated CFEOM/CCDD patients or phenotypic overlap, but they do not individually define the E410K anosmia/developmental-delay syndrome.","region":"cohort_genetic_screening","sources":["26639658","35765833","36494820","39148141","24612975"],"verdicts":[{"hypothesis":"h8","relation":"neutral","why":"They broaden the TUBB3-CFEOM spectrum but do not displace the direct E410K patient literature as the syndrome-defining evidence."},{"hypothesis":"h9","relation":"supports","why":"They demonstrate why broader cohorts belong as screened supplementary context."}]},{"content":"Reviews/overviews retrieved include the CFEOM Overview (Adam; PMID 20301522), Price et al. 2019 CFEOM review, Puri et al. 2023 TUBB3/KIF21A review, and Sadiq and Ur Rehman 2014 strabismus/lid-disease genetics review. They are included because they describe CFEOM/TUBB3 cause or disease context, not as primary proof of an E410K patient.","region":"review_or_overview","sources":["20301522","31313749","37600020","27625884"],"verdicts":[{"hypothesis":"h8","relation":"neutral","why":"Reviews provide useful disease framing but are not direct E410K family evidence."},{"hypothesis":"h9","relation":"supports","why":"They supply the proposed carefully screened contextual layer."}]},{"content":"The CFEOM3 search also retrieved older mapping and KIF21A papers (Doherty 1999, PMID 10393037; Yamada 2004, 15223798; Al-Haddad 2021, 33251926) and a TUBB2B CFEOM paper (Cederquist 2012, 23001566). They were excluded on clear evidence of a different genetic cause, rather than treated as evidence against TUBB3 CFEOM3A1.","region":"broad_cohort_or_review_context","sources":["10393037","15223798","33251926","23001566"],"verdicts":[{"hypothesis":"h8","relation":"neutral","why":"These exclusions prevent conflation of CFEOM subtypes and do not contradict the TUBB3/E410K evidence."},{"hypothesis":"h9","relation":"supports","why":"They show why broad CFEOM context requires gene- and phenotype-level screening."}]}]}
+tokens used
+27,998
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Applied fixed inclusive criteria and screened PubMed searches for E410K, TUBB3/CFEOM/CCDD, and citation links. The direct E410K patient literature is substantial: Chew 2013 (PMID 23378218), Balasubramanian 2015 (25559402), Nakamura 2018 (29289389), Grant 2019 (30272120), Dentici 2020 (32573066), and Mori 2022 (34435630). Foundational TUBB3 patient/genetic-mechanism work is Tischfield 2010 (20074521). Included direct/broad TUBB3-CFEOM patient or mechanism reports: Whitman 2016 (26639658), Minoura 2016 (26775887), Jang 2022 (35765833), Jia 2022 (36494820), and Wu 2024 (39148141). Included disease/context reviews: Adam/GeneReviews CFEOM Overview (20301522), Price 2019 (31313749), Puri 2023 (37600020), and Sadiq 2014 (27625884). Included MacKinnon 2014 (24612975), as its Moebius diagnostic cohort includes genetic analysis relevant to misclassified TUBB3 CFEOM. Excluded Doherty 1999 and KIF21A-only papers as different genetic causes; excluded Cederquist 2012 as TUBB2B; excluded Khan 2011 because its retrieved record is KIF21A/CFEOM optic-disc work, not TUBB3 disease literature. Done: the searched direct and contextual record set supports the claim.","hypothesis":"h8","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked the proposed reconstruction order against the same PubMed evidence. Exact E410K searching retrieved five later syndrome reports plus the defining Chew paper, while broad TUBB3/CFEOM searches retrieved cohorts, functional work, and reviews that add phenotypic range and placement. The inclusion list above therefore contains both the E410K core and carefully screened supplementary context; no claim revision needed.","hypothesis":"h9","done":true}],"observations":[{"content":"Exact E410K PubMed retrieval identified a coherent direct-patient sequence: Chew et al. 2013 describes the novel E410K TUBB3 syndrome; later records explicitly report E410K cases or their neurologic/endocrine/imaging spectrum (Balasubramanian 2015; Nakamura 2018; Grant 2019; Dentici 2020; Mori 2022). These are included because they report the exact variant/syndrome or affected patients.","region":"variant_specific_patient_reports","sources":["23378218","25559402","29289389","30272120","32573066","34435630"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"Multiple direct E410K patient reports, including the defining 2013 report, center the literature on the proposed syndrome."},{"hypothesis":"h9","relation":"supports","why":"Variant-specific reports provide a clear primary core from which to reconstruct the literature."}]},{"content":"Tischfield et al. 2010 reports heterozygous human TUBB3 mutations and tests microtubule dynamics, kinesin interactions, and axon guidance; Minoura et al. 2016 explicitly uses a TUBB3 CFEOM3 model and reports reversal of axonal growth defects. Both are included as genetic-cause/mechanistic literature rather than merely general CFEOM papers.","region":"direct_case_family_mechanism","sources":["20074521","26775887"],"verdicts":[{"hypothesis":"h8","relation":"supports","why":"The direct patient/genetic and disease-relevant functional evidence supports TUBB3 as causal while complementing the case literature."},{"hypothesis":"h9","relation":"supports","why":"These papers are appropriate supplementary causal evidence around the variant-specific patient core."}]},{"content":"Broader TUBB3/CFEOM patient records include families or cases with non-E410K TUBB3 variants (Whitman 2016; Jang 2022), CCDD/CFEOM genetic cohorts (Jia 2022; Wu 2024), and the Moebius diagnostic cohort (MacKinnon 2014). They are included under the inclusive criteria because they report TUBB3-associated CFEOM/CCDD patients or phenotypic overlap, but they do not individually define the E410K anosmia/developmental-delay syndrome.","region":"cohort_genetic_screening","sources":["26639658","35765833","36494820","39148141","24612975"],"verdicts":[{"hypothesis":"h8","relation":"neutral","why":"They broaden the TUBB3-CFEOM spectrum but do not displace the direct E410K patient literature as the syndrome-defining evidence."},{"hypothesis":"h9","relation":"supports","why":"They demonstrate why broader cohorts belong as screened supplementary context."}]},{"content":"Reviews/overviews retrieved include the CFEOM Overview (Adam; PMID 20301522), Price et al. 2019 CFEOM review, Puri et al. 2023 TUBB3/KIF21A review, and Sadiq and Ur Rehman 2014 strabismus/lid-disease genetics review. They are included because they describe CFEOM/TUBB3 cause or disease context, not as primary proof of an E410K patient.","region":"review_or_overview","sources":["20301522","31313749","37600020","27625884"],"verdicts":[{"hypothesis":"h8","relation":"neutral","why":"Reviews provide useful disease framing but are not direct E410K family evidence."},{"hypothesis":"h9","relation":"supports","why":"They supply the proposed carefully screened contextual layer."}]},{"content":"The CFEOM3 search also retrieved older mapping and KIF21A papers (Doherty 1999, PMID 10393037; Yamada 2004, 15223798; Al-Haddad 2021, 33251926) and a TUBB2B CFEOM paper (Cederquist 2012, 23001566). They were excluded on clear evidence of a different genetic cause, rather than treated as evidence against TUBB3 CFEOM3A1.","region":"broad_cohort_or_review_context","sources":["10393037","15223798","33251926","23001566"],"verdicts":[{"hypothesis":"h8","relation":"neutral","why":"These exclusions prevent conflation of CFEOM subtypes and do not contradict the TUBB3/E410K evidence."},{"hypothesis":"h9","relation":"supports","why":"They show why broad CFEOM context requires gene- and phenotype-level screening."}]}]}

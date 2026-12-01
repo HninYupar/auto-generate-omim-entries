@@ -1,0 +1,43 @@
+{
+  "id": "r130",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "32761587"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "32761587",
+      "title": "[Identification of a novel nonsense IQSEC2 variant in a child with X-linked intellectual disability].",
+      "authors": [
+        "Wu R",
+        "Tang W",
+        "Qiu K",
+        "Tang D",
+        "Li X",
+        "Luo X"
+      ],
+      "year": "2020",
+      "journal": "Zhonghua yi xue yi chuan xue za zhi = Zhonghua yixue yichuanxue zazhi = Chinese journal of medical genetics",
+      "doi": "10.3760/cma.j.issn.1003-9406.2020.08.005",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Codon, Nonsense",
+        "Genes, X-Linked",
+        "Genetic Diseases, X-Linked",
+        "Guanine Nucleotide Exchange Factors",
+        "Humans",
+        "Infant",
+        "Intellectual Disability",
+        "Male",
+        "Exome Sequencing"
+      ],
+      "abstract": "OBJECTIVE: To explore the genetic basis for a child featuring X-linked intellectual disability.\nMETHODS: The 1-year-and-6-month-old child presented with growth retardation, intellectual disability and bilateral alternating squint. With DNA extracted from the child and his parents' peripheral venous blood samples, whole exome sequencing was carried out to identify potential variants that can explain his condition. Suspected variants were validated by Sanger sequencing. The impact of variants was predicted by bioinformatic tools.\nRESULTS: The child was found to harbor a de novo nonsense c.3163C>T (p.Arg1055*) variant of the IQSEC2 gene. The variant, unreported previously, was predicted to be pathogenic based on MutationTaster, PROVEAN and SIFT. Analysis using a HomoloGene system suggested Arg1055 in IQSEC2 residues to be highly conserved evolutionarily, and that replacement of Arg1055 may cause destroy of the PH domain (AA 951-1085) and serious damage to the function of IQSEC2 protein. Analysis with UCSF chimera software suggested that the c.3163C>T (p.Arg1055*) variant can induce serious damages to the secondary structures of IQSEC2 protein, causing loss of its function.\nCONCLUSION: The patient's condition may be attributed to the de novo nonsense variant c.3163C>T (p.Arg1055*) of the IQSEC2 gene."
+    }
+  ]
+}

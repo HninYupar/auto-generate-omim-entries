@@ -1,0 +1,607 @@
+{
+  "id": "r11",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "emerin[tiab] AND (cardiac[tiab] OR conduction[tiab] OR arrhythmia[tiab]) NOT review[pt]",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "109 PubMed hits for 'emerin[tiab] AND (cardiac[tiab] OR conduction[tiab] OR arrhythmia[tiab]) NOT review[pt]'; showing 50 (PubMed read it as: (\"emerin\"[Title/Abstract] AND (\"cardiac\"[Title/Abstract] OR \"conduction\"[Title/Abstract] OR \"arrhythmia\"[Title/Abstract])) NOT \"review\"[Publication Type])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "38337354",
+      "title": "Natural History of Dilated Cardiomyopathy Due to c.77T>C (p.Val26Ala) in Emerin Protein.",
+      "first_author": "B\u00e1ez-Ferrer N",
+      "year": "2024",
+      "journal": "J Clin Med",
+      "doi": "10.3390/jcm13030660",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "22284682",
+      "title": "[Emery-Dreifuss muscular dystrophy: case report].",
+      "first_author": "Saraiva F",
+      "year": "2012",
+      "journal": "Rev Port Cardiol",
+      "doi": "10.1016/j.repc.2012.01.006",
+      "pubtype": [
+        "Case Reports",
+        "English Abstract",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36031908",
+      "title": "Muscle MRI as a Diagnostic Challenge in Emery-Dreifuss Muscular Dystrophy.",
+      "first_author": "Pinto MJ",
+      "year": "2022",
+      "journal": "J Neuromuscul Dis",
+      "doi": "10.3233/JND-220823",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "38569934",
+      "title": "Nesprin-2 is a novel scaffold protein for telethonin and FHL-2 in the cardiomyocyte sarcomere.",
+      "first_author": "Li C",
+      "year": "2024",
+      "journal": "J Biol Chem",
+      "doi": "10.1016/j.jbc.2024.107254",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "10965799",
+      "title": "Emerin presence in platelets.",
+      "first_author": "Squarzoni S",
+      "year": "2000",
+      "journal": "Acta Neuropathol",
+      "doi": "10.1007/s004019900169",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31061923",
+      "title": "Characterization of a Unique Form of Arrhythmic Cardiomyopathy Caused by Recessive Mutation in LEMD2.",
+      "first_author": "Abdelfatah N",
+      "year": "2019",
+      "journal": "JACC Basic Transl Sci",
+      "doi": "10.1016/j.jacbts.2018.12.001",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24825363",
+      "title": "LMO7-null mice exhibit phenotypes consistent with emery-dreifuss muscular dystrophy.",
+      "first_author": "Mull A",
+      "year": "2015",
+      "journal": "Muscle Nerve",
+      "doi": "10.1002/mus.24286",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40940734",
+      "title": "Profibrotic Molecules Are Reduced in CRISPR-Edited Emery-Dreifuss Muscular Dystrophy Fibroblasts.",
+      "first_author": "Cattin E",
+      "year": "2025",
+      "journal": "Cells",
+      "doi": "10.3390/cells14171321",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35922275",
+      "title": "Clinical and genetic characteristics of Emery-Dreifuss muscular dystrophy patients from Turkey: 30 years longitudinal follow-up study.",
+      "first_author": "Yunisova G",
+      "year": "2022",
+      "journal": "Neuromuscul Disord",
+      "doi": "10.1016/j.nmd.2022.07.397",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40869095",
+      "title": "Development of Emerin mRNA Lipid Nanoparticles to Rescue Myogenic Differentiation.",
+      "first_author": "Marano N",
+      "year": "2025",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms26167774",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "31185657",
+      "title": "An Emerin LEM-Domain Mutation Impairs Cell Response to Mechanical Stress.",
+      "first_author": "Essawy N",
+      "year": "2019",
+      "journal": "Cells",
+      "doi": "10.3390/cells8060570",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31645980",
+      "title": "Targeted next-generation sequencing identified a known EMD mutation in a Chinese patient with Emery-Dreifuss muscular dystrophy.",
+      "first_author": "Dai X",
+      "year": "2019",
+      "journal": "Hum Genome Var",
+      "doi": "10.1038/s41439-019-0072-8",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "21391237",
+      "title": "TMEM43 mutations in Emery-Dreifuss muscular dystrophy-related myopathy.",
+      "first_author": "Liang WC",
+      "year": "2011",
+      "journal": "Ann Neurol",
+      "doi": "10.1002/ana.22338",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "8589715",
+      "title": "Emerin deficiency at the nuclear membrane in patients with Emery-Dreifuss muscular dystrophy.",
+      "first_author": "Nagano A",
+      "year": "1996",
+      "journal": "Nat Genet",
+      "doi": "10.1038/ng0396-254",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "32641626",
+      "title": "[A case of Emery-Dreifuss muscular dystrophy with slight joint contracture].",
+      "first_author": "Fujii S",
+      "year": "2020",
+      "journal": "Rinsho Shinkeigaku",
+      "doi": "10.5692/clinicalneurol.60.cn-001431",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32304242",
+      "title": "Histone acetyltransferase inhibition rescues differentiation of emerin-deficient myogenic progenitors.",
+      "first_author": "Bossone KA",
+      "year": "2020",
+      "journal": "Muscle Nerve",
+      "doi": "10.1002/mus.26892",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "40004006",
+      "title": "Human iPSC-Derived Muscle Cells as a New Model for Investigation of EDMD1 Pathogenesis.",
+      "first_author": "Lisowska M",
+      "year": "2025",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms26041539",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "16804269",
+      "title": "Emery dreifuss muscular dystrophy: a clinico-pathological study.",
+      "first_author": "Gayathri N",
+      "year": "2006",
+      "journal": "Neurol India",
+      "doi": "",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "16791377",
+      "title": "[Emery-Dreifuss muscular dystrophy: case report].",
+      "first_author": "Carsten AL",
+      "year": "2006",
+      "journal": "Arq Neuropsiquiatr",
+      "doi": "10.1590/s0004-282x2006000200027",
+      "pubtype": [
+        "Case Reports",
+        "English Abstract",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "34419748",
+      "title": "Generation of one control and four iPSCs clones from patients with Emery-Dreifuss muscular dystrophy type 1.",
+      "first_author": "Machowska M",
+      "year": "2021",
+      "journal": "Stem Cell Res",
+      "doi": "10.1016/j.scr.2021.102487",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40999893",
+      "title": "Mechanical Stress Triggers Premature Senescence in Cardiac Fibroblasts.",
+      "first_author": "Schneider SE",
+      "year": "2025",
+      "journal": "Adv Sci (Weinh)",
+      "doi": "10.1002/advs.202513314",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39058449",
+      "title": "Clinical and Genetic Heterogeneity of Nuclear Envelopathy Related Muscular Dystrophies in an Indian Cohort.",
+      "first_author": "Baskar D",
+      "year": "2024",
+      "journal": "J Neuromuscul Dis",
+      "doi": "10.3233/JND-230172",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41403754",
+      "title": "Identification of circular RNA hsa-PHACTR4_0009 as a new class of biomarker for transposition of the great arteries.",
+      "first_author": "Rawal N",
+      "year": "2025",
+      "journal": "J Mol Cell Cardiol Plus",
+      "doi": "10.1016/j.jmccpl.2025.100830",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "10080180",
+      "title": "Mutations in the gene encoding lamin A/C cause autosomal dominant Emery-Dreifuss muscular dystrophy.",
+      "first_author": "Bonne G",
+      "year": "1999",
+      "journal": "Nat Genet",
+      "doi": "10.1038/6799",
+      "pubtype": [
+        "Clinical Trial",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23500067",
+      "title": "Left ventricular hypertrophy caused by a novel nonsense mutation in FHL1.",
+      "first_author": "Gossios TD",
+      "year": "2013",
+      "journal": "Eur J Med Genet",
+      "doi": "10.1016/j.ejmg.2013.03.001",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "30871242",
+      "title": "Emerin Is Required for Proper Nucleus Reassembly after Mitosis: Implications for New Pathogenetic Mechanisms for Laminopathies Detected in EDMD1 Patients.",
+      "first_author": "Dubi\u0144ska-Magiera M",
+      "year": "2019",
+      "journal": "Cells",
+      "doi": "10.3390/cells8030240",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "19035355",
+      "title": "The lim domain only protein 7 is important in zebrafish heart development.",
+      "first_author": "Ott EB",
+      "year": "2008",
+      "journal": "Dev Dyn",
+      "doi": "10.1002/dvdy.21807",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25030574",
+      "title": "Partial deficiency of emerin caused by a splice site mutation in EMD.",
+      "first_author": "Yuan J",
+      "year": "2014",
+      "journal": "Intern Med",
+      "doi": "10.2169/internalmedicine.53.8922",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40065010",
+      "title": "EMD missense variant causes X-linked isolated dilated cardiomyopathy with myocardial emerin deficiency.",
+      "first_author": "Bulmer L",
+      "year": "2025",
+      "journal": "Eur J Hum Genet",
+      "doi": "10.1038/s41431-025-01827-8",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "12408964",
+      "title": "The nesprins are giant actin-binding proteins, orthologous to Drosophila melanogaster muscle protein MSP-300.",
+      "first_author": "Zhang Q",
+      "year": "2002",
+      "journal": "Genomics",
+      "doi": "",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "10579712",
+      "title": "Loss of A-type lamin expression compromises nuclear envelope integrity leading to muscular dystrophy.",
+      "first_author": "Sullivan T",
+      "year": "1999",
+      "journal": "J Cell Biol",
+      "doi": "10.1083/jcb.147.5.913",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    {
+      "pmid": "40757551",
+      "title": "An Intronic Heterozygous SYNE2 Splice Site Mutation: A Rare Cause for Myalgia and hyperCKemia?",
+      "first_author": "Paulus T",
+      "year": "2024",
+      "journal": "Muscles",
+      "doi": "10.3390/muscles3010010",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "34026875",
+      "title": "Case Reports: Emery-Dreifuss Muscular Dystrophy Presenting as a Heart Rhythm Disorders in Children.",
+      "first_author": "Kovalchuk T",
+      "year": "2021",
+      "journal": "Front Cardiovasc Med",
+      "doi": "10.3389/fcvm.2021.668231",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24010014",
+      "title": "The emerin-binding transcription factor Lmo7 is regulated by association with p130Cas at focal adhesions.",
+      "first_author": "Wozniak MA",
+      "year": "2013",
+      "journal": "PeerJ",
+      "doi": "10.7717/peerj.134",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "9361031",
+      "title": "Heart-specific localization of emerin: new insights into Emery-Dreifuss muscular dystrophy.",
+      "first_author": "Cartegni L",
+      "year": "1997",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/6.13.2257",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23456229",
+      "title": "Dysregulation of FHL1 spliceforms due to an indel mutation produces an Emery-Dreifuss muscular dystrophy plus phenotype.",
+      "first_author": "Tiffin HR",
+      "year": "2013",
+      "journal": "Neurogenetics",
+      "doi": "10.1007/s10048-013-0359-8",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "9066362",
+      "title": "A Japanese family carrying a novel mutation in the Emery-Dreifuss muscular dystrophy gene.",
+      "first_author": "Ichikawa Y",
+      "year": "1997",
+      "journal": "Ann Neurol",
+      "doi": "10.1002/ana.410410316",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "11503164",
+      "title": "Novel and recurrent mutations in lamin A/C in patients with Emery-Dreifuss muscular dystrophy.",
+      "first_author": "Brown CA",
+      "year": "2001",
+      "journal": "Am J Med Genet",
+      "doi": "10.1002/ajmg.1463",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28290476",
+      "title": "Emerin plays a crucial role in nuclear invagination and in the nuclear calcium transient.",
+      "first_author": "Shimojima M",
+      "year": "2017",
+      "journal": "Sci Rep",
+      "doi": "10.1038/srep44312",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "16697197",
+      "title": "Lamin A/C assembly defects in Emery-Dreifuss muscular dystrophy can be regulated by culture medium composition.",
+      "first_author": "Holt I",
+      "year": "2006",
+      "journal": "Neuromuscul Disord",
+      "doi": "10.1016/j.nmd.2006.03.014",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "10569247",
+      "title": "Distribution of emerin during the cell cycle.",
+      "first_author": "Dabauvalle MC",
+      "year": "1999",
+      "journal": "Eur J Cell Biol",
+      "doi": "10.1016/S0171-9335(99)80043-0",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31574358",
+      "title": "A novel emerin gene mutation in Emery Dreifuss muscular dystrophy patient with spontaneous chordae tendinae rupture.",
+      "first_author": "Pancheri E",
+      "year": "2019",
+      "journal": "Clin Neurol Neurosurg",
+      "doi": "10.1016/j.clineuro.2019.105536",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "9829281",
+      "title": "Presence of emerinopathy in cases of rigid spine syndrome.",
+      "first_author": "Kubo S",
+      "year": "1998",
+      "journal": "Neuromuscul Disord",
+      "doi": "10.1016/s0960-8966(98)00069-8",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "24860693",
+      "title": "Novel insights into the disease etiology of laminopathies.",
+      "first_author": "Ho CY",
+      "year": "2013",
+      "journal": "Rare Dis",
+      "doi": "10.4161/rdis.27002",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "11747209",
+      "title": "Nuclear membrane proteins in failing human dilated cardiomyopathy.",
+      "first_author": "Berry DA",
+      "year": "2001",
+      "journal": "Proteomics",
+      "doi": "10.1002/1615-9861(200111)1:12<1507::aid-prot1507>3.0.co;2-z",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35976242",
+      "title": "A Rare Cause of Left Ventricular Dysfunction and Familial Dilated Cardiomyopathy in Children; Emery-Dreifuss Type 2: A Case Report.",
+      "first_author": "Duras E",
+      "year": "2022",
+      "journal": "Turk Kardiyol Dern Ars",
+      "doi": "10.5543/tkda.2022.21286",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41138826",
+      "title": "Three-dimensional magnetic torque stimulation enhances functional structural maturation in developing human cardiac organoids.",
+      "first_author": "Shin TH",
+      "year": "2025",
+      "journal": "Acta Biomater",
+      "doi": "10.1016/j.actbio.2025.10.040",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "25454731",
+      "title": "Abnormal proliferation and spontaneous differentiation of myoblasts from a symptomatic female carrier of X-linked Emery-Dreifuss muscular dystrophy.",
+      "first_author": "Meinke P",
+      "year": "2015",
+      "journal": "Neuromuscul Disord",
+      "doi": "10.1016/j.nmd.2014.09.012",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "9160182",
+      "title": "Direct molecular genetic diagnosis and heterozygote identification in X-linked Emery-Dreifuss muscular dystrophy by heteroduplex analysis.",
+      "first_author": "Wulff K",
+      "year": "1997",
+      "journal": "Dis Markers",
+      "doi": "",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "12755701",
+      "title": "Emerin interacts in vitro with the splicing-associated factor, YT521-B.",
+      "first_author": "Wilkinson FL",
+      "year": "2003",
+      "journal": "Eur J Biochem",
+      "doi": "10.1046/j.1432-1033.2003.03617.x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    }
+  ]
+}

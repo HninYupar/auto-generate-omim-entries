@@ -1,0 +1,53 @@
+{
+  "id": "r26",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "26070438"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "26070438",
+      "title": "Functional and in silico assessment of MAX variants of unknown significance.",
+      "authors": [
+        "Comino-M\u00e9ndez I",
+        "Leandro-Garc\u00eda LJ",
+        "Montoya G",
+        "Inglada-P\u00e9rez L",
+        "de Cubas AA",
+        "Curr\u00e1s-Freixes M",
+        "et al."
+      ],
+      "year": "2015",
+      "journal": "Journal of molecular medicine (Berlin, Germany)",
+      "doi": "10.1007/s00109-015-1306-y",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adrenal Gland Neoplasms",
+        "Algorithms",
+        "Amino Acid Sequence",
+        "Animals",
+        "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors",
+        "Basic-Leucine Zipper Transcription Factors",
+        "Computer Simulation",
+        "E-Box Elements",
+        "Germ-Line Mutation",
+        "Humans",
+        "Models, Molecular",
+        "Molecular Sequence Data",
+        "Mutation, Missense",
+        "PC12 Cells",
+        "Paraganglioma",
+        "Pheochromocytoma",
+        "Rats"
+      ],
+      "abstract": "UNLABELLED: The presence of germline mutations affecting the MYC-associated protein X (MAX) gene has recently been identified as one of the now 11 major genetic predisposition factors for the development of hereditary pheochromocytoma and/or paraganglioma. Little is known regarding how missense variants of unknown significance (VUS) in MAX affect its pivotal role in the regulation of the MYC/MAX/MXD axis. In the present study, we propose a consensus computational prediction based on five \"state-of-the-art\" algorithms. We also describe a PC12-based functional assay to assess the effects that 12 MAX VUS may have on MYC's E-box transcriptional activation. For all but two of these 12 VUS, the functional assay and the consensus computational prediction gave consistent results; we classified seven variants as pathogenic and three as nonpathogenic. The introduction of wild-type MAX cDNA into PC12 cells significantly decreased MYC's ability to bind to canonical E-boxes, while pathogenic MAX proteins were not able to fully repress MYC activity. Further clinical and molecular evaluation of variant carriers corroborated the results obtained with our functional assessment. In the absence of clear heritability, clinical information, and molecular data, consensus computational predictions and functional models are able to correctly classify VUS affecting MAX.\nKEY MESSAGES: A functional assay assesses the effects of MAX VUS over MYC transcriptional activity. A consensus computational prediction and the functional assay show high concordance. Variant carriers' clinical and molecular data support the functional assessment."
+    }
+  ]
+}

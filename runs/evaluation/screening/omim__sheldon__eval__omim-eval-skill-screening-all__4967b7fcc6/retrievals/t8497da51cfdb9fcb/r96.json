@@ -1,0 +1,79 @@
+{
+  "id": "r96",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "28611399",
+      "41192264"
+    ]
+  },
+  "summary": "fetched 2 of 2 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "28611399",
+      "title": "Homozygous truncating mutation in NRAP gene identified by whole exome sequencing in a patient with dilated cardiomyopathy.",
+      "authors": [
+        "Truszkowska GT",
+        "Bili\u0144ska ZT",
+        "Muchowicz A",
+        "Pollak A",
+        "Biernacka A",
+        "Kozar-Kami\u0144ska K",
+        "et al."
+      ],
+      "year": "2017",
+      "journal": "Scientific reports",
+      "doi": "10.1038/s41598-017-03189-8",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adult",
+        "Cardiomyopathy, Dilated",
+        "Female",
+        "Genotype",
+        "Homozygote",
+        "Humans",
+        "Male",
+        "Muscle Proteins",
+        "Mutation",
+        "Pedigree",
+        "Exome Sequencing"
+      ],
+      "abstract": "The genetic background of dilated cardiomyopathy is highly heterogeneous, with close to 100 known genes and a number of candidates described to date. Nebulin-related-anchoring protein (NRAP) is an actin-binding cytoskeletal protein expressed predominantly in striated and cardiac muscles, and is involved in myofibrillar assembly in the foetal heart and in force transmission in the adult heart. The homozygous NRAP truncating variant (rs201084642), which is predicted to introduce premature stop codon into all NRAP isoforms, was revealed in the dilated cardiomyopathy patient using whole exome sequencing. The same genotype was detected in the asymptomatic proband's brother. The expression of the NRAP protein was undetectable in the patient's heart muscle by the Western blot. Genotyping for rs201084642 in the ethnically matched cohort of 231 dilated cardiomyopathy patients did not reveal any additional subjects with this variant. Our findings suggest that the biallelic loss-of-function mutation in NRAP could constitute a relatively rare, low-penetrance genetic risk factor for dilated cardiomyopathy."
+    },
+    {
+      "pmid": "41192264",
+      "title": "Generation of a NRAP-overexpressing mutant from a human iPSC line.",
+      "authors": [
+        "Raabe J",
+        "Fuchs S",
+        "Augustin C",
+        "Hammerschmidt A",
+        "Kr\u00e4mer E",
+        "Orthey E",
+        "et al."
+      ],
+      "year": "2025",
+      "journal": "Stem cell research",
+      "doi": "10.1016/j.scr.2025.103863",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Humans",
+        "Induced Pluripotent Stem Cells",
+        "Myocytes, Cardiac",
+        "Cell Differentiation",
+        "Cell Line",
+        "Mutation",
+        "CRISPR-Cas Systems",
+        "Adaptor Proteins, Signal Transducing"
+      ],
+      "abstract": "Cardiomyopathies are a major contributor to cardiovascular mortality and are frequently linked to abnormalities in intercalated discs, which coordinate mechanical and electrical signaling between cardiomyocytes. The Nebulin-Related Anchoring Protein (NRAP), a key component of these structures, is essential for myofibril formation and force transmission. In various cardiac diseases such as cardiomyopathies with differing genetic mutations, NRAP protein abundance is increased, yet the functional consequences of this expression change remain insufficiently characterized. To investigate the outcome of NRAP-overexpression (NRAP-OE) on cardiac development and disease, we established a human induced pluripotent stem cell (hiPSC) line with stable and specific NRAP-OE in cardiomyocytes using CRISPR-Cas9-based genome editing. The resulting line was rigorously validated for chromosomal integrity, pluripotency markers, absence of off-target effects and mycoplasma contamination, as well as its capacity for trilineage differentiation. This NRAP-OE model offers a novel platform for investigating how increased NRAP levels influence cardiomyocyte structure and function, and may provide insight into its role in the pathogenesis of cardiomyopathy."
+    }
+  ]
+}
