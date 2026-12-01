@@ -1,0 +1,123 @@
+{
+  "id": "r10",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(NRAP[gene] OR nebulin-related anchoring protein[tiab]) AND (family[tiab] OR pedigree[tiab] OR consanguin*[tiab] OR homozyg*[tiab] OR \"loss of function\"[tiab]) AND cardiomyopathy[tiab]",
+    "max_results": 50,
+    "sort": "pub_date"
+  },
+  "summary": "9 PubMed hits for '(NRAP[gene] OR nebulin-related anchoring protein[tiab]) AND (family[tiab] OR pedigree[tiab] OR consanguin*[tiab] OR homozyg*[tiab] OR \"loss of function\"[tiab]) AND cardiomyopathy[tiab]'; showing 9 (PubMed read it as: (\"NRAP\"[All Fields] OR \"nebulin related anchoring protein\"[Title/Abstract]) AND (\"family\"[Title/Abstract] OR \"pedigree\"[Title/Abstract] OR \"consanguin*\"[Title/Abstract] OR \"homozyg*\"[Title/Abstract] OR \"loss of function\"[Title/Abstract]) AND \"cardiomyopathy\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41033658",
+      "title": "Reduced Penetrance and Variable Expression of Dilated Cardiomyopathy Associated With Homozygous Truncating Variants in NRAP Gene.",
+      "first_author": "Alqahtani A",
+      "year": "2026",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.70078",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41465143",
+      "title": "Common Ancestry from Southern Italy: Two Families with Dilated Cardiomyopathy Share the Same Homozygous Loss-of-Function Variant in NRAP.",
+      "first_author": "Onore ME",
+      "year": "2025",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes16121470",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    },
+    {
+      "pmid": "36815016",
+      "title": "A novel loss-of-function mutation in NRAP is associated with left ventricular non-compaction cardiomyopathy.",
+      "first_author": "Zhang Z",
+      "year": "2023",
+      "journal": "Front Cardiovasc Med",
+      "doi": "10.3389/fcvm.2023.1097957",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36672924",
+      "title": "Genetic Insights from Consanguineous Cardiomyopathy Families.",
+      "first_author": "Maurer C",
+      "year": "2023",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes14010182",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33534821",
+      "title": "Biallelic loss-of-function in NRAP is a cause of recessive dilated cardiomyopathy.",
+      "first_author": "Koskenvuo JW",
+      "year": "2021",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0245681",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "30384889",
+      "title": "Genetic Basis of Severe Childhood-Onset\u00a0Cardiomyopathies.",
+      "first_author": "Vasilescu C",
+      "year": "2018",
+      "journal": "J Am Coll Cardiol",
+      "doi": "10.1016/j.jacc.2018.08.2171",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28611399",
+      "title": "Homozygous truncating mutation in NRAP gene identified by whole exome sequencing in a patient with dilated cardiomyopathy.",
+      "first_author": "Truszkowska GT",
+      "year": "2017",
+      "journal": "Sci Rep",
+      "doi": "10.1038/s41598-017-03189-8",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27443559",
+      "title": "Exome sequencing identifies variants in two genes encoding the LIM-proteins NRAP and FHL1 in an Italian patient with BAG3 myofibrillar myopathy.",
+      "first_author": "D'Avila F",
+      "year": "2016",
+      "journal": "J Muscle Res Cell Motil",
+      "doi": "10.1007/s10974-016-9451-7",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "26321576",
+      "title": "Roles of Nebulin Family Members in the Heart.",
+      "first_author": "Bang ML",
+      "year": "2015",
+      "journal": "Circ J",
+      "doi": "10.1253/circj.CJ-15-0854",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    }
+  ]
+}

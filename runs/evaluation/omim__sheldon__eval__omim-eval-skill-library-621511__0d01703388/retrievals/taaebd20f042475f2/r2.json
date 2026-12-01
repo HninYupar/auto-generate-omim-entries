@@ -1,0 +1,72 @@
+{
+  "id": "r2",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(DST[gene] OR dystonin[tiab] OR BPAG1[tiab]) AND (contracture*[tiab] OR arthrogryposis[tiab] OR fetal akinesia[tiab] OR congenital contracture*[tiab])",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "5 PubMed hits for '(DST[gene] OR dystonin[tiab] OR BPAG1[tiab]) AND (contracture*[tiab] OR arthrogryposis[tiab] OR fetal akinesia[tiab] OR congenital contracture*[tiab])'; showing 5 (PubMed read it as: (\"j diabetes sci technol\"[Journal] OR \"j bras doencas sex transm\"[Journal] OR \"dst\"[All Fields] OR \"dystonin\"[Title/Abstract] OR \"BPAG1\"[Title/Abstract]) AND (\"contracture*\"[Title/Abstract] OR \"arthrogryposis\"[Title/Abstract] OR \"fetal akinesia\"[Title/Abstract] OR \"congenital contracture*\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40497796",
+      "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.",
+      "first_author": "Jacob M",
+      "year": "2026",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awaf227",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37431644",
+      "title": "DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy.",
+      "first_author": "Capri Y",
+      "year": "2023",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.14397",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "24381311",
+      "title": "Transgenic expression of neuronal dystonin isoform 2 partially rescues the disease phenotype of the dystonia musculorum mouse model of hereditary sensory autonomic neuropathy VI.",
+      "first_author": "Ferrier A",
+      "year": "2014",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/ddt663",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "22522446",
+      "title": "Hereditary sensory autonomic neuropathy caused by a mutation in dystonin.",
+      "first_author": "Edvardson S",
+      "year": "2012",
+      "journal": "Ann Neurol",
+      "doi": "10.1002/ana.23524",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33515430",
+      "title": "A Dominant C150Y Mutation in FHL1\u00a0Induces Structural Alterations in LIM2 Domain Causing Protein Aggregation In Human and Drosophila Indirect Flight Muscles.",
+      "first_author": "Santhoshkumar R",
+      "year": "2021",
+      "journal": "J Mol Neurosci",
+      "doi": "10.1007/s12031-020-01777-4",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    }
+  ]
+}

@@ -53,6 +53,14 @@ def session_submit_tools(o_space: bool = True, seeing: bool = False, split: bool
     return sorted(tools, key=lambda t: t["name"])
 
 
+def _selecting(run: Run) -> bool:
+    """`skills_mode: select`: a session turn carries its own stage's skills,
+    since the conversation above it holds the skills of the stage it continues.
+    Under `inject` a turn adds nothing: every stage's skills are the same and
+    already in the conversation."""
+    return str(run.param("skills_mode", "inject")) == "select"
+
+
 class Session:
     def __init__(self, run: Run) -> None:
         self.run = run
@@ -94,14 +102,15 @@ class Session:
     def select_step(self) -> Step:
         run = self.run
         ctx = dict(k=int(run.param("select_k", 5)), candidates=[h.id for h in run.state.of(PENDING)],
-                   kept=[h.id for h in run.state.of(TESTED)], h_space=run.state.h_space, **self.delta())
+                   kept=[h.id for h in run.state.of(TESTED)], h_space=run.state.h_space, **self.delta(), stage_skills=run.skills_block("select") if _selecting(run) else "")
         return Step("session_select", ctx, SelectOut, SUBMIT_SELECTION, "select",
                     steps=int(run.param("select_probe_calls", 2)))
 
     def comparative_analysis_step(self) -> Step:
         run = self.run
         ctx = dict(tested=[h.id for h in run.state.of(TESTED)], o_space=run.state.o_space,
-                   split=stages.exploit_split(run), **self.delta())
+                   split=stages.exploit_split(run), **self.delta(),
+                   stage_skills=run.skills_block("comparative_analysis") if _selecting(run) else "")
         return Step("session_comparative_analysis", ctx, *evidence_schema(run.state.o_space), "comparative_analysis",
                     steps=int(run.param("comparative_analysis_probe_calls", 10)))
 
@@ -112,6 +121,7 @@ class Session:
                    after_comparative=stages.comparative_analysis_enabled(run),
                    evidence=run.state.render_evidence(tested), **self.delta())
         ctx["split"] = stages.exploit_split(run)
+        ctx["stage_skills"] = run.skills_block("exploit") if _selecting(run) else ""
         return Step("session_exploit", ctx, *revise_schema(ctx["split"]), "exploit",
                     steps=int(run.param("exploit_probe_calls", 4)))
 

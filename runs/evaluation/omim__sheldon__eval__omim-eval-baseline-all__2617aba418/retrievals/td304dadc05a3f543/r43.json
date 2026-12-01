@@ -1,0 +1,202 @@
+{
+  "id": "r43",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "21602791",
+      "25071192",
+      "23563491",
+      "23536889",
+      "23382219"
+    ]
+  },
+  "summary": "fetched 5 of 5 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "21602791",
+      "title": "SNX27 mediates retromer tubule entry and endosome-to-plasma membrane trafficking of signalling receptors.",
+      "authors": [
+        "Temkin P",
+        "Lauffer B",
+        "J\u00e4ger S",
+        "Cimermancic P",
+        "Krogan NJ",
+        "von Zastrow M"
+      ],
+      "year": "2011",
+      "journal": "Nature cell biology",
+      "doi": "10.1038/ncb2252",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ],
+      "mesh": [
+        "Blotting, Western",
+        "Cell Membrane",
+        "Cells, Cultured",
+        "Endosomes",
+        "HEK293 Cells",
+        "Humans",
+        "Microtubules",
+        "Protein Transport",
+        "Receptors, Cell Surface",
+        "Signal Transduction",
+        "Sorting Nexins",
+        "rab4 GTP-Binding Proteins"
+      ],
+      "abstract": "Endocytic sorting of signalling receptors between recycling and degradative pathways is a key cellular process controlling the surface complement of receptors and, accordingly, the cell's ability to respond to specific extracellular stimuli. The \u03b22 adrenergic receptor (\u03b22AR) is a prototypical seven-transmembrane signalling receptor that recycles rapidly and efficiently to the plasma membrane after ligand-induced endocytosis. \u03b22AR recycling is dependent on the receptor's carboxy-terminal PDZ ligand and Rab4. This active sorting process is required for functional resensitization of \u03b22AR-mediated signalling. Here we show that sequence-directed sorting occurs at the level of entry into retromer tubules and that retromer tubules are associated with Rab4. Furthermore, we show that sorting nexin 27 (SNX27) serves as an essential adaptor protein linking \u03b22ARs to the retromer tubule. SNX27 does not seem to directly interact with the retromer core complex, but does interact with the retromer-associated Wiskott-Aldrich syndrome protein and SCAR homologue (WASH) complex. The present results identify a role for retromer in endocytic trafficking of signalling receptors, in regulating a receptor-linked signalling pathway, and in mediating direct endosome-to-plasma membrane traffic."
+    },
+    {
+      "pmid": "25071192",
+      "title": "Sorting Nexin 27 regulates basal and activity-dependent trafficking of AMPARs.",
+      "authors": [
+        "Hussain NK",
+        "Diering GH",
+        "Sole J",
+        "Anggono V",
+        "Huganir RL"
+      ],
+      "year": "2014",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "doi": "10.1073/pnas.1412415111",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Brain",
+        "Cell Membrane",
+        "Long-Term Potentiation",
+        "Nerve Tissue Proteins",
+        "Neuronal Plasticity",
+        "PDZ Domains",
+        "Post-Synaptic Density",
+        "Protein Transport",
+        "Rats",
+        "Rats, Sprague-Dawley",
+        "Receptors, AMPA"
+      ],
+      "abstract": "Activity-dependent changes in synaptic strength have long been postulated as cellular correlates of learning and memory. Long-term potentiation (LTP), a well characterized form of synaptic plasticity, is often expressed as an increase in the number of postsynaptic AMPA-type glutamate receptors (AMPARs). Although the precise molecular mechanisms governing LTP remain elusive, this study identifies one member of the sorting nexin family, Sorting Nexin 27 (SNX27), as a critical component in this process. The ability of sorting nexins to bind specific phospholipids as well as their propensity to form protein-protein complexes, points to a role for these proteins in membrane trafficking and protein sorting. Here, we demonstrate that SNX27 binds to AMPARs, and that this interaction is regulated in an activity-dependent manner. Furthermore, we provide evidence that SNX27 is synaptically enriched and its level of expression regulates targeting of AMPARs to the neuronal surface. Loss of SNX27 abolishes recruitment of surface AMPARs during chemical LTP. Collectively, our data suggest a role for SNX27 in modulating synaptic plasticity through regulated interaction with AMPARs."
+    },
+    {
+      "pmid": "23563491",
+      "title": "A global analysis of SNX27-retromer assembly and cargo specificity reveals a function in glucose and metal ion transport.",
+      "authors": [
+        "Steinberg F",
+        "Gallon M",
+        "Winfield M",
+        "Thomas EC",
+        "Bell AJ",
+        "Heesom KJ",
+        "et al."
+      ],
+      "year": "2013",
+      "journal": "Nature cell biology",
+      "doi": "10.1038/ncb2721",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adenosine Triphosphatases",
+        "Blotting, Western",
+        "Cation Transport Proteins",
+        "Computational Biology",
+        "Copper-Transporting ATPases",
+        "Culture Media",
+        "Glucose",
+        "Glucose Transporter Type 1",
+        "HeLa Cells",
+        "Humans",
+        "Ion Transport",
+        "Isotope Labeling",
+        "Lysosomes",
+        "Multiprotein Complexes",
+        "PDZ Domains",
+        "Protein Folding",
+        "Protein Interaction Mapping",
+        "Protein Transport",
+        "Proteolysis",
+        "Proteomics",
+        "RNA, Small Interfering",
+        "Receptor, Platelet-Derived Growth Factor beta",
+        "Receptors, TNF-Related Apoptosis-Inducing Ligand",
+        "Sorting Nexins",
+        "Vesicular Transport Proteins"
+      ],
+      "abstract": "The PDZ-domain-containing sorting nexin 27 (SNX27) promotes recycling of internalized transmembrane proteins from endosomes to the plasma membrane by linking PDZ-dependent cargo recognition to retromer-mediated transport. Here, we employed quantitative proteomics of the SNX27 interactome and quantification of the surface proteome of SNX27- and retromer-suppressed cells to dissect the assembly of the SNX27 complex and provide an unbiased global view of SNX27-mediated sorting. Over 100 cell surface proteins, many of which interact with SNX27, including the glucose transporter GLUT1, the Menkes disease copper transporter ATP7A, various zinc and amino acid transporters, and numerous signalling receptors, require SNX27-retromer to prevent lysosomal degradation and maintain surface levels. Furthermore, we establish that direct interaction of the SNX27 PDZ domain with the retromer subunit VPS26 is necessary and sufficient to prevent lysosomal entry of SNX27 cargo. Our data identify the SNX27-retromer as a major endosomal recycling hub required to maintain cellular nutrient homeostasis."
+    },
+    {
+      "pmid": "23536889",
+      "title": "Ras-association domain of sorting Nexin 27 is critical for regulating expression of GIRK potassium channels.",
+      "authors": [
+        "Balana B",
+        "Bahima L",
+        "Bodhinathan K",
+        "Taura JJ",
+        "Taylor NM",
+        "Nettleton MY",
+        "et al."
+      ],
+      "year": "2013",
+      "journal": "PloS one",
+      "doi": "10.1371/journal.pone.0059800",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Amino Acid Sequence",
+        "Cell Line",
+        "G Protein-Coupled Inwardly-Rectifying Potassium Channels",
+        "Gene Deletion",
+        "Gene Expression Regulation",
+        "Humans",
+        "Molecular Sequence Data",
+        "Protein Binding",
+        "Protein Interaction Domains and Motifs",
+        "Protein Transport",
+        "Proto-Oncogene Proteins p21(ras)",
+        "Sequence Alignment",
+        "Sorting Nexins"
+      ],
+      "abstract": "G protein-gated inwardly rectifying potassium (GIRK) channels play an important role in regulating neuronal excitability. Sorting nexin 27b (SNX27b), which reduces surface expression of GIRK channels through a PDZ domain interaction, contains a putative Ras-association (RA) domain with unknown function. Deleting the RA domain in SNX27b (SNX27b-\u0394RA) prevents the down-regulation of GIRK2c/GIRK3 channels. Similarly, a point mutation (K305A) in the RA domain disrupts regulation of GIRK2c/GIRK3 channels and reduces H-Ras binding in vitro. Finally, the dominant-negative H-Ras (S17N) occludes the SNX27b-dependent decrease in surface expression of GIRK2c/GIRK3 channels. Thus, the presence of a functional RA domain and the interaction with Ras-like G proteins comprise a novel mechanism for modulating SNX27b control of GIRK channel surface expression and cellular excitability."
+    },
+    {
+      "pmid": "23382219",
+      "title": "Structural basis for endosomal trafficking of diverse transmembrane cargos by PX-FERM proteins.",
+      "authors": [
+        "Ghai R",
+        "Bugarcic A",
+        "Liu H",
+        "Norwood SJ",
+        "Skeldal S",
+        "Coulson EJ",
+        "et al."
+      ],
+      "year": "2013",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "doi": "10.1073/pnas.1216229110",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Amino Acid Sequence",
+        "Binding Sites",
+        "Endosomes",
+        "Models, Molecular",
+        "Molecular Sequence Data",
+        "Protein Conformation",
+        "Protein Transport",
+        "Sorting Nexins"
+      ],
+      "abstract": "Transit of proteins through the endosomal organelle following endocytosis is critical for regulating the homeostasis of cell-surface proteins and controlling signal transduction pathways. However, the mechanisms that control these membrane-transport processes are poorly understood. The Phox-homology (PX) domain-containing proteins sorting nexin (SNX) 17, SNX27, and SNX31 have emerged recently as key regulators of endosomal recycling and bind conserved Asn-Pro-Xaa-Tyr-sorting signals in transmembrane cargos via an atypical band, 4.1/ezrin/radixin/moesin (FERM) domain. Here we present the crystal structure of the SNX17 FERM domain bound to the sorting motif of the P-selectin adhesion protein, revealing both the architecture of the atypical FERM domain and the molecular basis for recognition of these essential sorting sequences. We further show that the PX-FERM proteins share a promiscuous ability to bind a wide array of putative cargo molecules, including receptor tyrosine kinases, and propose a model for their coordinated molecular interactions with membrane, cargo, and regulatory proteins."
+    }
+  ]
+}

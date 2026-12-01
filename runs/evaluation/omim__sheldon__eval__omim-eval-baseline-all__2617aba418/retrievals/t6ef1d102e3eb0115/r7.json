@@ -1,0 +1,24 @@
+{
+  "id": "r7",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "EMD[gene] AND \"isolated dilated cardiomyopathy\"[tiab]",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for 'EMD[gene] AND \"isolated dilated cardiomyopathy\"[tiab]'; showing 1 (PubMed read it as: \"EMD\"[All Fields] AND \"isolated dilated cardiomyopathy\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40065010",
+      "title": "EMD missense variant causes X-linked isolated dilated cardiomyopathy with myocardial emerin deficiency.",
+      "first_author": "Bulmer L",
+      "year": "2025",
+      "journal": "Eur J Hum Genet",
+      "doi": "10.1038/s41431-025-01827-8",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "id": "r71",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "28191891",
+      "28630177",
+      "29760432",
+      "31784481",
+      "31407851",
+      "31191207"
+    ]
+  },
+  "summary": "fetched 6 of 6 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "28191891",
+      "title": "Mutations in DONSON disrupt replication fork stability and cause microcephalic dwarfism.",
+      "authors": [
+        "Reynolds JJ",
+        "Bicknell LS",
+        "Carroll P",
+        "Higgs MR",
+        "Shaheen R",
+        "Murray JE",
+        "et al."
+      ],
+      "year": "2017",
+      "journal": "Nature genetics",
+      "doi": "10.1038/ng.3790",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Cell Line",
+        "DNA Damage",
+        "DNA Replication",
+        "DNA-Binding Proteins",
+        "Dwarfism",
+        "Female",
+        "Genomic Instability",
+        "Humans",
+        "Male",
+        "Microcephaly",
+        "Mutation"
+      ],
+      "abstract": "To ensure efficient genome duplication, cells have evolved numerous factors that promote unperturbed DNA replication and protect, repair and restart damaged forks. Here we identify downstream neighbor of SON (DONSON) as a novel fork protection factor and report biallelic DONSON mutations in 29 individuals with microcephalic dwarfism. We demonstrate that DONSON is a replisome component that stabilizes forks during genome replication. Loss of DONSON leads to severe replication-associated DNA damage arising from nucleolytic cleavage of stalled replication forks. Furthermore, ATM- and Rad3-related (ATR)-dependent signaling in response to replication stress is impaired in DONSON-deficient cells, resulting in decreased checkpoint activity and the potentiation of chromosomal instability. Hypomorphic mutations in DONSON substantially reduce DONSON protein levels and impair fork stability in cells from patients, consistent with defective DNA replication underlying the disease phenotype. In summary, we have identified mutations in DONSON as a common cause of microcephalic dwarfism and established DONSON as a critical replication fork protein required for mammalian DNA replication and genome stability."
+    },
+    {
+      "pmid": "28630177",
+      "title": "Integrated genome and transcriptome sequencing identifies a noncoding mutation in the genome replication factor DONSON as the cause of microcephaly-micromelia syndrome.",
+      "authors": [
+        "Evrony GD",
+        "Cordero DR",
+        "Shen J",
+        "Partlow JN",
+        "Yu TW",
+        "Rodin RE",
+        "et al."
+      ],
+      "year": "2017",
+      "journal": "Genome research",
+      "doi": "10.1101/gr.219899.116",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "mesh": [
+        "Animals",
+        "Cell Cycle Proteins",
+        "Chromosome Mapping",
+        "DNA Replication",
+        "Female",
+        "Genetic Linkage",
+        "Genomic Instability",
+        "High-Throughput Nucleotide Sequencing",
+        "Humans",
+        "Male",
+        "Mice",
+        "Mice, Knockout",
+        "Microcephaly",
+        "Mutation",
+        "Nuclear Proteins",
+        "Osteochondrodysplasias",
+        "Pedigree",
+        "Pregnancy",
+        "RNA Splicing",
+        "Sequence Analysis, RNA",
+        "Transcriptome",
+        "Whole Genome Sequencing"
+      ],
+      "abstract": "While next-generation sequencing has accelerated the discovery of human disease genes, progress has been largely limited to the \"low hanging fruit\" of mutations with obvious exonic coding or canonical splice site impact. In contrast, the lack of high-throughput, unbiased approaches for functional assessment of most noncoding variants has bottlenecked gene discovery. We report the integration of transcriptome sequencing (RNA-seq), which surveys all mRNAs to reveal functional impacts of variants at the transcription level, into the gene discovery framework for a unique human disease, microcephaly-micromelia syndrome (MMS). MMS is an autosomal recessive condition described thus far in only a single First Nations population and causes intrauterine growth restriction, severe microcephaly, craniofacial anomalies, skeletal dysplasia, and neonatal lethality. Linkage analysis of affected families, including a very large pedigree, identified a single locus on Chromosome 21 linked to the disease (LOD > 9). Comprehensive genome sequencing did not reveal any pathogenic coding or canonical splicing mutations within the linkage region but identified several nonconserved noncoding variants. RNA-seq analysis detected aberrant splicing in DONSON due to one of these noncoding variants, showing a causative role for DONSON disruption in MMS. We show that DONSON is expressed in progenitor cells of embryonic human brain and other proliferating tissues, is co-expressed with components of the DNA replication machinery, and that Donson is essential for early embryonic development in mice as well, suggesting an essential conserved role for DONSON in the cell cycle. Our results demonstrate the utility of integrating transcriptomics into the study of human genetic disease when DNA sequencing alone is not sufficient to reveal the underlying pathogenic mutation."
+    },
+    {
+      "pmid": "29760432",
+      "title": "Microcephaly, short stature, and limb abnormality disorder due to novel autosomal biallelic DONSON mutations in two German siblings.",
+      "authors": [
+        "Schulz S",
+        "Mensah MA",
+        "de Vries H",
+        "Fr\u00f6ber R",
+        "Romeike B",
+        "Schneider U",
+        "et al."
+      ],
+      "year": "2018",
+      "journal": "European journal of human genetics : EJHG",
+      "doi": "10.1038/s41431-018-0128-0",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Aborted Fetus",
+        "Cell Cycle Proteins",
+        "Dwarfism",
+        "Female",
+        "Heterozygote",
+        "Humans",
+        "Infant",
+        "Limb Deformities, Congenital",
+        "Microcephaly",
+        "Mutation",
+        "Nuclear Proteins",
+        "Phenotype",
+        "Syndrome"
+      ],
+      "abstract": "Recently, variants in DONSON have been reported to cause different disorders of the microcephalic primordial dwarfism spectrum. Using whole-exome sequencing, we identified two novel, compound heterozygous DONSON variants in a pair of siblings, one of whom was previously diagnosed with Fanconi anemia. This occurred because the present cases exhibited clinical findings in addition to those of the microcephalic primordial dwarfism disorder, including severe limb malformations. These findings suggest that the DONSON and Fanconi anemia proteins could have supplementary roles in developmental processes as they have in the maintenance of genomic integrity, resulting in related disease phenotypes."
+    },
+    {
+      "pmid": "31784481",
+      "title": "Linked-read genome sequencing identifies biallelic pathogenic variants in DONSON as a novel cause of Meier-Gorlin syndrome.",
+      "authors": [
+        "Knapp KM",
+        "Sullivan R",
+        "Murray J",
+        "Gimenez G",
+        "Arn P",
+        "D'Souza P",
+        "et al."
+      ],
+      "year": "2020",
+      "journal": "Journal of medical genetics",
+      "doi": "10.1136/jmedgenet-2019-106396",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adult",
+        "Alleles",
+        "Base Sequence",
+        "Cell Cycle Proteins",
+        "Child",
+        "Congenital Microtia",
+        "DNA Replication",
+        "Female",
+        "Genetic Predisposition to Disease",
+        "Genome, Human",
+        "Growth Disorders",
+        "Humans",
+        "Male",
+        "Micrognathism",
+        "Nuclear Proteins",
+        "Patella",
+        "Pregnancy"
+      ],
+      "abstract": "MATERIAL: Linked-read whole genome sequencing (WGS) presents a new opportunity for cost-efficient singleton sequencing in place of traditional trio-based designs while generating informative-phased variants, effective for recessive disorders when parental DNA is unavailable.\nMETHODS: We have applied linked-read WGS to identify novel causes of Meier-Gorlin syndrome (MGORS), a condition recognised by short stature, microtia and patella hypo/aplasia. There are eight genes associated with MGORS to date, all encoding essential components involved in establishing and initiating DNA replication.\nRESULTS: Our successful phasing of linked-read data led to the identification of biallelic rare variants in four individuals (24% of our cohort) in DONSON, a recently established DNA replication fork surveillance factor. The variants include five novel missense and one deep intronic variant. All were demonstrated to be deleterious to function; the missense variants all disrupted the nuclear localisation of DONSON, while the intronic variant created a novel splice site that generated an out-of-frame transcript with no residual canonical transcript produced.\nCONCLUSION: Variants in DONSON have previously been associated with extreme microcephaly, short stature and limb anomalies and perinatal lethal microcephaly-micromelia syndrome. Our novel genetic findings extend the complicated spectrum of phenotypes associated with DONSON variants and promote novel hypotheses for the role of DONSON in DNA replication. While our findings reiterate that MGORS is a disorder of DNA replication, the pathophysiology is obviously complex. This successful identification of a novel disease gene for MGORS highlights the utility of linked-read WGS as a successful technology to be considered in the genetic studies of recessive conditions."
+    },
+    {
+      "pmid": "31407851",
+      "title": "Biallelic and De Novo Variants in DONSON Reveal a Clinical Spectrum of Cell Cycle-opathies with Microcephaly, Dwarfism and Skeletal Abnormalities.",
+      "authors": [
+        "Karaca E",
+        "Posey JE",
+        "Bostwick B",
+        "Liu P",
+        "Gezdirici A",
+        "Yesil G",
+        "et al."
+      ],
+      "year": "2019",
+      "journal": "American journal of medical genetics. Part A",
+      "doi": "10.1002/ajmg.a.61315",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Alleles",
+        "Bone and Bones",
+        "Cell Cycle",
+        "Cell Cycle Proteins",
+        "Child",
+        "Child, Preschool",
+        "Dwarfism",
+        "Family",
+        "Female",
+        "Humans",
+        "Infant",
+        "Infant, Newborn",
+        "Male",
+        "Microcephaly",
+        "Nuclear Proteins",
+        "Pedigree",
+        "Phenotype"
+      ],
+      "abstract": "Co-occurrence of primordial dwarfism and microcephaly together with particular skeletal findings are seen in a wide range of Mendelian syndromes including microcephaly micromelia syndrome (MMS, OMIM 251230), microcephaly, short stature, and limb abnormalities (MISSLA, OMIM 617604), and microcephalic primordial dwarfisms (MPDs). Genes associated with these syndromes encode proteins that have crucial roles in DNA replication or in other critical steps of the cell cycle that link DNA replication to cell division. We identified four unrelated families with five affected individuals having biallelic or de novo variants in DONSON presenting with a core phenotype of severe short stature (z score\u2009<\u2009-3 SD), additional skeletal abnormalities, and microcephaly. Two apparently unrelated families with identical homozygous c.631C\u2009>\u2009T p.(Arg211Cys) variant had clinical features typical of Meier-Gorlin syndrome (MGS), while two siblings with compound heterozygous c.346delG p.(Asp116Ile*62) and c.1349A\u2009>\u2009G p.(Lys450Arg) variants presented with Seckel-like phenotype. We also identified a de novo c.683G\u2009>\u2009T p.(Trp228Leu) variant in DONSON in a patient with prominent micrognathia, short stature and hypoplastic femur and tibia, clinically diagnosed with Femoral-Facial syndrome (FFS, OMIM 134780). Biallelic variants in DONSON have been recently described in individuals with microcephalic dwarfism. These studies also demonstrated that DONSON has an essential conserved role in the cell cycle. Here we describe novel biallelic and de novo variants that are associated with MGS, Seckel-like phenotype and FFS, the last of which has not been associated with any disease gene to date."
+    },
+    {
+      "pmid": "31191207",
+      "title": "Further Delineation of the Microcephaly-Micromelia Syndrome Associated with Loss-of-Function Variants in DONSON.",
+      "authors": [
+        "Abdelrahman HA",
+        "John A",
+        "Ali BR",
+        "Al-Gazali L"
+      ],
+      "year": "2019",
+      "journal": "Molecular syndromology",
+      "doi": "10.1159/000497337",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "mesh": [],
+      "abstract": "The DONSON gene encodes the downstream neighbor of SON, a replisome component that stabilizes the replication fork during replication. A severe form of microcephalic dwarfism, microcephaly-micromelia syndrome (MIMIS), has been recently associated with DONSON biallelic loss of function. Affected fetuses suffer severe growth restriction, microcephaly, and variable limb malformations which result in intrauterine or perinatal death. All described fetuses carried a homozygous founder mutation (c.1047-9A>G), a splice-altering variant that leads to transcript degradation. We evaluated 2 newborns from a consanguineous Emirati family with severe microcephaly, micromelia, craniofacial dysmorphism, and skeletal abnormalities; both died shortly after birth. Here, we report the second homozygous loss-of-function variant (c.763C>T) in DONSON causing MIMIS, and we provide detailed clinical description of this very rare disorder. In addition, we review all MIMIS cases in the literature and summarize the striking features of this phenotype. This manuscript is aimed to increase the clinical understanding of this rare, extremely severe disorder and encourage clinical and molecular geneticists to consider screening for DONSON loss-of-function variants in families with recurrent pregnancy loss and/or perinatal deaths."
+    }
+  ]
+}

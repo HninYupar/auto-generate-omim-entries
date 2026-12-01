@@ -1,0 +1,51 @@
+{
+  "id": "r20",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TUBB3 E410K CFEOM anosmia[tiab]",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "3 PubMed hits for 'TUBB3 E410K CFEOM anosmia[tiab]'; showing 3 (PubMed read it as: ((\"tubb3 protein human\"[Supplementary Concept] OR \"tubb3 protein human\"[All Fields] OR \"tubb3\"[All Fields]) AND \"E410K\"[All Fields] AND (\"congenital fibrosis of the extraocular muscles\"[Supplementary Concept] OR \"congenital fibrosis of the extraocular muscles\"[All Fields] OR \"cfeom\"[All Fields])) AND \"anosmia\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "25559402",
+      "title": "Expanding the phenotypic spectrum and variability of endocrine abnormalities associated with TUBB3 E410K syndrome.",
+      "first_author": "Balasubramanian R",
+      "year": "2015",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/jc.2014-4107",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34652576",
+      "title": "TUBB3 Arg262His causes a recognizable syndrome including CFEOM3, facial palsy, joint contractures, and early-onset peripheral neuropathy.",
+      "first_author": "Whitman MC",
+      "year": "2021",
+      "journal": "Hum Genet",
+      "doi": "10.1007/s00439-021-02379-9",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "23378218",
+      "title": "A novel syndrome caused by the E410K amino acid substitution in the neuronal \u03b2-tubulin isotype 3.",
+      "first_author": "Chew S",
+      "year": "2013",
+      "journal": "Brain",
+      "doi": "10.1093/brain/aws345",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

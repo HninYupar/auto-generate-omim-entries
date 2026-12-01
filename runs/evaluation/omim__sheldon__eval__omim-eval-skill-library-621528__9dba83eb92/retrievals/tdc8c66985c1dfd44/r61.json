@@ -1,0 +1,93 @@
+{
+  "id": "r61",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "28191891",
+      "28630177"
+    ]
+  },
+  "summary": "fetched 2 of 2 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "28191891",
+      "title": "Mutations in DONSON disrupt replication fork stability and cause microcephalic dwarfism.",
+      "authors": [
+        "Reynolds JJ",
+        "Bicknell LS",
+        "Carroll P",
+        "Higgs MR",
+        "Shaheen R",
+        "Murray JE",
+        "et al."
+      ],
+      "year": "2017",
+      "journal": "Nature genetics",
+      "doi": "10.1038/ng.3790",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Cell Line",
+        "DNA Damage",
+        "DNA Replication",
+        "DNA-Binding Proteins",
+        "Dwarfism",
+        "Female",
+        "Genomic Instability",
+        "Humans",
+        "Male",
+        "Microcephaly",
+        "Mutation"
+      ],
+      "abstract": "To ensure efficient genome duplication, cells have evolved numerous factors that promote unperturbed DNA replication and protect, repair and restart damaged forks. Here we identify downstream neighbor of SON (DONSON) as a novel fork protection factor and report biallelic DONSON mutations in 29 individuals with microcephalic dwarfism. We demonstrate that DONSON is a replisome component that stabilizes forks during genome replication. Loss of DONSON leads to severe replication-associated DNA damage arising from nucleolytic cleavage of stalled replication forks. Furthermore, ATM- and Rad3-related (ATR)-dependent signaling in response to replication stress is impaired in DONSON-deficient cells, resulting in decreased checkpoint activity and the potentiation of chromosomal instability. Hypomorphic mutations in DONSON substantially reduce DONSON protein levels and impair fork stability in cells from patients, consistent with defective DNA replication underlying the disease phenotype. In summary, we have identified mutations in DONSON as a common cause of microcephalic dwarfism and established DONSON as a critical replication fork protein required for mammalian DNA replication and genome stability."
+    },
+    {
+      "pmid": "28630177",
+      "title": "Integrated genome and transcriptome sequencing identifies a noncoding mutation in the genome replication factor DONSON as the cause of microcephaly-micromelia syndrome.",
+      "authors": [
+        "Evrony GD",
+        "Cordero DR",
+        "Shen J",
+        "Partlow JN",
+        "Yu TW",
+        "Rodin RE",
+        "et al."
+      ],
+      "year": "2017",
+      "journal": "Genome research",
+      "doi": "10.1101/gr.219899.116",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "mesh": [
+        "Animals",
+        "Cell Cycle Proteins",
+        "Chromosome Mapping",
+        "DNA Replication",
+        "Female",
+        "Genetic Linkage",
+        "Genomic Instability",
+        "High-Throughput Nucleotide Sequencing",
+        "Humans",
+        "Male",
+        "Mice",
+        "Mice, Knockout",
+        "Microcephaly",
+        "Mutation",
+        "Nuclear Proteins",
+        "Osteochondrodysplasias",
+        "Pedigree",
+        "Pregnancy",
+        "RNA Splicing",
+        "Sequence Analysis, RNA",
+        "Transcriptome",
+        "Whole Genome Sequencing"
+      ],
+      "abstract": "While next-generation sequencing has accelerated the discovery of human disease genes, progress has been largely limited to the \"low hanging fruit\" of mutations with obvious exonic coding or canonical splice site impact. In contrast, the lack of high-throughput, unbiased approaches for functional assessment of most noncoding variants has bottlenecked gene discovery. We report the integration of transcriptome sequencing (RNA-seq), which surveys all mRNAs to reveal functional impacts of variants at the transcription level, into the gene discovery framework for a unique human disease, microcephaly-micromelia syndrome (MMS). MMS is an autosomal recessive condition described thus far in only a single First Nations population and causes intrauterine growth restriction, severe microcephaly, craniofacial anomalies, skeletal dysplasia, and neonatal lethality. Linkage analysis of affected families, including a very large pedigree, identified a single locus on Chromosome 21 linked to the disease (LOD > 9). Comprehensive genome sequencing did not reveal any pathogenic coding or canonical splicing mutations within the linkage region but identified several nonconserved noncoding variants. RNA-seq analysis detected aberrant splicing in DONSON due to one of these noncoding variants, showing a causative role for DONSON disruption in MMS. We show that DONSON is expressed in progenitor cells of embryonic human brain and other proliferating tissues, is co-expressed with components of the DNA replication machinery, and that Donson is essential for early embryonic development in mice as well, suggesting an essential conserved role for DONSON in the cell cycle. Our results demonstrate the utility of integrating transcriptomics into the study of human genetic disease when DNA sequencing alone is not sufficient to reveal the underlying pathogenic mutation."
+    }
+  ]
+}

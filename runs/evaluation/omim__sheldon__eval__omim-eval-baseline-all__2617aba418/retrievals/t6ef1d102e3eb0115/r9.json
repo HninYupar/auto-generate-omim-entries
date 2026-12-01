@@ -1,0 +1,36 @@
+{
+  "id": "r9",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "EMD[gene] AND emerinopathy[tiab] AND cardiomyopathy[tiab]",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for 'EMD[gene] AND emerinopathy[tiab] AND cardiomyopathy[tiab]'; showing 2 (PubMed read it as: \"EMD\"[All Fields] AND \"emerinopathy\"[Title/Abstract] AND \"cardiomyopathy\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "34783354",
+      "title": "Predictors of mortality and cardiovascular outcomes in Emery-Dreifuss muscular dystrophy in a long-term follow-up.",
+      "first_author": "Marchel M",
+      "year": "2021",
+      "journal": "Kardiol Pol",
+      "doi": "10.33963/KP.a2021.0159",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32755394",
+      "title": "Cardiac Emerinopathy: A Nonsyndromic Nuclear Envelopathy With Increased Risk of Thromboembolic Stroke Due to Progressive Atrial Standstill and Left Ventricular Noncompaction.",
+      "first_author": "Ishikawa T",
+      "year": "2020",
+      "journal": "Circ Arrhythm Electrophysiol",
+      "doi": "10.1161/CIRCEP.120.008712",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

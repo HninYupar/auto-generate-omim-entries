@@ -1,0 +1,26 @@
+{
+  "id": "r35",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TUBB3 mutations congenital fibrosis extraocular muscles 2010[dp]",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for 'TUBB3 mutations congenital fibrosis extraocular muscles 2010[dp]'; showing 1 (PubMed read it as: ((\"tubb3 protein human\"[Supplementary Concept] OR \"tubb3 protein human\"[All Fields] OR \"tubb3\"[All Fields]) AND (\"mutate\"[All Fields] OR \"mutated\"[All Fields] OR \"mutates\"[All Fields] OR \"mutating\"[All Fields] OR \"mutation\"[MeSH Terms] OR \"mutation\"[All Fields] OR \"mutations\"[All Fields] OR \"mutation s\"[All Fields] OR \"mutational\"[All Fields] OR \"mutator\"[All Fields] OR \"mutators\"[All Fields]) AND (\"congenital\"[MeSH Subheading] OR \"congenital\"[All Fields] OR \"congenitally\"[All Fields]) AND (\"fibrosi\"[All Fields] OR \"fibrosing\"[All Fields] OR \"fibrosis\"[MeSH Terms] OR \"fibrosis\"[All Fields] OR \"fibrose\"[All Fields] OR \"fibroses\"[All Fields]) AND (\"oculomotor muscles\"[MeSH Terms] OR (\"oculomotor\"[All Fields] AND \"muscles\"[All Fields]) OR \"oculomotor muscles\"[All Fields] OR (\"extraocular\"[All Fields] AND \"muscles\"[All Fields]) OR \"extraocular muscles\"[All Fields])) AND 2010/01/01:2010/12/31[Date - Publication])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "20393110",
+      "title": "Evidence of an asymmetrical endophenotype in congenital fibrosis of extraocular muscles type 3 resulting from TUBB3 mutations.",
+      "first_author": "Demer JL",
+      "year": "2010",
+      "journal": "Invest Ophthalmol Vis Sci",
+      "doi": "10.1167/iovs.10-5438",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

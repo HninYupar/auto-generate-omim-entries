@@ -1,0 +1,38 @@
+{
+  "id": "r27",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "35011709"
+    ]
+  },
+  "summary": "fetched 1 of 1 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35011709",
+      "title": "Endosomal Recycling Defects and Neurodevelopmental Disorders.",
+      "authors": [
+        "Saitoh S"
+      ],
+      "year": "2022",
+      "journal": "Cells",
+      "doi": "10.3390/cells11010148",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ],
+      "mesh": [
+        "Animals",
+        "Disease Models, Animal",
+        "Endosomes",
+        "Humans",
+        "Mice",
+        "Neurodevelopmental Disorders",
+        "Protein Transport"
+      ],
+      "abstract": "The quality and quantity of membrane proteins are precisely and dynamically maintained through an endosomal recycling process. This endosomal recycling is executed by two protein complexes: retromer and recently identified retriever. Defects in the function of retromer or retriever cause dysregulation of many membrane proteins and result in several human disorders, including neurodegenerative disorders such as Alzheimer's disease and Parkinson's disease. Recently, neurodevelopmental disorders caused by pathogenic variants in genes associated with retriever were identified. This review focuses on the two recycling complexes and discuss their biological and developmental roles and the consequences of defects in endosomal recycling, especially in the nervous system. We also discuss future perspectives of a possible relationship of the dysfunction of retromer and retriever with neurodevelopmental disorders."
+    }
+  ]
+}

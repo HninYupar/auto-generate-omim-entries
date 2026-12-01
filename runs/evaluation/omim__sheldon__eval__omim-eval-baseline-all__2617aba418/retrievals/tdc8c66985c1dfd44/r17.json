@@ -1,0 +1,26 @@
+{
+  "id": "r17",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "DONSON[tiab] AND \"Meier-Gorlin syndrome\"[tiab] AND review[pt]",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for 'DONSON[tiab] AND \"Meier-Gorlin syndrome\"[tiab] AND review[pt]'; showing 1 (PubMed read it as: \"DONSON\"[Title/Abstract] AND \"Meier-Gorlin syndrome\"[Title/Abstract] AND \"review\"[Publication Type])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37059840",
+      "title": "The expanding genetic and clinical landscape associated with Meier-Gorlin syndrome.",
+      "first_author": "Nielsen-Dandoroff E",
+      "year": "2023",
+      "journal": "Eur J Hum Genet",
+      "doi": "10.1038/s41431-023-01359-z",
+      "pubtype": [
+        "Journal Article",
+        "Review",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

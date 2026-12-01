@@ -1,0 +1,193 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td304dadc05a3f543--candidate_analysis.batch.1--9a703d
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22e89-2fef-7411-b120-b6bdd2f7008d
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: DAMSEH-DANSON NEURODEVELOPMENTAL DISORDER
+Symbol: DADAND
+Phenotype MIM number: 621591
+Gene: SNX27
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Observation regions**
+
+7 of 10 regions (room for more)
+- axis `source type`  [7 regions, 16 observations]
+  - `pubmed_case_reports`: PubMed records that explicitly describe patients, families, or case reports with SNX27 variants and relevant phenotypes.  [4 observations]
+  - `pubmed_genetic_establishment`: PubMed records that identify SNX27 as the causal gene or define a syndrome name tied to SNX27, including initial report and follow-up allelic series.  [4 observations]
+  - `citation_graph_followup`: PubMed citation-network evidence, including papers that cite the original report or are cited by it, to locate later family series and follow-up phenotype expansions.  [3 observations]
+  - `title_and_indexing_clues`: PubMed records whose titles, publication types, and MeSH terms directly reveal patient status, inheritance, phenotype, or mechanistic focus, useful for distinguishing case reports from functional studies.  [1 observations]
+  - `review_and_reference_mining`: Reviews, citations, and reference lists that can point to the earliest SNX27 disease papers or later follow-up series.  [1 observations]
+  - `mechanistic_primary_studies`: Primary SNX27 functional and mechanistic studies, including trafficking, retromer, recycling, neuronal, and model-system papers that may establish biological plausibility or disease mechanism.  [2 observations]
+  - `genetic_establishment_papers`: Primary papers that first connect SNX27 to human disease or define SNX27-related neurodevelopmental disorder through patients, pedigrees, or variants.  [1 observations]
+
+**Hypotheses**
+
+- [h1] Published human patient reports exist for SNX27-related neurodevelopmental disorder, including seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.  (tested, region `human_case_series`)
+  - rationale: A named rare disease tied to SNX27 is likely supported by one or more human case reports or family series describing recurrent neurodevelopmental phenotypes and pathogenic variants.
+  - evidence: 5 supporting, 0 refuting
+  - local test notes: Verified the original human genetic report (Damseh et al., 2015, PMID 25894286), the phenotype-expanding case series (Parente et al., 2020, PMID 31721175), and a later family series (Shan et al., 2026, PMID 41609011). The claim stands.
+- [h4] SNX27-related neurodevelopmental disorder was established in the literature by an initial human pedigree/mutation report, and subsequent papers mainly expanded the allelic and phenotypic spectrum in additional families.  (tested, region `allelic_series_and_expansion`)
+  - rationale: This is distinct from a primary functional-discovery model because the first disease-linked PubMed record is already a patient report; later papers are expected to be follow-up family series or phenotype-expansion studies rather than the original basis of gene discovery.
+  - evidence: 6 supporting, 0 refuting
+  - local test notes: Confirmed the initial disease-linked human report: Damseh et al., 2015, PMID 25894286. Confirmed later clinical reports/expansions: Parente et al., 2020, PMID 31721175, and Shan et al., 2026, PMID 41609011. The chronological patient-report sequence supports an initial pedigree/mutation report followed by allelic/phenotypic expansion.
+- [h7] Citation links should be used to generate candidate follow-up papers, with PubMed title and indexing evidence required to filter clinical family series from functional, review, and unrelated SNX27 studies.  (tested, region `citation_graph_followup`)
+  - rationale: The cited-by lists for the initial report contain the 2026 clinical family series but also functional, review, cancer, and model-system papers. Thus the citation graph is useful but is not itself a clinical-series partition; titles and MeSH terms provide the necessary separation.
+  - refines h6
+  - evidence: 1 supporting, 0 refuting
+  - local test notes: Checked cited-by networks for PMIDs 25894286 and 31721175 and fetched the candidate clinical records. PMID 41609011 is identifiable as a family/genotype/phenotype expansion by title and MeSH; several cited papers are plainly nonclinical from title/publication type.
+- [h9] Pre-2015 primary functional studies on SNX27 provide mechanistic support for later disease causality by demonstrating roles in neuronal trafficking, retromer interaction, or synaptic recycling, even though they do not themselves report affected patients.  (tested, region `functional_supporting_evidence`)
+  - rationale: The disease may have been established by human reports, but mechanistic papers before or around the first case report can explain why SNX27 disruption plausibly causes neurodevelopmental phenotypes and may be cited by the disease paper.
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: Confirmed pre-2015 primary functional studies: Temkin et al. 2011 (PMID:21602791) establishes SNX27-retromer/endosome-to-plasma-membrane trafficking; Hussain et al. 2014 (PMID:25071192) establishes basal and activity-dependent AMPAR trafficking in brain. Their PubMed records are mechanistic studies, not patient reports, and both are in the Damseh paper's reference network.
+- [h10] The earliest human disease paper can be traced through the review/reference network as the 2015 Damseh report, and any later literature that claims expansion should cite that original pedigree/mutation paper rather than a purely mechanistic predecessor.  (tested, region `genetic_establishment_papers`)
+  - rationale: If the literature truly centers on a patient-first discovery, the citation chain should converge on the first human report; if not, an alternate mechanistic origin would be visible in review and reference mining.
+  - evidence: 5 supporting, 0 refuting
+  - local test notes: Confirmed the 2015 Damseh primary human paper (PMID:25894286), mined both its references and citing papers, and confirmed that the later SNX27-related neurodevelopmental-disorder family expansion (PMID:41609011) is in its cited-by network. The reference network contains mechanistic, rather than earlier human-disease, SNX27 papers.
+
+**Observations so far**
+
+- [o1] PubMed identifies Damseh et al., “A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration” (Neurogenetics, 2015). Its PubMed record is indexed for Humans, Pedigree, Mutation, infant/newborn patients, myoclonic epilepsy, neurodegenerative diseases, and fibroblasts. This is the original patient-based report linking SNX27 defect to the disorder, with functional cellular work included.  [region `pubmed_genetic_establishment`, sources PMID:25894286]
+  - supports h1: It is a human pedigree/mutation report of SNX27-associated severe neurodevelopmental disease with epilepsy.
+  - refutes h2: The earliest identified disease-linking publication is itself a human patient/pedigree mutation report; functional work is accompanying evidence, not evidence that model work chiefly established the gene before patient discovery.
+- [o2] PubMed identifies Parente et al., “Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities” (Clinical Genetics, 2020). The title directly names every phenotype specified in h1; PubMed indexes it for Humans, developmental disabilities, seizures/myoclonic epilepsy, brain disease, mice, HEK293 cells, and proteomics.  [region `pubmed_case_reports`, sources PMID:31721175]
+  - supports h1: This human SNX27-variant report explicitly documents seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.
+  - supports h2: As a later 2020 allelic report, it extends the clinical phenotype after the 2015 genetic discovery, though it does not establish that functional/model evidence was the chief original basis.
+- [o3] The citation graph for the 2020 report includes Shan et al., “Novel Variants Identified in Families With SNX27-Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum” (American Journal of Medical Genetics Part B, 2026). PubMed indexes it for Humans, Pedigree, genotype, phenotype, and missense/frameshift mutation, providing an additional patient-family series.  [region `pubmed_case_reports`, sources PMID:31721175, PMID:41609011]
+  - supports h1: It is an additional human family report of SNX27-related neurodevelopmental disorder.
+  - supports h2: Its stated purpose is characterization of genotypic and phenotypic spectrum, consistent with later patient reports extending the phenotype.
+- [o4] Checked PubMed for SNX27 papers mentioning mutation, variant, pedigree, or patient before 2015. The two retrieved records were mechanistic studies (Joubert 2004, PMID 15466885; Munoz 2014, PMID 24811384), not SNX27 disease/patient reports. The first disease-phenotype retrieval is the 2015 Damseh et al. paper.  [region `pubmed_genetic_establishment`, sources PMID:15466885, PMID:24811384, PMID:25894286]
+  - neutral h1: This chronology check does not test the specified later clinical phenotype.
+  - refutes h2: Earlier functional work existed, but the first retrieved disease link is the 2015 human mutation/pedigree report, not a model-organism disease establishment paper.
+- [o5] Checked PubMed for SNX27 plus infantile myoclonic epilepsy, developmental delay, or behavioral disturbance. It retrieved exactly the 2015 Damseh et al. patient report, the 2020 Parente et al. clinical series explicitly naming seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities, and the 2026 Shan et al. family series.  [region `pubmed_case_reports`, sources PMID:25894286, PMID:31721175, PMID:41609011]
+  - supports h1: The targeted clinical search finds multiple SNX27 patient/family reports, including the 2020 report that explicitly contains every phenotype named in the claim.
+  - refutes h2: The retrieval pattern begins with a 2015 patient-led genetic report and is followed by clinical series; it does not show patient reports arising only after a functional/model-led disease discovery.
+- [o6] The earliest identified disease-linked SNX27 paper is Damseh et al. (2015), titled “A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.” Its PubMed record is indexed with Humans, Infant, Mutation, Pedigree, Epilepsies, Myoclonic, and Neurodegenerative Diseases, directly indicating a human inherited patient report rather than a purely functional discovery paper.  [region `pubmed_genetic_establishment`, sources PMID:25894286]
+  - supports h4: This is an initial human pedigree/mutation report that already links SNX27 defect with the clinical phenotype.
+  - supports h6: Its title and human/pedigree/mutation indexing give usable clinical-versus-functional classification clues.
+- [o7] Two later PubMed records are clinical spectrum papers: Parente et al. (2020), PMID 31721175, explicitly reports SNX27 variants with seizures, developmental delay, behavioral disturbance, and brain abnormalities; Shan et al. (2026), PMID 41609011, explicitly reports novel variants in families and genotypic/phenotypic spectrum. The latter is indexed with Humans, Neurodevelopmental Disorders, Phenotype, Pedigree, Genotype, and mutation terms.  [region `pubmed_case_reports`, sources PMID:31721175, PMID:41609011]
+  - supports h4: The later records expand clinical manifestations, variants, families, genotype, and phenotype after the 2015 initial report.
+  - supports h6: Titles and MeSH terms make these later clinical family/spectrum studies readily distinguishable from mechanistic SNX27 work.
+- [o8] Citation-network checks show PMID 41609011 among papers citing both the 2015 initial report and the 2020 clinical report. However, the cited-by outputs also include nonclinical papers such as SNX27 cancer, astrocyte/model-system, interaction, and review studies. Therefore citation links locate candidates but do not by themselves yield a clean clinical follow-up set.  [region `citation_graph_followup`, sources related_papers:25894286:cited_by, related_papers:31721175:cited_by, PMID:41609011, PMID:36612066, PMID:35338313]
+  - supports h4: The shared later clinical citation supports a progression from the initial report to later spectrum work.
+  - refutes h6: The literal implication that the citation-network follow-up set consists of clinical family series is too broad: it is mixed with functional and review literature, so indexing/title filtering is indispensable.
+- [o9] A targeted PubMed title search for SNX27 with epilepsy, developmental, neurodevelopmental, variants, or defect returned the three clinical records (2015, 2020, 2026) alongside mechanistic papers, whose titles describe trafficking, recycling, or complex structure rather than patients/families. This independently confirms that title/indexing screening separates the relevant patient literature from background biology.  [region `title_and_indexing_clues`, sources pubmed_search:(SNX27[ti] AND (epilepsy OR developmental OR neurodevelopmental OR variants OR defect)), PMID:25894286, PMID:31721175, PMID:41609011, PMID:34462354]
+  - supports h4: The patient-report titles form a time-ordered initial-report then expansion series.
+  - supports h6: The check demonstrates that clinical status can be separated from functional studies using PubMed titles and record indexing.
+- [o10] Comparison of the three fetched clinical records establishes a patient-report chronology: Damseh et al. 2015 is indexed for Humans, Pedigree, and Mutation; Parente et al. 2020 names SNX27 variants with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities; Shan et al. 2026 names families, novel variants, and genotypic/phenotypic spectrum and is indexed for Humans, Pedigree, Genotype, Phenotype, and mutation terms.  [region `pubmed_genetic_establishment`, sources PMID:25894286, PMID:31721175, PMID:41609011]
+  - supports h1: The 2020 title explicitly contains every phenotype in h1, within multiple human patient/family reports.
+  - supports h4: The records progress from a 2015 pedigree/mutation report to 2020 phenotype reporting and a 2026 family genotype/phenotype expansion.
+- [o11] The cited-by checks for the 2015 and 2020 clinical papers retrieve the 2026 family-spectrum paper, but also retrieve nonclinical SNX27 papers including a cancer review (PMID 36612066) and an astrocyte/model-system study (PMID 35338313). The targeted title/indexing search separates the patient papers from mechanistic titles describing trafficking, recycling, or complex structure.  [region `citation_graph_followup`, sources related_papers:25894286:cited_by, related_papers:31721175:cited_by, PMID:41609011, PMID:36612066, PMID:35338313, pubmed_search:(SNX27[ti] AND (epilepsy OR developmental OR neurodevelopmental OR variants OR defect))]
+  - supports h4: The shared citation of the later clinical family paper is consistent with a clinical expansion lineage.
+  - supports h7: The network finds a true follow-up but is mixed with functional/review work, demonstrating why title and indexing filters are required.
+- [o12] Damseh et al. 2015 is a primary human genetics/clinical paper: its title reports an SNX27 defect with infantile myoclonic epilepsy and neurodegeneration; PubMed indexing includes Humans, Infant, Mutation, Pedigree, myoclonic epilepsy, and neurodegenerative diseases. This is direct evidence of a patient/pedigree-based SNX27 disease report rather than a purely mechanistic predecessor.  [region `genetic_establishment_papers`, sources PMID:25894286]
+  - supports h10: It identifies the proposed 2015 Damseh report as a human pedigree/mutation disease paper.
+  - neutral h9: The record is a disease paper; it does not itself establish the pre-2015 functional evidence claim.
+- [o13] The cited-by network of the Damseh 2015 paper includes Shan et al. 2026, titled 'Novel Variants Identified in Families With SNX27-Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum.' Its PubMed record is indexed with Humans, Pedigree, Genotype, Phenotype, neurodevelopmental disorders, and mutations. Thus the later family/phenotype-expansion paper cites the original Damseh paper.  [region `citation_graph_followup`, sources PMID:25894286, PMID:41609011]
+  - supports h10: A later expansion paper is demonstrably in the original human report's cited-by network, consistent with the expected citation chain.
+  - neutral h9: This is later human follow-up evidence, not pre-2015 functional evidence.
+- [o14] The Damseh paper's PubMed reference network contains pre-2015 SNX27 functional papers, including Temkin et al. 2011 on SNX27-mediated retromer tubule entry/endosome-to-plasma-membrane receptor trafficking, Hussain et al. 2014 on AMPAR trafficking, Steinberg et al. 2013 on SNX27-retromer assembly, and McGough et al. 2014 on SNX27-retromer recycling. These are mechanistic references rather than prior human disease reports in the retrieved network.  [region `review_and_reference_mining`, sources PMID:25894286, PMID:21602791, PMID:25071192, PMID:23563491]
+  - supports h10: The original human report cites mechanistic predecessors, while the retrieved evidence identifies Damseh as the patient/pedigree report rather than an alternate mechanistic origin.
+  - supports h9: The disease paper's own reference network connects SNX27 disease work to prior retromer/recycling functional literature.
+- [o15] Temkin et al. 2011 is a primary functional study whose title and abstract identify SNX27-mediated retromer tubule entry and endosome-to-plasma-membrane trafficking of signaling receptors; its indexing includes endosomes, protein transport, cell-surface receptors, and sorting nexins. It is not indexed as a patient/case-report paper.  [region `mechanistic_primary_studies`, sources PMID:21602791]
+  - supports h10: It is a purely mechanistic predecessor, distinguishing it from the later human disease-establishment report.
+  - supports h9: It directly demonstrates the predicted pre-2015 SNX27 retromer and trafficking function without reporting affected patients.
+- [o16] Hussain et al. 2014 is a primary functional study titled 'Sorting Nexin 27 regulates basal and activity-dependent trafficking of AMPARs.' Its PubMed record is indexed for brain, neuronal plasticity, postsynaptic density, protein transport, AMPA receptors, and rats, with no patient/pedigree disease indexing.  [region `mechanistic_primary_studies`, sources PMID:25071192]
+  - supports h10: It reinforces that important mechanistic SNX27 work preceded, but did not replace, the patient-first 2015 disease report.
+  - supports h9: It directly supplies the predicted synaptic/neuronal recycling plausibility evidence and is explicitly pre-2015 and non-patient-based.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.51 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’ll add one discriminating PubMed check: whether the 2020 clinical expansion explicitly anchors its background to the 2015 human report versus the pre-2015 mechanistic studies.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print('FETCH_CLINICAL_COMPARISON')
+print(s.pubmed_fetch(pmids=['31721175','25894286','21602791','25071192']))
+print('REFERENCES_2020_CLINICAL')
+print(s.related_papers(pmid='31721175', relation='references', max_results=40))
+print('CITED_BY_2020_CLINICAL')
+print(s.related_papers(pmid='31721175', relation='cited_by', max_results=40))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td304dadc05a3f543--candidate_analysis.batch.1--9a703d
+ succeeded in 2306ms:
+FETCH_CLINICAL_COMPARISON
+fetched 4 of 4 PMIDs
+{"pmid": "31721175", "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.", "authors": ["Parente DJ", "Morris SM", "McKinstry RC", "Brandt T", "Gabau E", "Ruiz A", "et al."], "year": "2020", "journal": "Clinical genetics", "doi": "10.1111/cge.13675", "pubtype": ["Journal Article"], "mesh": ["Animals", "Brain", "Brain Diseases", "Developmental Disabilities", "Endosomes", "Epilepsies, Myoclonic", "HEK293 Cells", "Humans", "Mice", "Mice, Knockout", "Proteomics", "Seizures", "Sorting Nexins"], "abstract": "Sorting nexin 27 (SNX27) influences the composition of the cellular membrane via regulation of selective endosomal recycling. Molecular analysis indicates that SNX27 regulates numerous cellular
+{"pmid": "25894286", "title": "A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.", "authors": ["Damseh N", "Danson CM", "Al-Ashhab M", "Abu-Libdeh B", "Gallon M", "Sharma K", "et al."], "year": "2015", "journal": "Neurogenetics", "doi": "10.1007/s10048-015-0446-0", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Brain", "Epilepsies, Myoclonic", "Female", "Fibroblasts", "Humans", "Infant", "Infant, Newborn", "Male", "Mutation", "Neurodegenerative Diseases", "Pedigree", "Sorting Nexins"], "abstract": "The composition of the neuronal cell surface dictates synaptic plasticity and thereby cognitive development. This remodeling of the synapses is governed by the endocytic network which internalize tra
+{"pmid": "21602791", "title": "SNX27 mediates retromer tubule entry and endosome-to-plasma membrane trafficking of signalling receptors.", "authors": ["Temkin P", "Lauffer B", "J\u00e4ger S", "Cimermancic P", "Krogan NJ", "von Zastrow M"], "year": "2011", "journal": "Nature cell biology", "doi": "10.1038/ncb2252", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, U.S. Gov't, Non-P.H.S."], "mesh": ["Blotting, Western", "Cell Membrane", "Cells, Cultured", "Endosomes", "HEK293 Cells", "Humans", "Microtubules", "Protein Transport", "Receptors, Cell Surface", "Signal Transduction", "Sorting Nexins", "rab4 GTP-Binding Proteins"], "abstract": "Endocytic sorting of signalling receptors between recycling and degradative pathways is a key cellular process cont
+{"pmid": "25071192", "title": "Sorting Nexin 27 regulates basal and activity-dependent trafficking of AMPARs.", "authors": ["Hussain NK", "Diering GH", "Sole J", "Anggono V", "Huganir RL"], "year": "2014", "journal": "Proceedings of the National Academy of Sciences of the United States of America", "doi": "10.1073/pnas.1412415111", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Animals", "Brain", "Cell Membrane", "Long-Term Potentiation", "Nerve Tissue Proteins", "Neuronal Plasticity", "PDZ Domains", "Post-Synaptic Density", "Protein Transport", "Rats", "Rats, Sprague-Dawley", "Receptors, AMPA"], "abstract": "Activity-dependent changes in synaptic strength have long been postulated as cellular correlates of learning and
+REFERENCES_2020_CLINICAL
+0 'references' links for PMID 31721175; showing 0
+CITED_BY_2020_CLINICAL
+9 'cited_by' links for PMID 31721175; showing 9
+{"pmid": "41609011", "title": "Novel Variants Identified in Families With SNX27 -Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum.", "first_author": "Shan T", "year": "2026", "journal": "Am J Med Genet B Neuropsychiatr Genet", "doi": "10.1002/ajmgb.70005", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41260570", "title": "Loss of Intestinal Endosome-associated Protein Sorting Nexin 27 Disrupts Epithelial Barrier and Promotes Inflammation.", "first_author": "Deb S", "year": "2026", "journal": "Cell Mol Gastroenterol Hepatol", "doi": "10.1016/j.jcmgh.2025.101682", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S.", "Research Support, N.I.H., Extramural"]}
+{"pmid": "38500791", "title": "SNX27: A trans-species cognitive modulator with implications for anxiety and stress susceptibility.", "first_author": "Armada G", "year": "2024", "journal": "Neurobiol Stress", "doi": "10.1016/j.ynstr.2024.100619", "pubtype": ["Journal Article"]}
+{"pmid": "35338313", "title": "Metabolic reprogramming in astrocytes results in neuronal dysfunction in intellectual disability.", "first_author": "Zhang H", "year": "2024", "journal": "Mol Psychiatry", "doi": "10.1038/s41380-022-01521-x", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35011709", "title": "Endosomal Recycling Defects and Neurodevelopmental Disorders.", "first_author": "Saitoh S", "year": "2022", "journal": "Cells", "doi": "10.3390/cells11010148", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+
+codex
+{"observations":[{"content":"Fetched and compared the 2020 clinical paper with the 2015 human report and the 2011/2014 functional papers. Parente et al. 2020 is explicitly a human clinical report by title and MeSH (Humans, developmental disabilities, seizures, myoclonic epilepsy, brain disease), while Damseh et al. 2015 is indexed for Humans, Pedigree, Mutation, infant disease, myoclonic epilepsy, and neurodegeneration. In contrast, Temkin 2011 and Hussain 2014 have trafficking/synaptic functional titles and cellular or animal-focused indexing, without patient/pedigree disease indexing.","region":"title_and_indexing_clues","sources":["PMID:31721175","PMID:25894286","PMID:21602791","PMID:25071192"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The 2020 record is a human clinical SNX27 report and explicitly names the claimed phenotype set."},{"hypothesis":"h4","relation":"supports","why":"The comparison separates the initial 2015 pedigree/mutation report from the later 2020 clinical expansion."},{"hypothesis":"h7","relation":"supports","why":"Titles and indexing clearly distinguish clinical records from functional studies."},{"hypothesis":"h9","relation":"supports","why":"The pre-2015 records are demonstrably functional, non-patient studies of trafficking and synaptic biology."},{"hypothesis":"h10","relation":"supports","why":"The patient-indexed 2015 record, not the earlier mechanistic records, is the appropriate human disease origin."}]},{"content":"Checked the PubMed citation relations for the 2020 clinical expansion. Its cited-by list contains the 2026 Shan family/genotype/phenotype-spectrum paper, but also intestinal-barrier, stress/cognition, astrocyte, and review papers. PubMed returned zero reference links for PMID 31721175; this is a citation-link coverage limitation and does not establish that it failed to cite Damseh or functional papers.","region":"citation_graph_followup","sources":["PMID:31721175","PMID:41609011","PMID:41260570","PMID:38500791","PMID:35338313","PMID:35011709","related_papers:31721175:references","related_papers:31721175:cited_by"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"The cited-by set includes a later explicitly family/spectrum-focused SNX27 clinical paper."},{"hypothesis":"h7","relation":"supports","why":"The mixed cited-by set confirms citation links generate candidates but require title/indexing filtering."},{"hypothesis":"h9","relation":"neutral","why":"This check does not alter the direct pre-2015 functional evidence."},{"hypothesis":"h10","relation":"neutral","why":"The zero returned references are an incomplete graph result, not evidence against the Damseh-centered clinical lineage."}]}],"summary":"The comparison favors complementary roles rather than competing origins: pre-2015 SNX27 papers supply non-patient trafficking/synaptic mechanism (h9), whereas the 2015 Damseh paper is the patient/pedigree disease-establishment record and later clinical papers expand the human spectrum (h10). The citation graph is useful for candidate discovery but is mixed and incomplete, so it cannot alone prove individual reference-level claims."}
+tokens used
+32,748
+{"observations":[{"content":"Fetched and compared the 2020 clinical paper with the 2015 human report and the 2011/2014 functional papers. Parente et al. 2020 is explicitly a human clinical report by title and MeSH (Humans, developmental disabilities, seizures, myoclonic epilepsy, brain disease), while Damseh et al. 2015 is indexed for Humans, Pedigree, Mutation, infant disease, myoclonic epilepsy, and neurodegeneration. In contrast, Temkin 2011 and Hussain 2014 have trafficking/synaptic functional titles and cellular or animal-focused indexing, without patient/pedigree disease indexing.","region":"title_and_indexing_clues","sources":["PMID:31721175","PMID:25894286","PMID:21602791","PMID:25071192"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The 2020 record is a human clinical SNX27 report and explicitly names the claimed phenotype set."},{"hypothesis":"h4","relation":"supports","why":"The comparison separates the initial 2015 pedigree/mutation report from the later 2020 clinical expansion."},{"hypothesis":"h7","relation":"supports","why":"Titles and indexing clearly distinguish clinical records from functional studies."},{"hypothesis":"h9","relation":"supports","why":"The pre-2015 records are demonstrably functional, non-patient studies of trafficking and synaptic biology."},{"hypothesis":"h10","relation":"supports","why":"The patient-indexed 2015 record, not the earlier mechanistic records, is the appropriate human disease origin."}]},{"content":"Checked the PubMed citation relations for the 2020 clinical expansion. Its cited-by list contains the 2026 Shan family/genotype/phenotype-spectrum paper, but also intestinal-barrier, stress/cognition, astrocyte, and review papers. PubMed returned zero reference links for PMID 31721175; this is a citation-link coverage limitation and does not establish that it failed to cite Damseh or functional papers.","region":"citation_graph_followup","sources":["PMID:31721175","PMID:41609011","PMID:41260570","PMID:38500791","PMID:35338313","PMID:35011709","related_papers:31721175:references","related_papers:31721175:cited_by"],"verdicts":[{"hypothesis":"h4","relation":"supports","why":"The cited-by set includes a later explicitly family/spectrum-focused SNX27 clinical paper."},{"hypothesis":"h7","relation":"supports","why":"The mixed cited-by set confirms citation links generate candidates but require title/indexing filtering."},{"hypothesis":"h9","relation":"neutral","why":"This check does not alter the direct pre-2015 functional evidence."},{"hypothesis":"h10","relation":"neutral","why":"The zero returned references are an incomplete graph result, not evidence against the Damseh-centered clinical lineage."}]}],"summary":"The comparison favors complementary roles rather than competing origins: pre-2015 SNX27 papers supply non-patient trafficking/synaptic mechanism (h9), whereas the 2015 Damseh paper is the patient/pedigree disease-establishment record and later clinical papers expand the human spectrum (h10). The citation graph is useful for candidate discovery but is mixed and incomplete, so it cannot alone prove individual reference-level claims."}

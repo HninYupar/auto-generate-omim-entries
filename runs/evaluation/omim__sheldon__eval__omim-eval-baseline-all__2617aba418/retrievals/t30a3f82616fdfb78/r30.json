@@ -1,0 +1,60 @@
+{
+  "id": "r30",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "MAX mutation MEN5 review",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "4 PubMed hits for 'MAX mutation MEN5 review'; showing 4 (PubMed read it as: \"MAX\"[All Fields] AND (\"mutate\"[All Fields] OR \"mutated\"[All Fields] OR \"mutates\"[All Fields] OR \"mutating\"[All Fields] OR \"mutation\"[MeSH Terms] OR \"mutation\"[All Fields] OR \"mutations\"[All Fields] OR \"mutation s\"[All Fields] OR \"mutational\"[All Fields] OR \"mutator\"[All Fields] OR \"mutators\"[All Fields]) AND \"MEN5\"[All Fields] AND (\"review\"[Publication Type] OR \"review literature as topic\"[MeSH Terms] OR \"review\"[All Fields]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33760487",
+      "title": "Multiple Endocrine Neoplasia Type 4.",
+      "first_author": "Ahmed FW",
+      "year": "2026",
+      "journal": "",
+      "doi": "",
+      "pubtype": [
+        "Study Guide"
+      ]
+    },
+    {
+      "pmid": "41478460",
+      "title": "Multiple Endocrine Neoplasia Type 5 due to Germline MAX Mutations: A Systematic Review of Tumor Spectrum and Clinical Features.",
+      "first_author": "Charoenngam N",
+      "year": "2026",
+      "journal": "Endocr Pract",
+      "doi": "10.1016/j.eprac.2025.12.022",
+      "pubtype": [
+        "Journal Article",
+        "Systematic Review"
+      ]
+    },
+    {
+      "pmid": "41685558",
+      "title": "Multiple endocrine neoplasia type 5: emerging evidence and clinical perspectives.",
+      "first_author": "Charoenngam N",
+      "year": "2026",
+      "journal": "Endocr Relat Cancer",
+      "doi": "10.1530/ERC-25-0219",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "38325596",
+      "title": "Updates on the genetics of multiple endocrine neoplasia.",
+      "first_author": "Sahakian N",
+      "year": "2024",
+      "journal": "Ann Endocrinol (Paris)",
+      "doi": "10.1016/j.ando.2023.11.005",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "r2",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "NRAP[gene] AND (patient OR patients OR family OR families OR case OR cases OR variant OR mutation)",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "68 PubMed hits for 'NRAP[gene] AND (patient OR patients OR family OR families OR case OR cases OR variant OR mutation)'; showing 10 (PubMed read it as: \"NRAP\"[All Fields] AND (\"patient s\"[All Fields] OR \"patients\"[MeSH Terms] OR \"patients\"[All Fields] OR \"patient\"[All Fields] OR \"patients s\"[All Fields] OR (\"patient s\"[All Fields] OR \"patients\"[MeSH Terms] OR \"patients\"[All Fields] OR \"patient\"[All Fields] OR \"patients s\"[All Fields]) OR (\"familialities\"[All Fields] OR \"familiality\"[All Fields] OR \"familially\"[All Fields] OR \"familials\"[All Fields] OR \"familie\"[All Fields] OR \"family\"[MeSH Terms] OR \"family\"[All Fields] OR \"familial\"[All Fields] OR \"families\"[All Fields] OR \"family s\"[All Fields] OR \"familys\"[All Fields]) OR (\"familialities\"[All Fields] OR \"familiality\"[All Fields] OR \"familially\"[All Fields] OR \"familials\"[All Fields] OR \"familie\"[All Fields] OR \"family\"[MeSH Terms] OR \"family\"[All Fields] OR \"familial\"[All Fields] OR \"families\"[All Fields] OR \"family s\"[All Fields] OR \"familys\"[All Fields]) OR (\"ieee int conf automation sci eng case\"[Journal] OR \"case phila\"[Journal] OR \"case\"[All Fields]) OR (\"cases public health commun mark\"[Journal] OR \"cases\"[All Fields]) OR (\"variant\"[All Fields] OR \"variant s\"[All Fields] OR \"variants\"[All Fields]) OR (\"mutate\"[All Fields] OR \"mutated\"[All Fields] OR \"mutates\"[All Fields] OR \"mutating\"[All Fields] OR \"mutation\"[MeSH Terms] OR \"mutation\"[All Fields] OR \"mutations\"[All Fields] OR \"mutation s\"[All Fields] OR \"mutational\"[All Fields] OR \"mutator\"[All Fields] OR \"mutators\"[All Fields])))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "28600779",
+      "title": "The landscape of genetic diseases in Saudi Arabia based on the first 1000 diagnostic panels and exomes.",
+      "first_author": "Monies D",
+      "year": "2017",
+      "journal": "Hum Genet",
+      "doi": "10.1007/s00439-017-1821-8",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35685361",
+      "title": "Integrative RNA profiling of TBEV-infected neurons and astrocytes reveals potential pathogenic effectors.",
+      "first_author": "Selinger M",
+      "year": "2022",
+      "journal": "Comput Struct Biotechnol J",
+      "doi": "10.1016/j.csbj.2022.05.052",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "30384889",
+      "title": "Genetic Basis of Severe Childhood-Onset\u00a0Cardiomyopathies.",
+      "first_author": "Vasilescu C",
+      "year": "2018",
+      "journal": "J Am Coll Cardiol",
+      "doi": "10.1016/j.jacc.2018.08.2171",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38265937",
+      "title": "Mechanistic and structural studies reveal NRAP-1-dependent coincident activation of NMDARs.",
+      "first_author": "Goodell DJ",
+      "year": "2024",
+      "journal": "Cell Rep",
+      "doi": "10.1016/j.celrep.2024.113694",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, U.S. Gov't, Non-P.H.S.",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36815016",
+      "title": "A novel loss-of-function mutation in NRAP is associated with left ventricular non-compaction cardiomyopathy.",
+      "first_author": "Zhang Z",
+      "year": "2023",
+      "journal": "Front Cardiovasc Med",
+      "doi": "10.3389/fcvm.2023.1097957",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36661122",
+      "title": "NRAP reduction rescues sarcomere defects in nebulin-related nemaline myopathy.",
+      "first_author": "Casey JG",
+      "year": "2023",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/ddad011",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41465143",
+      "title": "Common Ancestry from Southern Italy: Two Families with Dilated Cardiomyopathy Share the Same Homozygous Loss-of-Function Variant in NRAP.",
+      "first_author": "Onore ME",
+      "year": "2025",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes16121470",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    },
+    {
+      "pmid": "41033658",
+      "title": "Reduced Penetrance and Variable Expression of Dilated Cardiomyopathy Associated With Homozygous Truncating Variants in NRAP Gene.",
+      "first_author": "Alqahtani A",
+      "year": "2026",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.70078",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41192264",
+      "title": "Generation of a NRAP-overexpressing mutant from a human iPSC line.",
+      "first_author": "Raabe J",
+      "year": "2025",
+      "journal": "Stem Cell Res",
+      "doi": "10.1016/j.scr.2025.103863",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40581749",
+      "title": "N-palmitoyl glycine mediates depression-associated atrial fibrillation via Man1a2-dependent autophagy and NRAP dysregulation.",
+      "first_author": "Chen J",
+      "year": "2025",
+      "journal": "Europace",
+      "doi": "10.1093/europace/euaf127",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

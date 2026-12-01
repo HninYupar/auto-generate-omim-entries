@@ -1,0 +1,37 @@
+{
+  "id": "r24",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(NRAP[tiab]) AND (\"familial cardiomyopathy\"[tiab] OR \"left ventricular noncompaction\"[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for '(NRAP[tiab]) AND (\"familial cardiomyopathy\"[tiab] OR \"left ventricular noncompaction\"[tiab])'; showing 2 (PubMed read it as: \"NRAP\"[Title/Abstract] AND (\"familial cardiomyopathy\"[Title/Abstract] OR \"left ventricular noncompaction\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37714561",
+      "title": "Revisiting the role of ischaemia in familial cardiomyopathy: insights from an NRAP gene-related cardiomyopathy.",
+      "first_author": "AbdelMassih AF",
+      "year": "2023",
+      "journal": "BMJ Case Rep",
+      "doi": "10.1136/bcr-2023-256111",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41465143",
+      "title": "Common Ancestry from Southern Italy: Two Families with Dilated Cardiomyopathy Share the Same Homozygous Loss-of-Function Variant in NRAP.",
+      "first_author": "Onore ME",
+      "year": "2025",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes16121470",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    }
+  ]
+}

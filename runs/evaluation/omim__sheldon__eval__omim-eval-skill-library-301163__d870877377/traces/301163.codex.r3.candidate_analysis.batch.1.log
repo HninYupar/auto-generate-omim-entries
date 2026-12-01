@@ -1,0 +1,470 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--0c6b3d
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22efd-172d-7b20-8008-45585aaf6474
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: CARDIOMYOPATHY, DILATED, 3C
+Symbol: CMD3C
+Phenotype MIM number: 301163
+Gene: EMD
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills for this stage**
+
+For the `candidate_analysis` stage you chose these skills: apply them here.
+Any other skill shown earlier in this conversation was chosen for a different stage: do not apply it here.
+
+### Skill: literature-search
+
+Use whichever part fits the stage you are in: plan searches when exploring, run them when testing, judge coverage when comparing and deciding.
+
+**Build queries from concepts.** Split the topic into its two or three core concepts (for example: the condition, the cause, the population). For each concept list every way it is written: current and former names, abbreviations, spelling variants, broader and narrower terms, and the database's controlled vocabulary. Join synonyms within a concept with OR and join concepts with AND. Use field tags to control precision: title/abstract for free text, subject headings for indexed concepts, and fields such as gene or author where the database has them.
+
+**Adjust by result count.** A query that returns nothing or a handful is too narrow: drop a concept, widen a term, or remove a field tag. A query that returns hundreds is too broad: add a concept or restrict to title/abstract. Do not conclude that literature is absent from one failed query; reformulate at least twice from a different angle.
+
+**Chase citations from every key paper.** Once a paper is clearly on topic, use it as a seed: look at papers related to it, papers that cite it, and papers it cites. Relevant work often uses different vocabulary from the query that found the seed, and this is how it is found. Repeat from each new key paper.
+
+**Look beyond titles.** Some relevant papers do not name the topic in their title: broad studies of a whole population or group of conditions, methods papers, and papers on a related topic that contain the relevant finding. Search the abstract and indexing fields as well as titles, and use citation chasing from key papers to reach them.
+
+**Search more than one way.** Combine at least: the topic's names; its defining features described in plain words; and citation chasing. Sort by date at least once so recent papers are not buried under older, highly ranked ones.
+
+**Stop at saturation, not at the first good result.** Keep a running list of the relevant papers found. Stop when two or three new searches from different angles add nothing to the list.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**What counts.** A paper belongs in the literature of a disease if it does any of these:
+- reports one or more patients with the disease, including in a case report, a family study, or a larger sequencing or cohort study in which affected patients appear, even when the title names neither the gene nor the disease;
+- establishes or supports the cause of the disease, including functional, cellular or animal-model studies of the gene or its variants that bear on the disease;
+- describes or reviews the disease, its features, or its range of presentations.
+
+**Write the criteria first.** Before judging any paper, restate these criteria for this task in your own words. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Screen inclusively.** Judge each candidate on its title, abstract and record. When a paper plausibly meets a criterion, include it; when you are unsure, look again rather than leaving it out by default, and include it if it still plausibly qualifies. Exclude a paper only on clear evidence that it is about something else: a different disorder, or a topic unrelated to this disease. A paper that covers several genes or conditions is included if it covers this one. A paper that describes this disease under an older or different name is included. Record one line of why for each decision.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a paper that was judged include because it seems minor, indirect or old, and do not add one that was not checked.
+
+### Skill: rare-disease-genetics
+
+Use whichever part fits the stage you are in.
+
+**What the literature on a genetic disease consists of.** It is usually several kinds of paper, and a search tuned to one kind misses the others:
+- the first report(s) of affected patients with variants in the gene, often one or a few families;
+- later case reports, family studies and cohort studies that confirm it and widen the phenotype;
+- large sequencing studies of a patient group (exome or genome studies of a clinical population) in which the first or further patients appear, often with neither the gene nor the disease in the title;
+- functional, cellular and animal-model studies of the gene or its variants, including ones published before any patient was described;
+- reviews and overviews of the disease or of the group of disorders it belongs to.
+
+**Names vary.** A disease is often described before it has its current name, or only by its gene and main features ("biallelic variants in GENE cause ..."), and eponymous names rarely appear in the papers. Search by gene plus phenotype words, not only by the disease name. Genes have former symbols, aliases and protein names; include them. Variant notation (c. and p. changes) and terms for inheritance (de novo, biallelic, homozygous, compound heterozygous, dominant, X-linked, somatic) are useful search terms.
+
+**One gene can cause distinct disorders.** The same gene may cause different conditions depending on inheritance, the kind of variant or the part of the protein affected; numbered or lettered series of a disease name often mark such differences. Work out early which disorder the task concerns: its inheritance, typical onset and main features. Then tell two cases apart:
+- a paper about a distinct disorder of the same gene (different inheritance or a clearly different condition) does not belong;
+- a paper about this disorder under an older or different name, or as part of a broader spectrum that includes it, does belong.
+
+**New diseases have short literatures.** A recently described disorder may rest on one or two papers. Make sure the founding paper is found, then check for later reports before concluding there are none.
+
+**Hypotheses under test**
+
+### h6
+
+- [h6] The founding genetic paper for CMD3C in PubMed is an earlier family-based EMD report that predates explicit CMD3C nomenclature and reports dilated cardiomyopathy under a different label.  (pending, region `founding_report`)
+  - rationale: This is a distinct answer from whether later direct patient reports exist; it can be tested by chronology and citation chasing from direct DCM and EDMD family papers, and would be falsified by an earlier direct DCM patient report or by no pre-CMD3C family paper at all.
+
+### h7
+
+- [h7] CMD3C literature is best recovered by combining direct DCM/isolated-cardiomyopathy searches with EDMD/conduction-spectrum searches, because the two retrieve complementary but non-identical sets of EMD papers.  (pending, region `citation_pathway`)
+  - rationale: This differs from the disease-chronology claim and can be tested by comparing retrieval overlap and the phenotype framing of the retrieved papers; it would be falsified if one route alone captures essentially all relevant papers.
+
+**Observation regions** (kinds of evidence)
+
+5 of 10 regions (room for more)
+- axis `paper_type`  [4 regions, 15 observations]
+  - `founding_or_confirmatory_case`: Primary case reports, family studies, or cohort papers that describe affected patients and segregating EMD variants.  [11 observations]
+  - `functional_or_review`: Functional studies, disease overviews, or mechanistic papers that establish or explain EMD-related cardiomyopathy without necessarily reporting new patients.  [4 observations]
+  - `direct_patient_reports`: Primary family/case/cohort papers reporting EMD-variant patients with dilated cardiomyopathy or related direct cardiac phenotypes.  [0 observations]
+  - `spectrum_or_review`: EDMD, laminopathy, conduction, review, cohort, or mechanistic papers that contextualize EMD cardiac disease but may not be CMD3C-specific.  [0 observations]
+- axis `retrieval_strategy`  [1 regions, 0 observations]
+  - `search_results`: Search-hit sets, query counts, and similar-article/citation-chasing outputs used to broaden or compare evidence routes.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.49 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll search PubMed through the supplied probe, screen primary papers against fixed inclusion criteria (patients with EMD-related DCM/CMD3C or causal/supporting disease work), then compare the direct-DCM and EDMD/conduction retrieval routes.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+queries=[
+ '(EMD[gene] OR emerin[tiab]) AND (\"dilated cardiomyopathy\"[tiab] OR cardiomyopathy[tiab])',
+ '(EMD[gene] OR emerin[tiab]) AND (\"Emery-Dreifuss\"[tiab] OR EDMD[tiab] OR conduction[tiab] OR arrhythmia[tiab])',
+ '\"dilated cardiomyopathy 3C\"[tiab] OR CMD3C[tiab] OR (\"X-linked dilated cardiomyopathy\"[tiab] AND (emerin[tiab] OR EMD[tiab]))'
+]
+for q in queries:
+ print('\\nQUERY',q)
+ print(s.pubmed_search(query=q,max_results=20,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--0c6b3d
+ succeeded in 1723ms:
+
+QUERY (EMD[gene] OR emerin[tiab]) AND ("dilated cardiomyopathy"[tiab] OR cardiomyopathy[tiab])
+166 PubMed hits for '(EMD[gene] OR emerin[tiab]) AND ("dilated cardiomyopathy"[tiab] OR cardiomyopathy[tiab])'; showing 20 (PubMed read it as: ("EMD"[All Fields] OR "emerin"[Title/Abstract]) AND ("dilated cardiomyopathy"[Title/Abstract] OR "cardiomyopathy"[Title/Abstract]))
+{"pmid": "31840275", "title": "Emery-Dreifuss muscular dystrophy.", "first_author": "Heller SA", "year": "2020", "journal": "Muscle Nerve", "doi": "10.1002/mus.26782", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "10533281", "title": "Emerin.", "first_author": "Tews DS", "year": "1999", "journal": "Int J Biochem Cell Biol", "doi": "10.1016/s1357-2725(99)00040-0", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "35141778", "title": "Hypotension in hereditary cardiomyopathy.", "first_author": "Al-Khoury J", "year": "2022", "journal": "Pflugers Arch", "doi": "10.1007/s00424-022-02669-9", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "15773749", "title": "Genetics of laminopathies.", "first_author": "Ben Yaou R", "year": "2005", "journal": "Novartis Found Symp", "doi": "", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "34672689", "title": "Molecular Pathology of Laminopathies.", "first_author": "Shin JY", "year": "2022", "journal": "Annu Rev Pathol", "doi": "10.1146/annurev-pathol-042220-034240", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Review"]}
+
+QUERY (EMD[gene] OR emerin[tiab]) AND ("Emery-Dreifuss"[tiab] OR EDMD[tiab] OR conduction[tiab] OR arrhythmia[tiab])
+428 PubMed hits for '(EMD[gene] OR emerin[tiab]) AND ("Emery-Dreifuss"[tiab] OR EDMD[tiab] OR conduction[tiab] OR arrhythmia[tiab])'; showing 20 (PubMed read it as: ("EMD"[All Fields] OR "emerin"[Title/Abstract]) AND ("Emery-Dreifuss"[Title/Abstract] OR "EDMD"[Title/Abstract] OR "conduction"[Title/Abstract] OR "arrhythmia"[Title/Abstract]))
+{"pmid": "39503119", "title": "A Review of Muscular Dystrophies.", "first_author": "Hoang T", "year": "2024", "journal": "Anesth Prog", "doi": "10.2344/673191", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "31840275", "title": "Emery-Dreifuss muscular dystrophy.", "first_author": "Heller SA", "year": "2020", "journal": "Muscle Nerve", "doi": "10.1002/mus.26782", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "40836096", "title": "Cancer-induced nerve injury promotes resistance to anti-PD-1 therapy.", "first_author": "Baruch EN", "year": "2025", "journal": "Nature", "doi": "10.1038/s41586-025-09370-8", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "10533281", "title": "Emerin.", "first_author": "Tews DS", "year": "1999", "journal": "Int J Biochem Cell Biol", "doi": "10.1016/s1357-2725(99)00040-0", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "15773749", "title": "Genetics of laminopathies.", "first_author": "Ben Yaou R", "year": "2005", "journal": "Novartis Found Symp", "doi": "", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+
+QUERY "dilated cardiomyopathy 3C"[tiab] OR CMD3C[tiab] OR ("X-linked dilated cardiomyopathy"[tiab] AND (emerin[tiab] OR EMD[tiab]))
+0 PubMed hits for '"dilated cardiomyopathy 3C"[tiab] OR CMD3C[tiab] OR ("X-linked dilated cardiomyopathy"[tiab] AND (emerin[tiab] OR EMD[tiab]))'; showing 0 (PubMed read it as: "X-linked dilated cardiomyopathy"[Title/Abstract] AND ("emerin"[Title/Abstract] OR "EMD"[Title/Abstract]))
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+qs=['emerin AND \"dilated cardiomyopathy\"','emerin AND (cardiac OR heart) AND mutation','\"X-linked\" AND \"dilated cardiomyopathy\" AND muscular dystrophy','\"Emery-Dreifuss\" AND \"dilated cardiomyopathy\"','emerin AND \"atrial standstill\"']
+for i,q in enumerate(qs,1):
+ print('\\nQ'+str(i), s.pubmed_search(query=q,max_results=50,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--0c6b3d
+ succeeded in 4273ms:
+
+Q1 52 PubMed hits for 'emerin AND "dilated cardiomyopathy"'; showing 50 (PubMed read it as: ("emerin"[Supplementary Concept] OR "emerin"[All Fields]) AND "dilated cardiomyopathy"[All Fields])
+{"pmid": "37596164", "title": "Atrioventricular block in dilated cardiomyopathy and mutation in emerin gene.", "first_author": "B\u00e1ez-Ferrer N", "year": "2023", "journal": "Med Clin (Barc)", "doi": "10.1016/j.medcli.2023.07.009", "pubtype": ["Letter"]}
+{"pmid": "15773749", "title": "Genetics of laminopathies.", "first_author": "Ben Yaou R", "year": "2005", "journal": "Novartis Found Symp", "doi": "", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "11973618", "title": "Emery-Dreifuss muscular dystrophy.", "first_author": "Helbling-Leclerc A", "year": "2002", "journal": "Eur J Hum Genet", "doi": "10.1038/sj.ejhg.5200744", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "12138994", "title": "The nuclear muscular dystrophies.", "first_author": "Wehnert MS", "year": "2002", "journal": "Semin Pediatr Neurol", "doi": "10.1053/spen.2002.33806", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "29487227", "title": "Nesprin-1/2: roles in nuclear envelope organisation, myogenesis and muscle disease.", "first_author": "Zhou C", "year": "2018", "journal": "Biochem Soc Trans", "doi": "10.1042/BST20170149", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+
+Q2 156 PubMed hits for 'emerin AND (cardiac OR heart) AND mutation'; showing 50 (PubMed read it as: ("emerin"[Supplementary Concept] OR "emerin"[All Fields]) AND ("cardiacs"[All Fields] OR "heart"[MeSH Terms] OR "heart"[All Fields] OR "cardiac"[All Fields] OR ("heart"[MeSH Terms] OR "heart"[All Fields] OR "hearts"[All Fields] OR "heart s"[All Fields])) AND ("mutate"[All Fields] OR "mutated"[All Fields] OR "mutates"[All Fields] OR "mutating"[All Fields] OR "mutation"[MeSH Terms] OR "mutation"[All Fields] OR "mutations"[All Fields] OR "mutation s"[All Fields] OR "mutational"[All Fields] OR "mutator"[All Fields] OR "mutators"[All Fields]))
+{"pmid": "15773749", "title": "Genetics of laminopathies.", "first_author": "Ben Yaou R", "year": "2005", "journal": "Novartis Found Symp", "doi": "", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "10533281", "title": "Emerin.", "first_author": "Tews DS", "year": "1999", "journal": "Int J Biochem Cell Biol", "doi": "10.1016/s1357-2725(99)00040-0", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "11973618", "title": "Emery-Dreifuss muscular dystrophy.", "first_author": "Helbling-Leclerc A", "year": "2002", "journal": "Eur J Hum Genet", "doi": "10.1038/sj.ejhg.5200744", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "10711990", "title": "Emery-Dreifuss muscular dystrophy.", "first_author": "Zacharias AS", "year": "1999", "journal": "Semin Neurol", "doi": "10.1055/s-2008-1040827", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "29487227", "title": "Nesprin-1/2: roles in nuclear envelope organisation, myogenesis and muscle disease.", "first_author": "Zhou C", "year": "2018", "journal": "Biochem Soc Trans", "doi": "10.1042/BST20170149", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+
+Q3 146 PubMed hits for '"X-linked" AND "dilated cardiomyopathy" AND muscular dystrophy'; showing 50 (PubMed read it as: "X-linked"[All Fields] AND "dilated cardiomyopathy"[All Fields] AND ("muscular dystrophies"[MeSH Terms] OR ("muscular"[All Fields] AND "dystrophies"[All Fields]) OR "muscular dystrophies"[All Fields] OR ("muscular"[All Fields] AND "dystrophy"[All Fields]) OR "muscular dystrophy"[All Fields]))
+{"pmid": "30480978", "title": "Dystrophinopathies.", "first_author": "Corado A", "year": "2023", "journal": "", "doi": "", "pubtype": ["Study Guide"]}
+{"pmid": "27230049", "title": "Dystrophin-Deficient Cardiomyopathy.", "first_author": "Kamdar F", "year": "2016", "journal": "J Am Coll Cardiol", "doi": "10.1016/j.jacc.2016.02.081", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "19937601", "title": "Mutational spectrum of DMD mutations in dystrophinopathy patients: application of modern diagnostic techniques to a large cohort.", "first_author": "Flanigan KM", "year": "2009", "journal": "Hum Mutat", "doi": "10.1002/humu.21114", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "14636778", "title": "Dystrophin and mutations: one gene, several proteins, multiple phenotypes.", "first_author": "Muntoni F", "year": "2003", "journal": "Lancet Neurol", "doi": "10.1016/s1474-4422(03)00585-4", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "41037163", "title": "Dystrophinopathies.", "first_author": "Jayaraman D", "year": "2025", "journal": "Continuum (Minneap Minn)", "doi": "10.1212/cont.0000000000001618", "pubtype": ["Journal Article", "Case Reports", "Review"]}
+
+Q4 162 PubMed hits for '"Emery-Dreifuss" AND "dilated cardiomyopathy"'; showing 50 (PubMed read it as: "Emery-Dreifuss"[All Fields] AND "dilated cardiomyopathy"[All Fields])
+{"pmid": "34819192", "title": "Emery-Dreifuss muscular dystrophy with dilated cardiomyopathy preceding skeletal muscle symptoms.", "first_author": "Takamizawa K", "year": "2022", "journal": "Cardiol Young", "doi": "10.1017/S1047951121004674", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "32103484", "title": "Dilated cardiomyopathy with severe arrhythmias in Emery-Dreifuss muscular dystrophy.", "first_author": "Ku\u0142ach A", "year": "2020", "journal": "Cardiol J", "doi": "10.5603/CJ.2020.0021", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "15773749", "title": "Genetics of laminopathies.", "first_author": "Ben Yaou R", "year": "2005", "journal": "Novartis Found Symp", "doi": "", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "24681014", "title": "Cardiovascular risk markers in dilated cardiomyopathy in Emery-Dreifuss muscular dystrophy (EDMD).", "first_author": "Niebroj-Dobosz I", "year": "2014", "journal": "Int J Cardiol", "doi": "10.1016/j.ijcard.2014.03.058", "pubtype": ["Letter"]}
+{"pmid": "11973618", "title": "Emery-Dreifuss muscular dystrophy.", "first_author": "Helbling-Leclerc A", "year": "2002", "journal": "Eur J Hum Genet", "doi": "10.1038/sj.ejhg.5200744", "pubtype": ["Journal Article", "Review"]}
+
+Q5 5 PubMed hits for 'emerin AND "atrial standstill"'; showing 5 (PubMed read it as: ("emerin"[Supplementary Concept] OR "emerin"[All Fields]) AND "atrial standstill"[All Fields])
+{"pmid": "33079577", "title": "Expanding the Clinical Phenotype of Emerinopathies: Atrial Standstill and Left Ventricular Noncompaction.", "first_author": "Gollob MH", "year": "2020", "journal": "Circ Arrhythm Electrophysiol", "doi": "10.1161/CIRCEP.120.009338", "pubtype": ["Editorial", "Comment"]}
+{"pmid": "33673224", "title": "Cardiac Arrhythmias in Muscular Dystrophies Associated with Emerinopathy and Laminopathy: A Cohort Study.", "first_author": "Marchel M", "year": "2021", "journal": "J Clin Med", "doi": "10.3390/jcm10040732", "pubtype": ["Journal Article"]}
+{"pmid": "30130999", "title": "Cardiolaminopathies from bench to bedside: challenges in clinical decision-making with focus on arrhythmia-related outcomes.", "first_author": "Boriani G", "year": "2018", "journal": "Nucleus", "doi": "10.1080/19491034.2018.1506680", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "32755394", "title": "Cardiac Emerinopathy: A Nonsyndromic Nuclear Envelopathy With Increased Risk of Thromboembolic Stroke Due to Progressive Atrial Standstill and Left Ventricular Noncompaction.", "first_author": "Ishikawa T", "year": "2020", "journal": "Circ Arrhythm Electrophysiol", "doi": "10.1161/CIRCEP.120.008712", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "15832002", "title": "Cardiac dysrhythmias,cardiomyopathy and muscular dystrophy in patients with Emery-Dreifuss muscular dystrophy and limb-girdle muscular dystrophy type 1B.", "first_author": "Hong JS", "year": "2005", "journal": "J Korean Med Sci", "doi": "10.3346/jkms.2005.20.2.283", "pubtype": ["Case Reports", "Journal Article"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+ids=['37596164','34819192','32103484','24681014','33673224','32755394','15832002','31840275']
+print(s.pubmed_fetch(pmids=ids))
+print('\\nREFERENCES 37596164')
+print(s.related_papers(pmid='37596164',relation='references',max_results=50))
+print('\\nCITED_BY 37596164')
+print(s.related_papers(pmid='37596164',relation='cited_by',max_results=50))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--0c6b3d
+ succeeded in 1857ms:
+fetched 8 of 8 PMIDs
+{"pmid": "37596164", "title": "Atrioventricular block in dilated cardiomyopathy and mutation in emerin gene.", "authors": ["B\u00e1ez-Ferrer N", "D\u00edaz-Flores-Est\u00e9vez F", "P\u00e9rez-Cejas A"], "year": "2023", "journal": "Medicina clinica", "doi": "10.1016/j.medcli.2023.07.009", "pubtype": ["Letter"], "mesh": [], "abstract": ""}
+{"pmid": "34819192", "title": "Emery-Dreifuss muscular dystrophy with dilated cardiomyopathy preceding skeletal muscle symptoms.", "authors": ["Takamizawa K", "Kim KS", "Ueda H"], "year": "2022", "journal": "Cardiology in the young", "doi": "10.1017/S1047951121004674", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Cardiomyopathy, Dilated", "Child", "Female", "Heart", "Humans", "Muscle, Skeletal", "Muscular Dystrophy, Emery-Dreifuss", "Mutation"], "abstract": "Emery-Dreifuss muscular dystrophy is a slowly progressive skeletal muscle and joint disorder associated with cardiac complications. Dilated cardiomyopathy was the initial manifestation of Emery-Dreifuss muscular dystrophy in an 8-year-old girl. Despite normal muscle and myocardial biopsies, genetic testing revealed LMNA mu
+{"pmid": "32103484", "title": "Dilated cardiomyopathy with severe arrhythmias in Emery-Dreifuss muscular dystrophy.", "authors": ["Ku\u0142ach A", "Majewski M", "G\u0105sior Z", "Gardas R", "Go\u015bci\u0144ska-Bis K", "Go\u0142ba KS"], "year": "2020", "journal": "Cardiology journal", "doi": "10.5603/CJ.2020.0021", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Arrhythmias, Cardiac", "Cardiac Resynchronization Therapy", "Cardiac Resynchronization Therapy Devices", "Cardiomyopathy, Dilated", "Defibrillators, Implantable", "Disease Progression", "Electric Countershock", "Heart Failure", "Humans", "Male", "Middle Aged", "Muscular Dystrophy, Emery-Dreifuss", "Time Factors", "Treatment Outcome"], "abstract": ""}
+{"pmid": "24681014", "title": "Cardiovascular risk markers in dilated cardiomyopathy in Emery-Dreifuss muscular dystrophy (EDMD).", "authors": ["Niebroj-Dobosz I", "Soko\u0142owska B", "Madej-Pilarczyk A", "Marchel M", "Hausmanowa-Petrusewicz I"], "year": "2014", "journal": "International journal of cardiology", "doi": "10.1016/j.ijcard.2014.03.058", "pubtype": ["Letter"], "mesh": ["Biomarkers", "Cardiomyopathy, Dilated", "Cardiovascular Diseases", "Humans", "Muscular Dystrophy, Emery-Dreifuss", "Risk Factors"], "abstract": ""}
+{"pmid": "33673224", "title": "Cardiac Arrhythmias in Muscular Dystrophies Associated with Emerinopathy and Laminopathy: A Cohort Study.", "authors": ["Marchel M", "Madej-Pilarczyk A", "Tymi\u0144ska A", "Steckiewicz R", "Ostrowska E", "Wysi\u0144ska J", "et al."], "year": "2021", "journal": "Journal of clinical medicine", "doi": "10.3390/jcm10040732", "pubtype": ["Journal Article"], "mesh": [], "abstract": "INTRODUCTION: Cardiac involvement in patients with muscular dystrophy associated with Lamin A/C mutations (LMNA) is characterized by atrioventricular conduction abnormalities and life-threatening cardiac arrhythmias. Little is known about cardiac involvement in patients with emerin mutation (EMD). The aim of our study was to describe and compare the prevalence and time distribution of 
+
+REFERENCES 37596164
+0 'references' links for PMID 37596164; showing 0
+
+CITED_BY 37596164
+1 'cited_by' links for PMID 37596164; showing 1
+{"pmid": "38337354", "title": "Natural History of Dilated Cardiomyopathy Due to c.77T>C (p.Val26Ala) in Emerin Protein.", "first_author": "B\u00e1ez-Ferrer N", "year": "2024", "journal": "J Clin Med", "doi": "10.3390/jcm13030660", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['38337354','33673224','32755394','15832002']))
+for rel in ['references','similar','cited_by']:
+ print('\\n38337354',rel)
+ print(s.related_papers(pmid='38337354',relation=rel,max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--0c6b3d
+ succeeded in 2918ms:
+fetched 4 of 4 PMIDs
+{"pmid": "38337354", "title": "Natural History of Dilated Cardiomyopathy Due to c.77T>C (p.Val26Ala) in Emerin Protein.", "authors": ["B\u00e1ez-Ferrer N", "D\u00edaz-Flores-Est\u00e9vez F", "P\u00e9rez-Cejas A", "Avanzas P", "Lorca R", "Abreu-Gonz\u00e1lez P", "et al."], "year": "2024", "journal": "Journal of clinical medicine", "doi": "10.3390/jcm13030660", "pubtype": ["Journal Article"], "mesh": [], "abstract": "(1) Introduction: Dilated cardiomyopathy (DCM) mainly affects young individuals and is the main indication of heart transplantation. The variant c.77T>C (p.Val26Ala) of the gene coding for emerin (EMD) in chromosome Xq28 has been catalogued as a pathogenic variant for the development of DCM, exhibiting an X-linked inheritance pattern. (2) Methods: A retrospective study was condu
+{"pmid": "33673224", "title": "Cardiac Arrhythmias in Muscular Dystrophies Associated with Emerinopathy and Laminopathy: A Cohort Study.", "authors": ["Marchel M", "Madej-Pilarczyk A", "Tymi\u0144ska A", "Steckiewicz R", "Ostrowska E", "Wysi\u0144ska J", "et al."], "year": "2021", "journal": "Journal of clinical medicine", "doi": "10.3390/jcm10040732", "pubtype": ["Journal Article"], "mesh": [], "abstract": "INTRODUCTION: Cardiac involvement in patients with muscular dystrophy associated with Lamin A/C mutations (LMNA) is characterized by atrioventricular conduction abnormalities and life-threatening cardiac arrhythmias. Little is known about cardiac involvement in patients with emerin mutation (EMD). The aim of our study was to describe and compare the prevalence and time distribution of 
+{"pmid": "32755394", "title": "Cardiac Emerinopathy: A Nonsyndromic Nuclear Envelopathy With Increased Risk of Thromboembolic Stroke Due to Progressive Atrial Standstill and Left Ventricular Noncompaction.", "authors": ["Ishikawa T", "Mishima H", "Barc J", "Takahashi MP", "Hirono K", "Terada S", "et al."], "year": "2020", "journal": "Circulation. Arrhythmia and electrophysiology", "doi": "10.1161/CIRCEP.120.008712", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adult", "Aged", "Cardiac Conduction System Disease", "Cardiomyopathies", "Child", "Female", "Genetic Diseases, Inborn", "Genetic Predisposition to Disease", "Heart Atria", "Heart Block", "Humans", "Isolated Noncompaction of the Ventricular Myocardium", "Male", "Membrane Proteins", "Middl
+{"pmid": "15832002", "title": "Cardiac dysrhythmias,cardiomyopathy and muscular dystrophy in patients with Emery-Dreifuss muscular dystrophy and limb-girdle muscular dystrophy type 1B.", "authors": ["Hong JS", "Ki CS", "Kim JW", "Suh YL", "Kim JS", "Baek KK", "et al."], "year": "2005", "journal": "Journal of Korean medical science", "doi": "10.3346/jkms.2005.20.2.283", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Adolescent", "Adult", "Arrhythmias, Cardiac", "Cardiomyopathies", "Female", "Humans", "Male", "Muscle, Skeletal", "Muscular Dystrophies, Limb-Girdle", "Muscular Dystrophy, Emery-Dreifuss"], "abstract": "Emery-Dreifuss muscular dystrophy (EDMD) and limb-girdle muscular dystrophy type 1B (LGMD1B) are characterized by cardiac dysrhythmias, late-onset cardiomyopathy, slow
+
+38337354 references
+30 'references' links for PMID 38337354; showing 30
+{"pmid": "37622666", "title": "2023 Focused Update of the 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure.", "first_author": "McDonagh TA", "year": "2023", "journal": "Eur Heart J", "doi": "10.1093/eurheartj/ehad195", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37596164", "title": "Atrioventricular block in dilated cardiomyopathy and mutation in emerin gene.", "first_author": "B\u00e1ez-Ferrer N", "year": "2023", "journal": "Med Clin (Barc)", "doi": "10.1016/j.medcli.2023.07.009", "pubtype": ["Letter"]}
+{"pmid": "36656972", "title": "Mechanistic Insights of the LEMD2 p.L13R Mutation and Its Role in Cardiomyopathy.", "first_author": "Chen R", "year": "2023", "journal": "Circ Res", "doi": "10.1161/CIRCRESAHA.122.321929", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36396199", "title": "Prognostic Prediction of Genotype vs Phenotype in Genetic Cardiomyopathies.", "first_author": "Paldino A", "year": "2022", "journal": "J Am Coll Cardiol", "doi": "10.1016/j.jacc.2022.08.804", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35994197", "title": "Genetic Testing as a Guide for Treatment in Dilated Cardiomyopathies.", "first_author": "Garc\u00eda-Hernandez S", "year": "2022", "journal": "Curr Cardiol Rep", "doi": "10.1007/s11886-022-01772-8", "pubtype": ["Journal Article", "Review"]}
+
+38337354 similar
+88 'similar' links for PMID 38337354; showing 30
+{"pmid": "29073955", "title": "Phenotype and Clinical Outcomes of Titin\u00a0Cardiomyopathy.", "first_author": "Tayal U", "year": "2017", "journal": "J Am Coll Cardiol", "doi": "10.1016/j.jacc.2017.08.063", "pubtype": ["Journal Article", "Observational Study"]}
+{"pmid": "33106378", "title": "Dilated cardiomyopathy caused by truncating titin variants: long-term outcomes, arrhythmias, response to treatment and sex differences.", "first_author": "Vissing CR", "year": "2021", "journal": "J Med Genet", "doi": "10.1136/jmedgenet-2020-107178", "pubtype": ["Journal Article", "Multicenter Study", "Observational Study"]}
+{"pmid": "28510119", "title": "Genetic epidemiology of titin-truncating variants in the etiology of dilated cardiomyopathy.", "first_author": "Tabish AM", "year": "2017", "journal": "Biophys Rev", "doi": "10.1007/s12551-017-0265-7", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "30851055", "title": "Titin-truncating variants are associated with heart failure events in patients with left ventricular non-compaction cardiomyopathy.", "first_author": "Li S", "year": "2019", "journal": "Clin Cardiol", "doi": "10.1002/clc.23172", "pubtype": ["Journal Article", "Observational Study"]}
+{"pmid": "32964742", "title": "Clinical Phenotypes and Prognosis of Dilated Cardiomyopathy Caused by Truncating Variants in the TTN Gene.", "first_author": "Akhtar MM", "year": "2020", "journal": "Circ Heart Fail", "doi": "10.1161/CIRCHEARTFAILURE.119.006832", "pubtype": ["Journal Article", "Multicenter Study", "Research Support, Non-U.S. Gov't"]}
+
+38337354 cited_by
+4 'cited_by' links for PMID 38337354; showing 4
+{"pmid": "42537484", "title": "Genetic Testing After Heart Transplantation Uncovers Heritable Disease and Drives Family Screening.", "first_author": "Moliner-Ab\u00f3s C", "year": "2026", "journal": "JACC Adv", "doi": "10.1016/j.jacadv.2026.103043", "pubtype": ["Journal Article"]}
+{"pmid": "42531854", "title": "The Song Remains the Same: Genetic Testing in Advanced Heart Failure.", "first_author": "Kransdorf EP", "year": "2026", "journal": "JACC Adv", "doi": "10.1016/j.jacadv.2026.103090", "pubtype": ["Editorial"]}
+{"pmid": "42058912", "title": "Research progress on pathogenic genes of dilated cardiomyopathy.", "first_author": "Zhang X", "year": "2026", "journal": "iScience", "doi": "10.1016/j.isci.2026.115511", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "40065010", "title": "EMD missense variant causes X-linked isolated dilated cardiomyopathy with myocardial emerin deficiency.", "first_author": "Bulmer L", "year": "2025", "journal": "Eur J Hum Genet", "doi": "10.1038/s41431-025-01827-8", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+qs=['\"Val26Ala\" emerin','\"c.77T>C\" emerin','\"EMD\" \"dilated cardiomyopathy\"','emerinopathy cardiomyopathy','\"emerin mutation\" \"dilated cardiomyopathy\"']
+for q in qs:
+ print('\\n',q); print(s.pubmed_search(query=q,max_results=100,sort='date'))
+print('\\nFETCH 2025')
+print(s.pubmed_fetch(pmids=['40065010']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--0c6b3d
+ succeeded in 4566ms:
+
+ "Val26Ala" emerin
+1 PubMed hits for '"Val26Ala" emerin'; showing 1 (PubMed read it as: "Val26Ala"[All Fields] AND ("emerin"[Supplementary Concept] OR "emerin"[All Fields]))
+{"pmid": "38337354", "title": "Natural History of Dilated Cardiomyopathy Due to c.77T>C (p.Val26Ala) in Emerin Protein.", "first_author": "B\u00e1ez-Ferrer N", "year": "2024", "journal": "J Clin Med", "doi": "10.3390/jcm13030660", "pubtype": ["Journal Article"]}
+
+ "c.77T>C" emerin
+1 PubMed hits for '"c.77T>C" emerin'; showing 1 (PubMed read it as: "c.77T>C"[All Fields] AND ("emerin"[Supplementary Concept] OR "emerin"[All Fields]))
+{"pmid": "38337354", "title": "Natural History of Dilated Cardiomyopathy Due to c.77T>C (p.Val26Ala) in Emerin Protein.", "first_author": "B\u00e1ez-Ferrer N", "year": "2024", "journal": "J Clin Med", "doi": "10.3390/jcm13030660", "pubtype": ["Journal Article"]}
+
+ "EMD" "dilated cardiomyopathy"
+24 PubMed hits for '"EMD" "dilated cardiomyopathy"'; showing 24 (PubMed read it as: "EMD"[All Fields] AND "dilated cardiomyopathy"[All Fields])
+{"pmid": "31460960", "title": "Emery-Dreifuss muscular dystrophy: focal point nuclear envelope.", "first_author": "Muchir A", "year": "2019", "journal": "Curr Opin Neurol", "doi": "10.1097/WCO.0000000000000741", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "35922275", "title": "Clinical and genetic characteristics of Emery-Dreifuss muscular dystrophy patients from Turkey: 30 years longitudinal follow-up study.", "first_author": "Yunisova G", "year": "2022", "journal": "Neuromuscul Disord", "doi": "10.1016/j.nmd.2022.07.397", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40940734", "title": "Profibrotic Molecules Are Reduced in CRISPR-Edited Emery-Dreifuss Muscular Dystrophy Fibroblasts.", "first_author": "Cattin E", "year": "2025", "journal": "Cells", "doi": "10.3390/cells14171321", "pubtype": ["Journal Article"]}
+{"pmid": "38337354", "title": "Natural History of Dilated Cardiomyopathy Due to c.77T>C (p.Val26Ala) in Emerin Protein.", "first_author": "B\u00e1ez-Ferrer N", "year": "2024", "journal": "J Clin Med", "doi": "10.3390/jcm13030660", "pubtype": ["Journal Article"]}
+{"pmid": "42446844", "title": "Improving the classification of cardiovascular diseases using statistical features obtained from empirical mode decomposition.", "first_author": "Lilda SD", "year": "2026", "journal": "Phys Eng Sci Med", "doi": "10.1007/s13246-026-01760-0", "pubtype": ["Journal Article"]}
+
+ emerinopathy cardiomyopathy
+100 PubMed hits for 'emerinopathy cardiomyopathy'; showing 100 (PubMed read it as: ("x linked emery dreifuss muscular dystrophy"[MeSH Terms] OR ("x linked"[All Fields] AND "emery dreifuss"[All Fields] AND "muscular"[All Fields] AND "dystrophy"[All Fields]) OR "x linked emery dreifuss muscular dystrophy"[All Fields] OR "emerinopathy"[All Fields]) AND ("cardiomyopathie"[All Fields] OR "cardiomyopathies"[MeSH Terms] OR "cardiomyopathies"[All Fields] OR "cardiomyopathy"[All Fields]))
+{"pmid": "35302338", "title": "Involvement of muscle satellite cell dysfunction in neuromuscular disorders: Expanding the portfolio of satellite cell-opathies.", "first_author": "Ganassi M", "year": "2022", "journal": "Eur J Transl Myol", "doi": "10.4081/ejtm.2022.10064", "pubtype": ["Journal Article"]}
+{"pmid": "10533281", "title": "Emerin.", "first_author": "Tews DS", "year": "1999", "journal": "Int J Biochem Cell Biol", "doi": "10.1016/s1357-2725(99)00040-0", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "12138994", "title": "The nuclear muscular dystrophies.", "first_author": "Wehnert MS", "year": "2002", "journal": "Semin Pediatr Neurol", "doi": "10.1053/spen.2002.33806", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "11073359", "title": "Nuclear envelope proteins and associated diseases.", "first_author": "Nagano A", "year": "2000", "journal": "Curr Opin Neurol", "doi": "10.1097/00019052-200010000-00005", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "19021555", "title": "Molecular signatures of Emery-Dreifuss muscular dystrophy.", "first_author": "Wheeler MA", "year": "2008", "journal": "Biochem Soc Trans", "doi": "10.1042/BST0361354", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+
+ "emerin mutation" "dilated cardiomyopathy"
+1 PubMed hits for '"emerin mutation" "dilated cardiomyopathy"'; showing 1 (PubMed read it as: "emerin mutation"[All Fields] AND "dilated cardiomyopathy"[All Fields])
+{"pmid": "17117676", "title": "[Clinical, genealogical and molecular genetic study of Emery-Dreifuss muscular dystrophy].", "first_author": "Rudenskaia GE", "year": "2006", "journal": "Zh Nevrol Psikhiatr Im S S Korsakova", "doi": "", "pubtype": ["English Abstract", "Journal Article"]}
+
+FETCH 2025
+fetched 1 of 1 PMIDs
+{"pmid": "40065010", "title": "EMD missense variant causes X-linked isolated dilated cardiomyopathy with myocardial emerin deficiency.", "authors": ["Bulmer L", "Ljungman C", "Hallin J", "Dahlberg P", "Polte CL", "Hedberg-Oldfors C", "et al."], "year": "2025", "journal": "European journal of human genetics : EJHG", "doi": "10.1038/s41431-025-01827-8", "pubtype": ["Journal Article"], "mesh": ["Humans", "Male", "Cardiomyopathy, Dilated", "Mutation, Missense", "Adult", "Middle Aged", "Membrane Proteins", "Muscular Dystrophy, Emery-Dreifuss", "Nuclear Proteins", "Pedigree", "Female", "Myocardium"], "abstract": "Pathogenic variants in the EMD gene cause X-linked Emery-Dreifuss muscular dystrophy type 1 (EDMD1), typically presenting with joint contractures and skeletal muscle atrophy, followed b
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+print(s.related_papers(pmid='40065010',relation='references',max_results=100))
+print(s.related_papers(pmid='40065010',relation='similar',max_results=100))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--0c6b3d
+ succeeded in 2054ms:
+47 'references' links for PMID 40065010; showing 47
+{"pmid": "38337354", "title": "Natural History of Dilated Cardiomyopathy Due to c.77T>C (p.Val26Ala) in Emerin Protein.", "first_author": "B\u00e1ez-Ferrer N", "year": "2024", "journal": "J Clin Med", "doi": "10.3390/jcm13030660", "pubtype": ["Journal Article"]}
+{"pmid": "37639473", "title": "Emery-Dreifuss muscular dystrophy Type 1 is associated with a high risk of malignant ventricular arrhythmias and end-stage heart failure.", "first_author": "Cannie DE", "year": "2023", "journal": "Eur Heart J", "doi": "10.1093/eurheartj/ehad561", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural", "Research Support, U.S. Gov't, Non-P.H.S."]}
+{"pmid": "37622657", "title": "2023 ESC Guidelines for the management of cardiomyopathies.", "first_author": "Arbelo E", "year": "2023", "journal": "Eur Heart J", "doi": "10.1093/eurheartj/ehad194", "pubtype": ["Journal Article"]}
+{"pmid": "36672271", "title": "Abnormal Cellular Phenotypes Induced by Three TMPO/LAP2 Variants Identified in Men with Cardiomyopathies.", "first_author": "Vadrot N", "year": "2023", "journal": "Cells", "doi": "10.3390/cells12020337", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36495030", "title": "The use of segregation analysis in interpretation of sequence variants in SMAD3: A case report.", "first_author": "Ratajska A", "year": "2023", "journal": "Mol Genet Genomic Med", "doi": "10.1002/mgg3.2107", "pubtype": ["Case Reports", "Journal Article"]}
+99 'similar' links for PMID 40065010; showing 50
+{"pmid": "37639473", "title": "Emery-Dreifuss muscular dystrophy Type 1 is associated with a high risk of malignant ventricular arrhythmias and end-stage heart failure.", "first_author": "Cannie DE", "year": "2023", "journal": "Eur Heart J", "doi": "10.1093/eurheartj/ehad561", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural", "Research Support, U.S. Gov't, Non-P.H.S."]}
+{"pmid": "24997722", "title": "Whole exome sequencing identifies a novel EMD mutation in a Chinese family with dilated cardiomyopathy.", "first_author": "Zhang M", "year": "2014", "journal": "BMC Med Genet", "doi": "10.1186/1471-2350-15-77", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "10580070", "title": "Missense mutations in the rod domain of the lamin A/C gene as causes of dilated cardiomyopathy and conduction-system disease.", "first_author": "Fatkin D", "year": "1999", "journal": "N Engl J Med", "doi": "10.1056/NEJM199912023412302", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, P.H.S."]}
+{"pmid": "32755394", "title": "Cardiac Emerinopathy: A Nonsyndromic Nuclear Envelopathy With Increased Risk of Thromboembolic Stroke Due to Progressive Atrial Standstill and Left Ventricular Noncompaction.", "first_author": "Ishikawa T", "year": "2020", "journal": "Circ Arrhythm Electrophysiol", "doi": "10.1161/CIRCEP.120.008712", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "26165385", "title": "Cardiac effects of the c.1583 C\u2192G LMNA mutation in two families with Emery-Dreifuss muscular dystrophy.", "first_author": "Zhang L", "year": "2015", "journal": "Mol Med Rep", "doi": "10.3892/mmr.2015.4065", "pubtype": ["Case Reports", "Journal Article"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['24997722','37639473','17117676']))
+for rel in ['references','cited_by','similar']:
+ print('\\n24997722',rel); print(s.related_papers(pmid='24997722',relation=rel,max_results=50))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--0c6b3d
+ succeeded in 2812ms:
+fetched 3 of 3 PMIDs
+{"pmid": "24997722", "title": "Whole exome sequencing identifies a novel EMD mutation in a Chinese family with dilated cardiomyopathy.", "authors": ["Zhang M", "Chen J", "Si D", "Zheng Y", "Jiao H", "Feng Z", "et al."], "year": "2014", "journal": "BMC medical genetics", "doi": "10.1186/1471-2350-15-77", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Cardiomyopathy, Dilated", "China", "Exome", "Exons", "Female", "Genetic Association Studies", "Genetic Heterogeneity", "Genetic Linkage", "Genetic Variation", "Genotype", "Humans", "Male", "Membrane Proteins", "Muscular Dystrophy, Emery-Dreifuss", "Nerve Tissue Proteins", "Nuclear Proteins", "Pedigree", "Phenotype", "Receptors, G-Protein-Coupled", "Sequence Analysis, DNA", "Sequence Deletion"], "abstract": "BACKGR
+{"pmid": "37639473", "title": "Emery-Dreifuss muscular dystrophy Type 1 is associated with a high risk of malignant ventricular arrhythmias and end-stage heart failure.", "authors": ["Cannie DE", "Syrris P", "Protonotarios A", "Bakalakos A", "Pruny JF", "Ditaranto R", "et al."], "year": "2023", "journal": "European heart journal", "doi": "10.1093/eurheartj/ehad561", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural", "Research Support, U.S. Gov't, Non-P.H.S."], "mesh": ["Humans", "Male", "Female", "Middle Aged", "X-Linked Emery-Dreifuss Muscular Dystrophy", "Retrospective Studies", "Arrhythmias, Cardiac", "Heart Diseases", "Muscular Dystrophy, Emery-Dreifuss", "Heart Failure", "Mutation"], "abstract": "BACKGROUND AND AIMS: Emery-Dreifu
+{"pmid": "17117676", "title": "[Clinical, genealogical and molecular genetic study of Emery-Dreifuss muscular dystrophy].", "authors": ["Rudenskaia GE", "Tverskaia SM", "Chukhrova AL", "Zakliaz'minskaia EV", "Kuropatkina IuV", "Dadali EL", "et al."], "year": "2006", "journal": "Zhurnal nevrologii i psikhiatrii imeni S.S. Korsakova", "doi": "", "pubtype": ["English Abstract", "Journal Article"], "mesh": ["Adolescent", "Adult", "Child", "DNA", "Female", "Genetic Predisposition to Disease", "Humans", "Lamin Type A", "Male", "Membrane Proteins", "Middle Aged", "Muscular Dystrophy, Emery-Dreifuss", "Mutation", "Nuclear Proteins", "Pedigree", "Phenotype", "Polymorphism, Single-Stranded Conformational", "Prognosis", "Risk Factors"], "abstract": "A search for emerin and lamin A/C (LMNA) mutations 
+
+24997722 references
+12 'references' links for PMID 24997722; showing 12
+{"pmid": "23905888", "title": "Genetics in dilated cardiomyopathy.", "first_author": "Garcia-Pavia P", "year": "2013", "journal": "Biomark Med", "doi": "10.2217/bmm.13.77", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "21492761", "title": "Update 2011: clinical and genetic issues in familial dilated cardiomyopathy.", "first_author": "Hershberger RE", "year": "2011", "journal": "J Am Coll Cardiol", "doi": "10.1016/j.jacc.2011.01.015", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "20039368", "title": "Loss of LAP2 alpha delays satellite cell differentiation and affects postnatal fiber-type determination.", "first_author": "Gotic I", "year": "2010", "journal": "Stem Cells", "doi": "10.1002/stem.292", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "18266676", "title": "X-linked nonsyndromic sinus node dysfunction and atrial fibrillation caused by emerin mutation.", "first_author": "Karst ML", "year": "2008", "journal": "J Cardiovasc Electrophysiol", "doi": "10.1111/j.1540-8167.2007.01081.x", "pubtype": ["Case Reports", "Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "17560279", "title": "LEM-Domain proteins: new insights into lamin-interacting proteins.", "first_author": "Wagner N", "year": "2007", "journal": "Int Rev Cytol", "doi": "10.1016/S0074-7696(07)61001-8", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+
+24997722 cited_by
+13 'cited_by' links for PMID 24997722; showing 13
+{"pmid": "40004006", "title": "Human iPSC-Derived Muscle Cells as a New Model for Investigation of EDMD1 Pathogenesis.", "first_author": "Lisowska M", "year": "2025", "journal": "Int J Mol Sci", "doi": "10.3390/ijms26041539", "pubtype": ["Journal Article"]}
+{"pmid": "34245424", "title": "Dilated cardiomyopathy: a new insight into the rare but common cause of heart failure.", "first_author": "Giri P", "year": "2022", "journal": "Heart Fail Rev", "doi": "10.1007/s10741-021-10125-6", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "34026875", "title": "Case Reports: Emery-Dreifuss Muscular Dystrophy Presenting as a Heart Rhythm Disorders in Children.", "first_author": "Kovalchuk T", "year": "2021", "journal": "Front Cardiovasc Med", "doi": "10.3389/fcvm.2021.668231", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "33614169", "title": "Echocardiographic Features of Cardiomyopathy in Emery-Dreifuss Muscular Dystrophy.", "first_author": "Marchel M", "year": "2021", "journal": "Cardiol Res Pract", "doi": "10.1155/2021/8812044", "pubtype": ["Journal Article"]}
+{"pmid": "31802929", "title": "A Novel Mutation Of The EMD Gene In A Family With Cardiac Conduction Abnormalities And A High Incidence Of Sudden Cardiac Death.", "first_author": "Kong D", "year": "2019", "journal": "Pharmgenomics Pers Med", "doi": "10.2147/PGPM.S221444", "pubtype": ["Journal Article"]}
+
+24997722 similar
+123 'similar' links for PMID 24997722; showing 50
+{"pmid": "30506906", "title": "A novel EMD mutation in a Chinese family with initial diagnosis of conduction cardiomyopathy.", "first_author": "Zhou J", "year": "2019", "journal": "Brain Behav", "doi": "10.1002/brb3.1167", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "17536044", "title": "Multitissular involvement in a family with LMNA and EMD mutations: Role of digenic mechanism?", "first_author": "Ben Yaou R", "year": "2007", "journal": "Neurology", "doi": "10.1212/01.wnl.0000263138.57257.6a", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "21697856", "title": "Novel and recurrent EMD mutations in patients with Emery-Dreifuss muscular dystrophy, identify exon 2 as a mutation hot spot.", "first_author": "Brown CA", "year": "2011", "journal": "J Hum Genet", "doi": "10.1038/jhg.2011.65", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "32184094", "title": "A novel SYNE2 mutation identified by whole exome sequencing in a Korean family with Emery-Dreifuss muscular dystrophy.", "first_author": "Lee SJ", "year": "2020", "journal": "Clin Chim Acta", "doi": "10.1016/j.cca.2020.03.021", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "10939567", "title": "Clinical and molecular genetic spectrum of autosomal dominant Emery-Dreifuss muscular dystrophy due to mutations of the lamin A/C gene.", "first_author": "Bonne G", "year": "2000", "journal": "Ann Neurol", "doi": "", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+ids=['30506906','31802929','33614169','34026875','18266676']
+print(s.pubmed_fetch(pmids=ids))
+for q in ['emerin AND \"conduction cardiomyopathy\"','emerin AND \"sudden cardiac death\"','emerin AND \"heart rhythm\"','EMD AND \"dilated cardiomyopathy\" AND family']:
+ print('\\n'+q);print(s.pubmed_search(query=q,max_results=100,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--0c6b3d
+ succeeded in 4858ms:
+fetched 5 of 5 PMIDs
+{"pmid": "30506906", "title": "A novel EMD mutation in a Chinese family with initial diagnosis of conduction cardiomyopathy.", "authors": ["Zhou J", "Li H", "Li X", "Li Y", "Yang M", "Shi G", "et al."], "year": "2019", "journal": "Brain and behavior", "doi": "10.1002/brb3.1167", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Asian People", "Cardiac Conduction System Disease", "Cardiomyopathies", "Echocardiography", "Family", "Female", "Humans", "Male", "Membrane Proteins", "Middle Aged", "Muscle, Skeletal", "Muscular Dystrophy, Emery-Dreifuss", "Mutation", "Nuclear Proteins"], "abstract": "INTRODUCTION: Emery-Dreifuss muscular dystrophy (EDMD) is a hereditary myopathy characterized as triad of muscular dystrophy, joint contractures, and conduction cardiomyopathy. In this study, 
+{"pmid": "31802929", "title": "A Novel Mutation Of The EMD Gene In A Family With Cardiac Conduction Abnormalities And A High Incidence Of Sudden Cardiac Death.", "authors": ["Kong D", "Zhan Y", "Liu C", "Hu Y", "Zhou Y", "Luo J", "et al."], "year": "2019", "journal": "Pharmacogenomics and personalized medicine", "doi": "10.2147/PGPM.S221444", "pubtype": ["Journal Article"], "mesh": [], "abstract": "BACKGROUND: Emery-Dreifuss muscular dystrophy, caused by mutations in genes such as emerin (EMD) or lamin A/C (LMNA), is a disorder affecting the joints, muscles, and heart, with a wide spectrum of patient phenotypes including muscle wasting and cardiac conduction defects.\nMETHODS AND RESULTS: Here\u00a0we report a multi-generation family from the Hunan Province of China. Affected family member
+{"pmid": "33614169", "title": "Echocardiographic Features of Cardiomyopathy in Emery-Dreifuss Muscular Dystrophy.", "authors": ["Marchel M", "Madej-Pilarczyk A", "Tymi\u0144ska A", "Steckiewicz R", "Kochanowski J", "Wysi\u0144ska J", "et al."], "year": "2021", "journal": "Cardiology research and practice", "doi": "10.1155/2021/8812044", "pubtype": ["Journal Article"], "mesh": [], "abstract": "BACKGROUND: Emery-Dreifuss muscular dystrophy (EDMD) is a very rare type of muscular dystrophy characterized by musculoskeletal abnormalities accompanied by cardiac defects. Two most common genetic subtypes are EDMD1 due to EMD and EDMD2 caused by LMNA gene mutations. The aim of the study was to characterize and compare the cardiac morphology and function in the two main genetic subgroups of EDMD with
+{"pmid": "34026875", "title": "Case Reports: Emery-Dreifuss Muscular Dystrophy Presenting as a Heart Rhythm Disorders in Children.", "authors": ["Kovalchuk T", "Yakovleva E", "Fetisova S", "Vershinina T", "Lebedeva V", "Lyubimtseva T", "et al."], "year": "2021", "journal": "Frontiers in cardiovascular medicine", "doi": "10.3389/fcvm.2021.668231", "pubtype": ["Case Reports", "Journal Article"], "mesh": [], "abstract": "Emery-Dreifuss muscular dystrophy (EDMD) is inherited muscle dystrophy often accompanied by cardiac abnormalities in the form of supraventricular arrhythmias, conduction defects and sinus node dysfunction. Cardiac phenotype typically arises years after skeletal muscle presentation, though, could be severe and life-threatening. The defined clinical manifestation with joint con
+{"pmid": "18266676", "title": "X-linked nonsyndromic sinus node dysfunction and atrial fibrillation caused by emerin mutation.", "authors": ["Karst ML", "Herron KJ", "Olson TM"], "year": "2008", "journal": "Journal of cardiovascular electrophysiology", "doi": "10.1111/j.1540-8167.2007.01081.x", "pubtype": ["Case Reports", "Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Adult", "Atrial Fibrillation", "Genetic Diseases, X-Linked", "Genetic Predisposition to Disease", "Heterozygote", "Humans", "Male", "Membrane Proteins", "Middle Aged", "Mutation", "Nuclear Proteins", "Pedigree", "Sinoatrial Node"], "abstract": "INTRODUCTION: Atrial fibrillation (AF) is a heritable disorder with male predilection, suggesting a sex chromosome defect in 
+
+emerin AND "conduction cardiomyopathy"
+2 PubMed hits for 'emerin AND "conduction cardiomyopathy"'; showing 2 (PubMed read it as: ("emerin"[Supplementary Concept] OR "emerin"[All Fields]) AND "conduction cardiomyopathy"[All Fields])
+{"pmid": "30506906", "title": "A novel EMD mutation in a Chinese family with initial diagnosis of conduction cardiomyopathy.", "first_author": "Zhou J", "year": "2019", "journal": "Brain Behav", "doi": "10.1002/brb3.1167", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "11369194", "title": "A mutation in the X-linked Emery-Dreifuss muscular dystrophy gene in a patient affected with conduction cardiomyopathy.", "first_author": "Vohanka S", "year": "2001", "journal": "Neuromuscul Disord", "doi": "10.1016/s0960-8966(00)00206-6", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+emerin AND "sudden cardiac death"
+12 PubMed hits for 'emerin AND "sudden cardiac death"'; showing 12 (PubMed read it as: ("emerin"[Supplementary Concept] OR "emerin"[All Fields]) AND "sudden cardiac death"[All Fields])
+{"pmid": "40065010", "title": "EMD missense variant causes X-linked isolated dilated cardiomyopathy with myocardial emerin deficiency.", "first_author": "Bulmer L", "year": "2025", "journal": "Eur J Hum Genet", "doi": "10.1038/s41431-025-01827-8", "pubtype": ["Journal Article"]}
+{"pmid": "31061923", "title": "Characterization of a Unique Form of Arrhythmic Cardiomyopathy Caused by Recessive Mutation in LEMD2.", "first_author": "Abdelfatah N", "year": "2019", "journal": "JACC Basic Transl Sci", "doi": "10.1016/j.jacbts.2018.12.001", "pubtype": ["Journal Article"]}
+{"pmid": "30130999", "title": "Cardiolaminopathies from bench to bedside: challenges in clinical decision-making with focus on arrhythmia-related outcomes.", "first_author": "Boriani G", "year": "2018", "journal": "Nucleus", "doi": "10.1080/19491034.2018.1506680", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "17620497", "title": "Limb-girdle muscular dystrophy due to emerin gene mutations.", "first_author": "Ura S", "year": "2007", "journal": "Arch Neurol", "doi": "10.1001/archneur.64.7.1038", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35976242", "title": "A Rare Cause of Left Ventricular Dysfunction and Familial Dilated Cardiomyopathy in Children; Emery-Dreifuss Type 2: A Case Report.", "first_author": "Duras E", "year": "2022", "journal": "Turk Kardiyol Dern Ars", "doi": "10.5543/tkda.2022.21286", "pubtype": ["Case Reports", "Journal Article"]}
+
+emerin AND "heart rhythm"
+3 PubMed hits for 'emerin AND "heart rhythm"'; showing 3 (PubMed read it as: ("emerin"[Supplementary Concept] OR "emerin"[All Fields]) AND "heart rhythm"[All Fields])
+{"pmid": "34026875", "title": "Case Reports: Emery-Dreifuss Muscular Dystrophy Presenting as a Heart Rhythm Disorders in Children.", "first_author": "Kovalchuk T", "year": "2021", "journal": "Front Cardiovasc Med", "doi": "10.3389/fcvm.2021.668231", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "11369194", "title": "A mutation in the X-linked Emery-Dreifuss muscular dystrophy gene in a patient affected with conduction cardiomyopathy.", "first_author": "Vohanka S", "year": "2001", "journal": "Neuromuscul Disord", "doi": "10.1016/s0960-8966(00)00206-6", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "30506906", "title": "A novel EMD mutation in a Chinese family with initial diagnosis of conduction cardiomyopathy.", "first_author": "Zhou J", "year": "2019", "journal": "Brain Behav", "doi": "10.1002/brb3.1167", "pubtype": ["Case Reports", "Journal Article"]}
+
+EMD AND "dilated cardiomyopathy" AND family
+7 PubMed hits for 'EMD AND "dilated cardiomyopathy" AND family'; showing 7 (PubMed read it as: "EMD"[All Fields] AND "dilated cardiomyopathy"[All Fields] AND ("familialities"[All Fields] OR "familiality"[All Fields] OR "familially"[All Fields] OR "familials"[All Fields] OR "familie"[All Fields] OR "family"[MeSH Terms] OR "family"[All Fields] OR "familial"[All Fields] OR "families"[All Fields] OR "family s"[All Fields] OR "familys"[All Fields]))
+{"pmid": "40065010", "title": "EMD missense variant causes X-linked isolated dilated cardiomyopathy with myocardial emerin deficiency.", "first_author": "Bulmer L", "year": "2025", "journal": "Eur J Hum Genet", "doi": "10.1038/s41431-025-01827-8", "pubtype": ["Journal Article"]}
+{"pmid": "35922275", "title": "Clinical and genetic characteristics of Emery-Dreifuss muscular dystrophy patients from Turkey: 30 years longitudinal follow-up study.", "first_author": "Yunisova G", "year": "2022", "journal": "Neuromuscul Disord", "doi": "10.1016/j.nmd.2022.07.397", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "42058912", "title": "Research progress on pathogenic genes of dilated cardiomyopathy.", "first_author": "Zhang X", "year": "2026", "journal": "iScience", "doi": "10.1016/j.isci.2026.115511", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "34976019", "title": "Microhomology-Mediated Nonhomologous End Joining Caused Rearrangement of EMD and FLNA in Emery-Dreifuss Muscular Dystrophy.", "first_author": "Song D", "year": "2021", "journal": "Front Genet", "doi": "10.3389/fgene.2021.786294", "pubtype": ["Journal Article"]}
+{"pmid": "30506906", "title": "A novel EMD mutation in a Chinese family with initial diagnosis of conduction cardiomyopathy.", "first_author": "Zhou J", "year": "2019", "journal": "Brain Behav", "doi": "10.1002/brb3.1167", "pubtype": ["Case Reports", "Journal Article"]}
+
+codex
+The key direct record is a 2014 exome/family study explicitly reporting an EMD mutation with dilated cardiomyopathy; an older 2001 EMD case is framed as conduction cardiomyopathy, while later DCM-family studies cite the 2014 report. I’m finishing the route comparison with those records.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['11369194','24997722','38337354','40065010']))
+print('\\n2014 cited-by')
+print(s.related_papers(pmid='24997722',relation='cited_by',max_results=100))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--0c6b3d
+ succeeded in 944ms:
+fetched 4 of 4 PMIDs
+{"pmid": "11369194", "title": "A mutation in the X-linked Emery-Dreifuss muscular dystrophy gene in a patient affected with conduction cardiomyopathy.", "authors": ["Vohanka S", "Vytopil M", "Bednarik J", "Lukas Z", "Kadanka Z", "Schildberger J", "et al."], "year": "2001", "journal": "Neuromuscular disorders : NMD", "doi": "10.1016/s0960-8966(00)00206-6", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adult", "Cardiomyopathies", "Genetic Linkage", "Heart Conduction System", "Humans", "Male", "Membrane Proteins", "Muscle, Skeletal", "Muscular Dystrophy, Emery-Dreifuss", "Mutation", "Nuclear Proteins", "Thymopoietins", "X Chromosome"], "abstract": "A screening for mutation in the X-linked Emery-Dreifuss muscular dystrophy (X-EMD) gene was perfor
+{"pmid": "24997722", "title": "Whole exome sequencing identifies a novel EMD mutation in a Chinese family with dilated cardiomyopathy.", "authors": ["Zhang M", "Chen J", "Si D", "Zheng Y", "Jiao H", "Feng Z", "et al."], "year": "2014", "journal": "BMC medical genetics", "doi": "10.1186/1471-2350-15-77", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Cardiomyopathy, Dilated", "China", "Exome", "Exons", "Female", "Genetic Association Studies", "Genetic Heterogeneity", "Genetic Linkage", "Genetic Variation", "Genotype", "Humans", "Male", "Membrane Proteins", "Muscular Dystrophy, Emery-Dreifuss", "Nerve Tissue Proteins", "Nuclear Proteins", "Pedigree", "Phenotype", "Receptors, G-Protein-Coupled", "Sequence Analysis, DNA", "Sequence Deletion"], "abstract": "BACKGR
+{"pmid": "38337354", "title": "Natural History of Dilated Cardiomyopathy Due to c.77T>C (p.Val26Ala) in Emerin Protein.", "authors": ["B\u00e1ez-Ferrer N", "D\u00edaz-Flores-Est\u00e9vez F", "P\u00e9rez-Cejas A", "Avanzas P", "Lorca R", "Abreu-Gonz\u00e1lez P", "et al."], "year": "2024", "journal": "Journal of clinical medicine", "doi": "10.3390/jcm13030660", "pubtype": ["Journal Article"], "mesh": [], "abstract": "(1) Introduction: Dilated cardiomyopathy (DCM) mainly affects young individuals and is the main indication of heart transplantation. The variant c.77T>C (p.Val26Ala) of the gene coding for emerin (EMD) in chromosome Xq28 has been catalogued as a pathogenic variant for the development of DCM, exhibiting an X-linked inheritance pattern. (2) Methods: A retrospective study was condu
+{"pmid": "40065010", "title": "EMD missense variant causes X-linked isolated dilated cardiomyopathy with myocardial emerin deficiency.", "authors": ["Bulmer L", "Ljungman C", "Hallin J", "Dahlberg P", "Polte CL", "Hedberg-Oldfors C", "et al."], "year": "2025", "journal": "European journal of human genetics : EJHG", "doi": "10.1038/s41431-025-01827-8", "pubtype": ["Journal Article"], "mesh": ["Humans", "Male", "Cardiomyopathy, Dilated", "Mutation, Missense", "Adult", "Middle Aged", "Membrane Proteins", "Muscular Dystrophy, Emery-Dreifuss", "Nuclear Proteins", "Pedigree", "Female", "Myocardium"], "abstract": "Pathogenic variants in the EMD gene cause X-linked Emery-Dreifuss muscular dystrophy type 1 (EDMD1), typically presenting with joint contractures and skeletal muscle atrophy, followed b
+
+2014 cited-by
+13 'cited_by' links for PMID 24997722; showing 13
+{"pmid": "40004006", "title": "Human iPSC-Derived Muscle Cells as a New Model for Investigation of EDMD1 Pathogenesis.", "first_author": "Lisowska M", "year": "2025", "journal": "Int J Mol Sci", "doi": "10.3390/ijms26041539", "pubtype": ["Journal Article"]}
+{"pmid": "34245424", "title": "Dilated cardiomyopathy: a new insight into the rare but common cause of heart failure.", "first_author": "Giri P", "year": "2022", "journal": "Heart Fail Rev", "doi": "10.1007/s10741-021-10125-6", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "34026875", "title": "Case Reports: Emery-Dreifuss Muscular Dystrophy Presenting as a Heart Rhythm Disorders in Children.", "first_author": "Kovalchuk T", "year": "2021", "journal": "Front Cardiovasc Med", "doi": "10.3389/fcvm.2021.668231", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "33614169", "title": "Echocardiographic Features of Cardiomyopathy in Emery-Dreifuss Muscular Dystrophy.", "first_author": "Marchel M", "year": "2021", "journal": "Cardiol Res Pract", "doi": "10.1155/2021/8812044", "pubtype": ["Journal Article"]}
+{"pmid": "31802929", "title": "A Novel Mutation Of The EMD Gene In A Family With Cardiac Conduction Abnormalities And A High Incidence Of Sudden Cardiac Death.", "first_author": "Kong D", "year": "2019", "journal": "Pharmgenomics Pers Med", "doi": "10.2147/PGPM.S221444", "pubtype": ["Journal Article"]}
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Screened primary DCM/EMD records and citation chains. PMID 24997722 is the 2014 family/exome DCM report; it predates CMD3C wording and later DCM papers (PMIDs 38337354, 40065010) support the association. PMID 11369194 is an older EMD report but is conduction-cardiomyopathy framed rather than DCM. Claim supported.","hypothesis":"h6","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Compared direct DCM and EDMD/conduction retrieval routes plus citation chasing. Direct DCM retrieval identified the 2014 founder and later isolated-DCM families; EDMD/conduction retrieval uniquely identified older and spectrum-framed EMD cardiac families. The routes overlap in EMD cardiac disease but add non-identical records. Claim supported.","hypothesis":"h7","done":true}],"observations":[{"content":"The direct DCM route identified Zhang et al. (2014), a whole-exome study of a Chinese family with a novel EMD mutation and dilated cardiomyopathy (PMID 24997722). Its title, DCM MeSH indexing, pedigree/genetic-linkage indexing, and family framing meet the fixed inclusion criterion for a primary patient/genetic-cause report. It uses no CMD3C nomenclature.","region":"founding_or_confirmatory_case","sources":["pubmed_search: EMD AND \"dilated cardiomyopathy\" AND family","PMID:24997722"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"This is a pre-CMD3C-nomenclature family-based EMD report directly establishing EMD-associated DCM."},{"hypothesis":"h7","relation":"supports","why":"A direct DCM/family query retrieves a core genetic-cause paper."}]},{"content":"Citation chasing from the 2014 DCM family report found later EMD cardiac-spectrum publications, including a 2019 EMD family with conduction abnormalities and sudden cardiac death (PMID 31802929), a 2021 EDMD cardiac cohort/phenotyping paper (PMID 33614169), and pediatric EDMD rhythm-disorder case reports (PMID 34026875). These are relevant EMD cardiac-spectrum context but are not all isolated DCM/CMD3C reports.","region":"spectrum_or_review","sources":["related_papers:24997722:cited_by","PMID:31802929","PMID:33614169","PMID:34026875"],"verdicts":[{"hypothesis":"h6","relation":"neutral","why":"These later spectrum reports do not alter the chronology of the direct DCM founder."},{"hypothesis":"h7","relation":"supports","why":"They demonstrate that citation/EDMD-conduction pathways recover relevant EMD cardiac papers not framed as direct DCM."}]},{"content":"The EDMD/conduction route recovered an earlier primary EMD report: Vohanka et al. (2001), an EMD-mutation case explicitly labelled conduction cardiomyopathy (PMID 11369194). The record is indexed for cardiomyopathies and heart-conduction-system disease, but not dilated cardiomyopathy. This is evidence against treating every older EMD cardiac family as the CMD3C founding DCM report.","region":"spectrum_or_review","sources":["pubmed_search: emerin AND \"conduction cardiomyopathy\"","PMID:11369194"],"verdicts":[{"hypothesis":"h6","relation":"refutes","why":"It shows an older family/case EMD cardiac report exists, but its phenotype label is conduction cardiomyopathy rather than DCM; the claim should not be read as identifying the chronologically earliest EMD cardiac paper."},{"hypothesis":"h7","relation":"supports","why":"This report is captured by the conduction route and not by a DCM-only phenotype framing."}]},{"content":"Later direct patient evidence independently supports the DCM association: a 2024 retrospective natural-history study of EMD c.77T>C (p.Val26Ala) DCM (PMID 38337354) and a 2025 EMD missense-variant pedigree study of X-linked isolated DCM with myocardial emerin deficiency (PMID 40065010). The 2025 paper's references include the 2024 DCM study, and its similar-paper set includes the 2014 family report.","region":"direct_patient_reports","sources":["PMID:38337354","PMID:40065010","related_papers:40065010:references","related_papers:40065010:similar"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"Later direct DCM pedigrees reinforce the interpretation of the earlier 2014 family study as foundational genetic evidence."},{"hypothesis":"h7","relation":"neutral","why":"These confirm the direct-DCM route but do not by themselves establish route complementarity."}]},{"content":"The broad direct DCM query and the broad EDMD/conduction query overlap on EDMD reviews (for example PMID 31840275) and can retrieve non-specific material, whereas focused phenotype searches retrieved distinct primary sets: DCM family studies (PMIDs 24997722, 38337354, 40065010) versus conduction/arrhythmia families (PMIDs 11369194, 30506906, 31802929). Thus the routes are complementary but not disjoint; route overlap is a limitation rather than a refutation.","region":"search_results","sources":["pubmed_search: emerin AND \"dilated cardiomyopathy\"","pubmed_search: emerin AND \"conduction cardiomyopathy\"","pubmed_search: emerin AND \"heart rhythm\"","PMID:24997722","PMID:38337354","PMID:40065010","PMID:11369194","PMID:30506906","PMID:31802929"],"verdicts":[{"hypothesis":"h6","relation":"neutral","why":"Retrieval overlap does not bear on which direct DCM report is founding."},{"hypothesis":"h7","relation":"supports","why":"Focused routes yield non-identical primary-paper sets, while overlap shows both routes should be screened rather than treated as exclusive."}]}]}
+tokens used
+37,910
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Screened primary DCM/EMD records and citation chains. PMID 24997722 is the 2014 family/exome DCM report; it predates CMD3C wording and later DCM papers (PMIDs 38337354, 40065010) support the association. PMID 11369194 is an older EMD report but is conduction-cardiomyopathy framed rather than DCM. Claim supported.","hypothesis":"h6","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Compared direct DCM and EDMD/conduction retrieval routes plus citation chasing. Direct DCM retrieval identified the 2014 founder and later isolated-DCM families; EDMD/conduction retrieval uniquely identified older and spectrum-framed EMD cardiac families. The routes overlap in EMD cardiac disease but add non-identical records. Claim supported.","hypothesis":"h7","done":true}],"observations":[{"content":"The direct DCM route identified Zhang et al. (2014), a whole-exome study of a Chinese family with a novel EMD mutation and dilated cardiomyopathy (PMID 24997722). Its title, DCM MeSH indexing, pedigree/genetic-linkage indexing, and family framing meet the fixed inclusion criterion for a primary patient/genetic-cause report. It uses no CMD3C nomenclature.","region":"founding_or_confirmatory_case","sources":["pubmed_search: EMD AND \"dilated cardiomyopathy\" AND family","PMID:24997722"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"This is a pre-CMD3C-nomenclature family-based EMD report directly establishing EMD-associated DCM."},{"hypothesis":"h7","relation":"supports","why":"A direct DCM/family query retrieves a core genetic-cause paper."}]},{"content":"Citation chasing from the 2014 DCM family report found later EMD cardiac-spectrum publications, including a 2019 EMD family with conduction abnormalities and sudden cardiac death (PMID 31802929), a 2021 EDMD cardiac cohort/phenotyping paper (PMID 33614169), and pediatric EDMD rhythm-disorder case reports (PMID 34026875). These are relevant EMD cardiac-spectrum context but are not all isolated DCM/CMD3C reports.","region":"spectrum_or_review","sources":["related_papers:24997722:cited_by","PMID:31802929","PMID:33614169","PMID:34026875"],"verdicts":[{"hypothesis":"h6","relation":"neutral","why":"These later spectrum reports do not alter the chronology of the direct DCM founder."},{"hypothesis":"h7","relation":"supports","why":"They demonstrate that citation/EDMD-conduction pathways recover relevant EMD cardiac papers not framed as direct DCM."}]},{"content":"The EDMD/conduction route recovered an earlier primary EMD report: Vohanka et al. (2001), an EMD-mutation case explicitly labelled conduction cardiomyopathy (PMID 11369194). The record is indexed for cardiomyopathies and heart-conduction-system disease, but not dilated cardiomyopathy. This is evidence against treating every older EMD cardiac family as the CMD3C founding DCM report.","region":"spectrum_or_review","sources":["pubmed_search: emerin AND \"conduction cardiomyopathy\"","PMID:11369194"],"verdicts":[{"hypothesis":"h6","relation":"refutes","why":"It shows an older family/case EMD cardiac report exists, but its phenotype label is conduction cardiomyopathy rather than DCM; the claim should not be read as identifying the chronologically earliest EMD cardiac paper."},{"hypothesis":"h7","relation":"supports","why":"This report is captured by the conduction route and not by a DCM-only phenotype framing."}]},{"content":"Later direct patient evidence independently supports the DCM association: a 2024 retrospective natural-history study of EMD c.77T>C (p.Val26Ala) DCM (PMID 38337354) and a 2025 EMD missense-variant pedigree study of X-linked isolated DCM with myocardial emerin deficiency (PMID 40065010). The 2025 paper's references include the 2024 DCM study, and its similar-paper set includes the 2014 family report.","region":"direct_patient_reports","sources":["PMID:38337354","PMID:40065010","related_papers:40065010:references","related_papers:40065010:similar"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"Later direct DCM pedigrees reinforce the interpretation of the earlier 2014 family study as foundational genetic evidence."},{"hypothesis":"h7","relation":"neutral","why":"These confirm the direct-DCM route but do not by themselves establish route complementarity."}]},{"content":"The broad direct DCM query and the broad EDMD/conduction query overlap on EDMD reviews (for example PMID 31840275) and can retrieve non-specific material, whereas focused phenotype searches retrieved distinct primary sets: DCM family studies (PMIDs 24997722, 38337354, 40065010) versus conduction/arrhythmia families (PMIDs 11369194, 30506906, 31802929). Thus the routes are complementary but not disjoint; route overlap is a limitation rather than a refutation.","region":"search_results","sources":["pubmed_search: emerin AND \"dilated cardiomyopathy\"","pubmed_search: emerin AND \"conduction cardiomyopathy\"","pubmed_search: emerin AND \"heart rhythm\"","PMID:24997722","PMID:38337354","PMID:40065010","PMID:11369194","PMID:30506906","PMID:31802929"],"verdicts":[{"hypothesis":"h6","relation":"neutral","why":"Retrieval overlap does not bear on which direct DCM report is founding."},{"hypothesis":"h7","relation":"supports","why":"Focused routes yield non-identical primary-paper sets, while overlap shows both routes should be screened rather than treated as exclusive."}]}]}

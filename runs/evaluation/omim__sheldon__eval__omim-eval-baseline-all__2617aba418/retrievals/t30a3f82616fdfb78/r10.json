@@ -1,0 +1,26 @@
+{
+  "id": "r10",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "MAX germline \"multiple endocrine tumors\"",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for 'MAX germline \"multiple endocrine tumors\"'; showing 1 (PubMed read it as: (\"MAX\"[All Fields] AND (\"germline\"[All Fields] OR \"germlines\"[All Fields])) AND \"multiple endocrine tumors\"[All Fields])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33367756",
+      "title": "Multiple Endocrine Tumors Associated with Germline MAX Mutations: Multiple Endocrine Neoplasia Type 5?",
+      "first_author": "Seabrook AJ",
+      "year": "2021",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/clinem/dgaa957",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

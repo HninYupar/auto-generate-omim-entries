@@ -1,0 +1,25 @@
+{
+  "id": "r3",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"621678\"[All Fields] OR \"MEN5\"[All Fields]) AND PubMed",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '(\"621678\"[All Fields] OR \"MEN5\"[All Fields]) AND PubMed'; showing 1 (PubMed read it as: (\"621678\"[All Fields] OR \"MEN5\"[All Fields]) AND (\"pubmed\"[MeSH Terms] OR \"pubmed\"[All Fields] OR \"pubmed s\"[All Fields]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41478460",
+      "title": "Multiple Endocrine Neoplasia Type 5 due to Germline MAX Mutations: A Systematic Review of Tumor Spectrum and Clinical Features.",
+      "first_author": "Charoenngam N",
+      "year": "2026",
+      "journal": "Endocr Pract",
+      "doi": "10.1016/j.eprac.2025.12.022",
+      "pubtype": [
+        "Journal Article",
+        "Systematic Review"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t30a3f82616fdfb78--candidate_analysis.batch.1--920604
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22e8c-61fb-7bd0-9693-58f251ae3163
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: MULTIPLE ENDOCRINE NEOPLASIA, TYPE V
+Symbol: MEN5
+Phenotype MIM number: 621678
+Gene: MAX
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Hypotheses under test**
+
+### h1
+
+- [h1] Published MEN5 literature centers on a hereditary pheochromocytoma/paraganglioma syndrome caused by germline MAX mutations, with affected patients/families reported in case series and cohort studies.  (pending, region `MAX germline cause`)
+  - rationale: Recent PubMed results explicitly name MEN5 and tie it to MAX germline mutation-associated pheochromocytoma/paraganglioma syndrome, suggesting the core published disease entity is MAX-related PPGL predisposition.
+
+### h2
+
+- [h2] MEN5 has been proposed as a broader multiple endocrine neoplasia-like syndrome because some MAX families include endocrine tumors beyond PPGL, so the literature may include pituitary or other non-PPGL endocrine manifestations.  (pending, region `multiple endocrine tumor syndrome`)
+  - rationale: The name 'multiple endocrine neoplasia type 5' implies a broader endocrine tumor syndrome; at least some indexed papers discuss 'multiple endocrine tumors associated with germline MAX mutations,' which could extend beyond classic PPGL.
+
+**Observation regions** (kinds of evidence)
+
+2 of 10 regions (room for more)
+- axis `literature type`  [2 regions, 0 observations]
+  - `case-level primary reports`: Case reports, family series, and cohort papers that present affected patients or pedigrees.  [0 observations]
+  - `reviews and syntheses`: Reviews, overviews, or systematic reviews that summarize the disease and may point to primary reports.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.99 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll search and verify PubMed records directly, covering both primary patient/family reports and reviews, then assess each hypothesis against the same evidence.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+for q in ['MAX germline pheochromocytoma paraganglioma', '\"multiple endocrine neoplasia type 5\"', 'MAX germline \"multiple endocrine tumors\"']:
+ print('\\nQUERY',q)
+ print(sheldon_probes.pubmed_search(query=q,max_results=20,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t30a3f82616fdfb78--candidate_analysis.batch.1--920604
+ succeeded in 4062ms:
+
+QUERY MAX germline pheochromocytoma paraganglioma
+100 PubMed hits for 'MAX germline pheochromocytoma paraganglioma'; showing 20 (PubMed read it as: "MAX"[All Fields] AND ("germline"[All Fields] OR "germlines"[All Fields]) AND ("phaeochromocytoma"[All Fields] OR "pheochromocytoma"[MeSH Terms] OR "pheochromocytoma"[All Fields] OR "phaeochromocytomas"[All Fields] OR "pheochromocytomas"[All Fields]) AND ("paraganglioma"[MeSH Terms] OR "paraganglioma"[All Fields] OR "paragangliomas"[All Fields]))
+{"pmid": "20301715", "title": "Hereditary Paraganglioma-Pheochromocytoma Syndromes.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "28384794", "title": "Clinical Characterization of the Pheochromocytoma and Paraganglioma Susceptibility Genes SDHA, TMEM127, MAX, and SDHAF2 for Gene-Informed Prevention.", "first_author": "Bausch B", "year": "2017", "journal": "JAMA Oncol", "doi": "10.1001/jamaoncol.2017.0223", "pubtype": ["Journal Article"]}
+{"pmid": "35285002", "title": "Overview of the 2022 WHO Classification of Paragangliomas and Pheochromocytomas.", "first_author": "Mete O", "year": "2022", "journal": "Endocr Pathol", "doi": "10.1007/s12022-022-09704-6", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "38937132", "title": "[MAX germline mutation-associated pheochromocytoma-paraganglioma syndrome: multiple endocrine neoplasia type 5].", "first_author": "Qi XP", "year": "2024", "journal": "Zhonghua Wai Ke Za Zhi", "doi": "10.3760/cma.j.cn112139-20240102-00002", "pubtype": ["English Abstract", "Journal Article"]}
+{"pmid": "40549645", "title": "Update on Tumor Surveillance for Children with Hereditary Pheochromocytoma/Paraganglioma Syndromes.", "first_author": "Rednam SP", "year": "2025", "journal": "Clin Cancer Res", "doi": "10.1158/1078-0432.CCR-24-4354", "pubtype": ["Journal Article", "Review"]}
+
+QUERY "multiple endocrine neoplasia type 5"
+8 PubMed hits for '"multiple endocrine neoplasia type 5"'; showing 8 (PubMed read it as: "multiple endocrine neoplasia type 5"[All Fields])
+{"pmid": "41911373", "title": "Multiple Endocrine Neoplasia Type 5.", "first_author": "Feingold KR", "year": "2000", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "41478460", "title": "Multiple Endocrine Neoplasia Type 5 due to Germline MAX Mutations: A Systematic Review of Tumor Spectrum and Clinical Features.", "first_author": "Charoenngam N", "year": "2026", "journal": "Endocr Pract", "doi": "10.1016/j.eprac.2025.12.022", "pubtype": ["Journal Article", "Systematic Review"]}
+{"pmid": "38937132", "title": "[MAX germline mutation-associated pheochromocytoma-paraganglioma syndrome: multiple endocrine neoplasia type 5].", "first_author": "Qi XP", "year": "2024", "journal": "Zhonghua Wai Ke Za Zhi", "doi": "10.3760/cma.j.cn112139-20240102-00002", "pubtype": ["English Abstract", "Journal Article"]}
+{"pmid": "39934510", "title": "Expanding the phenotype of multiple endocrine neoplasia type 5 (MEN5): Pituitary gigantism, myelolipoma and familial pheochromocytoma due to a germline pathogenic MAX variant.", "first_author": "Haider A", "year": "2025", "journal": "Endocrine", "doi": "10.1007/s12020-025-04186-y", "pubtype": ["Journal Article"]}
+{"pmid": "41222780", "title": "Loss of heterozygosity and absence of MAX immunostaining in a prolactinoma associated with multiple endocrine neoplasia type 5 (MEN5).", "first_author": "Delemer B", "year": "2025", "journal": "Pituitary", "doi": "10.1007/s11102-025-01607-z", "pubtype": ["Journal Article", "Case Reports"]}
+
+QUERY MAX germline "multiple endocrine tumors"
+1 PubMed hits for 'MAX germline "multiple endocrine tumors"'; showing 1 (PubMed read it as: ("MAX"[All Fields] AND ("germline"[All Fields] OR "germlines"[All Fields])) AND "multiple endocrine tumors"[All Fields])
+{"pmid": "33367756", "title": "Multiple Endocrine Tumors Associated with Germline MAX Mutations: Multiple Endocrine Neoplasia Type 5?", "first_author": "Seabrook AJ", "year": "2021", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/clinem/dgaa957", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+pmids=['28384794','38937132','33367756','39934510','41222780','41478460']
+print(sheldon_probes.pubmed_fetch(pmids=pmids))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t30a3f82616fdfb78--candidate_analysis.batch.1--920604
+ succeeded in 333ms:
+fetched 6 of 6 PMIDs
+{"pmid": "28384794", "title": "Clinical Characterization of the Pheochromocytoma and Paraganglioma Susceptibility Genes SDHA, TMEM127, MAX, and SDHAF2 for Gene-Informed Prevention.", "authors": ["Bausch B", "Schiavi F", "Ni Y", "Welander J", "Patocs A", "Ngeow J", "et al."], "year": "2017", "journal": "JAMA oncology", "doi": "10.1001/jamaoncol.2017.0223", "pubtype": ["Journal Article"], "mesh": ["Adolescent", "Adrenal Gland Neoplasms", "Adult", "Age of Onset", "Aged", "Aged, 80 and over", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Child", "DNA Mutational Analysis", "Early Detection of Cancer", "Electron Transport Complex II", "Female", "Genetic Predisposition to Disease", "Genetic Testing", "Genotype", "Germ-Line Mutation", "Head and Neck Neoplasms", "Humans", "Longitu
+{"pmid": "38937132", "title": "[MAX germline mutation-associated pheochromocytoma-paraganglioma syndrome: multiple endocrine neoplasia type 5].", "authors": ["Qi XP", "Chen WY", "Fang XD", "Lian BJ", "Yu HY", "Wang JW"], "year": "2024", "journal": "Zhonghua wai ke za zhi [Chinese journal of surgery]", "doi": "10.3760/cma.j.cn112139-20240102-00002", "pubtype": ["English Abstract", "Journal Article"], "mesh": ["Humans", "Pheochromocytoma", "Germ-Line Mutation", "Paraganglioma", "Adrenal Gland Neoplasms", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Male", "Female"], "abstract": "The individualized precision management of hereditary pheochromocytoma (PHEO) and paraganglioma (PGL) syndromes (PPGLs) based on molecular diagnosis and molecular subtype is becoming more popular. 
+{"pmid": "33367756", "title": "Multiple Endocrine Tumors Associated with Germline MAX Mutations: Multiple Endocrine Neoplasia Type 5?", "authors": ["Seabrook AJ", "Harris JE", "Velosa SB", "Kim E", "McInerney-Leo AM", "Dwight T", "et al."], "year": "2021", "journal": "The Journal of clinical endocrinology and metabolism", "doi": "10.1210/clinem/dgaa957", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adrenal Gland Neoplasms", "Adult", "Aged", "Australia", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Child, Preschool", "Family", "Female", "Germ-Line Mutation", "Humans", "Infant", "Male", "Middle Aged", "Multiple Endocrine Neoplasia", "Neoplasms, Multiple Primary", "Neuroendocrine Tumors", "Pedigree", "Pheochromo
+{"pmid": "39934510", "title": "Expanding the phenotype of multiple endocrine neoplasia type 5 (MEN5): Pituitary gigantism, myelolipoma and familial pheochromocytoma due to a germline pathogenic MAX variant.", "authors": ["Haider A", "Sundar J", "Beckers A", "Mohr H", "Kasajima A", "Pellegata NS", "et al."], "year": "2025", "journal": "Endocrine", "doi": "10.1007/s12020-025-04186-y", "pubtype": ["Journal Article"], "mesh": ["Humans", "Adrenal Gland Neoplasms", "Germ-Line Mutation", "Gigantism", "Multiple Endocrine Neoplasia", "Myelolipoma", "Pedigree", "Phenotype", "Pheochromocytoma", "Pituitary Neoplasms", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors"], "abstract": "PURPOSE: Multiple endocrine neoplasia type 5 (MEN5) is an emerging syndrome of endocrine and non-endocrine tu
+{"pmid": "41222780", "title": "Loss of heterozygosity and absence of MAX immunostaining in a prolactinoma associated with multiple endocrine neoplasia type 5 (MEN5).", "authors": ["Delemer B", "Florea SM", "Decoudier B", "Boulagnon-Rombi C", "Karna B", "Pellegata NS", "et al."], "year": "2025", "journal": "Pituitary", "doi": "10.1007/s11102-025-01607-z", "pubtype": ["Journal Article", "Case Reports"], "mesh": ["Humans", "Loss of Heterozygosity", "Male", "Prolactinoma", "Pituitary Neoplasms", "Middle Aged", "Multiple Endocrine Neoplasia", "Adult", "Pheochromocytoma", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors"], "abstract": "BACKGROUND: Multiple endocrine neoplasia type 5 (MEN5) is an emerging syndrome caused by germline pathogenic variants involving the MYC Associated Fac
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+for p in ['28384794','33367756','39934510','41222780','38937132','41478460']:
+ print('\\nPMID',p)
+ print(sheldon_probes.pubmed_fetch(pmids=[p]))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t30a3f82616fdfb78--candidate_analysis.batch.1--920604
+ succeeded in 2792ms:
+
+PMID 28384794
+fetched 1 of 1 PMIDs
+{"pmid": "28384794", "title": "Clinical Characterization of the Pheochromocytoma and Paraganglioma Susceptibility Genes SDHA, TMEM127, MAX, and SDHAF2 for Gene-Informed Prevention.", "authors": ["Bausch B", "Schiavi F", "Ni Y", "Welander J", "Patocs A", "Ngeow J", "et al."], "year": "2017", "journal": "JAMA oncology", "doi": "10.1001/jamaoncol.2017.0223", "pubtype": ["Journal Article"], "mesh": ["Adolescent", "Adrenal Gland Neoplasms", "Adult", "Age of Onset", "Aged", "Aged, 80 and over", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Child", "DNA Mutational Analysis", "Early Detection of Cancer", "Electron Transport Complex II", "Female", "Genetic Predisposition to Disease", "Genetic Testing", "Genotype", "Germ-Line Mutation", "Head and Neck Neoplasms", "Humans", "Longitu
+
+PMID 33367756
+fetched 1 of 1 PMIDs
+{"pmid": "33367756", "title": "Multiple Endocrine Tumors Associated with Germline MAX Mutations: Multiple Endocrine Neoplasia Type 5?", "authors": ["Seabrook AJ", "Harris JE", "Velosa SB", "Kim E", "McInerney-Leo AM", "Dwight T", "et al."], "year": "2021", "journal": "The Journal of clinical endocrinology and metabolism", "doi": "10.1210/clinem/dgaa957", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adrenal Gland Neoplasms", "Adult", "Aged", "Australia", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Child, Preschool", "Family", "Female", "Germ-Line Mutation", "Humans", "Infant", "Male", "Middle Aged", "Multiple Endocrine Neoplasia", "Neoplasms, Multiple Primary", "Neuroendocrine Tumors", "Pedigree", "Pheochromo
+
+PMID 39934510
+fetched 1 of 1 PMIDs
+{"pmid": "39934510", "title": "Expanding the phenotype of multiple endocrine neoplasia type 5 (MEN5): Pituitary gigantism, myelolipoma and familial pheochromocytoma due to a germline pathogenic MAX variant.", "authors": ["Haider A", "Sundar J", "Beckers A", "Mohr H", "Kasajima A", "Pellegata NS", "et al."], "year": "2025", "journal": "Endocrine", "doi": "10.1007/s12020-025-04186-y", "pubtype": ["Journal Article"], "mesh": ["Humans", "Adrenal Gland Neoplasms", "Germ-Line Mutation", "Gigantism", "Multiple Endocrine Neoplasia", "Myelolipoma", "Pedigree", "Phenotype", "Pheochromocytoma", "Pituitary Neoplasms", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors"], "abstract": "PURPOSE: Multiple endocrine neoplasia type 5 (MEN5) is an emerging syndrome of endocrine and non-endocrine tu
+
+PMID 41222780
+fetched 1 of 1 PMIDs
+{"pmid": "41222780", "title": "Loss of heterozygosity and absence of MAX immunostaining in a prolactinoma associated with multiple endocrine neoplasia type 5 (MEN5).", "authors": ["Delemer B", "Florea SM", "Decoudier B", "Boulagnon-Rombi C", "Karna B", "Pellegata NS", "et al."], "year": "2025", "journal": "Pituitary", "doi": "10.1007/s11102-025-01607-z", "pubtype": ["Journal Article", "Case Reports"], "mesh": ["Humans", "Loss of Heterozygosity", "Male", "Prolactinoma", "Pituitary Neoplasms", "Middle Aged", "Multiple Endocrine Neoplasia", "Adult", "Pheochromocytoma", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors"], "abstract": "BACKGROUND: Multiple endocrine neoplasia type 5 (MEN5) is an emerging syndrome caused by germline pathogenic variants involving the MYC Associated Fac
+
+PMID 38937132
+fetched 1 of 1 PMIDs
+{"pmid": "38937132", "title": "[MAX germline mutation-associated pheochromocytoma-paraganglioma syndrome: multiple endocrine neoplasia type 5].", "authors": ["Qi XP", "Chen WY", "Fang XD", "Lian BJ", "Yu HY", "Wang JW"], "year": "2024", "journal": "Zhonghua wai ke za zhi [Chinese journal of surgery]", "doi": "10.3760/cma.j.cn112139-20240102-00002", "pubtype": ["English Abstract", "Journal Article"], "mesh": ["Humans", "Pheochromocytoma", "Germ-Line Mutation", "Paraganglioma", "Adrenal Gland Neoplasms", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Male", "Female"], "abstract": "The individualized precision management of hereditary pheochromocytoma (PHEO) and paraganglioma (PGL) syndromes (PPGLs) based on molecular diagnosis and molecular subtype is becoming more popular. 
+
+PMID 41478460
+fetched 1 of 1 PMIDs
+{"pmid": "41478460", "title": "Multiple Endocrine Neoplasia Type 5 due to Germline MAX Mutations: A Systematic Review of Tumor Spectrum and Clinical Features.", "authors": ["Charoenngam N", "Thaneerat N", "Likasitwatanakul P", "Kansuttiviwat C", "Mannstadt M"], "year": "2026", "journal": "Endocrine practice : official journal of the American College of Endocrinology and the American Association of Clinical Endocrinologists", "doi": "10.1016/j.eprac.2025.12.022", "pubtype": ["Journal Article", "Systematic Review"], "mesh": ["Humans", "Germ-Line Mutation", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Female", "Multiple Endocrine Neoplasia", "Male", "Adult", "Adrenal Gland Neoplasms", "Pheochromocytoma"], "abstract": "OBJECTIVE: We aimed to summarize the tumor spectrum and 
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+queries=['MAX mutations hereditary pheochromocytoma 2011','MAX mutation hereditary pheochromocytoma families','MAX germline pituitary adenoma pheochromocytoma']
+for q in queries:
+ print('\\n'+q)
+ print(sheldon_probes.pubmed_search(query=q,max_results=30,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t30a3f82616fdfb78--candidate_analysis.batch.1--920604
+ succeeded in 4933ms:
+
+MAX mutations hereditary pheochromocytoma 2011
+3 PubMed hits for 'MAX mutations hereditary pheochromocytoma 2011'; showing 3 (PubMed read it as: "MAX"[All Fields] AND ("mutate"[All Fields] OR "mutated"[All Fields] OR "mutates"[All Fields] OR "mutating"[All Fields] OR "mutation"[MeSH Terms] OR "mutation"[All Fields] OR "mutations"[All Fields] OR "mutation s"[All Fields] OR "mutational"[All Fields] OR "mutator"[All Fields] OR "mutators"[All Fields]) AND "hereditary"[All Fields] AND ("phaeochromocytoma"[All Fields] OR "pheochromocytoma"[MeSH Terms] OR "pheochromocytoma"[All Fields] OR "phaeochromocytomas"[All Fields] OR "pheochromocytomas"[All Fields]) AND "2011"[All Fields])
+{"pmid": "38937132", "title": "[MAX germline mutation-associated pheochromocytoma-paraganglioma syndrome: multiple endocrine neoplasia type 5].", "first_author": "Qi XP", "year": "2024", "journal": "Zhonghua Wai Ke Za Zhi", "doi": "10.3760/cma.j.cn112139-20240102-00002", "pubtype": ["English Abstract", "Journal Article"]}
+{"pmid": "21685915", "title": "Exome sequencing identifies MAX mutations as a cause of hereditary pheochromocytoma.", "first_author": "Comino-M\u00e9ndez I", "year": "2011", "journal": "Nat Genet", "doi": "10.1038/ng.861", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "22041710", "title": "Genetics and clinical characteristics of hereditary pheochromocytomas and paragangliomas.", "first_author": "Welander J", "year": "2011", "journal": "Endocr Relat Cancer", "doi": "10.1530/ERC-11-0170", "pubtype": ["Journal Article", "Review"]}
+
+MAX mutation hereditary pheochromocytoma families
+24 PubMed hits for 'MAX mutation hereditary pheochromocytoma families'; showing 24 (PubMed read it as: "MAX"[All Fields] AND ("mutate"[All Fields] OR "mutated"[All Fields] OR "mutates"[All Fields] OR "mutating"[All Fields] OR "mutation"[MeSH Terms] OR "mutation"[All Fields] OR "mutations"[All Fields] OR "mutation s"[All Fields] OR "mutational"[All Fields] OR "mutator"[All Fields] OR "mutators"[All Fields]) AND "hereditary"[All Fields] AND ("phaeochromocytoma"[All Fields] OR "pheochromocytoma"[MeSH Terms] OR "pheochromocytoma"[All Fields] OR "phaeochromocytomas"[All Fields] OR "pheochromocytomas"[All Fields]) AND ("familialities"[All Fields] OR "familiality"[All Fields] OR "familially"[All Fields] OR "familials"[All Fields] OR "familie"[All Fields] OR "family"[MeSH Terms] OR "family"[All Fields] OR "familial"[All Fields] OR "families"[All Fields] OR "family s"[All Fields] OR "familys"[All Fields]))
+{"pmid": "28384794", "title": "Clinical Characterization of the Pheochromocytoma and Paraganglioma Susceptibility Genes SDHA, TMEM127, MAX, and SDHAF2 for Gene-Informed Prevention.", "first_author": "Bausch B", "year": "2017", "journal": "JAMA Oncol", "doi": "10.1001/jamaoncol.2017.0223", "pubtype": ["Journal Article"]}
+{"pmid": "38937132", "title": "[MAX germline mutation-associated pheochromocytoma-paraganglioma syndrome: multiple endocrine neoplasia type 5].", "first_author": "Qi XP", "year": "2024", "journal": "Zhonghua Wai Ke Za Zhi", "doi": "10.3760/cma.j.cn112139-20240102-00002", "pubtype": ["English Abstract", "Journal Article"]}
+{"pmid": "28620007", "title": "Von Hippel-Lindau and Hereditary Pheochromocytoma/Paraganglioma Syndromes: Clinical Features, Genetics, and Surveillance Recommendations in Childhood.", "first_author": "Rednam SP", "year": "2017", "journal": "Clin Cancer Res", "doi": "10.1158/1078-0432.CCR-17-0547", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "22452945", "title": "MAX mutations cause hereditary and sporadic pheochromocytoma and paraganglioma.", "first_author": "Burnichon N", "year": "2012", "journal": "Clin Cancer Res", "doi": "10.1158/1078-0432.CCR-12-0160", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33805450", "title": "Genetics of Acromegaly and Gigantism.", "first_author": "Bogus\u0142awska A", "year": "2021", "journal": "J Clin Med", "doi": "10.3390/jcm10071377", "pubtype": ["Journal Article", "Review"]}
+
+MAX germline pituitary adenoma pheochromocytoma
+15 PubMed hits for 'MAX germline pituitary adenoma pheochromocytoma'; showing 15 (PubMed read it as: "MAX"[All Fields] AND ("germline"[All Fields] OR "germlines"[All Fields]) AND ("pituitary neoplasms"[MeSH Terms] OR ("pituitary"[All Fields] AND "neoplasms"[All Fields]) OR "pituitary neoplasms"[All Fields] OR ("pituitary"[All Fields] AND "adenoma"[All Fields]) OR "pituitary adenoma"[All Fields]) AND ("phaeochromocytoma"[All Fields] OR "pheochromocytoma"[MeSH Terms] OR "pheochromocytoma"[All Fields] OR "phaeochromocytomas"[All Fields] OR "pheochromocytomas"[All Fields]))
+{"pmid": "39279998", "title": "Genotype and clinical phenotype characteristics of MAX germline mutation-associated pheochromocytoma/paraganglioma syndrome.", "first_author": "Lian B", "year": "2024", "journal": "Front Endocrinol (Lausanne)", "doi": "10.3389/fendo.2024.1442691", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33367756", "title": "Multiple Endocrine Tumors Associated with Germline MAX Mutations: Multiple Endocrine Neoplasia Type 5?", "first_author": "Seabrook AJ", "year": "2021", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/clinem/dgaa957", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33805450", "title": "Genetics of Acromegaly and Gigantism.", "first_author": "Bogus\u0142awska A", "year": "2021", "journal": "J Clin Med", "doi": "10.3390/jcm10071377", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "38937132", "title": "[MAX germline mutation-associated pheochromocytoma-paraganglioma syndrome: multiple endocrine neoplasia type 5].", "first_author": "Qi XP", "year": "2024", "journal": "Zhonghua Wai Ke Za Zhi", "doi": "10.3760/cma.j.cn112139-20240102-00002", "pubtype": ["English Abstract", "Journal Article"]}
+{"pmid": "33760487", "title": "Multiple Endocrine Neoplasia Type 4.", "first_author": "Ahmed FW", "year": "2026", "journal": "", "doi": "", "pubtype": ["Study Guide"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+for p in ['21685915','22452945','33367756','39279998','39934510','41222780','41478460']:
+ print('\\nPMID',p)
+ print(sheldon_probes.pubmed_fetch(pmids=[p]))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t30a3f82616fdfb78--candidate_analysis.batch.1--920604
+ succeeded in 8568ms:
+
+PMID 21685915
+fetched 1 of 1 PMIDs
+{"pmid": "21685915", "title": "Exome sequencing identifies MAX mutations as a cause of hereditary pheochromocytoma.", "authors": ["Comino-M\u00e9ndez I", "Gracia-Azn\u00e1rez FJ", "Schiavi F", "Landa I", "Leandro-Garc\u00eda LJ", "Let\u00f3n R", "et al."], "year": "2011", "journal": "Nature genetics", "doi": "10.1038/ng.861", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adrenal Gland Neoplasms", "Adult", "Aged", "Aged, 80 and over", "Amino Acid Sequence", "Base Sequence", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Basic-Leucine Zipper Transcription Factors", "Child", "Child, Preschool", "Exons", "Female", "Follow-Up Studies", "Genetic Predisposition to Disease", "Germ-Line Mutation", "Humans", "Loss of Heterozygosity", "Ma
+
+PMID 22452945
+fetched 1 of 1 PMIDs
+{"pmid": "22452945", "title": "MAX mutations cause hereditary and sporadic pheochromocytoma and paraganglioma.", "authors": ["Burnichon N", "Casc\u00f3n A", "Schiavi F", "Morales NP", "Comino-M\u00e9ndez I", "Abermil N", "et al."], "year": "2012", "journal": "Clinical cancer research : an official journal of the American Association for Cancer Research", "doi": "10.1158/1078-0432.CCR-12-0160", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adrenal Gland Neoplasms", "Adult", "Aged", "Aged, 80 and over", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Child", "Child, Preschool", "Female", "Genetic Predisposition to Disease", "Germ-Line Mutation", "Humans", "Male", "Middle Aged", "Paraganglioma", "Pheochromocytoma", "Young Adult"], 
+
+PMID 33367756
+fetched 1 of 1 PMIDs
+{"pmid": "33367756", "title": "Multiple Endocrine Tumors Associated with Germline MAX Mutations: Multiple Endocrine Neoplasia Type 5?", "authors": ["Seabrook AJ", "Harris JE", "Velosa SB", "Kim E", "McInerney-Leo AM", "Dwight T", "et al."], "year": "2021", "journal": "The Journal of clinical endocrinology and metabolism", "doi": "10.1210/clinem/dgaa957", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adrenal Gland Neoplasms", "Adult", "Aged", "Australia", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Child, Preschool", "Family", "Female", "Germ-Line Mutation", "Humans", "Infant", "Male", "Middle Aged", "Multiple Endocrine Neoplasia", "Neoplasms, Multiple Primary", "Neuroendocrine Tumors", "Pedigree", "Pheochromo
+
+PMID 39279998
+fetched 1 of 1 PMIDs
+{"pmid": "39279998", "title": "Genotype and clinical phenotype characteristics of MAX germline mutation-associated pheochromocytoma/paraganglioma syndrome.", "authors": ["Lian B", "Lu J", "Fang X", "Zhang Y", "Wang W", "He Y", "et al."], "year": "2024", "journal": "Frontiers in endocrinology", "doi": "10.3389/fendo.2024.1442691", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Pheochromocytoma", "Germ-Line Mutation", "Female", "Male", "Adrenal Gland Neoplasms", "Adult", "Paraganglioma", "Adolescent", "Middle Aged", "Young Adult", "Phenotype", "Retrospective Studies", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Genotype", "Aged", "Aged, 80 and over", "Pedigree", "Genetic Predisposition to Disease"], "abstract": "OBJECTIVE: The aim 
+
+PMID 39934510
+fetched 1 of 1 PMIDs
+{"pmid": "39934510", "title": "Expanding the phenotype of multiple endocrine neoplasia type 5 (MEN5): Pituitary gigantism, myelolipoma and familial pheochromocytoma due to a germline pathogenic MAX variant.", "authors": ["Haider A", "Sundar J", "Beckers A", "Mohr H", "Kasajima A", "Pellegata NS", "et al."], "year": "2025", "journal": "Endocrine", "doi": "10.1007/s12020-025-04186-y", "pubtype": ["Journal Article"], "mesh": ["Humans", "Adrenal Gland Neoplasms", "Germ-Line Mutation", "Gigantism", "Multiple Endocrine Neoplasia", "Myelolipoma", "Pedigree", "Phenotype", "Pheochromocytoma", "Pituitary Neoplasms", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors"], "abstract": "PURPOSE: Multiple endocrine neoplasia type 5 (MEN5) is an emerging syndrome of endocrine and non-endocrine tu
+
+PMID 41222780
+fetched 1 of 1 PMIDs
+{"pmid": "41222780", "title": "Loss of heterozygosity and absence of MAX immunostaining in a prolactinoma associated with multiple endocrine neoplasia type 5 (MEN5).", "authors": ["Delemer B", "Florea SM", "Decoudier B", "Boulagnon-Rombi C", "Karna B", "Pellegata NS", "et al."], "year": "2025", "journal": "Pituitary", "doi": "10.1007/s11102-025-01607-z", "pubtype": ["Journal Article", "Case Reports"], "mesh": ["Humans", "Loss of Heterozygosity", "Male", "Prolactinoma", "Pituitary Neoplasms", "Middle Aged", "Multiple Endocrine Neoplasia", "Adult", "Pheochromocytoma", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors"], "abstract": "BACKGROUND: Multiple endocrine neoplasia type 5 (MEN5) is an emerging syndrome caused by germline pathogenic variants involving the MYC Associated Fac
+
+PMID 41478460
+fetched 1 of 1 PMIDs
+{"pmid": "41478460", "title": "Multiple Endocrine Neoplasia Type 5 due to Germline MAX Mutations: A Systematic Review of Tumor Spectrum and Clinical Features.", "authors": ["Charoenngam N", "Thaneerat N", "Likasitwatanakul P", "Kansuttiviwat C", "Mannstadt M"], "year": "2026", "journal": "Endocrine practice : official journal of the American College of Endocrinology and the American Association of Clinical Endocrinologists", "doi": "10.1016/j.eprac.2025.12.022", "pubtype": ["Journal Article", "Systematic Review"], "mesh": ["Humans", "Germ-Line Mutation", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Female", "Multiple Endocrine Neoplasia", "Male", "Adult", "Adrenal Gland Neoplasms", "Pheochromocytoma"], "abstract": "OBJECTIVE: We aimed to summarize the tumor spectrum and 
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+for q in ['MAX mutation pituitary association', 'MAX germline mutation prolactinoma', 'MAX mutation MEN5 review']:
+ print('\\nQUERY '+q)
+ print(sheldon_probes.pubmed_search(query=q,max_results=20,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t30a3f82616fdfb78--candidate_analysis.batch.1--920604
+ succeeded in 3499ms:
+
+QUERY MAX mutation pituitary association
+44 PubMed hits for 'MAX mutation pituitary association'; showing 20 (PubMed read it as: "MAX"[All Fields] AND ("mutate"[All Fields] OR "mutated"[All Fields] OR "mutates"[All Fields] OR "mutating"[All Fields] OR "mutation"[MeSH Terms] OR "mutation"[All Fields] OR "mutations"[All Fields] OR "mutation s"[All Fields] OR "mutational"[All Fields] OR "mutator"[All Fields] OR "mutators"[All Fields]) AND ("pituitaries"[All Fields] OR "pituitary gland"[MeSH Terms] OR ("pituitary"[All Fields] AND "gland"[All Fields]) OR "pituitary gland"[All Fields] OR "pituitary"[All Fields] OR "pituitary s"[All Fields]) AND ("associate"[All Fields] OR "associated"[All Fields] OR "associates"[All Fields] OR "associating"[All Fields] OR "association"[MeSH Terms] OR "association"[All Fields] OR "associations"[All Fields]))
+{"pmid": "33367756", "title": "Multiple Endocrine Tumors Associated with Germline MAX Mutations: Multiple Endocrine Neoplasia Type 5?", "first_author": "Seabrook AJ", "year": "2021", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/clinem/dgaa957", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33416299", "title": "Identification of a TMEM127 variant in a patient with paraganglioma and acromegaly.", "first_author": "St\u00fctz B", "year": "2020", "journal": "Endocrinol Diabetes Metab Case Rep", "doi": "10.1530/EDM-20-0119", "pubtype": ["Journal Article"]}
+{"pmid": "33805450", "title": "Genetics of Acromegaly and Gigantism.", "first_author": "Bogus\u0142awska A", "year": "2021", "journal": "J Clin Med", "doi": "10.3390/jcm10071377", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "38937132", "title": "[MAX germline mutation-associated pheochromocytoma-paraganglioma syndrome: multiple endocrine neoplasia type 5].", "first_author": "Qi XP", "year": "2024", "journal": "Zhonghua Wai Ke Za Zhi", "doi": "10.3760/cma.j.cn112139-20240102-00002", "pubtype": ["English Abstract", "Journal Article"]}
+{"pmid": "23778871", "title": "A MEN1 syndrome with a paraganglioma.", "first_author": "Jamilloux Y", "year": "2014", "journal": "Eur J Hum Genet", "doi": "10.1038/ejhg.2013.128", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+QUERY MAX germline mutation prolactinoma
+4 PubMed hits for 'MAX germline mutation prolactinoma'; showing 4 (PubMed read it as: "MAX"[All Fields] AND ("germ line mutation"[MeSH Terms] OR ("germ line"[All Fields] AND "mutation"[All Fields]) OR "germ line mutation"[All Fields] OR ("germline"[All Fields] AND "mutation"[All Fields]) OR "germline mutation"[All Fields]) AND ("prolactinoma"[MeSH Terms] OR "prolactinoma"[All Fields] OR "prolactinomas"[All Fields]))
+{"pmid": "35938916", "title": "Succinate dehydrogenase and MYC-associated factor X mutations in pituitary neuroendocrine tumours.", "first_author": "Loughrey PB", "year": "2022", "journal": "Endocr Relat Cancer", "doi": "10.1530/ERC-22-0157", "pubtype": ["Journal Article", "Review", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "30087776", "title": "A patient with a germline SDHB mutation presenting with an isolated pituitary macroprolactinoma.", "first_author": "Maher M", "year": "2018", "journal": "Endocrinol Diabetes Metab Case Rep", "doi": "10.1530/EDM-18-0078", "pubtype": ["Journal Article"]}
+{"pmid": "29264463", "title": "Case Report of a Prolactinoma in a Patient With a Novel MAX Mutation and Bilateral Pheochromocytomas.", "first_author": "Roszko KL", "year": "2017", "journal": "J Endocr Soc", "doi": "10.1210/js.2017-00135", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "32621582", "title": "Germinal defects of SDHx genes in patients with isolated pituitary adenoma.", "first_author": "Mougel G", "year": "2020", "journal": "Eur J Endocrinol", "doi": "10.1530/EJE-20-0054", "pubtype": ["Journal Article"]}
+
+QUERY MAX mutation MEN5 review
+4 PubMed hits for 'MAX mutation MEN5 review'; showing 4 (PubMed read it as: "MAX"[All Fields] AND ("mutate"[All Fields] OR "mutated"[All Fields] OR "mutates"[All Fields] OR "mutating"[All Fields] OR "mutation"[MeSH Terms] OR "mutation"[All Fields] OR "mutations"[All Fields] OR "mutation s"[All Fields] OR "mutational"[All Fields] OR "mutator"[All Fields] OR "mutators"[All Fields]) AND "MEN5"[All Fields] AND ("review"[Publication Type] OR "review literature as topic"[MeSH Terms] OR "review"[All Fields]))
+{"pmid": "33760487", "title": "Multiple Endocrine Neoplasia Type 4.", "first_author": "Ahmed FW", "year": "2026", "journal": "", "doi": "", "pubtype": ["Study Guide"]}
+{"pmid": "41478460", "title": "Multiple Endocrine Neoplasia Type 5 due to Germline MAX Mutations: A Systematic Review of Tumor Spectrum and Clinical Features.", "first_author": "Charoenngam N", "year": "2026", "journal": "Endocr Pract", "doi": "10.1016/j.eprac.2025.12.022", "pubtype": ["Journal Article", "Systematic Review"]}
+{"pmid": "41685558", "title": "Multiple endocrine neoplasia type 5: emerging evidence and clinical perspectives.", "first_author": "Charoenngam N", "year": "2026", "journal": "Endocr Relat Cancer", "doi": "10.1530/ERC-25-0219", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "38325596", "title": "Updates on the genetics of multiple endocrine neoplasia.", "first_author": "Sahakian N", "year": "2024", "journal": "Ann Endocrinol (Paris)", "doi": "10.1016/j.ando.2023.11.005", "pubtype": ["Journal Article", "Review"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_fetch(pmids=['29264463','35938916','41685558']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t30a3f82616fdfb78--candidate_analysis.batch.1--920604
+ succeeded in 360ms:
+fetched 3 of 3 PMIDs
+{"pmid": "29264463", "title": "Case Report of a Prolactinoma in a Patient With a Novel MAX Mutation and Bilateral Pheochromocytomas.", "authors": ["Roszko KL", "Blouch E", "Blake M", "Powers JF", "Tischler AS", "Hodin R", "et al."], "year": "2017", "journal": "Journal of the Endocrine Society", "doi": "10.1210/js.2017-00135", "pubtype": ["Case Reports", "Journal Article"], "mesh": [], "abstract": "Pheochromocytomas are neuroendocrine tumors that can arise sporadically or be inherited as a familial disease, and they may occur in isolation or as part of a multitumor syndrome. Familial disease typically presents in younger patients with a higher risk of multifocality. Recently, the tumor suppressor MYC-associated factor X (MAX) gene has been implicated as a cause of familial isolated pheochro
+{"pmid": "35938916", "title": "Succinate dehydrogenase and MYC-associated factor X mutations in pituitary neuroendocrine tumours.", "authors": ["Loughrey PB", "Roncaroli F", "Healy E", "Weir P", "Basetti M", "Casey RT", "et al."], "year": "2022", "journal": "Endocrine-related cancer", "doi": "10.1530/ERC-22-0157", "pubtype": ["Journal Article", "Review", "Research Support, Non-U.S. Gov't"], "mesh": ["Adrenal Gland Neoplasms", "Basic-Leucine Zipper Transcription Factors", "Factor X", "Germ-Line Mutation", "Humans", "Mutation", "Neuroendocrine Tumors", "Paraganglioma", "Pituitary Neoplasms", "Succinate Dehydrogenase"], "abstract": "Pituitary neuroendocrine tumours (PitNETs) associated with paragangliomas or phaeochromocytomas are rare. SDHx variants are estimated to be associated with 0.3-1.
+{"pmid": "41685558", "title": "Multiple endocrine neoplasia type 5: emerging evidence and clinical perspectives.", "authors": ["Charoenngam N", "Mannstadt M"], "year": "2026", "journal": "Endocrine-related cancer", "doi": "10.1530/ERC-25-0219", "pubtype": ["Journal Article", "Review"], "mesh": ["Humans", "Multiple Endocrine Neoplasia", "Germ-Line Mutation", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Animals"], "abstract": "Multiple endocrine neoplasia type 5 (MEN5) is a newly proposed hereditary syndrome caused by heterozygous germline loss-of-function mutations in the MAX gene, which encodes MYC-associated factor X (MAX). Initially only linked to pheochromocytoma/paraganglioma (PCC/PGL) syndrome, MAX mutations have also been associated with other tumors. This review s
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked PubMed primary discovery, follow-up, and cohort literature: Comino-Méndez et al. 2011 (PMID 21685915), Burnichon et al. 2012 (PMID 22452945), Bausch et al. 2017 (PMID 28384794), and Lian et al. 2024 (PMID 39279998). These establish and characterize germline MAX-associated hereditary PPGL. No evidence contradicted the claim.","hypothesis":"h1","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked PubMed case-level reports and syntheses for non-PPGL manifestations: Roszko et al. 2017 (PMID 29264463), Seabrook et al. 2021 (PMID 33367756), Haider et al. 2025 (PMID 39934510), Delemer et al. 2025 (PMID 41222780), and MEN5 reviews/systematic review (PMIDs 41478460, 41685558). They support a proposed broader MEN5 phenotype, although it remains emerging rather than a settled classic MEN syndrome.","hypothesis":"h2","done":true}],"observations":[{"content":"Primary patient/family literature identifies MAX as a hereditary PPGL susceptibility gene: the 2011 exome-sequencing report is titled “Exome sequencing identifies MAX mutations as a cause of hereditary pheochromocytoma,” and the 2012 follow-up reports that MAX mutations cause hereditary and sporadic pheochromocytoma/paraganglioma. The 2017 clinical characterization and 2024 retrospective genotype/phenotype study further document MAX-associated PPGL patients and pedigrees.","region":"case-level primary reports","sources":["21685915","22452945","28384794","39279998"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"Multiple primary and cohort studies directly establish germline MAX-associated hereditary pheochromocytoma/paraganglioma and characterize affected patients/families."},{"hypothesis":"h2","relation":"neutral","why":"These PPGL-focused studies establish the core syndrome but do not by themselves establish non-PPGL endocrine manifestations."}]},{"content":"PubMed-indexed case reports directly connect germline MAX with endocrine tumors beyond PPGL: Roszko et al. report a prolactinoma with bilateral pheochromocytomas; Seabrook et al. report “Multiple Endocrine Tumors Associated with Germline MAX Mutations: Multiple Endocrine Neoplasia Type 5?”; Haider et al. report pituitary gigantism, myelolipoma, and familial pheochromocytoma; and Delemer et al. report a MEN5-associated prolactinoma with loss of heterozygosity and absent MAX immunostaining.","region":"case-level primary reports","sources":["29264463","33367756","39934510","41222780"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"These reports do not dispute MAX as the hereditary PPGL core, but show that its reported tumor spectrum is not limited to PPGL."},{"hypothesis":"h2","relation":"supports","why":"They provide patient-level evidence for pituitary and other non-PPGL tumors in germline MAX carriers and explicitly propose/label MEN5."}]},{"content":"Recent syntheses describe MEN5 as newly proposed/emerging. The 2026 review states it is caused by heterozygous germline loss-of-function MAX mutations, was initially linked to PCC/PGL syndrome, and has also been associated with other tumors; a separate 2026 systematic review explicitly addresses the MEN5 tumor spectrum and clinical features.","region":"reviews and syntheses","sources":["41478460","41685558"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The review confirms the original and central MAX-PCC/PGL association."},{"hypothesis":"h2","relation":"supports","why":"The wording “newly proposed” and review of broader tumor spectrum support MEN5 as a proposed expanding syndrome, while cautioning that it is still emerging rather than definitive."}]}]}
+tokens used
+26,669
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked PubMed primary discovery, follow-up, and cohort literature: Comino-Méndez et al. 2011 (PMID 21685915), Burnichon et al. 2012 (PMID 22452945), Bausch et al. 2017 (PMID 28384794), and Lian et al. 2024 (PMID 39279998). These establish and characterize germline MAX-associated hereditary PPGL. No evidence contradicted the claim.","hypothesis":"h1","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked PubMed case-level reports and syntheses for non-PPGL manifestations: Roszko et al. 2017 (PMID 29264463), Seabrook et al. 2021 (PMID 33367756), Haider et al. 2025 (PMID 39934510), Delemer et al. 2025 (PMID 41222780), and MEN5 reviews/systematic review (PMIDs 41478460, 41685558). They support a proposed broader MEN5 phenotype, although it remains emerging rather than a settled classic MEN syndrome.","hypothesis":"h2","done":true}],"observations":[{"content":"Primary patient/family literature identifies MAX as a hereditary PPGL susceptibility gene: the 2011 exome-sequencing report is titled “Exome sequencing identifies MAX mutations as a cause of hereditary pheochromocytoma,” and the 2012 follow-up reports that MAX mutations cause hereditary and sporadic pheochromocytoma/paraganglioma. The 2017 clinical characterization and 2024 retrospective genotype/phenotype study further document MAX-associated PPGL patients and pedigrees.","region":"case-level primary reports","sources":["21685915","22452945","28384794","39279998"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"Multiple primary and cohort studies directly establish germline MAX-associated hereditary pheochromocytoma/paraganglioma and characterize affected patients/families."},{"hypothesis":"h2","relation":"neutral","why":"These PPGL-focused studies establish the core syndrome but do not by themselves establish non-PPGL endocrine manifestations."}]},{"content":"PubMed-indexed case reports directly connect germline MAX with endocrine tumors beyond PPGL: Roszko et al. report a prolactinoma with bilateral pheochromocytomas; Seabrook et al. report “Multiple Endocrine Tumors Associated with Germline MAX Mutations: Multiple Endocrine Neoplasia Type 5?”; Haider et al. report pituitary gigantism, myelolipoma, and familial pheochromocytoma; and Delemer et al. report a MEN5-associated prolactinoma with loss of heterozygosity and absent MAX immunostaining.","region":"case-level primary reports","sources":["29264463","33367756","39934510","41222780"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"These reports do not dispute MAX as the hereditary PPGL core, but show that its reported tumor spectrum is not limited to PPGL."},{"hypothesis":"h2","relation":"supports","why":"They provide patient-level evidence for pituitary and other non-PPGL tumors in germline MAX carriers and explicitly propose/label MEN5."}]},{"content":"Recent syntheses describe MEN5 as newly proposed/emerging. The 2026 review states it is caused by heterozygous germline loss-of-function MAX mutations, was initially linked to PCC/PGL syndrome, and has also been associated with other tumors; a separate 2026 systematic review explicitly addresses the MEN5 tumor spectrum and clinical features.","region":"reviews and syntheses","sources":["41478460","41685558"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The review confirms the original and central MAX-PCC/PGL association."},{"hypothesis":"h2","relation":"supports","why":"The wording “newly proposed” and review of broader tumor spectrum support MEN5 as a proposed expanding syndrome, while cautioning that it is still emerging rather than definitive."}]}]}

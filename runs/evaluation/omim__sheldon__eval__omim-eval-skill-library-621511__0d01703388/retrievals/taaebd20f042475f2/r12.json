@@ -1,0 +1,110 @@
+{
+  "id": "r12",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"hereditary sensory autonomic neuropathy\"[tiab] OR HSAN6[tiab]) AND DST[gene]",
+    "max_results": 20,
+    "sort": "pub_date"
+  },
+  "summary": "8 PubMed hits for '(\"hereditary sensory autonomic neuropathy\"[tiab] OR HSAN6[tiab]) AND DST[gene]'; showing 8 (PubMed read it as: (\"hereditary sensory autonomic neuropathy\"[Title/Abstract] OR \"HSAN6\"[Title/Abstract]) AND (\"j diabetes sci technol\"[Journal] OR \"j bras doencas sex transm\"[Journal] OR \"dst\"[All Fields]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42563873",
+      "title": "Hereditary sensory autonomic neuropathy type VI in the age of genetic testing.",
+      "first_author": "Peringassery Sateesh L",
+      "year": "2024",
+      "journal": "Ann Child Neurol Soc",
+      "doi": "10.1002/cns3.20085",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37431644",
+      "title": "DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy.",
+      "first_author": "Capri Y",
+      "year": "2023",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.14397",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34897952",
+      "title": "A novel variant in the dystonin gene causing hereditary sensory autonomic neuropathy type VI in a male infant: Case report and literature review.",
+      "first_author": "Sakaria RP",
+      "year": "2022",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.62609",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "28736206",
+      "title": "BPAG1 in muscles: Structure and function in skeletal, cardiac and smooth muscle.",
+      "first_author": "Horie M",
+      "year": "2017",
+      "journal": "Semin Cell Dev Biol",
+      "doi": "10.1016/j.semcdb.2017.07.016",
+      "pubtype": [
+        "Journal Article",
+        "Review",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28468842",
+      "title": "Novel mutations in dystonin provide clues to the pathomechanisms of HSAN-VI.",
+      "first_author": "Manganelli F",
+      "year": "2017",
+      "journal": "Neurology",
+      "doi": "10.1212/WNL.0000000000003992",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26886550",
+      "title": "Cytoskeletal Linker Protein Dystonin Is Not Critical to Terminal Oligodendrocyte Differentiation or CNS Myelination.",
+      "first_author": "Kornfeld SF",
+      "year": "2016",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0149201",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "24381311",
+      "title": "Transgenic expression of neuronal dystonin isoform 2 partially rescues the disease phenotype of the dystonia musculorum mouse model of hereditary sensory autonomic neuropathy VI.",
+      "first_author": "Ferrier A",
+      "year": "2014",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/ddt663",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "22522446",
+      "title": "Hereditary sensory autonomic neuropathy caused by a mutation in dystonin.",
+      "first_author": "Edvardson S",
+      "year": "2012",
+      "journal": "Ann Neurol",
+      "doi": "10.1002/ana.23524",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

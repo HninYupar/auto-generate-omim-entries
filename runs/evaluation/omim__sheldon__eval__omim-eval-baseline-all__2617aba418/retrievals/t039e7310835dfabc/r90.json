@@ -1,0 +1,47 @@
+{
+  "id": "r90",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TMEM127[tiab] AND (\"novel mutation\"[tiab] OR \"novel mutations\"[tiab] OR \"novel variant\"[tiab] OR \"novel variants\"[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "3 PubMed hits for 'TMEM127[tiab] AND (\"novel mutation\"[tiab] OR \"novel mutations\"[tiab] OR \"novel variant\"[tiab] OR \"novel variants\"[tiab])'; showing 3 (PubMed read it as: \"TMEM127\"[Title/Abstract] AND (\"novel mutation\"[Title/Abstract] OR \"novel mutations\"[Title/Abstract] OR \"novel variant\"[Title/Abstract] OR \"novel variants\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33777662",
+      "title": "Germline Pathogenic Variants Identified by Targeted Next-Generation Sequencing of Susceptibility Genes in Pheochromocytoma and Paraganglioma.",
+      "first_author": "Yalcintepe S",
+      "year": "2021",
+      "journal": "J Kidney Cancer VHL",
+      "doi": "10.15586/jkcvhl.v8i1.171",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "23551308",
+      "title": "Novel mutation in the TMEM127 gene associated with phaeochromocytoma.",
+      "first_author": "Elston MS",
+      "year": "2013",
+      "journal": "Intern Med J",
+      "doi": "10.1111/imj.12088",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42524928",
+      "title": "Whole-genome sequencing in Brazilian patients with neurofibromatosis type 1, including novel variants, incidental findings, and dual diagnoses.",
+      "first_author": "Angeloni LL",
+      "year": "2026",
+      "journal": "Einstein (Sao Paulo)",
+      "doi": "10.31744/einstein_journal/2026AO2160",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

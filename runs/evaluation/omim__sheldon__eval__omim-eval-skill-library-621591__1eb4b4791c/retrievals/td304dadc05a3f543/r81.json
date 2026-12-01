@@ -1,0 +1,61 @@
+{
+  "id": "r81",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "SNX27[tiab] AND (homozygous[tiab] OR biallelic[tiab] OR recessive[tiab] OR \"loss of function\"[tiab])",
+    "max_results": 30,
+    "sort": "pub date"
+  },
+  "summary": "4 PubMed hits for 'SNX27[tiab] AND (homozygous[tiab] OR biallelic[tiab] OR recessive[tiab] OR \"loss of function\"[tiab])'; showing 4 (PubMed read it as: \"SNX27\"[Title/Abstract] AND (\"homozygous\"[Title/Abstract] OR \"biallelic\"[Title/Abstract] OR \"recessive\"[Title/Abstract] OR \"loss of function\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "25894286",
+      "title": "A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.",
+      "first_author": "Damseh N",
+      "year": "2015",
+      "journal": "Neurogenetics",
+      "doi": "10.1007/s10048-015-0446-0",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41609011",
+      "title": "Novel Variants Identified in Families With SNX27 -Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum.",
+      "first_author": "Shan T",
+      "year": "2026",
+      "journal": "Am J Med Genet B Neuropsychiatr Genet",
+      "doi": "10.1002/ajmgb.70005",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25931586",
+      "title": "RNAi profiling of primary human AML cells identifies ROCK1 as a therapeutic target and nominates fasudil as an antileukemic drug.",
+      "first_author": "Wermke M",
+      "year": "2015",
+      "journal": "Blood",
+      "doi": "10.1182/blood-2014-07-590646",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31721175",
+      "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.",
+      "first_author": "Parente DJ",
+      "year": "2020",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.13675",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

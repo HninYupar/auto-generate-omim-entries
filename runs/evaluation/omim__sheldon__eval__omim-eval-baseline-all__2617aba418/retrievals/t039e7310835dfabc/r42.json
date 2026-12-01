@@ -1,0 +1,169 @@
+{
+  "id": "r42",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "33051659",
+      "33416299",
+      "22419703",
+      "28384794"
+    ]
+  },
+  "summary": "fetched 4 of 4 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33051659",
+      "title": "Genotype-Phenotype Features of Germline Variants of the TMEM127 Pheochromocytoma Susceptibility Gene: A 10-Year Update.",
+      "authors": [
+        "Armaiz-Pena G",
+        "Flores SK",
+        "Cheng ZM",
+        "Zhang X",
+        "Esquivel E",
+        "Poullard N",
+        "et al."
+      ],
+      "year": "2021",
+      "journal": "The Journal of clinical endocrinology and metabolism",
+      "doi": "10.1210/clinem/dgaa741",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adrenal Gland Neoplasms",
+        "Adult",
+        "Aged",
+        "Aged, 80 and over",
+        "Cohort Studies",
+        "Databases, Genetic",
+        "Female",
+        "Genetic Association Studies",
+        "Genetic Predisposition to Disease",
+        "Genetic Testing",
+        "Germ-Line Mutation",
+        "Humans",
+        "Male",
+        "Membrane Proteins",
+        "Middle Aged",
+        "Pheochromocytoma",
+        "Retrospective Studies",
+        "Young Adult"
+      ],
+      "abstract": "PURPOSE: This work aimed to evaluate genotype-phenotype associations in individuals carrying germline variants of transmembrane protein 127 gene (TMEM127), a poorly known gene that confers susceptibility to pheochromocytoma (PHEO) and paraganglioma (PGL).\nDESIGN: Data were collected from a registry of probands with TMEM127 variants, published reports, and public databases.\nMAIN OUTCOME ANALYSIS: Clinical, genetic, and functional associations were determined.\nRESULTS: The cohort comprised 110 index patients (111 variants) with a mean age of 45 years (range, 21-84 years). Females were predominant (76 vs 34, P < .001). Most patients had PHEO (n = 94; 85.5%), although PGL (n = 10; 9%) and renal cell carcinoma (RCC, n = 6; 5.4%) were also detected, either alone or in combination with PHEO. One-third of the cases had multiple tumors, and known family history was reported in 15.4%. Metastatic PHEO/PGL was rare (2.8%). Epinephrine alone, or combined with norepinephrine, accounted for 82% of the catecholamine profiles of PHEO/PGLs. Most variants (n = 63) occurred only once and 13 were recurrent (2-12 times). Although nontruncating variants were less frequent than truncating changes overall, they were predominant in non-PHEO clinical presentations (36% PHEO-only vs 69% other, P < .001) and clustered disproportionately within transmembrane regions (P < .01), underscoring the relevance of these domains for TMEM127 function. Integration of clinical and previous experimental data supported classification of variants into 4 groups based on mutation type, localization, and predicted disruption.\nCONCLUSIONS: Patients with TMEM127 variants often resemble sporadic nonmetastatic PHEOs. PGL and RCC may also co-occur, although their causal link requires further evaluation. We propose a new classification to predict variant pathogenicity and assist with carrier surveillance."
+    },
+    {
+      "pmid": "33416299",
+      "title": "Identification of a TMEM127 variant in a patient with paraganglioma and acromegaly.",
+      "authors": [
+        "St\u00fctz B",
+        "Korbonits M",
+        "Kothbauer K",
+        "M\u00fcller W",
+        "Fischli S"
+      ],
+      "year": "2020",
+      "journal": "Endocrinology, diabetes & metabolism case reports",
+      "doi": "10.1530/EDM-20-0119",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [],
+      "abstract": "SUMMARY: The coincidence of a pheochromocytoma or paraganglioma and a pituitary adenoma in the same patient is a rare condition. In the last few years SDHx and MAX mutations have been identified and discussed as a potential causal connection in cases of coincidence. We describe a case of a middle-aged female patient which presented with acromegaly, a growth hormone-secreting pituitary adenoma and a symptomatic neck paraganglioma. The patient was cured by surgery from both the pituitary tumour and the paraganglioma and is well after ten years follow-up. Due to the unusual coexistence of two neuroendocrine tumours, further molecular genetic testing was performed which revealed a variant in the TMEM127 gene (c245-10C>G).\nLEARNING POINTS: Pheochromocytoma/paraganglioma and coexisting functioning pituitary adenoma are a very rare condition. An appropriate treatment of each tumour entity with a multi-disciplinary approach and regular follow-up is needed. The possibility of a hereditary disease should be considered and genetic workup is recommended. Genetic testing should focus primarily on the genes with mutations related to pheochromocytomas and paragangliomas. Next-generation sequencing with multi-gene panel testing is the currently suggested strategy. Genes associated with paragangliomas and pituitary adenomas are SDHA, SDHB, SDHC, SDHD, SDHAF2, MAX and MEN1, while case reports with VHL, RET and NF1 may represent coincidences. Variants of uncertain significance may need ongoing vigilance, in case novel data become available of these variants."
+    },
+    {
+      "pmid": "22419703",
+      "title": "TMEM127 screening in a large cohort of patients with pheochromocytoma and/or paraganglioma.",
+      "authors": [
+        "Abermil N",
+        "Guillaud-Bataille M",
+        "Burnichon N",
+        "Venisse A",
+        "Manivet P",
+        "Guignat L",
+        "et al."
+      ],
+      "year": "2012",
+      "journal": "The Journal of clinical endocrinology and metabolism",
+      "doi": "10.1210/jc.2011-3360",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adrenal Gland Neoplasms",
+        "Adult",
+        "Cohort Studies",
+        "DNA Mutational Analysis",
+        "Female",
+        "Genetic Predisposition to Disease",
+        "Genetic Testing",
+        "Head and Neck Neoplasms",
+        "Humans",
+        "Male",
+        "Mass Screening",
+        "Membrane Proteins",
+        "Middle Aged",
+        "Mutation",
+        "Paraganglioma",
+        "Pheochromocytoma"
+      ],
+      "abstract": "CONTEXT: TMEM127 is a novel pheochromocytoma (PCC) susceptibility gene.\nOBJECTIVES: Our aim was to clearly determine the indications for TMEM127 genetic testing in patients with PCC and/or paraganglioma (PGL).\nPATIENTS AND METHODS: Germline DNA from 642 unrelated patients who did not carry mutations in major PCC susceptibility genes was analyzed. Five hundred fifty-nine patients were affected by PCC, 72 by PGL (22 with head and neck and 50 with thoracic or abdominal location), and 11 by both PCC and PGL. Analysis of the TMEM127 gene was performed by direct sequencing and quantitative multiplex PCR of short fluorescent fragments.\nRESULTS: In our cohort six mutations (0.9%) were identified. Three of them (p.Ala47Asp, p.Gln64HisfsX18, p.Tyr164X) were found in patients exhibiting clinical criteria for a hereditary disease (young age at diagnosis, bilateral PCC, or family history). The three others (p.Gln157X, p.Val68SerfsX13, p.Val90Met) were detected in patients with an apparently sporadic presentation. No mutation was found among patients with PGL, and no large chromosomal rearrangement spanning the TMEM127 gene was detected.\nCONCLUSIONS: Our results combined with the two previous studies suggest that direct sequencing of TMEM127 should be considered, after a negative screening of VHL, RET, SDHB, and SDHD genes, in patients with PCC."
+    },
+    {
+      "pmid": "28384794",
+      "title": "Clinical Characterization of the Pheochromocytoma and Paraganglioma Susceptibility Genes SDHA, TMEM127, MAX, and SDHAF2 for Gene-Informed Prevention.",
+      "authors": [
+        "Bausch B",
+        "Schiavi F",
+        "Ni Y",
+        "Welander J",
+        "Patocs A",
+        "Ngeow J",
+        "et al."
+      ],
+      "year": "2017",
+      "journal": "JAMA oncology",
+      "doi": "10.1001/jamaoncol.2017.0223",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Adolescent",
+        "Adrenal Gland Neoplasms",
+        "Adult",
+        "Age of Onset",
+        "Aged",
+        "Aged, 80 and over",
+        "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors",
+        "Child",
+        "DNA Mutational Analysis",
+        "Early Detection of Cancer",
+        "Electron Transport Complex II",
+        "Female",
+        "Genetic Predisposition to Disease",
+        "Genetic Testing",
+        "Genotype",
+        "Germ-Line Mutation",
+        "Head and Neck Neoplasms",
+        "Humans",
+        "Longitudinal Studies",
+        "Magnetic Resonance Imaging",
+        "Male",
+        "Membrane Proteins",
+        "Middle Aged",
+        "Mitochondrial Proteins",
+        "Neoplasms, Second Primary",
+        "Paraganglioma, Extra-Adrenal",
+        "Penetrance",
+        "Pheochromocytoma",
+        "Prospective Studies",
+        "Registries",
+        "Young Adult"
+      ],
+      "abstract": "IMPORTANCE: Effective cancer prevention is based on accurate molecular diagnosis and results of genetic family screening, genotype-informed risk assessment, and tailored strategies for early diagnosis. The expanding etiology for hereditary pheochromocytomas and paragangliomas has recently included SDHA, TMEM127, MAX, and SDHAF2 as susceptibility genes. Clinical management guidelines for patients with germline mutations in these 4 newly included genes are lacking.\nOBJECTIVE: To study the clinical spectra and age-related penetrance of individuals with mutations in the SDHA, TMEM127, MAX, and SDHAF2 genes.\nDESIGN, SETTING, AND PATIENTS: This study analyzed the prospective, longitudinally followed up European-American-Asian Pheochromocytoma-Paraganglioma Registry for prevalence of SDHA, TMEM127, MAX, and SDHAF2 germline mutation carriers from 1993 to 2016. Genetic predictive testing and clinical investigation by imaging from neck to pelvis was offered to mutation-positive registrants and their relatives to clinically characterize the pheochromocytoma/paraganglioma diseases associated with mutations of the 4 new genes.\nMAIN OUTCOMES AND MEASURES: Prevalence and spectra of germline mutations in the SDHA, TMEM127, MAX, and SDHAF2 genes were assessed. The clinical features of SDHA, TMEM127, MAX, and SDHAF2 disease were characterized.\nRESULTS: Of 972 unrelated registrants without mutations in the classic pheochromocytoma- and paraganglioma-associated genes (632 female [65.0%] and 340 male [35.0%]; age range, 8-80; mean [SD] age, 41.0 [13.3] years), 58 (6.0%) carried germline mutations of interest, including 29 SDHA, 20 TMEM127, 8 MAX, and 1 SDHAF2. Fifty-three of 58 patients (91%) had familial, multiple, extra-adrenal, and/or malignant tumors and/or were younger than 40 years. Newly uncovered are 7 of 63 (11%) malignant pheochromocytomas and paragangliomas in SDHA and TMEM127 disease. SDHA disease occurred as early as 8 years of age. Extra-adrenal tumors occurred in 28 mutation carriers (48%) and in 23 of 29 SDHA mutation carriers (79%), particularly with head and neck paraganglioma. MAX disease occurred almost exclusively in the adrenal glands with frequently bilateral tumors. Penetrance in the largest subset, SDHA carriers, was 39% at 40 years of age and is statistically different in index patients (45%) vs mutation-carrying relatives (13%; P\u2009<\u2009.001).\nCONCLUSIONS AND RELEVANCE: The SDHA, TMEM127, MAX, and SDHAF2 genes may contribute to hereditary pheochromocytoma"
+    }
+  ]
+}

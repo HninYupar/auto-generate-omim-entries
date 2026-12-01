@@ -1,0 +1,12 @@
+{
+  "id": "r12",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"X-linked dilated cardiomyopathy\"[tiab]) AND (emerin[tiab] OR EMD[tiab])",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "0 PubMed hits for '(\"X-linked dilated cardiomyopathy\"[tiab]) AND (emerin[tiab] OR EMD[tiab])'; showing 0 (PubMed read it as: \"X-linked dilated cardiomyopathy\"[Title/Abstract] AND (\"emerin\"[Title/Abstract] OR \"EMD\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": []
+}

@@ -1,0 +1,290 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--3355f9
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22e86-7044-7341-85ca-34315600fe3d
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: CARDIOMYOPATHY, DILATED, 3C
+Symbol: CMD3C
+Phenotype MIM number: 301163
+Gene: EMD
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Hypotheses under test**
+
+### h1
+
+- [h1] A small set of early clinical genetics papers report families or patients with dilated cardiomyopathy linked to EMD mutations, and these papers are the primary evidence for CMD3C.  (pending, region `case_reports`)
+  - rationale: Rare X-linked cardiomyopathy gene discoveries are often established in a few family-based reports; if true, PubMed will show early pedigree/segregation papers rather than many independent cohorts.
+
+### h2
+
+- [h2] The causal link between EMD and CMD3C was established by a mutation-discovery paper followed by at least one mechanistic or confirmatory study, and these are distinct from the original patient reports.  (pending, region `genetic_establishment`)
+  - rationale: Gene-disease assignments for rare disorders commonly rely on an initial variant paper plus later confirmation/functional work; if false, the literature may consist only of clinical case reports without a separate establishment paper.
+
+**Observation regions** (kinds of evidence)
+
+2 of 10 regions (room for more)
+- axis `search locus`  [2 regions, 0 observations]
+  - `pubmed_term_search`: PubMed searches using the disease name, phenotype MIM number, gene symbol, and synonym combinations.  [0 observations]
+  - `citation_network`: Papers found via references and citing articles connected to key EMD/cardiomyopathy publications in PubMed.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.99 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll search PubMed broadly, confirm the key records from their abstracts, then trace their PubMed citation links.
+exec
+/bin/zsh -lc "rg --files -g 'sheldon_probes.py' && sed -n '1,240p' sheldon_probes.py" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--3355f9
+ succeeded in 0ms:
+sheldon_probes.py
+"""The harness's probes, callable from this workspace.
+
+Each function forwards to the running sheldon process and returns the probe's
+result as text. They are the same probe objects every other method is offered —
+the same per-task budgets, the same recorded retrievals — so a call here counts
+exactly as it would anywhere else.
+
+    python3 sheldon_probes.py <name> '<json arguments>'
+"""
+
+import json
+import sys
+import urllib.request
+
+URL = 'http://127.0.0.1:59437/mcp'
+TIMEOUT = 600.0
+
+
+def call(name, **arguments):
+    """Invoke a probe by name. Returns its result as a string."""
+    request = {
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": name, "arguments": arguments},
+    }
+    body = json.dumps(request).encode()
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    with urllib.request.urlopen(
+        urllib.request.Request(URL, data=body, headers=headers), timeout=TIMEOUT
+    ) as response:
+        payload = json.load(response)
+    if "error" in payload:
+        return "probe error: " + json.dumps(payload["error"])
+    content = (payload.get("result") or {}).get("content") or []
+    return "\n".join(part.get("text", "") for part in content)
+
+
+def pubmed_fetch(pmids=None):
+    """Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms and variants for further searches."""
+    arguments = {k: v for k, v in dict(pmids=pmids).items() if v is not None}
+    return call("pubmed_fetch", **arguments)
+
+def pubmed_search(query=None, max_results=None, sort=None):
+    """Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary the angle (disease name, synonyms, gene symbol, phenotype terms, variant notation) to find reports that do not use the current name."""
+    arguments = {k: v for k, v in dict(query=query, max_results=max_results, sort=sort).items() if v is not None}
+    return call("pubmed_search", **arguments)
+
+def related_papers(pmid=None, relation=None, max_results=None):
+    """Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID, title, year, journal."""
+    arguments = {k: v for k, v in dict(pmid=pmid, relation=relation, max_results=max_results).items() if v is not None}
+    return call("related_papers", **arguments)
+
+
+if __name__ == "__main__":
+    name = sys.argv[1]
+    arguments = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+    print(call(name, **arguments))
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries = [
+ '(CMD3C[tiab] OR \"cardiomyopathy, dilated, 3C\"[tiab] OR 301163[tiab])',
+ '(EMD[tiab] OR emerin[tiab]) AND (\"dilated cardiomyopathy\"[tiab] OR cardiomyopathy[tiab])',
+ '(\"X-linked dilated cardiomyopathy\"[tiab]) AND (emerin[tiab] OR EMD[tiab])'
+]
+for q in queries:
+ print('QUERY:',q)
+ print(s.pubmed_search(query=q,max_results=30,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--3355f9
+ succeeded in 3526ms:
+QUERY: (CMD3C[tiab] OR "cardiomyopathy, dilated, 3C"[tiab] OR 301163[tiab])
+0 PubMed hits for '(CMD3C[tiab] OR "cardiomyopathy, dilated, 3C"[tiab] OR 301163[tiab])'; showing 0 (PubMed read it as: (CMD3C[tiab] OR "cardiomyopathy, dilated, 3C"[tiab] OR 301163[tiab]))
+QUERY: (EMD[tiab] OR emerin[tiab]) AND ("dilated cardiomyopathy"[tiab] OR cardiomyopathy[tiab])
+149 PubMed hits for '(EMD[tiab] OR emerin[tiab]) AND ("dilated cardiomyopathy"[tiab] OR cardiomyopathy[tiab])'; showing 30 (PubMed read it as: ("EMD"[Title/Abstract] OR "emerin"[Title/Abstract]) AND ("dilated cardiomyopathy"[Title/Abstract] OR "cardiomyopathy"[Title/Abstract]))
+{"pmid": "31840275", "title": "Emery-Dreifuss muscular dystrophy.", "first_author": "Heller SA", "year": "2020", "journal": "Muscle Nerve", "doi": "10.1002/mus.26782", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "10533281", "title": "Emerin.", "first_author": "Tews DS", "year": "1999", "journal": "Int J Biochem Cell Biol", "doi": "10.1016/s1357-2725(99)00040-0", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "35141778", "title": "Hypotension in hereditary cardiomyopathy.", "first_author": "Al-Khoury J", "year": "2022", "journal": "Pflugers Arch", "doi": "10.1007/s00424-022-02669-9", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "15773749", "title": "Genetics of laminopathies.", "first_author": "Ben Yaou R", "year": "2005", "journal": "Novartis Found Symp", "doi": "", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "11973618", "title": "Emery-Dreifuss muscular dystrophy.", "first_author": "Helbling-Leclerc A", "year": "2002", "journal": "Eur J Hum Genet", "doi": "10.1038/sj.ejhg.5200744", "pubtype": ["Journal Article", "Review"]}
+QUERY: ("X-linked dilated cardiomyopathy"[tiab]) AND (emerin[tiab] OR EMD[tiab])
+0 PubMed hits for '("X-linked dilated cardiomyopathy"[tiab]) AND (emerin[tiab] OR EMD[tiab])'; showing 0 (PubMed read it as: "X-linked dilated cardiomyopathy"[Title/Abstract] AND ("emerin"[Title/Abstract] OR "EMD"[Title/Abstract]))
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries = [
+ '(emerin[tiab] OR EMD[tiab]) AND (\"cardiac disease\"[tiab] OR \"heart disease\"[tiab] OR \"cardiac involvement\"[tiab])',
+ '(emerin[tiab] OR EMD[tiab]) AND (mutation[tiab] OR mutations[tiab]) AND (cardiac[tiab] OR cardiomyopathy[tiab])',
+ '\"X-linked dilated cardiomyopathy\"[tiab]'
+]
+for q in queries:
+ print('QUERY:',q)
+ print(s.pubmed_search(query=q,max_results=100,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--3355f9
+ succeeded in 6400ms:
+QUERY: (emerin[tiab] OR EMD[tiab]) AND ("cardiac disease"[tiab] OR "heart disease"[tiab] OR "cardiac involvement"[tiab])
+68 PubMed hits for '(emerin[tiab] OR EMD[tiab]) AND ("cardiac disease"[tiab] OR "heart disease"[tiab] OR "cardiac involvement"[tiab])'; showing 68 (PubMed read it as: ("emerin"[Title/Abstract] OR "EMD"[Title/Abstract]) AND ("cardiac disease"[Title/Abstract] OR "heart disease"[Title/Abstract] OR "cardiac involvement"[Title/Abstract]))
+{"pmid": "20301609", "title": "Emery-Dreifuss Muscular Dystrophy.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "31460960", "title": "Emery-Dreifuss muscular dystrophy: focal point nuclear envelope.", "first_author": "Muchir A", "year": "2019", "journal": "Curr Opin Neurol", "doi": "10.1097/WCO.0000000000000741", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "18596264", "title": "Emerin and the nuclear lamina in muscle and cardiac disease.", "first_author": "Holaska JM", "year": "2008", "journal": "Circ Res", "doi": "10.1161/CIRCRESAHA.108.172197", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "10838246", "title": "Emery-Dreifuss muscular dystrophy - a 40 year retrospective.", "first_author": "Emery AE", "year": "2000", "journal": "Neuromuscul Disord", "doi": "10.1016/s0960-8966(00)00105-x", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "34162037", "title": "Biological variation of cardiac myosin-binding protein C in healthy individuals.", "first_author": "Alaour B", "year": "2022", "journal": "Clin Chem Lab Med", "doi": "10.1515/cclm-2021-0306", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+QUERY: (emerin[tiab] OR EMD[tiab]) AND (mutation[tiab] OR mutations[tiab]) AND (cardiac[tiab] OR cardiomyopathy[tiab])
+159 PubMed hits for '(emerin[tiab] OR EMD[tiab]) AND (mutation[tiab] OR mutations[tiab]) AND (cardiac[tiab] OR cardiomyopathy[tiab])'; showing 100 (PubMed read it as: ("emerin"[Title/Abstract] OR "EMD"[Title/Abstract]) AND ("mutation"[Title/Abstract] OR "mutations"[Title/Abstract]) AND ("cardiac"[Title/Abstract] OR "cardiomyopathy"[Title/Abstract]))
+{"pmid": "10533281", "title": "Emerin.", "first_author": "Tews DS", "year": "1999", "journal": "Int J Biochem Cell Biol", "doi": "10.1016/s1357-2725(99)00040-0", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "10711990", "title": "Emery-Dreifuss muscular dystrophy.", "first_author": "Zacharias AS", "year": "1999", "journal": "Semin Neurol", "doi": "10.1055/s-2008-1040827", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "15773749", "title": "Genetics of laminopathies.", "first_author": "Ben Yaou R", "year": "2005", "journal": "Novartis Found Symp", "doi": "", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "34672689", "title": "Molecular Pathology of Laminopathies.", "first_author": "Shin JY", "year": "2022", "journal": "Annu Rev Pathol", "doi": "10.1146/annurev-pathol-042220-034240", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Review"]}
+{"pmid": "37596164", "title": "Atrioventricular block in dilated cardiomyopathy and mutation in emerin gene.", "first_author": "B\u00e1ez-Ferrer N", "year": "2023", "journal": "Med Clin (Barc)", "doi": "10.1016/j.medcli.2023.07.009", "pubtype": ["Letter"]}
+QUERY: "X-linked dilated cardiomyopathy"[tiab]
+92 PubMed hits for '"X-linked dilated cardiomyopathy"[tiab]'; showing 92 (PubMed read it as: "X-linked dilated cardiomyopathy"[Title/Abstract])
+{"pmid": "27230049", "title": "Dystrophin-Deficient Cardiomyopathy.", "first_author": "Kamdar F", "year": "2016", "journal": "J Am Coll Cardiol", "doi": "10.1016/j.jacc.2016.02.081", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "3574369", "title": "X-linked dilated cardiomyopathy.", "first_author": "Berko BA", "year": "1987", "journal": "N Engl J Med", "doi": "10.1056/NEJM198705073161904", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, P.H.S."]}
+{"pmid": "14636778", "title": "Dystrophin and mutations: one gene, several proteins, multiple phenotypes.", "first_author": "Muntoni F", "year": "2003", "journal": "Lancet Neurol", "doi": "10.1016/s1474-4422(03)00585-4", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "26066469", "title": "X-Linked Dilated Cardiomyopathy: A Cardiospecific Phenotype of Dystrophinopathy.", "first_author": "Nakamura A", "year": "2015", "journal": "Pharmaceuticals (Basel)", "doi": "10.3390/ph8020303", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "8277968", "title": "X-linked dilated cardiomyopathy.", "first_author": "Bies RD", "year": "1994", "journal": "N Engl J Med", "doi": "10.1056/NEJM199402033300516", "pubtype": ["Comment", "Letter"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print('FETCH')
+print(s.pubmed_fetch(pmids=['37596164','3574369','18596264','20301609']))
+print('CITED_BY')
+print(s.related_papers(pmid='37596164',relation='cited_by',max_results=30))
+print('REFERENCES')
+print(s.related_papers(pmid='37596164',relation='references',max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--3355f9
+ succeeded in 4144ms:
+FETCH
+fetched 3 of 4 PMIDs
+{"pmid": "37596164", "title": "Atrioventricular block in dilated cardiomyopathy and mutation in emerin gene.", "authors": ["B\u00e1ez-Ferrer N", "D\u00edaz-Flores-Est\u00e9vez F", "P\u00e9rez-Cejas A"], "year": "2023", "journal": "Medicina clinica", "doi": "10.1016/j.medcli.2023.07.009", "pubtype": ["Letter"], "mesh": [], "abstract": ""}
+{"pmid": "3574369", "title": "X-linked dilated cardiomyopathy.", "authors": ["Berko BA", "Swift M"], "year": "1987", "journal": "The New England journal of medicine", "doi": "10.1056/NEJM198705073161904", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, P.H.S."], "mesh": ["Adult", "Cardiomyopathy, Dilated", "Female", "Genetic Linkage", "Humans", "Male", "Pedigree", "X Chromosome"], "abstract": "To study the inheritance of idiopathic dilated cardiomyopathy, we investigated a large kindred in which 11 young male members had definite or possible evidence of the disorder. The five affected males for whom we had complete clinical data survived for 5 to 12 months after the onset of symptoms, which occurred early in life (ages 15 to
+{"pmid": "18596264", "title": "Emerin and the nuclear lamina in muscle and cardiac disease.", "authors": ["Holaska JM"], "year": "2008", "journal": "Circulation research", "doi": "10.1161/CIRCRESAHA.108.172197", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"], "mesh": ["Aging, Premature", "Animals", "Apoptosis", "Atrioventricular Node", "Cardiomyopathies", "Gene Expression Regulation", "Genome, Human", "Humans", "Lamin Type A", "Membrane Proteins", "Muscular Dystrophies", "Mutation", "Myocardium", "Nuclear Lamina", "Nuclear Proteins", "Organ Specificity", "Signal Transduction", "Syndrome"], "abstract": "The human genome is contained within the nucleus and is separated from the cytoplasm by the nuclear envelope. Mutations in the nuclear envelope proteins emerin 
+CITED_BY
+1 'cited_by' links for PMID 37596164; showing 1
+{"pmid": "38337354", "title": "Natural History of Dilated Cardiomyopathy Due to c.77T>C (p.Val26Ala) in Emerin Protein.", "first_author": "B\u00e1ez-Ferrer N", "year": "2024", "journal": "J Clin Med", "doi": "10.3390/jcm13030660", "pubtype": ["Journal Article"]}
+REFERENCES
+0 'references' links for PMID 37596164; showing 0
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print('FETCH 2024')
+print(s.pubmed_fetch(pmids=['38337354']))
+print('NETWORK 2024 refs')
+print(s.related_papers(pmid='38337354',relation='references',max_results=100))
+print('NETWORK 2024 cited')
+print(s.related_papers(pmid='38337354',relation='cited_by',max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--3355f9
+ succeeded in 1977ms:
+FETCH 2024
+fetched 1 of 1 PMIDs
+{"pmid": "38337354", "title": "Natural History of Dilated Cardiomyopathy Due to c.77T>C (p.Val26Ala) in Emerin Protein.", "authors": ["B\u00e1ez-Ferrer N", "D\u00edaz-Flores-Est\u00e9vez F", "P\u00e9rez-Cejas A", "Avanzas P", "Lorca R", "Abreu-Gonz\u00e1lez P", "et al."], "year": "2024", "journal": "Journal of clinical medicine", "doi": "10.3390/jcm13030660", "pubtype": ["Journal Article"], "mesh": [], "abstract": "(1) Introduction: Dilated cardiomyopathy (DCM) mainly affects young individuals and is the main indication of heart transplantation. The variant c.77T>C (p.Val26Ala) of the gene coding for emerin (EMD) in chromosome Xq28 has been catalogued as a pathogenic variant for the development of DCM, exhibiting an X-linked inheritance pattern. (2) Methods: A retrospective study was condu
+NETWORK 2024 refs
+30 'references' links for PMID 38337354; showing 30
+{"pmid": "37622666", "title": "2023 Focused Update of the 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure.", "first_author": "McDonagh TA", "year": "2023", "journal": "Eur Heart J", "doi": "10.1093/eurheartj/ehad195", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37596164", "title": "Atrioventricular block in dilated cardiomyopathy and mutation in emerin gene.", "first_author": "B\u00e1ez-Ferrer N", "year": "2023", "journal": "Med Clin (Barc)", "doi": "10.1016/j.medcli.2023.07.009", "pubtype": ["Letter"]}
+{"pmid": "36656972", "title": "Mechanistic Insights of the LEMD2 p.L13R Mutation and Its Role in Cardiomyopathy.", "first_author": "Chen R", "year": "2023", "journal": "Circ Res", "doi": "10.1161/CIRCRESAHA.122.321929", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36396199", "title": "Prognostic Prediction of Genotype vs Phenotype in Genetic Cardiomyopathies.", "first_author": "Paldino A", "year": "2022", "journal": "J Am Coll Cardiol", "doi": "10.1016/j.jacc.2022.08.804", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35994197", "title": "Genetic Testing as a Guide for Treatment in Dilated Cardiomyopathies.", "first_author": "Garc\u00eda-Hernandez S", "year": "2022", "journal": "Curr Cardiol Rep", "doi": "10.1007/s11886-022-01772-8", "pubtype": ["Journal Article", "Review"]}
+NETWORK 2024 cited
+4 'cited_by' links for PMID 38337354; showing 4
+{"pmid": "42537484", "title": "Genetic Testing After Heart Transplantation Uncovers Heritable Disease and Drives Family Screening.", "first_author": "Moliner-Ab\u00f3s C", "year": "2026", "journal": "JACC Adv", "doi": "10.1016/j.jacadv.2026.103043", "pubtype": ["Journal Article"]}
+{"pmid": "42531854", "title": "The Song Remains the Same: Genetic Testing in Advanced Heart Failure.", "first_author": "Kransdorf EP", "year": "2026", "journal": "JACC Adv", "doi": "10.1016/j.jacadv.2026.103090", "pubtype": ["Editorial"]}
+{"pmid": "42058912", "title": "Research progress on pathogenic genes of dilated cardiomyopathy.", "first_author": "Zhang X", "year": "2026", "journal": "iScience", "doi": "10.1016/j.isci.2026.115511", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "40065010", "title": "EMD missense variant causes X-linked isolated dilated cardiomyopathy with myocardial emerin deficiency.", "first_author": "Bulmer L", "year": "2025", "journal": "Eur J Hum Genet", "doi": "10.1038/s41431-025-01827-8", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['40065010','42537484']))
+print(s.related_papers(pmid='40065010',relation='references',max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t6ef1d102e3eb0115--candidate_analysis.batch.1--3355f9
+ succeeded in 1962ms:
+fetched 2 of 2 PMIDs
+{"pmid": "40065010", "title": "EMD missense variant causes X-linked isolated dilated cardiomyopathy with myocardial emerin deficiency.", "authors": ["Bulmer L", "Ljungman C", "Hallin J", "Dahlberg P", "Polte CL", "Hedberg-Oldfors C", "et al."], "year": "2025", "journal": "European journal of human genetics : EJHG", "doi": "10.1038/s41431-025-01827-8", "pubtype": ["Journal Article"], "mesh": ["Humans", "Male", "Cardiomyopathy, Dilated", "Mutation, Missense", "Adult", "Middle Aged", "Membrane Proteins", "Muscular Dystrophy, Emery-Dreifuss", "Nuclear Proteins", "Pedigree", "Female", "Myocardium"], "abstract": "Pathogenic variants in the EMD gene cause X-linked Emery-Dreifuss muscular dystrophy type 1 (EDMD1), typically presenting with joint contractures and skeletal muscle atrophy, followed b
+{"pmid": "42537484", "title": "Genetic Testing After Heart Transplantation Uncovers Heritable Disease and Drives Family Screening.", "authors": ["Moliner-Ab\u00f3s C", "Cabrera Arga\u00f1a D", "Belmar Cliville D", "Rivas S", "Crespo-Leiro MG", "Pe\u00f1a Hidalgo A", "et al."], "year": "2026", "journal": "JACC. Advances", "doi": "10.1016/j.jacadv.2026.103043", "pubtype": ["Journal Article"], "mesh": [], "abstract": "BACKGROUND: Genetic testing (GT) is established in ambulatory cardiomyopathy (CM), but its utility after heart transplantation (HTx) recipients remains poorly characterized.\nOBJECTIVES: This study aimed to evaluate the clinical utility of GT in adult HTx recipients with CM, focusing on etiologic reclassification, family cascade screening, and the genetic architecture of end-sta
+47 'references' links for PMID 40065010; showing 30
+{"pmid": "38337354", "title": "Natural History of Dilated Cardiomyopathy Due to c.77T>C (p.Val26Ala) in Emerin Protein.", "first_author": "B\u00e1ez-Ferrer N", "year": "2024", "journal": "J Clin Med", "doi": "10.3390/jcm13030660", "pubtype": ["Journal Article"]}
+{"pmid": "37639473", "title": "Emery-Dreifuss muscular dystrophy Type 1 is associated with a high risk of malignant ventricular arrhythmias and end-stage heart failure.", "first_author": "Cannie DE", "year": "2023", "journal": "Eur Heart J", "doi": "10.1093/eurheartj/ehad561", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural", "Research Support, U.S. Gov't, Non-P.H.S."]}
+{"pmid": "37622657", "title": "2023 ESC Guidelines for the management of cardiomyopathies.", "first_author": "Arbelo E", "year": "2023", "journal": "Eur Heart J", "doi": "10.1093/eurheartj/ehad194", "pubtype": ["Journal Article"]}
+{"pmid": "36672271", "title": "Abnormal Cellular Phenotypes Induced by Three TMPO/LAP2 Variants Identified in Men with Cardiomyopathies.", "first_author": "Vadrot N", "year": "2023", "journal": "Cells", "doi": "10.3390/cells12020337", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36495030", "title": "The use of segregation analysis in interpretation of sequence variants in SMAD3: A case report.", "first_author": "Ratajska A", "year": "2023", "journal": "Mol Genet Genomic Med", "doi": "10.1002/mgg3.2107", "pubtype": ["Case Reports", "Journal Article"]}
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Searched CMD3C/301163 and EMD/emerin cardiomyopathy terms, then confirmed the direct records and their citation network. The direct disease literature is recent: a 2023 letter, a 2024 retrospective natural-history study of EMD p.Val26Ala, and a 2025 independent EMD missense/family study. This does not support a small set of early primary papers.","hypothesis":"h1","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Confirmed patient/genetic reports and citation links. PMID 38337354 reports X-linked DCM associated with EMD p.Val26Ala; PMID 40065010, which cites it, reports an EMD missense variant causing isolated X-linked DCM and myocardial emerin deficiency, providing distinct confirmatory/mechanistic evidence.","hypothesis":"h2","done":true}],"observations":[{"content":"A direct CMD3C/301163 PubMed title/abstract search returned no records. Broader EMD/emerin plus cardiomyopathy searching identified the directly relevant 2023 letter PMID 37596164, “Atrioventricular block in dilated cardiomyopathy and mutation in emerin gene,” and the 2024 article PMID 38337354. The older X-linked DCM case report PMID 3574369 is a pedigree/linkage report but does not identify EMD and therefore is not primary evidence for CMD3C.","region":"pubmed_term_search","sources":["pubmed_search:(CMD3C OR cardiomyopathy dilated 3C OR 301163)","pubmed_search:(EMD OR emerin) AND cardiomyopathy","PMID:37596164","PMID:38337354","PMID:3574369"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"The EMD-specific CMD3C literature found is recent, while the early X-linked DCM paper lacks EMD attribution; this contradicts the claim that early EMD family papers are the primary evidence."},{"hypothesis":"h2","relation":"neutral","why":"This establishes the relevant patient-paper set but does not alone distinguish confirmation/mechanistic follow-up."}]},{"content":"Citation tracing shows PMID 38337354 (“Natural History of Dilated Cardiomyopathy Due to c.77T>C (p.Val26Ala) in Emerin Protein,” 2024) cites the 2023 EMD/DCM letter. Its cited-by set includes PMID 40065010 (2025), “EMD missense variant causes X-linked isolated dilated cardiomyopathy with myocardial emerin deficiency.” PubMed fetch classifies the latter as a human DCM missense-mutation pedigree study; its title documents myocardial emerin deficiency, and its references include the 2024 natural-history paper. This is a separate, independent patient/genetic and tissue-level confirmation rather than merely a review.","region":"citation_network","sources":["related_papers:PMID:37596164:cited_by","PMID:38337354","related_papers:PMID:38337354:cited_by","PMID:40065010","related_papers:PMID:40065010:references"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"The connected primary evidence is a 2023–2025 sequence, not a small early genetics-paper set."},{"hypothesis":"h2","relation":"supports","why":"The 2024 EMD p.Val26Ala clinical natural-history report is followed by the distinct 2025 EMD missense/pedigree study with myocardial emerin-deficiency evidence."}]}]}
+tokens used
+22,220
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Searched CMD3C/301163 and EMD/emerin cardiomyopathy terms, then confirmed the direct records and their citation network. The direct disease literature is recent: a 2023 letter, a 2024 retrospective natural-history study of EMD p.Val26Ala, and a 2025 independent EMD missense/family study. This does not support a small set of early primary papers.","hypothesis":"h1","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Confirmed patient/genetic reports and citation links. PMID 38337354 reports X-linked DCM associated with EMD p.Val26Ala; PMID 40065010, which cites it, reports an EMD missense variant causing isolated X-linked DCM and myocardial emerin deficiency, providing distinct confirmatory/mechanistic evidence.","hypothesis":"h2","done":true}],"observations":[{"content":"A direct CMD3C/301163 PubMed title/abstract search returned no records. Broader EMD/emerin plus cardiomyopathy searching identified the directly relevant 2023 letter PMID 37596164, “Atrioventricular block in dilated cardiomyopathy and mutation in emerin gene,” and the 2024 article PMID 38337354. The older X-linked DCM case report PMID 3574369 is a pedigree/linkage report but does not identify EMD and therefore is not primary evidence for CMD3C.","region":"pubmed_term_search","sources":["pubmed_search:(CMD3C OR cardiomyopathy dilated 3C OR 301163)","pubmed_search:(EMD OR emerin) AND cardiomyopathy","PMID:37596164","PMID:38337354","PMID:3574369"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"The EMD-specific CMD3C literature found is recent, while the early X-linked DCM paper lacks EMD attribution; this contradicts the claim that early EMD family papers are the primary evidence."},{"hypothesis":"h2","relation":"neutral","why":"This establishes the relevant patient-paper set but does not alone distinguish confirmation/mechanistic follow-up."}]},{"content":"Citation tracing shows PMID 38337354 (“Natural History of Dilated Cardiomyopathy Due to c.77T>C (p.Val26Ala) in Emerin Protein,” 2024) cites the 2023 EMD/DCM letter. Its cited-by set includes PMID 40065010 (2025), “EMD missense variant causes X-linked isolated dilated cardiomyopathy with myocardial emerin deficiency.” PubMed fetch classifies the latter as a human DCM missense-mutation pedigree study; its title documents myocardial emerin deficiency, and its references include the 2024 natural-history paper. This is a separate, independent patient/genetic and tissue-level confirmation rather than merely a review.","region":"citation_network","sources":["related_papers:PMID:37596164:cited_by","PMID:38337354","related_papers:PMID:38337354:cited_by","PMID:40065010","related_papers:PMID:40065010:references"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"The connected primary evidence is a 2023–2025 sequence, not a small early genetics-paper set."},{"hypothesis":"h2","relation":"supports","why":"The 2024 EMD p.Val26Ala clinical natural-history report is followed by the distinct 2025 EMD missense/pedigree study with myocardial emerin-deficiency evidence."}]}]}

@@ -1,0 +1,110 @@
+{
+  "id": "r24",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "37059840",
+      "33739968",
+      "37458194"
+    ]
+  },
+  "summary": "fetched 3 of 3 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37059840",
+      "title": "The expanding genetic and clinical landscape associated with Meier-Gorlin syndrome.",
+      "authors": [
+        "Nielsen-Dandoroff E",
+        "Ruegg MSG",
+        "Bicknell LS"
+      ],
+      "year": "2023",
+      "journal": "European journal of human genetics : EJHG",
+      "doi": "10.1038/s41431-023-01359-z",
+      "pubtype": [
+        "Journal Article",
+        "Review",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Micrognathism",
+        "Growth Disorders",
+        "Musculoskeletal Abnormalities",
+        "Female",
+        "Patella",
+        "Humans",
+        "Congenital Microtia"
+      ],
+      "abstract": "High-throughput sequencing has become a standard first-tier approach for both diagnostics and research-based genetic testing. Consequently, this hypothesis-free testing\u00a0manner has revealed the true breadth of clinical features for many established genetic disorders, including Meier-Gorlin syndrome (MGORS). Previously known as ear-patella short stature syndrome, MGORS is characterized by growth delay, microtia, and patella hypo/aplasia, as well as genital abnormalities, and breast agenesis in females. Following the initial identification of genetic causes in 2011, a total of 13 genes have been identified to date associated with MGORS. In this review, we summarise the genetic and clinical findings of each gene associated with MGORS and highlight molecular insights that have been made through studying patient variants. We note interesting observations arising across this group of genes as the number of patients has increased, such as the unusually high number of synonymous variants affecting splicing in CDC45 and a subgroup of genes that also cause craniosynostosis. We focus on the complicated molecular genetics for DONSON, where we examine potential genotype-phenotype patterns using the first 3D structural model of DONSON. The canonical role of all proteins associated with MGORS are involved in different stages of DNA replication and in addition to summarising how patient variants impact on this process, we discuss the potential contribution of non-canonical roles of these proteins to the pathophysiology of MGORS."
+    },
+    {
+      "pmid": "33739968",
+      "title": "The microcephaly gene Donson is essential for progenitors of cortical glutamatergic and GABAergic neurons.",
+      "authors": [
+        "Venkataramanappa S",
+        "Sch\u00fctz D",
+        "Saaber F",
+        "Kumar PA",
+        "Abe P",
+        "Schulz S",
+        "et al."
+      ],
+      "year": "2021",
+      "journal": "PLoS genetics",
+      "doi": "10.1371/journal.pgen.1009441",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Apoptosis",
+        "Cell Cycle Proteins",
+        "Cell Differentiation",
+        "Cerebral Cortex",
+        "GABAergic Neurons",
+        "Gene Expression Regulation, Developmental",
+        "Hippocampus",
+        "Mice",
+        "Neocortex",
+        "Neural Stem Cells",
+        "Neurogenesis",
+        "Neurons",
+        "Nuclear Proteins",
+        "Telencephalon"
+      ],
+      "abstract": "Biallelic mutations in DONSON, an essential gene encoding for a replication fork protection factor, were linked to skeletal abnormalities and microcephaly. To better understand DONSON function in corticogenesis, we characterized Donson expression and consequences of conditional Donson deletion in the mouse telencephalon. Donson was widely expressed in the proliferation and differentiation zones of the embryonic dorsal and ventral telencephalon, which was followed by a postnatal expression decrease. Emx1-Cre-mediated Donson deletion in progenitors of cortical glutamatergic neurons caused extensive apoptosis in the early dorsomedial neuroepithelium, thus preventing formation of the neocortex and hippocampus. At the place of the missing lateral neocortex, these mutants exhibited a dorsal extension of an early-generated paleocortex. Targeting cortical neurons at the intermediate progenitor stage using Tbr2-Cre evoked no apparent malformations, whereas Nkx2.1-Cre-mediated Donson deletion in subpallial progenitors ablated 75% of Nkx2.1-derived cortical GABAergic neurons. Thus, the early telencephalic neuroepithelium depends critically on Donson function. Our findings help explain why the neocortex is most severely affected in individuals with DONSON mutations and suggest that DONSON-dependent microcephaly might be associated with so far unrecognized defects in cortical GABAergic neurons. Targeting Donson using an appropriate recombinase is proposed as a feasible strategy to ablate proliferating and nascent cells in experimental research."
+    },
+    {
+      "pmid": "37458194",
+      "title": "Novel role of DONSON in CMG helicase assembly during vertebrate DNA replication initiation.",
+      "authors": [
+        "Hashimoto Y",
+        "Sadano K",
+        "Miyata N",
+        "Ito H",
+        "Tanaka H"
+      ],
+      "year": "2023",
+      "journal": "The EMBO journal",
+      "doi": "10.15252/embj.2023114131",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Humans",
+        "Minichromosome Maintenance Proteins",
+        "Cell Cycle Proteins",
+        "DNA-Binding Proteins",
+        "Saccharomyces cerevisiae Proteins",
+        "DNA Replication",
+        "Saccharomyces cerevisiae",
+        "Vertebrates"
+      ],
+      "abstract": "CMG (Cdc45-MCM-GINS) helicase assembly at the replication origin is the culmination of eukaryotic DNA replication initiation. This process can be reconstructed in vitro using defined factors in Saccharomyces cerevisiae; however, in vertebrates, origin-dependent CMG formation has not yet been achieved partly due to the lack of a complete set of known initiator proteins. Since a microcephaly gene product, DONSON, was reported to remodel the CMG helicase under replication stress, we analyzed its role in DNA replication using a Xenopus cell-free system. We found that DONSON was essential for the replisome assembly. In vertebrates, DONSON physically interacted with GINS and Pol\u03b5 via its conserved N-terminal PGY and NPF motifs, and the DONSON-GINS interaction contributed to the replisome assembly. DONSON's chromatin association during replication initiation required the pre-replicative complex, TopBP1, and kinase activities of S-CDK and DDK. Both S-CDK and DDK required DONSON to trigger replication initiation. Moreover, human DONSON could substitute for the Xenopus protein in a cell-free system. These findings indicate that vertebrate DONSON is a novel initiator protein essential for CMG helicase assembly."
+    }
+  ]
+}

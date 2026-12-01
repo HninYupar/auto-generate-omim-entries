@@ -1,0 +1,36 @@
+{
+  "id": "r19",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "SNX27[tiab] AND (\"Clinical genetics\"[jour] OR \"Neurogenetics\"[jour] OR \"American journal of medical genetics\"[jour])",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for 'SNX27[tiab] AND (\"Clinical genetics\"[jour] OR \"Neurogenetics\"[jour] OR \"American journal of medical genetics\"[jour])'; showing 2 (PubMed read it as: \"SNX27\"[Title/Abstract] AND (\"Clinical genetics\"[Journal] OR \"Neurogenetics\"[Journal] OR \"American journal of medical genetics\"[Journal]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "25894286",
+      "title": "A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.",
+      "first_author": "Damseh N",
+      "year": "2015",
+      "journal": "Neurogenetics",
+      "doi": "10.1007/s10048-015-0446-0",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31721175",
+      "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.",
+      "first_author": "Parente DJ",
+      "year": "2020",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.13675",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

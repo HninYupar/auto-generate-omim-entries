@@ -1,0 +1,27 @@
+{
+  "id": "r85",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "\"An exome sequencing study of Moebius syndrome\" TUBB3 mutation",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '\"An exome sequencing study of Moebius syndrome\" TUBB3 mutation'; showing 1 (PubMed read it as: ((\"exome sequencing\"[MeSH Terms] OR (\"exome\"[All Fields] AND \"sequencing\"[All Fields]) OR \"exome sequencing\"[All Fields]) AND (\"studies\"[All Fields] OR \"study\"[All Fields] OR \"study s\"[All Fields] OR \"studying\"[All Fields] OR \"studys\"[All Fields]) AND (\"mobius syndrome\"[MeSH Terms] OR (\"mobius\"[All Fields] AND \"syndrome\"[All Fields]) OR \"mobius syndrome\"[All Fields] OR (\"moebius\"[All Fields] AND \"syndrome\"[All Fields]) OR \"moebius syndrome\"[All Fields])) AND ((\"tubb3 protein human\"[Supplementary Concept] OR \"tubb3 protein human\"[All Fields] OR \"tubb3\"[All Fields]) AND (\"mutate\"[All Fields] OR \"mutated\"[All Fields] OR \"mutates\"[All Fields] OR \"mutating\"[All Fields] OR \"mutation\"[MeSH Terms] OR \"mutation\"[All Fields] OR \"mutations\"[All Fields] OR \"mutation s\"[All Fields] OR \"mutational\"[All Fields] OR \"mutator\"[All Fields] OR \"mutators\"[All Fields])))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "28299356",
+      "title": "An exome sequencing study of Moebius syndrome including atypical cases reveals an individual with CFEOM3A and a TUBB3 mutation.",
+      "first_author": "Patel RM",
+      "year": "2017",
+      "journal": "Cold Spring Harb Mol Case Stud",
+      "doi": "10.1101/mcs.a000984",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

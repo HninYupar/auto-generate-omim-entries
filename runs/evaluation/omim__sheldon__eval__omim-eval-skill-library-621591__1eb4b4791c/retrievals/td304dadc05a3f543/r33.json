@@ -1,0 +1,113 @@
+{
+  "id": "r33",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "35338313",
+      "34002021",
+      "35011709"
+    ]
+  },
+  "summary": "fetched 3 of 3 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35338313",
+      "title": "Metabolic reprogramming in astrocytes results in neuronal dysfunction in intellectual disability.",
+      "authors": [
+        "Zhang H",
+        "Zheng Q",
+        "Guo T",
+        "Zhang S",
+        "Zheng S",
+        "Wang R",
+        "et al."
+      ],
+      "year": "2024",
+      "journal": "Molecular psychiatry",
+      "doi": "10.1038/s41380-022-01521-x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Astrocytes",
+        "Intellectual Disability",
+        "Animals",
+        "Mice",
+        "Neurons",
+        "Glucose",
+        "Glycolysis",
+        "Glucose Transporter Type 1",
+        "Sorting Nexins",
+        "Male",
+        "Lactic Acid",
+        "Mutation",
+        "Oxidative Phosphorylation",
+        "Diet, Ketogenic",
+        "Humans",
+        "Cognitive Dysfunction",
+        "Metabolic Reprogramming"
+      ],
+      "abstract": "Astrocyte aerobic glycolysis provides vital trophic support for central nervous system neurons. However, whether and how astrocytic metabolic dysregulation contributes to neuronal dysfunction in intellectual disability (ID) remain unclear. Here, we demonstrate a causal role for an ID-associated SNX27 mutation (R198W) in cognitive deficits involving reshaping astrocytic metabolism. We generated SNX27R196W (equivalent to human R198W) knock-in mice and found that they displayed deficits in synaptic function and learning behaviors. SNX27R196W resulted in attenuated astrocytic glucose uptake via GLUT1, leading to reduced lactate production and a switch from homeostatic to reactive astrocytes. Importantly, lactate supplementation or a ketogenic diet restored neuronal oxidative phosphorylation and reversed cognitive deficits in SNX27R196W mice. In summary, we illustrate a key role for astrocytic SNX27 in maintaining glucose supply and glycolysis and reveal that altered astrocytic metabolism disrupts the astrocyte-neuron interaction, which contributes to ID. Our work also suggests a feasible strategy for treating ID by restoring astrocytic metabolic function."
+    },
+    {
+      "pmid": "34002021",
+      "title": "Kidins220 deficiency causes ventriculomegaly via SNX27-retromer-dependent AQP4 degradation.",
+      "authors": [
+        "Del Puerto A",
+        "Pose-Utrilla J",
+        "Sim\u00f3n-Garc\u00eda A",
+        "L\u00f3pez-Men\u00e9ndez C",
+        "Jim\u00e9nez AJ",
+        "Porlan E",
+        "et al."
+      ],
+      "year": "2021",
+      "journal": "Molecular psychiatry",
+      "doi": "10.1038/s41380-021-01127-9",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Aquaporin 4",
+        "Ependyma",
+        "Humans",
+        "Hydrocephalus",
+        "Lysosomes",
+        "Membrane Proteins",
+        "Mice",
+        "Nerve Tissue Proteins",
+        "Sorting Nexins"
+      ],
+      "abstract": "Several psychiatric, neurologic and neurodegenerative disorders present increased brain ventricles volume, being hydrocephalus the disease with the major manifestation of ventriculomegaly caused by the accumulation of high amounts of cerebrospinal fluid (CSF). The molecules and pathomechanisms underlying cerebral ventricular enlargement are widely unknown. Kinase D interacting substrate of 220\u2009kDa (KIDINS220) gene has been recently associated with schizophrenia and with a novel syndrome characterized by spastic paraplegia, intellectual disability, nystagmus and obesity (SINO syndrome), diseases frequently occurring with ventriculomegaly. Here we show that Kidins220, a transmembrane protein effector of various key neuronal signalling pathways, is a critical regulator of CSF homeostasis. We observe that both KIDINS220 and the water channel aquaporin-4 (AQP4) are markedly downregulated at the ventricular ependymal lining of idiopathic normal pressure hydrocephalus (iNPH) patients. We also find that Kidins220 deficient mice develop ventriculomegaly accompanied by water dyshomeostasis and loss of AQP4 in the brain ventricular ependymal layer and astrocytes. Kidins220 is a known cargo of the SNX27-retromer, a complex that redirects endocytosed plasma membrane proteins (cargos) back to the cell surface, thus avoiding their targeting to lysosomes for degradation. Mechanistically, we show that AQP4 is a novel cargo of the SNX27-retromer and that Kidins220 deficiency promotes a striking and unexpected downregulation of the SNX27-retromer that results in AQP4 lysosomal degradation. Accordingly, SNX27 silencing decreases AQP4 levels in wild-type astrocytes whereas SNX27 overexpression restores AQP4 content in Kidins220 deficient astrocytes. Together our data suggest that the KIDINS220-SNX27-retromer-AQP4 pathway is involved in human ventriculomegaly and open novel therapeutic perspectives."
+    },
+    {
+      "pmid": "35011709",
+      "title": "Endosomal Recycling Defects and Neurodevelopmental Disorders.",
+      "authors": [
+        "Saitoh S"
+      ],
+      "year": "2022",
+      "journal": "Cells",
+      "doi": "10.3390/cells11010148",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ],
+      "mesh": [
+        "Animals",
+        "Disease Models, Animal",
+        "Endosomes",
+        "Humans",
+        "Mice",
+        "Neurodevelopmental Disorders",
+        "Protein Transport"
+      ],
+      "abstract": "The quality and quantity of membrane proteins are precisely and dynamically maintained through an endosomal recycling process. This endosomal recycling is executed by two protein complexes: retromer and recently identified retriever. Defects in the function of retromer or retriever cause dysregulation of many membrane proteins and result in several human disorders, including neurodegenerative disorders such as Alzheimer's disease and Parkinson's disease. Recently, neurodevelopmental disorders caused by pathogenic variants in genes associated with retriever were identified. This review focuses on the two recycling complexes and discuss their biological and developmental roles and the consequences of defects in endosomal recycling, especially in the nervous system. We also discuss future perspectives of a possible relationship of the dysfunction of retromer and retriever with neurodevelopmental disorders."
+    }
+  ]
+}

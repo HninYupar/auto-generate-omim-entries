@@ -1,0 +1,61 @@
+{
+  "id": "r68",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"emerin mutation\"[tiab] OR \"EMD mutation\"[tiab] OR \"emerin variants\"[tiab]) AND (\"dilated cardiomyopathy\"[tiab] OR \"X-linked cardiomyopathy\"[tiab])",
+    "max_results": 50,
+    "sort": "date"
+  },
+  "summary": "4 PubMed hits for '(\"emerin mutation\"[tiab] OR \"EMD mutation\"[tiab] OR \"emerin variants\"[tiab]) AND (\"dilated cardiomyopathy\"[tiab] OR \"X-linked cardiomyopathy\"[tiab])'; showing 4 (PubMed read it as: (\"emerin mutation\"[Title/Abstract] OR \"EMD mutation\"[Title/Abstract]) AND (\"dilated cardiomyopathy\"[Title/Abstract] OR \"X-linked cardiomyopathy\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "17117676",
+      "title": "[Clinical, genealogical and molecular genetic study of Emery-Dreifuss muscular dystrophy].",
+      "first_author": "Rudenskaia GE",
+      "year": "2006",
+      "journal": "Zh Nevrol Psikhiatr Im S S Korsakova",
+      "doi": "",
+      "pubtype": [
+        "English Abstract",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24997722",
+      "title": "Whole exome sequencing identifies a novel EMD mutation in a Chinese family with dilated cardiomyopathy.",
+      "first_author": "Zhang M",
+      "year": "2014",
+      "journal": "BMC Med Genet",
+      "doi": "10.1186/1471-2350-15-77",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "30506906",
+      "title": "A novel EMD mutation in a Chinese family with initial diagnosis of conduction cardiomyopathy.",
+      "first_author": "Zhou J",
+      "year": "2019",
+      "journal": "Brain Behav",
+      "doi": "10.1002/brb3.1167",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32755394",
+      "title": "Cardiac Emerinopathy: A Nonsyndromic Nuclear Envelopathy With Increased Risk of Thromboembolic Stroke Due to Progressive Atrial Standstill and Left Ventricular Noncompaction.",
+      "first_author": "Ishikawa T",
+      "year": "2020",
+      "journal": "Circ Arrhythm Electrophysiol",
+      "doi": "10.1161/CIRCEP.120.008712",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

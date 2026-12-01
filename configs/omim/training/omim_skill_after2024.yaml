@@ -65,15 +65,24 @@ params:
     timeout: 600
 
   # --- OMIM-specific ---
-  # No web: a web search can land on omim.org, the answer key. The PubMed
-  # probes are the solver's only tools; `probes: []` drops run_shell too.
+  # Tools. `probes:` lists only the generic tools any benchmark can use
+  # (web_search, web_fetch, run_shell, run_python); `[]` turns all of them off.
+  # The PubMed tools are NOT attached here. The OMIM benchmark attaches them
+  # itself, in Omim.probes() in sheldon/benchmarks/omim.py: pubmed_search,
+  # pubmed_fetch and related_papers. sheldon/runner.py adds the benchmark's
+  # tools first, then whatever `probes:` names, so with `[]` the solver gets
+  # the three PubMed tools and nothing else.
+  # Do not list the PubMed tools here: they are not in the generic tool list
+  # (the run fails with "unknown probe"), and results from tools named here
+  # are left out of the evidence the final answer is written from.
+  # No web and no shell: either could reach omim.org, the answer key.
   web_tools: false
   probes: []
   offer_tools: true
   network_jail: false        # omim has no jail (and macOS has no bubblewrap)
   benchmark_opts:
     gene_hint: true          # as in the earlier OMIM runs; false hides the gene
-    prompt: baseline         # the disease and "find relevant papers"; no definition of relevant, no advice
+    prompt: minimal          # disease + "report patients or establish its genetic cause"; no search advice (same as runs/important_runs)
 
   # --- skills ---
   skills: [test-after-2024]    # folders under skills/, each with a SKILL.md

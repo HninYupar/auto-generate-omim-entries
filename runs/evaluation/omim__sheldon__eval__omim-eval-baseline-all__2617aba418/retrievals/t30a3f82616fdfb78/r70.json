@@ -1,0 +1,48 @@
+{
+  "id": "r70",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "MAX[tiab] AND \"pituitary gigantism\"[tiab]",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "3 PubMed hits for 'MAX[tiab] AND \"pituitary gigantism\"[tiab]'; showing 3 (PubMed read it as: \"MAX\"[Title/Abstract] AND \"pituitary gigantism\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41965096",
+      "title": "Genetics of familial acromegaly and pituitary gigantism.",
+      "first_author": "De Sousa SMC",
+      "year": "2026",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/clinem/dgag151",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "42496072",
+      "title": "Phase 1 Study of Paltusotine, a Novel Oral Once\u2011Daily, Nonpeptide Selective Somatostatin Receptor 2 Agonist, in Healthy Japanese Adults.",
+      "first_author": "Otsuka F",
+      "year": "2026",
+      "journal": "Clin Pharmacol Drug Dev",
+      "doi": "10.1002/cpdd.70085",
+      "pubtype": [
+        "Journal Article",
+        "Clinical Trial, Phase I"
+      ]
+    },
+    {
+      "pmid": "39934510",
+      "title": "Expanding the phenotype of multiple endocrine neoplasia type 5 (MEN5): Pituitary gigantism, myelolipoma and familial pheochromocytoma due to a germline pathogenic MAX variant.",
+      "first_author": "Haider A",
+      "year": "2025",
+      "journal": "Endocrine",
+      "doi": "10.1007/s12020-025-04186-y",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

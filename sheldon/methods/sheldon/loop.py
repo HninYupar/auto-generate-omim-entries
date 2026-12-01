@@ -130,6 +130,10 @@ class Sheldon(Method):
             if not done:
                 usage += await stages.plan(run)
                 await candidate_analysis.measure_seed(run)
+            # `skills_mode: select`: the task picks its skills from the library
+            # before any round. Outside the `done` check so a resumed task,
+            # whose restored state carries no choice, still makes one.
+            usage += await stages.choose_skills(run)
             cap = ctx.budget.max_rounds or int(self.param("rounds", 6))
             round_costs: list[float] = []
             for round_i in range(done + 1, done + cap + 1):

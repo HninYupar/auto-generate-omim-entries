@@ -1,0 +1,38 @@
+{
+  "id": "r65",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(TUBB3[tiab] AND (ophthalmoplegia[tiab] OR \"eye movement\"[tiab]) AND (anosmia[tiab] OR \"developmental delay\"[tiab] OR Kallmann[tiab]))",
+    "max_results": 25,
+    "sort": "date"
+  },
+  "summary": "2 PubMed hits for '(TUBB3[tiab] AND (ophthalmoplegia[tiab] OR \"eye movement\"[tiab]) AND (anosmia[tiab] OR \"developmental delay\"[tiab] OR Kallmann[tiab]))'; showing 2 (PubMed read it as: \"TUBB3\"[Title/Abstract] AND (\"ophthalmoplegia\"[Title/Abstract] OR \"eye movement\"[Title/Abstract]) AND (\"anosmia\"[Title/Abstract] OR \"developmental delay\"[Title/Abstract] OR \"Kallmann\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "34652576",
+      "title": "TUBB3 Arg262His causes a recognizable syndrome including CFEOM3, facial palsy, joint contractures, and early-onset peripheral neuropathy.",
+      "first_author": "Whitman MC",
+      "year": "2021",
+      "journal": "Hum Genet",
+      "doi": "10.1007/s00439-021-02379-9",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24715754",
+      "title": "A novel de novo KIF21A mutation in a patient with congenital fibrosis of the extraocular muscles and M\u00f6bius syndrome.",
+      "first_author": "Ali Z",
+      "year": "2014",
+      "journal": "Mol Vis",
+      "doi": "",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td304dadc05a3f543--candidate_analysis.batch.1--32c72a
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22f19-dacc-7863-acd5-29dbc0800d92
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: DAMSEH-DANSON NEURODEVELOPMENTAL DISORDER
+Symbol: DADAND
+Phenotype MIM number: 621591
+Gene: SNX27
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills for this stage**
+
+For the `comparative_analysis` stage you chose these skills: apply them here.
+Any other skill shown earlier in this conversation was chosen for a different stage: do not apply it here.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**What counts.** A paper belongs in the literature of a disease if it does any of these:
+- reports one or more patients with the disease, including in a case report, a family study, or a larger sequencing or cohort study in which affected patients appear, even when the title names neither the gene nor the disease;
+- establishes or supports the cause of the disease, including functional, cellular or animal-model studies of the gene or its variants that bear on the disease;
+- describes or reviews the disease, its features, or its range of presentations.
+
+**Write the criteria first.** Before judging any paper, restate these criteria for this task in your own words. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Screen inclusively.** Judge each candidate on its title, abstract and record. When a paper plausibly meets a criterion, include it; when you are unsure, look again rather than leaving it out by default, and include it if it still plausibly qualifies. Exclude a paper only on clear evidence that it is about something else: a different disorder, or a topic unrelated to this disease. A paper that covers several genes or conditions is included if it covers this one. A paper that describes this disease under an older or different name is included. Record one line of why for each decision.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a paper that was judged include because it seems minor, indirect or old, and do not add one that was not checked.
+
+### Skill: rare-disease-genetics
+
+Use whichever part fits the stage you are in.
+
+**What the literature on a genetic disease consists of.** It is usually several kinds of paper, and a search tuned to one kind misses the others:
+- the first report(s) of affected patients with variants in the gene, often one or a few families;
+- later case reports, family studies and cohort studies that confirm it and widen the phenotype;
+- large sequencing studies of a patient group (exome or genome studies of a clinical population) in which the first or further patients appear, often with neither the gene nor the disease in the title;
+- functional, cellular and animal-model studies of the gene or its variants, including ones published before any patient was described;
+- reviews and overviews of the disease or of the group of disorders it belongs to.
+
+**Names vary.** A disease is often described before it has its current name, or only by its gene and main features ("biallelic variants in GENE cause ..."), and eponymous names rarely appear in the papers. Search by gene plus phenotype words, not only by the disease name. Genes have former symbols, aliases and protein names; include them. Variant notation (c. and p. changes) and terms for inheritance (de novo, biallelic, homozygous, compound heterozygous, dominant, X-linked, somatic) are useful search terms.
+
+**One gene can cause distinct disorders.** The same gene may cause different conditions depending on inheritance, the kind of variant or the part of the protein affected; numbered or lettered series of a disease name often mark such differences. Work out early which disorder the task concerns: its inheritance, typical onset and main features. Then tell two cases apart:
+- a paper about a distinct disorder of the same gene (different inheritance or a clearly different condition) does not belong;
+- a paper about this disorder under an older or different name, or as part of a broader spectrum that includes it, does belong.
+
+**New diseases have short literatures.** A recently described disorder may rest on one or two papers. Make sure the founding paper is found, then check for later reports before concluding there are none.
+
+**Observation regions**
+
+7 of 10 regions (room for more)
+- axis `evidence type`  [3 regions, 10 observations]
+  - `founding_case_report`: First or key patient reports, including families/case series describing affected individuals with SNX27 variants and clinical features.  [5 observations]
+  - `later_spectrum_or_review`: Subsequent reports, broader cohorts, and review articles that expand the phenotype or summarize SNX27-related neurodevelopmental disorder.  [5 observations]
+  - `genotype_phenotype_tables`: Tables, abstracts, or indexed records that explicitly list variants, zygosity, inheritance, and patient phenotypes in the clinical SNX27 papers.  [0 observations]
+- axis `citation network`  [2 regions, 4 observations]
+  - `seed_and_chase`: PubMed records reachable by chaining cited-by, similar articles, and reference lists from the founding SNX27 patient paper and later family papers.  [3 observations]
+  - `paper_chains`: Chains linking the founding SNX27 paper to later follow-up reports via cited-by, references, and similar-article relationships.  [1 observations]
+- axis `paper type`  [1 regions, 3 observations]
+  - `patient_reports_vs_reviews`: Separate patient case/family reports from review articles and mechanistic studies, using title/abstract and indexing to exclude non-patient pathway literature.  [3 observations]
+- axis `naming and indexing`  [1 regions, 1 observations]
+  - `synonym_and_mim_crosswalk`: PubMed titles, abstracts, MeSH terms, and related records that expose older names, synonym phrases, or MIM-linked terminology for the disorder.  [1 observations]
+
+**Hypotheses**
+
+- [h1] Biallelic or otherwise deleterious SNX27 variants are the direct genetic cause of a recognisable neurodevelopmental disorder with seizures, developmental delay, and brain abnormalities.  (tested, region `loss_of_function`)
+  - rationale: Recent PubMed results include patient-focused papers explicitly labeled SNX27-related neurodevelopmental disorder and a prior variant report with seizures/developmental delay, suggesting a direct monogenic condition rather than a nonspecific pathway association.
+  - evidence: 7 supporting, 0 refuting
+  - local test notes: Applied fixed inclusion criteria: include papers reporting SNX27-affected patients, supporting causal SNX27 disease biology, or reviewing the disease/spectrum; exclude unrelated SNX27 pathway studies. Disease-name, gene/phenotype, inheritance-focused, and citation/similar-paper searches identified and screened three patient-focused papers: Damseh et al. 2015 (PMID 25894286), Parente et al. 2020 (PMID 31721175), and Shan et al. 2026 (PMID 41609011). Their titles, Human/phenotype/genotype indexing, and citation connections support a direct SNX27 neurodevelopmental disorder with seizures/developm
+- [h2] Published human disease papers for DADAND are limited to a small number of case reports/family studies, with later papers largely extending the same SNX27 patient spectrum rather than establishing a separate mechanism or distinct syndrome.  (tested, region `founding_case_report`)
+  - rationale: The search results point to a narrow literature: one older clinical genetics report and a newer family series plus review-type articles, indicating a compact literature that likely clusters around the same disorder entity.
+  - evidence: 9 supporting, 0 refuting
+  - local test notes: Citation chasing from the 2015 founding report and 2020 follow-up, plus independent gene/phenotype and disease-name searches, converged on a compact patient literature: 2015 founding infantile myoclonic epilepsy/neurodegeneration report, 2020 variants with seizures/developmental delay/behavioral and brain abnormalities, and 2026 novel-family spectrum extension. The 2022 endosomal-recycling review (PMID 35011709) is contextual rather than a separate patient mechanism. Saturating searches added unrelated cellular, cancer, intestinal, or pathway papers, not additional DADAND patient reports.
+- [h3] SNX27-related disease should be captured as a small citation-linked clinical literature centered on one founding report and a small number of later family/spectrum papers, rather than a broad collection of independent syndromic entities.  (tested, region `literature_scope`)
+  - rationale: This is testable by citation chasing and by counting distinct patient reports that actually describe affected individuals with SNX27 variants. It would be false if PubMed revealed several additional independent case series or a separate syndrome using different terminology.
+  - evidence: 6 supporting, 0 refuting
+  - local test notes: Screened PubMed disease-name, SNX27-plus-neurodevelopmental/phenotype, and variant/inheritance queries, then chased cited-by, similar, and reference links from the founding paper. The included patient/genetic-cause literature is PMID 25894286 (Damseh 2015; founding SNX27 defect with infantile myoclonic epilepsy/neurodegeneration), PMID 31721175 (Parente 2020; SNX27 variants with seizures, developmental delay, behavioral and brain findings), and PMID 41609011 (Shan 2026; new affected families and expanded genotype/phenotype). Citation chasing added no further SNX27 patient report. Done.
+- [h4] Published papers on DADAND are likely to include mechanistic retromer/endosomal recycling discussion, but the human disease itself is caused by deleterious SNX27 variants and not by a broader, separate pathway entity.  (tested, region `pathway_extension`)
+  - rationale: This can be tested by checking whether the patient papers themselves identify SNX27 variants and whether broader pathway papers report the same patients or merely model biology. It would be false if the key human papers were actually about a different retromer gene or a distinct pathway disorder without SNX27 patient evidence.
+  - evidence: 6 supporting, 0 refuting
+  - local test notes: Checked the clinical papers against pathway-oriented retrievals and citation neighbors. The three included clinical papers explicitly concern SNX27 variants/defect in humans; their PubMed records include human, pedigree/genotype/mutation or developmental-disorder indexing. Retromer/endosomal-recycling papers and the review PMID 35011709 provide mechanistic context, while representative pathway studies (for example PMID 34251337 and PMID 38500791) are model/functional work rather than additional human DADAND cohorts. Done.
+- [h7] The patient literature for SNX27 extends beyond seizures and developmental delay to include a broader neurodevelopmental phenotype with neuroimaging, behavioral, motor, or other systemic features that define the disorder boundary.  (tested, region `beyond_nondevelopmental`)
+  - rationale: If later follow-up reports or tables list additional recurrent features, that broadens the recognized syndrome and helps identify which papers truly report the disease.
+  - evidence: 3 supporting, 0 refuting
+  - local test notes: Checked the clinical-paper records and phenotype-oriented search/citation paths. The 2020 patient paper explicitly reports behavioral disturbance and subcortical brain abnormalities alongside seizures and developmental delay; the founding 2015 title includes neurodegeneration; the 2026 family study explicitly characterizes genotypic and phenotypic spectrum. Generic SNX27 mechanistic/animal papers retrieved (PMIDs 34251337, 34002021, 35338313) were screened out because their records do not establish DADAND patient reports. Done.
+- [h8] The disorder was first reported under variant clinical descriptions and only later acquired the DADAND / SNX27-related neurodevelopmental disorder naming, so PubMed retrieval depends on older phenotype-based terminology as well as current disease names.  (tested, region `founding_vs_followup_naming`)
+  - rationale: This is testable because the founding paper may not use the current disease name, while later papers may; finding both naming patterns would explain why disease-name searches are noisy and clarify the publication trail.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: Applied fixed inclusion criteria: include papers reporting SNX27-affected patients, establishing/supporting disease causation, or describing/reviewing this clinical disorder; exclude generic SNX27 pathway/animal papers without DADAND patients. Disease-name, phenotype/gene, and citation searches identified and PubMed-checked three included patient papers: Damseh et al. 2015 (PMID 25894286), Parente et al. 2020 (PMID 31721175), and Shan et al. 2026 (PMID 41609011). The current name appears only in the later paper; founding and intermediate reports use phenotype-based titles. Done.
+
+**Observations so far**
+
+- [o1] The key founding patient report is Damseh et al., 2015, “A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.” Its PubMed record is indexed for Humans, infants, mutation, pedigree, myoclonic epilepsy, neurodegenerative diseases, and sorting nexins. Similar-paper retrieval links it directly to the later 2020 SNX27 patient paper.  [region `founding_case_report`, sources 25894286]
+  - supports h1: A human mutation/pedigree report explicitly connects SNX27 defect with infantile epilepsy and neurodegeneration, supporting direct disease causation.
+  - supports h2: It supplies the early/founding case-family anchor of the small patient literature.
+- [o2] Parente et al., 2020, reports SNX27 variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities; the PubMed record is indexed for Humans, developmental disabilities, seizures, brain diseases, and myoclonic epilepsies. It is retrieved as similar to the 2015 founding report and is cited by the 2026 family-spectrum paper.  [region `founding_case_report`, sources 31721175]
+  - supports h1: The reported phenotype directly matches the proposed recognizable SNX27 neurodevelopmental disorder and extends the genetic association beyond the founding report.
+  - supports h2: This is a follow-up clinical genetics report in the same SNX27 epilepsy/developmental-delay spectrum, not evidence of a separate syndrome.
+- [o3] Shan et al., 2026, “Novel Variants Identified in Families With SNX27-Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum,” is indexed for Humans, pedigree, genotype, phenotype, neurodevelopmental disorders, missense and frameshift mutation. Citation retrieval shows it cites both the 2015 report and the 2020 report.  [region `later_spectrum_or_review`, sources 41609011, 25894286, 31721175]
+  - supports h1: New familial SNX27 variants with genotype/phenotype characterization independently reinforce a direct monogenic neurodevelopmental disorder.
+  - supports h2: Its stated purpose is spectrum characterization and its citations connect it to the same two earlier SNX27 patient reports.
+- [o4] Independent broad gene/phenotype and inheritance searches, plus similar-paper and cited-by retrievals from all three patient papers, added no other clearly relevant human DADAND patient report. Retrieved SNX27 items outside these records were primarily cellular/pathway, intestinal, cancer, or unrelated neurodevelopmental papers. The 2022 review “Endosomal Recycling Defects and Neurodevelopmental Disorders” provides pathway context but is not a new SNX27 patient series.  [region `later_spectrum_or_review`, sources 35011709, 25894286, 31721175, 41609011]
+  - neutral h1: The negative retrieval finding does not weaken the direct clinical evidence, but it does not independently establish variant pathogenicity.
+  - supports h2: Convergent searches and citation chasing support that the published human disease literature is small and centered on the same SNX27 spectrum.
+- [o5] I compared a phenotype-focused SNX27 search with a broad functional/pathway search. The phenotype search retrieved the 2015 SNX27 epilepsy/neurodegeneration report and 2026 SNX27-family spectrum paper, whereas the broad functional search returned many trafficking, viral, cell, and animal studies. The latter do not report DADAND patients by their titles or PubMed records.  [region `founding_case_report`, sources 25894286, 41609011, 31541095, 35417450, 35022217, 31775031]
+  - supports h1: The disease-specific phenotype retrieval concentrates on human SNX27 patient papers rather than nonspecific pathway associations.
+  - supports h2: The comparison distinguishes a small patient-report set from a much larger but non-DADAND functional literature.
+- [o6] I screened the closest apparently relevant non-patient records: the Kidins220 paper attributes ventriculomegaly to Kidins220 deficiency through SNX27-retromer/AQP4, and the astrocyte paper concerns intellectual disability biology; both are indexed with animal/cellular terms and do not identify SNX27-variant DADAND families. The 2022 endosomal-recycling review is a general review, not a patient report. These are excluded from the disease inclusion list under the fixed criteria.  [region `later_spectrum_or_review`, sources 34002021, 35338313, 35011709]
+  - neutral h1: They offer biologic context for SNX27-related neural function but do not independently establish the human SNX27 disorder.
+  - supports h2: Potentially confounding literature represents mechanisms in other conditions or general reviews, not separate DADAND patient syndromes.
+- [o7] The three included human records form a chronological and citation-linked clinical chain: Damseh et al. 2015 reports SNX27 defect with infantile myoclonic epilepsy/neurodegeneration; Parente et al. 2020 reports SNX27 variants with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities; Shan et al. 2026 reports new families and explicitly characterizes the SNX27-related neurodevelopmental genotype/phenotype spectrum. The 2026 paper cites the earlier reports.  [region `later_spectrum_or_review`, sources 25894286, 31721175, 41609011]
+  - supports h1: Repeated human variant reports associate SNX27 with the predicted recognizable neurodevelopmental phenotype, including seizures and brain abnormalities.
+  - supports h2: The later paper explicitly extends genotype/phenotype spectrum and cites the two earlier reports, favoring one evolving disorder literature over a distinct syndrome.
+- [o8] The founding clinical paper is Damseh et al., 2015, “A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.” Its PubMed record is indexed for Humans, Pedigree, Mutation, infant/newborn patients, myoclonic epilepsy, neurodegeneration, and Sorting Nexins, supporting a human SNX27 genetic disease rather than a pathway-only association.  [region `founding_case_report`, sources 25894286]
+  - supports h3: Identifies the expected founding SNX27 patient report.
+  - supports h4: Directly ties human disease to an SNX27 defect while framing its retromer biology.
+- [o9] Two later clinical reports were retrieved and screened: Parente et al., 2020 reports SNX27 variants with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities; Shan et al., 2026 reports novel SNX27 variants in families and expanded genotype/phenotype. Both records are human clinical/genetic papers, not distinct named pathway disorders.  [region `later_spectrum_or_review`, sources 31721175, 41609011]
+  - supports h3: The later literature is a small sequence of phenotype/family expansion papers.
+  - supports h4: Later patient evidence remains specifically centered on SNX27 variants.
+- [o10] Citation chasing from the 2015 founding report retrieved the 2020 and 2026 clinical papers among similar/citing records. Its cited-by list otherwise contained mechanistic, cancer, and general pathway papers; chasing the 2020 report likewise identified the 2026 family paper but no additional SNX27 patient series. The 2026 paper’s similar-record list returned the 2020 paper.  [region `seed_and_chase`, sources 25894286, 31721175, 41609011, 36612066, 35338313, 38500791, 41260570]
+  - supports h3: The patient literature forms a small citation-linked cluster around the founding report, with no separate clinical series found by the network checks.
+  - supports h4: The network distinguishes a small human SNX27 clinical cluster from much broader pathway biology.
+- [o11] Screening separated patient reports from pathway-only literature. PMID 35011709 is a review of endosomal recycling defects and neurodevelopmental disorders; PMID 34251337 is synaptic trafficking work and PMID 38500791 is a trans-species behavioral study. These support mechanistic retromer/endosomal-recycling context but do not report additional DADAND patients. Disease-name searching was noisy (DADAND did not reliably retrieve the disease), whereas gene-plus-phenotype searching retrieved all three clinical papers.  [region `patient_reports_vs_reviews`, sources 35011709, 34251337, 38500791, 25894286, 31721175, 41609011]
+  - supports h3: Most SNX27 retrievals are nonclinical biology, leaving a compact patient-report set rather than many independent syndromes.
+  - supports h4: Mechanistic pathway papers are contextual rather than evidence for a separate pathway entity; the human papers retain SNX27 as the causal focus.
+- [o12] Re-fetched and compared the three clinical records with pathway/context records under fixed criteria: include human SNX27 patient/family reports or disease-focused causal support; exclude papers clearly centered on another gene/model or general pathway biology. PMIDs 25894286, 31721175, and 41609011 are human clinical/genetic records with titles and indexing for SNX27 defect/variants, mutation or genotype/pedigree, and epilepsy, developmental/neurodevelopmental, or brain phenotypes. PMID 34002021 instead identifies Kidins220 deficiency, and PMID 35011709 is explicitly a general review.  [region `patient_reports_vs_reviews`, sources 25894286, 31721175, 41609011, 34002021, 35011709]
+  - supports h1: Across three independent human records, SNX27 variants/defect co-occur with the predicted recognizable neurodevelopmental phenotype.
+  - supports h2: The qualifying records are a small set of patient/family-spectrum papers, while close pathway records are not separate DADAND reports.
+  - supports h3: Direct screening leaves three SNX27 clinical papers rather than a broad collection of syndromic entities.
+  - supports h4: The direct human records identify SNX27, whereas the general retromer review and Kidins220 model provide context rather than an alternative human causal entity.
+- [o13] I compared the chronology and citation findings already retrieved: the 2015 Damseh patient report (25894286) is the founding SNX27 defect report; the 2020 Parente variant report (31721175) is its PubMed similar-paper neighbor; and the 2026 Shan family-spectrum report (41609011) is in the founding paper's cited-by set, cites the earlier reports, and is returned as similar to the 2020 record. Citation neighbors otherwise included broad mechanistic/cancer/model work, not another SNX27 patient series.  [region `seed_and_chase`, sources 25894286, 31721175, 41609011, 36612066, 35338313, 38500791, 41260570]
+  - supports h1: The clinical chain repeatedly connects SNX27 variants/defect to the same neurological phenotype spectrum.
+  - supports h2: The network shows later work extending the founding clinical observation rather than establishing a separate mechanism or syndrome.
+  - supports h3: The observed topology is a small, citation-linked clinical cluster centered on the 2015 report.
+  - supports h4: Nonclinical citation neighbors separate retromer/SNX27 biology from the SNX27-variant human disease evidence.
+- [o14] A current-name PubMed title/abstract search for DADAND, Damseh-Danson, and SNX27-related neurodevelopmental disorder returned only three unrelated acronym matches, whereas the phenotype-based query "infantile myoclonic epilepsy" AND SNX27 returned the 2015 founding clinical paper, titled "A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration."  [region `synonym_and_mim_crosswalk`, sources 25894286]
+  - supports h8: The founding paper is retrieved by its older phenotype description rather than the current disorder name, and disease-name searching is noisy.
+- [o15] PubMed fetch confirmed the 2015 Damseh et al. paper is a human pedigree/mutation clinical report indexed for myoclonic epilepsy, neurodegenerative diseases, infants, and sorting nexins. Its title uses neither DADAND nor SNX27-related neurodevelopmental disorder terminology.  [region `founding_case_report`, sources 25894286]
+  - supports h8: It establishes a phenotype-based, pre-current-name founding description.
+  - supports h7: Neurodegeneration in the founding clinical description extends the syndrome beyond seizures and developmental delay.
+- [o16] The PubMed similar-article path from the founding paper reached Parente et al. 2020, "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities." This is a clinical SNX27-variant paper and directly names behavioral and neuroimaging features.  [region `seed_and_chase`, sources 25894286, 31721175]
+  - supports h8: The intermediate report still uses a gene-plus-phenotype title rather than the current DADAND label.
+  - supports h7: Behavioral disturbance and subcortical brain abnormalities directly demonstrate a broader clinical boundary.
+- [o17] Citation chasing from both the 2015 and 2020 clinical papers identified Shan et al. 2026, "Novel Variants Identified in Families With SNX27-Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum." PubMed indexes it for human pedigrees, genotype, phenotype, frameshift and missense mutation, and neurodevelopmental disorders.  [region `paper_chains`, sources 25894286, 31721175, 41609011]
+  - supports h8: A later follow-up uses the modern SNX27-related neurodevelopmental-disorder naming, contrasting with the earlier phenotype titles.
+  - supports h7: Its family-based genotype/phenotype-spectrum focus supports broader clinical characterization beyond the initial seizure/developmental presentation.
+- [o18] Potentially confounding SNX27 results were screened: AMPA-trafficking (PMID 34251337), Kidins220/ventriculomegaly (PMID 34002021), and astrocyte metabolism/intellectual disability (PMID 35338313) are mechanistic/animal-context papers by title, indexing, and abstract records, not DADAND patient reports. The review PMID 35011709 is a broad endosomal-recycling review rather than a disease-specific patient report.  [region `patient_reports_vs_reviews`, sources 34251337, 34002021, 35338313, 35011709]
+  - neutral h8: These exclusions establish precision but do not bear on historical disease naming.
+  - neutral h7: They do not supply SNX27/DADAND patient phenotypes and therefore cannot establish syndrome boundaries.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.48 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m comparing the clinical chain against the broader SNX27 record, with the same inclusion rule: human SNX27 patient/family evidence counts; generic pathway biology does not.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_search(query='SNX27[tiab] AND (variant*[tiab] OR defect[tiab] OR mutation*[tiab] OR famil*[tiab] OR patient*[tiab])',max_results=50,sort='relevance'))
+print(s.related_papers(pmid='41609011',relation='similar',max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td304dadc05a3f543--candidate_analysis.batch.1--32c72a
+ succeeded in 2224ms:
+67 PubMed hits for 'SNX27[tiab] AND (variant*[tiab] OR defect[tiab] OR mutation*[tiab] OR famil*[tiab] OR patient*[tiab])'; showing 50 (PubMed read it as: "SNX27"[Title/Abstract] AND ("variant*"[Title/Abstract] OR "defect"[Title/Abstract] OR "mutation*"[Title/Abstract] OR "famil*"[Title/Abstract] OR "patient*"[Title/Abstract]))
+{"pmid": "37386831", "title": "Circ-SNX27 sponging miR-375/RPN1 axis contributes to hepatocellular carcinoma progression.", "first_author": "Zheng C", "year": "2023", "journal": "Korean J Physiol Pharmacol", "doi": "10.4196/kjpp.2023.27.4.333", "pubtype": ["Journal Article"]}
+{"pmid": "34315543", "title": "SNX27-driven membrane localisation of OTULIN antagonises linear ubiquitination and NF-\u03baB signalling activation.", "first_author": "Shi R", "year": "2021", "journal": "Cell Biosci", "doi": "10.1186/s13578-021-00659-5", "pubtype": ["Journal Article"]}
+{"pmid": "36612066", "title": "Endosomal Sorting Protein SNX27 and Its Emerging Roles in Human Cancers.", "first_author": "Deb S", "year": "2022", "journal": "Cancers (Basel)", "doi": "10.3390/cancers15010070", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "39116126", "title": "Structural basis for coupling of the WASH subunit FAM21 with the endosomal SNX27-Retromer complex.", "first_author": "Guo Q", "year": "2024", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.2405041121", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "39636867", "title": "Endo-IP and lyso-IP toolkit for endolysosomal profiling of human-induced neurons.", "first_author": "Hundley FV", "year": "2024", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.2419079121", "pubtype": ["Journal Article"]}
+99 'similar' links for PMID 41609011; showing 30
+{"pmid": "41387281", "title": "Novel RORA Variants Reveal Genotype-Phenotype Diversity and Variable Expressivity in Neurodevelopmental Disorders.", "first_author": "Unsel-Bolat G", "year": "2026", "journal": "Clin Genet", "doi": "10.1111/cge.70120", "pubtype": ["Journal Article"]}
+{"pmid": "31721175", "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.", "first_author": "Parente DJ", "year": "2020", "journal": "Clin Genet", "doi": "10.1111/cge.13675", "pubtype": ["Journal Article"]}
+{"pmid": "40576023", "title": "ELFN1 deficiency: The mechanistic basis and phenotypic spectrum of a neurodevelopmental disorder with epilepsy.", "first_author": "Dore R", "year": "2025", "journal": "Genet Med", "doi": "10.1016/j.gim.2025.101506", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"]}
+{"pmid": "42510805", "title": "PURA-Related Neurodevelopmental Disorder: Insight from Eight New Cases.", "first_author": "Madej-Pilarczyk A", "year": "2026", "journal": "Genes (Basel)", "doi": "10.3390/genes17070765", "pubtype": ["Journal Article", "Case Reports", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40465813", "title": "Cat Eye Syndrome (Schmid-Fraccaro Syndrome).", "first_author": "Firn K", "year": "2025", "journal": "", "doi": "", "pubtype": ["Study Guide"]}
+
+codex
+{"observations":[{"content":"I reran a broad SNX27 plus variant/defect/mutation/family/patient title-abstract query and compared its returned records with the clinical inclusion set. The displayed high-relevance records were cancer, signalling, structural, and cell-profiling studies (PMIDs 37386831, 34315543, 36612066, 39116126, 39636867), not SNX27-variant DADAND patient reports. Thus this broad query is nonspecific and does not add a competing human syndrome; the three previously screened clinical papers remain the qualifying human set.","region":"patient_reports_vs_reviews","sources":["37386831","34315543","36612066","39116126","39636867","25894286","31721175","41609011"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"The query confirms broad pathway noise but does not independently test causality beyond the existing patient records."},{"hypothesis":"h2","relation":"supports","why":"The comparison separates a small human clinical set from abundant non-patient SNX27 literature."},{"hypothesis":"h3","relation":"supports","why":"No additional independent SNX27 patient entity emerged from the deliberately broad variant-oriented retrieval."},{"hypothesis":"h4","relation":"supports","why":"The competing records concern pathway, cancer, or structural biology rather than an alternative human SNX27 disease."}]},{"content":"I checked PubMed similar articles for the latest family-spectrum paper (PMID 41609011). Its SNX27-specific clinical neighbor is Parente et al. 2020 (PMID 31721175); the other returned neighbors are clinical papers on different genes/disorders (for example RORA, ELFN1, PURA, and cat-eye syndrome), rather than additional SNX27 patient series. This independently reproduces the 2020-to-2026 clinical link from the later paper outward.","region":"seed_and_chase","sources":["41609011","31721175","41387281","40576023","42510805","40465813"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The latest SNX27 family-spectrum record is clinically linked to the prior SNX27 variant report with the characteristic phenotype."},{"hypothesis":"h2","relation":"supports","why":"The later paper connects back to the same SNX27 clinical spectrum, while alternative similar records are clearly different disorders."},{"hypothesis":"h3","relation":"supports","why":"The reciprocal similarity evidence favors one small linked SNX27 literature rather than several independent syndromic entities."},{"hypothesis":"h7","relation":"neutral","why":"This network check establishes literature linkage, not additional phenotype features beyond those already recorded."},{"hypothesis":"h8","relation":"supports","why":"It connects the modernly named 2026 SNX27-related disorder paper to the older phenotype-titled 2020 report."}]}],"summary":"The comparative checks favor the compatible clinical-literature claims h1–h4: direct SNX27 patient evidence is concentrated in a small, citation-linked 2015→2020→2026 chain, whereas broad SNX27 retrieval mainly yields nonclinical biology or explicitly different disorders. The new checks do not distinguish h7 from h8 negatively; both remain supported by the established phenotype and naming chronology."}
+tokens used
+37,023
+{"observations":[{"content":"I reran a broad SNX27 plus variant/defect/mutation/family/patient title-abstract query and compared its returned records with the clinical inclusion set. The displayed high-relevance records were cancer, signalling, structural, and cell-profiling studies (PMIDs 37386831, 34315543, 36612066, 39116126, 39636867), not SNX27-variant DADAND patient reports. Thus this broad query is nonspecific and does not add a competing human syndrome; the three previously screened clinical papers remain the qualifying human set.","region":"patient_reports_vs_reviews","sources":["37386831","34315543","36612066","39116126","39636867","25894286","31721175","41609011"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"The query confirms broad pathway noise but does not independently test causality beyond the existing patient records."},{"hypothesis":"h2","relation":"supports","why":"The comparison separates a small human clinical set from abundant non-patient SNX27 literature."},{"hypothesis":"h3","relation":"supports","why":"No additional independent SNX27 patient entity emerged from the deliberately broad variant-oriented retrieval."},{"hypothesis":"h4","relation":"supports","why":"The competing records concern pathway, cancer, or structural biology rather than an alternative human SNX27 disease."}]},{"content":"I checked PubMed similar articles for the latest family-spectrum paper (PMID 41609011). Its SNX27-specific clinical neighbor is Parente et al. 2020 (PMID 31721175); the other returned neighbors are clinical papers on different genes/disorders (for example RORA, ELFN1, PURA, and cat-eye syndrome), rather than additional SNX27 patient series. This independently reproduces the 2020-to-2026 clinical link from the later paper outward.","region":"seed_and_chase","sources":["41609011","31721175","41387281","40576023","42510805","40465813"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The latest SNX27 family-spectrum record is clinically linked to the prior SNX27 variant report with the characteristic phenotype."},{"hypothesis":"h2","relation":"supports","why":"The later paper connects back to the same SNX27 clinical spectrum, while alternative similar records are clearly different disorders."},{"hypothesis":"h3","relation":"supports","why":"The reciprocal similarity evidence favors one small linked SNX27 literature rather than several independent syndromic entities."},{"hypothesis":"h7","relation":"neutral","why":"This network check establishes literature linkage, not additional phenotype features beyond those already recorded."},{"hypothesis":"h8","relation":"supports","why":"It connects the modernly named 2026 SNX27-related disorder paper to the older phenotype-titled 2020 report."}]}],"summary":"The comparative checks favor the compatible clinical-literature claims h1–h4: direct SNX27 patient evidence is concentrated in a small, citation-linked 2015→2020→2026 chain, whereas broad SNX27 retrieval mainly yields nonclinical biology or explicitly different disorders. The new checks do not distinguish h7 from h8 negatively; both remain supported by the established phenotype and naming chronology."}

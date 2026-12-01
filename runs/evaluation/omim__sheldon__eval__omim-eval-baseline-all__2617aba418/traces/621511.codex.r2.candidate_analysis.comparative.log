@@ -1,0 +1,175 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/taaebd20f042475f2--candidate_analysis.batch.1--9da729
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22e87-eff7-7c82-ae09-01a951ad59a9
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: LETHAL CONGENITAL CONTRACTURE SYNDROME 12
+Symbol: LCCS12
+Phenotype MIM number: 621511
+Gene: DST
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Observation regions**
+
+2 of 10 regions (room for more)
+- axis `evidence source`  [1 regions, 7 observations]
+  - `index paper and descendants`: PubMed-indexed primary reports, plus papers citing or related to the first definitive DST patient report(s).  [7 observations]
+- axis `phenotype labeling`  [1 regions, 3 observations]
+  - `name-and-synonym search`: PubMed records using the exact disease name, phenotype MIM number, gene symbol, and clinical synonyms such as arthrogryposis or fetal akinesia.  [3 observations]
+
+**Hypotheses**
+
+- [h2] DST first appeared in the literature as a different allelic neuromuscular disorder (e.g., hereditary sensory and autonomic neuropathy or neurogenic arthrogryposis), and LCCS12 may be a later reclassification or expanded phenotype rather than the original label.  (tested, unplaced)
+  - rationale: If true, the relevant literature may be split across older DST patient reports with different disease names and newer papers that connect DST to arthrogryposis or congenital myopathy.
+  - evidence: 6 supporting, 0 refuting
+  - local test notes: Checked the chronology and fetched direct records. PMID 22522446 reports four infants with a new lethal autonomic sensory neuropathy caused by dystonin mutation; PMID 32042917 describes HSAN-VI as arising from DST mutations and says its initial characterization was lethal sensory neuropathy. PMID 37431644 (2023) explicitly calls DST neurogenic arthrogryposis an enlargement of HSAN-VI spectrum.
+- [h4] A DST-associated lethal contracture syndrome, if it exists in PubMed, is likely indexed under an allelic DST neuromuscular phenotype rather than the LCCS12 name, with the key evidence split between HSAN-VI and neurogenic arthrogryposis reports.  (tested, region `DST-isoform mechanism`)
+  - rationale: This integrates the strongest signals from the prior round: exact LCCS12 searches were negative, but primary DST papers exist for lethal infantile HSAN and later fetal-onset arthrogryposis. A single allelic disease axis could explain both the phenotype and the naming mismatch.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: Checked exact LCCS12/MIM naming, DST contracture/fetal-akinesia literature, and the key primary patient papers. Edvardson et al. (PMID 22522446) reports four infants with a new lethal autonomic sensory neuropathy caused by DST; Capri et al. (PMID 37431644) reports DST-associated neurogenic arthrogryposis and explicitly places it in the HSAN-VI spectrum. The claim stands.
+- [h5] Published LCCS12/DST patient evidence is more likely to describe fetal-onset arthrogryposis or fetal akinesia with contractures than a classic postnatal neuropathy, and any lethal designation may be inferred from fetal loss or severe perinatal course rather than directly named as LCCS12.  (tested, region `contracture-spectrum relationship`)
+  - rationale: PubMed records retrieved so far emphasize reduced fetal movement, contractures, and arthrogryposis, while the lethal label is attached to earlier DST sensory neuropathy reports. This hypothesis asks whether the contracture presentation itself is the clinically relevant LCCS12 phenotype even if the exact label is absent.
+  - evidence: 3 supporting, 1 refuting
+  - local test notes: Checked the same primary reports against fetal-contracture versus neuropathy presentation. Capri et al. (PMID 37431644) directly defines AMC as contractures arising from reduced/absent fetal movement and identifies DST variants, while Edvardson et al. (PMID 22522446) documents a distinct lethal infantile autonomic-sensory neuropathy presentation. This supports a fetal-contracture LCCS12-relevant presentation but also establishes an important postnatal-neuropathy counterexample; no revision is warranted because the hypothesis is probabilistic and accommodates the naming split.
+
+**Observations so far**
+
+- [o1] Exact PubMed searches for "LCCS12" and "lethal congenital contracture syndrome 12"[tiab] returned zero records. Searching 621511 retrieved an unrelated 1978 PubMed UID rather than a phenotype record. Thus PubMed searching by the OMIM label/number alone does not retrieve a primary LCCS12 paper.  [region `name-and-synonym search`, sources pubmed_search:"LCCS12", pubmed_search:"lethal congenital contracture syndrome 12"[tiab], pubmed_search:621511]
+  - refutes h1: This contradicts the expectation that PubMed contains patient reports using the LCCS12 label, though it does not refute a DST-associated contracture phenotype published under another name.
+  - supports h2: The absent current label is consistent with the relevant literature being indexed under earlier/different phenotype names.
+- [o2] The direct primary report PMID 37431644 (Capri et al., 2023, Clinical Genetics), titled "DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy," is indexed with Dystonin, Arthrogryposis, Pregnancy, and HSAN. Its abstract defines AMC as multiple joint contractures resulting from reduced/absent fetal movement and states that whole-exome sequencing was used. This is the core patient/genetic-cause paper for DST-associated fetal-onset arthrogryposis, but its PubMed title/record uses neither LCCS12 nor lethal congenital contracture syndrome.  [region `index paper and descendants`, sources 37431644, pubmed_search:dystonin[tiab] AND (arthrogryposis[tiab] OR fetal[tiab] OR contracture*[tiab])]
+  - supports h1: It directly supports a DST-associated fetal-movement/contracture phenotype in a primary genetic report; it does not independently confirm the lethal LCCS12 designation.
+  - supports h2: The title explicitly frames neurogenic arthrogryposis as an expansion of HSAN-VI.
+- [o3] The earlier primary patient report PMID 22522446 (Edvardson et al., 2012, Annals of Neurology), "Hereditary sensory autonomic neuropathy caused by a mutation in dystonin," reports four infants with a new lethal autonomic sensory neuropathy. The later synthesis PMID 32042917 identifies DST as dystonin and states that HSAN-VI initially was characterized as a sensory neuropathy lethal in infancy. A DST+HSAN PubMed search also retrieves the later arthrogryposis paper (37431644), linking the labels across the literature.  [region `index paper and descendants`, sources 22522446, 32042917, pubmed_search:DST[tiab] AND "hereditary sensory autonomic neuropathy"[tiab]]
+  - neutral h1: This establishes lethal DST disease but not a contracture/arthrogryposis presentation or the LCCS12 label.
+  - supports h2: It establishes that DST was first reported in a distinct HSAN phenotype before the 2023 neurogenic-arthrogryposis expansion.
+- [o4] Citation follow-up from the 2023 arthrogryposis paper found three later citing papers: a 2025 fetal-akinesia review, a 2025 HSAN DST-family report, and a 2026 AMC review; no additional directly titled LCCS12/DST primary patient report appeared in the retrieved citation links. The 2026 congenital-myopathy paper (PMID 40497796) is another DST allelic-disorder report, but its title identifies congenital myopathy rather than LCCS12.  [region `index paper and descendants`, sources related_papers:37431644:cited_by, 40497796]
+  - refutes h1: The searched descendants did not supply a primary report explicitly naming LCCS12 or proving lethal fetal contracture syndrome.
+  - supports h2: The later literature continues to partition DST disease by phenotype/isoform, consistent with expanded allelic phenotypes rather than one original label.
+- [o5] I checked a patient-oriented DST/contracture query and a DST/dystonin fetal-akinesia query. The patient-oriented search returned PMID 37431644 (2023) and PMID 40497796 (2026); the direct dystonin+fetal-akinesia/arthrogryposis search likewise returned only those two. The direct 2023 record is indexed as Journal Article (not Case Reports) and its abstract supports fetal-movement-related contractures, but the explicit DST+fetal-akinesia query returned zero records.  [region `name-and-synonym search`, sources pubmed_search:"DST"[tiab] AND ("fetal akinesia"[tiab] OR "fetal akinesia deformation sequence"[tiab]), pubmed_search:"DST"[tiab] AND (arthrogryposis[tiab] OR "multiple congenital contractures"[tiab]) AND ("Case Reports"[pt] OR patient*[tiab] OR fetus[tiab]), pubmed_search:"dystonin"[tiab] AND ("fetal akinesia"[tiab] OR arthrogryposis[tiab]), 37431644]
+  - refutes h1: PubMed supports DST arthrogryposis but did not retrieve a DST fetal-akinesia/LCCS12 case report or establish the claimed lethal fetal label.
+  - supports h2: The limited newer arthrogryposis indexing contrasts with the established HSAN literature and fits an expanded phenotype rather than an original LCCS12 label.
+- [o6] I compared the chronology of the directly fetched patient literature: PMID 22522446 (2012) reports four infants with lethal autonomic sensory neuropathy caused by dystonin mutation; PMID 32042917 states HSAN-VI arose from DST mutations and was initially characterized as lethal sensory neuropathy; PMID 37431644 (2023) explicitly calls DST neurogenic arthrogryposis an enlargement of HSAN-VI. Thus the observed sequence is HSAN-VI first, arthrogryposis expansion later—not a PubMed-indexed LCCS12 report first.  [region `index paper and descendants`, sources 22522446, 32042917, 37431644]
+  - refutes h1: The direct evidence does not show a primary report identifying the lethal contracture phenotype as LCCS12; lethality is documented in the earlier neuropathy phenotype.
+  - supports h2: The dated primary and synthesis records directly show earlier DST-associated HSAN followed by the 2023 arthrogryposis-spectrum expansion.
+- [o7] An exact PubMed title/abstract/all-fields search for “lethal congenital contracture syndrome 12”, LCCS12, or phenotype number 621511 returned zero hits. Thus PubMed does not appear to use the current LCCS12 label for this DST disorder.  [region `name-and-synonym search`, sources PubMed search: ("lethal congenital contracture syndrome 12"[tiab] OR LCCS12[tiab] OR 621511[all fields])]
+  - supports h4: Absence of the exact label supports the predicted indexing/naming mismatch.
+  - supports h5: Absence of the exact label is consistent with lethal disease being described under another clinical label rather than directly as LCCS12.
+- [o8] A targeted DST/dystonin/BPAG1 plus arthrogryposis/fetal-akinesia/contracture search returned the primary 2023 Capri paper (PMID 37431644), titled “DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy.” Its PubMed record is indexed with Arthrogryposis, Dystonin, Hereditary Sensory and Autonomic Neuropathies, and Protein Isoforms; its abstract defines AMC as multiple joint contractures due to reduced or absent fetal movements.  [region `index paper and descendants`, sources PubMed search: (DST[tiab] OR dystonin[tiab] OR BPAG1[tiab]) AND (arthrogryposis[tiab] OR "fetal akinesia"[tiab] OR contracture*[tiab]), PMID:37431644]
+  - supports h4: The title and indexing explicitly connect the arthrogryposis report to the HSAN-VI allelic DST spectrum.
+  - supports h5: This is direct DST patient-report evidence for a fetal-movement/contracture phenotype rather than only postnatal neuropathy.
+- [o9] Edvardson et al. (PMID 22522446), “Hereditary sensory autonomic neuropathy caused by a mutation in dystonin,” is a primary DST patient report. Its abstract begins: “In 4 infants with a new lethal autonomic sensory neuropathy...”; MeSH includes Dystonin and Hereditary Sensory and Autonomic Neuropathies. The 2020 spectrum paper (PMID 32042917) likewise states that HSAN-VI arises from DST mutations and that its initial characterization was a sensory neuropathy lethal in infancy.  [region `index paper and descendants`, sources PMID:22522446, PMID:32042917]
+  - supports h4: It supplies the predicted lethal infantile HSAN-VI/DST half of the proposed allelic axis, complemented by the 2023 neurogenic-arthrogryposis report.
+  - refutes h5: It is direct published DST patient evidence for a classic lethal infantile autonomic-sensory neuropathy, so the contracture presentation is not the only clinically relevant published presentation.
+- [o10] Citation-graph follow-up shows that the 2023 neurogenic-arthrogryposis DST report has later citations, including a 2025 DST neuropathy family report (PMID 41253761) and a 2025 review of neuromuscular fetal akinesias (PMID 40356365). This preserves the split clinical framing—neuropathy and fetal akinesia—rather than revealing an exact-LCCS12 PubMed label.  [region `index paper and descendants`, sources PubMed cited_by for PMID:37431644, PMID:41253761, PMID:40356365]
+  - supports h4: Later literature continues to connect the arthrogryposis paper to both DST neuropathy and fetal-akinesia contexts.
+  - supports h5: A fetal-akinesia review citing the DST arthrogryposis report supports the clinical relevance of the prenatal contracture framing.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.70 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m doing one discriminating check: whether the additional DST primary report is another fetal-contracture case or a separate allelic phenotype, which directly tests the breadth predicted by h4 against h5’s relative clinical emphasis.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print('FETCH 2026')
+print(s.pubmed_fetch(pmids=['40497796','41253761']))
+print('PRIMARY TITLE SEARCH')
+print(s.pubmed_search(query='(DST[ti] OR dystonin[ti]) AND (mutation*[tiab] OR variant*[tiab]) AND humans[mh]', max_results=50, sort='pub date'))
+print('SIMILAR 374')
+print(s.related_papers(pmid='37431644', relation='similar', max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/taaebd20f042475f2--candidate_analysis.batch.1--9da729
+ succeeded in 2275ms:
+FETCH 2026
+fetched 2 of 2 PMIDs
+{"pmid": "40497796", "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.", "authors": ["Jacob M", "K\u00f6lbel H", "Harrer P", "Kopajtich R", "Munot P", "Achleitner MT", "et al."], "year": "2026", "journal": "Brain : a journal of neurology", "doi": "10.1093/brain/awaf227", "pubtype": ["Journal Article"], "mesh": ["Humans", "Male", "Female", "Child, Preschool", "Infant", "Child", "Adult", "Muscle, Skeletal", "Adolescent", "Infant, Newborn", "Alleles", "Young Adult", "Muscular Diseases", "Protein Isoforms", "Mutation"], "abstract": "The dystonin gene (DST) encodes three major isoforms, DST-a, DST-b and DST-e. Biallelic pathogenic variants in DST have previously been associated with two allelic monogenic disorders: hereditary sensory
+{"pmid": "41253761", "title": "A novel homozygous DST variant causes hereditary sensory and autonomic neuropathy in a Pakistani family.", "authors": ["Munir A", "Frederiksen HN", "Ali F", "Shah S", "Rashid A", "Oreshkov S", "et al."], "year": "2025", "journal": "Human genome variation", "doi": "10.1038/s41439-025-00330-2", "pubtype": ["Journal Article"], "mesh": [], "abstract": "Hereditary sensory and autonomic neuropathy type 6 (HSAN-VI) is a rare autosomal recessive neurological disorder that affects fewer than 1 in 1,000,000 individuals worldwide and is characterized by neonatal hypotonia, respiratory and feeding difficulties, impaired motor development and autonomic abnormalities with highly variable age of onset and severity. Here we report a novel homozygous DST variant in associatio
+PRIMARY TITLE SEARCH
+22 PubMed hits for '(DST[ti] OR dystonin[ti]) AND (mutation*[tiab] OR variant*[tiab]) AND humans[mh]'; showing 22 (PubMed read it as: ("DST"[Title] OR "dystonin"[Title]) AND ("mutation*"[Title/Abstract] OR "variant*"[Title/Abstract]) AND "humans"[MeSH Terms])
+{"pmid": "38465459", "title": "The DST gene in neurobiology.", "first_author": "Lalonde R", "year": "2023", "journal": "J Neurogenet", "doi": "10.1080/01677063.2024.2319880", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "31882643", "title": "The spectraplakin Dystonin antagonizes YAP activity and suppresses tumourigenesis.", "first_author": "Jain PB", "year": "2019", "journal": "Sci Rep", "doi": "10.1038/s41598-019-56296-z", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "22522446", "title": "Hereditary sensory autonomic neuropathy caused by a mutation in dystonin.", "first_author": "Edvardson S", "year": "2012", "journal": "Ann Neurol", "doi": "10.1002/ana.23524", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "28468842", "title": "Novel mutations in dystonin provide clues to the pathomechanisms of HSAN-VI.", "first_author": "Manganelli F", "year": "2017", "journal": "Neurology", "doi": "10.1212/WNL.0000000000003992", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "37431644", "title": "DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy.", "first_author": "Capri Y", "year": "2023", "journal": "Clin Genet", "doi": "10.1111/cge.14397", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+SIMILAR 374
+103 'similar' links for PMID 37431644; showing 30
+{"pmid": "29982604", "title": "Dystonin-A3 upregulation is responsible for maintenance of tubulin acetylation in a less severe dystonia musculorum mouse model for hereditary sensory and autonomic neuropathy type VI.", "first_author": "Lynch-Godrei A", "year": "2018", "journal": "Hum Mol Genet", "doi": "10.1093/hmg/ddy250", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "28318499", "title": "Loss-of-Function Mutations in LGI4, a Secreted Ligand Involved in Schwann Cell Myelination, Are Responsible for Arthrogryposis Multiplex Congenita.", "first_author": "Xue S", "year": "2017", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2017.02.006", "pubtype": ["Journal Article"]}
+{"pmid": "30371979", "title": "Recessive mutations in the neuronal isoforms of DST, encoding dystonin, lead to abnormal actin cytoskeleton organization and HSAN type VI.", "first_author": "Fortugno P", "year": "2019", "journal": "Hum Mutat", "doi": "10.1002/humu.23678", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "28468842", "title": "Novel mutations in dystonin provide clues to the pathomechanisms of HSAN-VI.", "first_author": "Manganelli F", "year": "2017", "journal": "Neurology", "doi": "10.1212/WNL.0000000000003992", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "35942699", "title": "Isoform-specific mutation in Dystonin-b gene causes late-onset protein aggregate myopathy and cardiomyopathy.", "first_author": "Yoshioka N", "year": "2022", "journal": "Elife", "doi": "10.7554/eLife.78419", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['28468842','30371979']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/taaebd20f042475f2--candidate_analysis.batch.1--9da729
+ succeeded in 416ms:
+fetched 2 of 2 PMIDs
+{"pmid": "28468842", "title": "Novel mutations in dystonin provide clues to the pathomechanisms of HSAN-VI.", "authors": ["Manganelli F", "Parisi S", "Nolano M", "Tao F", "Paladino S", "Pisciotta C", "et al."], "year": "2017", "journal": "Neurology", "doi": "10.1212/WNL.0000000000003992", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Adult", "Dystonin", "Hereditary Sensory and Autonomic Neuropathies", "Heterozygote", "Humans", "Induced Pluripotent Stem Cells", "Male", "Middle Aged", "Mutation", "Neurons", "RNA, Messenger", "Siblings"], "abstract": "OBJECTIVE: To describe a second hereditary sensory autonomic neuropathy type VI (HSAN-VI) family harboring 2 novel heterozygous mutations in the dystonin (DST) gene and to evaluate their effect on neurons derived from induced pluripo
+{"pmid": "30371979", "title": "Recessive mutations in the neuronal isoforms of DST, encoding dystonin, lead to abnormal actin cytoskeleton organization and HSAN type VI.", "authors": ["Fortugno P", "Angelucci F", "Cestra G", "Camerota L", "Ferraro AS", "Cordisco S", "et al."], "year": "2019", "journal": "Human mutation", "doi": "10.1002/humu.23678", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Actin Cytoskeleton", "Actins", "Adult", "Aged", "Amino Acid Sequence", "Animals", "COS Cells", "Cell Adhesion", "Cell Movement", "Chlorocebus aethiops", "Dermis", "Dystonin", "Family", "Female", "Fibroblasts", "Genes, Recessive", "HEK293 Cells", "Hereditary Sensory and Autonomic Neuropathies", "Humans", "Male", "Middle Aged", "Mutation", "Neurons", "Protein Binding", 
+
+codex
+{"observations":[{"content":"I fetched the additional DST patient literature found by the title/variant search. PMID 28468842 is a 2017 Case Reports article describing a second HSAN-VI family with two DST mutations; PMID 30371979 is a 2019 DST neuronal-isoform/HSAN-VI report; PMID 41253761 is a 2025 report of a novel homozygous DST variant in an HSAN family. These are separate postnatal neuropathy-family reports in addition to the lethal infant report (22522446), whereas the retrieved direct fetal-contracture paper remains PMID 37431644.","region":"index paper and descendants","sources":["pubmed_search:(DST[ti] OR dystonin[ti]) AND (mutation*[tiab] OR variant*[tiab]) AND humans[mh]","PMID:28468842","PMID:30371979","PMID:41253761","PMID:37431644","PMID:22522446"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"The dated, repeated HSAN-VI reports precede and outnumber the retrieved arthrogryposis report, supporting older allelic disease labels before phenotype expansion."},{"hypothesis":"h4","relation":"supports","why":"The evidence shows the predicted split: multiple HSAN-VI/DST reports plus the distinct neurogenic-arthrogryposis report."},{"hypothesis":"h5","relation":"refutes","why":"The retrieved patient literature contains several direct postnatal HSAN-VI family reports, so fetal-contracture evidence is not more prevalent in this PubMed evidence set."}]},{"content":"I fetched PMID 40497796, whose title is “Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.” Its abstract states that DST has three major isoforms (DST-a, DST-b, DST-e) and that biallelic DST variants had previously been associated with two allelic monogenic disorders. This is a separate congenital-myopathy phenotype, not an LCCS12-labelled or arthrogryposis-labelled record.","region":"index paper and descendants","sources":["PMID:40497796"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"A newly reported isoform-specific congenital-myopathy phenotype supports an expanding, allelic DST disease spectrum rather than an original single LCCS12 label."},{"hypothesis":"h4","relation":"supports","why":"The isoform-specific DST-b framing reinforces that PubMed organizes DST disease by allelic/isoform phenotype rather than LCCS12 nomenclature."},{"hypothesis":"h5","relation":"refutes","why":"This additional DST congenital phenotype is myopathy, not fetal akinesia/arthrogryposis, weakening a claim that the relevant evidence chiefly centers on contractures."}]},{"content":"I compared the retrieval composition rather than relying only on the exact-label failure: the targeted DST contracture search returned four records, but only one human primary DST arthrogryposis report (PMID 37431644); the title/variant search retrieved multiple human HSAN-VI primary reports (22522446, 28468842, 30371979) as well as 37431644. Thus the observed PubMed evidence favors an allelic-spectrum interpretation, while it does not show fetal-contracture reports predominating over neuropathy reports.","region":"name-and-synonym search","sources":["pubmed_search:(DST[tiab] OR dystonin[tiab] OR BPAG1[tiab]) AND (arthrogryposis[tiab] OR \"fetal akinesia\"[tiab] OR contracture*[tiab])","pubmed_search:(DST[ti] OR dystonin[ti]) AND (mutation*[tiab] OR variant*[tiab]) AND humans[mh]","PMID:37431644","PMID:22522446","PMID:28468842","PMID:30371979"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"The different query strata retrieve older HSAN and newer arthrogryposis labels, matching reclassification/phenotype expansion."},{"hypothesis":"h4","relation":"supports","why":"The query comparison directly demonstrates that the pertinent evidence is split between HSAN-VI and neurogenic arthrogryposis rather than indexed as LCCS12."},{"hypothesis":"h5","relation":"refutes","why":"The relative retrievals do not show fetal-onset contracture reports exceeding classic neuropathy reports."}]}],"summary":"The comparison favors h2 and h4: PubMed shows a broad, phenotype- and isoform-partitioned DST allelic spectrum, with HSAN-VI preceding and accompanying the 2023 neurogenic-arthrogryposis report. h5 retains direct support from PMID 37431644 for fetal-movement-related contractures, but loses the relative-prevalence comparison because several independent primary DST neuropathy-family reports were retrieved versus one direct arthrogryposis paper."}
+tokens used
+32,916
+{"observations":[{"content":"I fetched the additional DST patient literature found by the title/variant search. PMID 28468842 is a 2017 Case Reports article describing a second HSAN-VI family with two DST mutations; PMID 30371979 is a 2019 DST neuronal-isoform/HSAN-VI report; PMID 41253761 is a 2025 report of a novel homozygous DST variant in an HSAN family. These are separate postnatal neuropathy-family reports in addition to the lethal infant report (22522446), whereas the retrieved direct fetal-contracture paper remains PMID 37431644.","region":"index paper and descendants","sources":["pubmed_search:(DST[ti] OR dystonin[ti]) AND (mutation*[tiab] OR variant*[tiab]) AND humans[mh]","PMID:28468842","PMID:30371979","PMID:41253761","PMID:37431644","PMID:22522446"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"The dated, repeated HSAN-VI reports precede and outnumber the retrieved arthrogryposis report, supporting older allelic disease labels before phenotype expansion."},{"hypothesis":"h4","relation":"supports","why":"The evidence shows the predicted split: multiple HSAN-VI/DST reports plus the distinct neurogenic-arthrogryposis report."},{"hypothesis":"h5","relation":"refutes","why":"The retrieved patient literature contains several direct postnatal HSAN-VI family reports, so fetal-contracture evidence is not more prevalent in this PubMed evidence set."}]},{"content":"I fetched PMID 40497796, whose title is “Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.” Its abstract states that DST has three major isoforms (DST-a, DST-b, DST-e) and that biallelic DST variants had previously been associated with two allelic monogenic disorders. This is a separate congenital-myopathy phenotype, not an LCCS12-labelled or arthrogryposis-labelled record.","region":"index paper and descendants","sources":["PMID:40497796"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"A newly reported isoform-specific congenital-myopathy phenotype supports an expanding, allelic DST disease spectrum rather than an original single LCCS12 label."},{"hypothesis":"h4","relation":"supports","why":"The isoform-specific DST-b framing reinforces that PubMed organizes DST disease by allelic/isoform phenotype rather than LCCS12 nomenclature."},{"hypothesis":"h5","relation":"refutes","why":"This additional DST congenital phenotype is myopathy, not fetal akinesia/arthrogryposis, weakening a claim that the relevant evidence chiefly centers on contractures."}]},{"content":"I compared the retrieval composition rather than relying only on the exact-label failure: the targeted DST contracture search returned four records, but only one human primary DST arthrogryposis report (PMID 37431644); the title/variant search retrieved multiple human HSAN-VI primary reports (22522446, 28468842, 30371979) as well as 37431644. Thus the observed PubMed evidence favors an allelic-spectrum interpretation, while it does not show fetal-contracture reports predominating over neuropathy reports.","region":"name-and-synonym search","sources":["pubmed_search:(DST[tiab] OR dystonin[tiab] OR BPAG1[tiab]) AND (arthrogryposis[tiab] OR \"fetal akinesia\"[tiab] OR contracture*[tiab])","pubmed_search:(DST[ti] OR dystonin[ti]) AND (mutation*[tiab] OR variant*[tiab]) AND humans[mh]","PMID:37431644","PMID:22522446","PMID:28468842","PMID:30371979"],"verdicts":[{"hypothesis":"h2","relation":"supports","why":"The different query strata retrieve older HSAN and newer arthrogryposis labels, matching reclassification/phenotype expansion."},{"hypothesis":"h4","relation":"supports","why":"The query comparison directly demonstrates that the pertinent evidence is split between HSAN-VI and neurogenic arthrogryposis rather than indexed as LCCS12."},{"hypothesis":"h5","relation":"refutes","why":"The relative retrievals do not show fetal-onset contracture reports exceeding classic neuropathy reports."}]}],"summary":"The comparison favors h2 and h4: PubMed shows a broad, phenotype- and isoform-partitioned DST allelic spectrum, with HSAN-VI preceding and accompanying the 2023 neurogenic-arthrogryposis report. h5 retains direct support from PMID 37431644 for fetal-movement-related contractures, but loses the relative-prevalence comparison because several independent primary DST neuropathy-family reports were retrieved versus one direct arthrogryposis paper."}

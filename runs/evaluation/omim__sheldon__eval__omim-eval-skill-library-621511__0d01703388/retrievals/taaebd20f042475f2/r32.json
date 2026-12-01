@@ -1,0 +1,12 @@
+{
+  "id": "r32",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "((DST[tiab] OR dystonin[tiab]) AND (\"congenital myopathy\"[tiab]) NOT (\"fetal akinesia\"[tiab] OR \"lethal congenital contracture\"[tiab] OR arthrogryposis[tiab]))",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "0 PubMed hits for '((DST[tiab] OR dystonin[tiab]) AND (\"congenital myopathy\"[tiab]) NOT (\"fetal akinesia\"[tiab] OR \"lethal congenital contracture\"[tiab] OR arthrogryposis[tiab]))'; showing 0 (PubMed read it as: ((\"DST\"[Title/Abstract] OR \"dystonin\"[Title/Abstract]) AND \"congenital myopathy\"[Title/Abstract]) NOT (\"fetal akinesia\"[Title/Abstract] OR \"lethal congenital contracture\"[Title/Abstract] OR \"arthrogryposis\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": []
+}

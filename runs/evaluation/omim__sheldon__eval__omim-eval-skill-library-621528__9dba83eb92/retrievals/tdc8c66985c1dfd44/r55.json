@@ -1,0 +1,63 @@
+{
+  "id": "r55",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(microcephaly-micromelia[tiab] OR (microcephaly[tiab] AND micromelia[tiab])) AND DONSON[tiab]",
+    "max_results": 30,
+    "sort": "date"
+  },
+  "summary": "4 PubMed hits for '(microcephaly-micromelia[tiab] OR (microcephaly[tiab] AND micromelia[tiab])) AND DONSON[tiab]'; showing 4 (PubMed read it as: (\"microcephaly-micromelia\"[Title/Abstract] OR (\"microcephaly\"[Title/Abstract] AND \"micromelia\"[Title/Abstract])) AND \"DONSON\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "31784481",
+      "title": "Linked-read genome sequencing identifies biallelic pathogenic variants in DONSON as a novel cause of Meier-Gorlin syndrome.",
+      "first_author": "Knapp KM",
+      "year": "2020",
+      "journal": "J Med Genet",
+      "doi": "10.1136/jmedgenet-2019-106396",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "28630177",
+      "title": "Integrated genome and transcriptome sequencing identifies a noncoding mutation in the genome replication factor DONSON as the cause of microcephaly-micromelia syndrome.",
+      "first_author": "Evrony GD",
+      "year": "2017",
+      "journal": "Genome Res",
+      "doi": "10.1101/gr.219899.116",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "31407851",
+      "title": "Biallelic and De Novo Variants in DONSON Reveal a Clinical Spectrum of Cell Cycle-opathies with Microcephaly, Dwarfism and Skeletal Abnormalities.",
+      "first_author": "Karaca E",
+      "year": "2019",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.61315",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31191207",
+      "title": "Further Delineation of the Microcephaly-Micromelia Syndrome Associated with Loss-of-Function Variants in DONSON.",
+      "first_author": "Abdelrahman HA",
+      "year": "2019",
+      "journal": "Mol Syndromol",
+      "doi": "10.1159/000497337",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    }
+  ]
+}

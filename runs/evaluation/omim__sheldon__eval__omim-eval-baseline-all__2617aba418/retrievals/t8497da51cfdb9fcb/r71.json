@@ -1,0 +1,36 @@
+{
+  "id": "r71",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "NRAP[tiab] AND heterozygous[tiab] AND cardiomyopathy[tiab]",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "2 PubMed hits for 'NRAP[tiab] AND heterozygous[tiab] AND cardiomyopathy[tiab]'; showing 2 (PubMed read it as: \"NRAP\"[Title/Abstract] AND \"heterozygous\"[Title/Abstract] AND \"cardiomyopathy\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41033658",
+      "title": "Reduced Penetrance and Variable Expression of Dilated Cardiomyopathy Associated With Homozygous Truncating Variants in NRAP Gene.",
+      "first_author": "Alqahtani A",
+      "year": "2026",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.70078",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41465143",
+      "title": "Common Ancestry from Southern Italy: Two Families with Dilated Cardiomyopathy Share the Same Homozygous Loss-of-Function Variant in NRAP.",
+      "first_author": "Onore ME",
+      "year": "2025",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes16121470",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t8497da51cfdb9fcb--candidate_analysis.batch.1--404f4b
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22e8a-5180-7070-980a-5f1b924e5943
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: CARDIOMYOPATHY, DILATED, 2N
+Symbol: CMD2N
+Phenotype MIM number: 621595
+Gene: NRAP
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Hypotheses under test**
+
+### h6
+
+- [h6] Published human NRAP cardiomyopathy reports include at least one non-recessive mechanism, such as heterozygous, missense, or dominant-negative disease causation.  (pending, region `dominant_or_missense_model`)
+  - rationale: This would be supported if PubMed surfaces a primary patient/family report where NRAP is implicated by a variant class other than homozygous or biallelic truncating loss of function; it would be falsified by repeated sweeps finding only recessive truncating evidence and no independent human causal report of another mechanism.
+
+### h7
+
+- [h7] The published NRAP literature contains at least one earlier primary patient report that is not yet captured by the current DCM/LVNC chronology, potentially from a different cardiomyopathy subtype or older family study.  (pending, region `earliest_and_followup_reports`)
+  - rationale: This would be supported if chronology and citation tracing reveal an earlier human NRAP case report than the known 2017 DCM case; it would be falsified if search and citation-graph checks keep converging on the same earliest 2017 homozygous-truncating DCM report.
+
+**Observation regions** (kinds of evidence)
+
+6 of 10 regions (room for more)
+- axis `evidence type`  [2 regions, 12 observations]
+  - `case_report`: Single-family or single-patient reports with genotype and phenotype details.  [9 observations]
+  - `cohort_or_review`: Cohort studies, genetic screens, or reviews that mention NRAP among cardiomyopathy genes but may not establish causality alone.  [3 observations]
+- axis `literature source type`  [2 regions, 4 observations]
+  - `primary_case_or_family`: Single-family or individual patient reports, pedigrees, and exome-based family studies with genotype and phenotype detail.  [2 observations]
+  - `supporting_context`: Cohort studies, series, reviews, or citation-graph context that may point to earlier or parallel NRAP evidence but may not itself establish causality.  [2 observations]
+- axis `search strategy`  [1 regions, 0 observations]
+  - `variant_and_pheno_searches`: PubMed searches using NRAP with specific variant terms, inheritance terms, and cardiomyopathy subtypes to surface missed primary reports.  [0 observations]
+- axis `publication chronology`  [1 regions, 0 observations]
+  - `earliest_and_followup_reports`: Chronology and citation-graph evidence that identifies the first NRAP patient reports and later follow-up papers.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.60 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll run targeted PubMed variant/inheritance searches, then verify the key papers and trace their references/citations so both mechanism and chronology are assessed from primary evidence.
+exec
+/bin/zsh -lc "sed -n '1,240p' sheldon_probes.py" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t8497da51cfdb9fcb--candidate_analysis.batch.1--404f4b
+ succeeded in 0ms:
+"""The harness's probes, callable from this workspace.
+
+Each function forwards to the running sheldon process and returns the probe's
+result as text. They are the same probe objects every other method is offered —
+the same per-task budgets, the same recorded retrievals — so a call here counts
+exactly as it would anywhere else.
+
+    python3 sheldon_probes.py <name> '<json arguments>'
+"""
+
+import json
+import sys
+import urllib.request
+
+URL = 'http://127.0.0.1:60430/mcp'
+TIMEOUT = 600.0
+
+
+def call(name, **arguments):
+    """Invoke a probe by name. Returns its result as a string."""
+    request = {
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": name, "arguments": arguments},
+    }
+    body = json.dumps(request).encode()
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    with urllib.request.urlopen(
+        urllib.request.Request(URL, data=body, headers=headers), timeout=TIMEOUT
+    ) as response:
+        payload = json.load(response)
+    if "error" in payload:
+        return "probe error: " + json.dumps(payload["error"])
+    content = (payload.get("result") or {}).get("content") or []
+    return "\n".join(part.get("text", "") for part in content)
+
+
+def pubmed_fetch(pmids=None):
+    """Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms and variants for further searches."""
+    arguments = {k: v for k, v in dict(pmids=pmids).items() if v is not None}
+    return call("pubmed_fetch", **arguments)
+
+def pubmed_search(query=None, max_results=None, sort=None):
+    """Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary the angle (disease name, synonyms, gene symbol, phenotype terms, variant notation) to find reports that do not use the current name."""
+    arguments = {k: v for k, v in dict(query=query, max_results=max_results, sort=sort).items() if v is not None}
+    return call("pubmed_search", **arguments)
+
+def related_papers(pmid=None, relation=None, max_results=None):
+    """Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID, title, year, journal."""
+    arguments = {k: v for k, v in dict(pmid=pmid, relation=relation, max_results=max_results).items() if v is not None}
+    return call("related_papers", **arguments)
+
+
+if __name__ == "__main__":
+    name = sys.argv[1]
+    arguments = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+    print(call(name, **arguments))
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries = [
+'(NRAP[tiab] OR \"nebulin-related anchoring protein\"[tiab]) AND (cardiomyopathy[tiab] OR \"left ventricular noncompaction\"[tiab] OR LVNC[tiab])',
+'(NRAP[tiab] OR \"nebulin-related anchoring protein\"[tiab]) AND (heterozygous[tiab] OR dominant[tiab] OR missense[tiab] OR \"dominant negative\"[tiab])',
+'(NRAP[tiab] OR \"nebulin-related anchoring protein\"[tiab]) AND (homozygous[tiab] OR biallelic[tiab] OR truncating[tiab] OR \"loss of function\"[tiab])'
+]
+for q in queries:
+ print('\\nQUERY',q)
+ print(s.pubmed_search(query=q,max_results=30,sort='publication_date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t8497da51cfdb9fcb--candidate_analysis.batch.1--404f4b
+ succeeded in 2738ms:
+
+QUERY (NRAP[tiab] OR "nebulin-related anchoring protein"[tiab]) AND (cardiomyopathy[tiab] OR "left ventricular noncompaction"[tiab] OR LVNC[tiab])
+18 PubMed hits for '(NRAP[tiab] OR "nebulin-related anchoring protein"[tiab]) AND (cardiomyopathy[tiab] OR "left ventricular noncompaction"[tiab] OR LVNC[tiab])'; showing 18 (PubMed read it as: ("NRAP"[Title/Abstract] OR "nebulin-related anchoring protein"[Title/Abstract]) AND ("cardiomyopathy"[Title/Abstract] OR "left ventricular noncompaction"[Title/Abstract] OR "LVNC"[Title/Abstract]))
+{"pmid": "41033658", "title": "Reduced Penetrance and Variable Expression of Dilated Cardiomyopathy Associated With Homozygous Truncating Variants in NRAP Gene.", "first_author": "Alqahtani A", "year": "2026", "journal": "Clin Genet", "doi": "10.1111/cge.70078", "pubtype": ["Journal Article"]}
+{"pmid": "30384889", "title": "Genetic Basis of Severe Childhood-Onset\u00a0Cardiomyopathies.", "first_author": "Vasilescu C", "year": "2018", "journal": "J Am Coll Cardiol", "doi": "10.1016/j.jacc.2018.08.2171", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41192264", "title": "Generation of a NRAP-overexpressing mutant from a human iPSC line.", "first_author": "Raabe J", "year": "2025", "journal": "Stem Cell Res", "doi": "10.1016/j.scr.2025.103863", "pubtype": ["Journal Article"]}
+{"pmid": "36672924", "title": "Genetic Insights from Consanguineous Cardiomyopathy Families.", "first_author": "Maurer C", "year": "2023", "journal": "Genes (Basel)", "doi": "10.3390/genes14010182", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "21276443", "title": "Cardiac-specific NRAP overexpression causes right ventricular dysfunction in mice.", "first_author": "Lu S", "year": "2011", "journal": "Exp Cell Res", "doi": "10.1016/j.yexcr.2011.01.020", "pubtype": ["Journal Article", "Research Support, N.I.H., Intramural"]}
+
+QUERY (NRAP[tiab] OR "nebulin-related anchoring protein"[tiab]) AND (heterozygous[tiab] OR dominant[tiab] OR missense[tiab] OR "dominant negative"[tiab])
+12 PubMed hits for '(NRAP[tiab] OR "nebulin-related anchoring protein"[tiab]) AND (heterozygous[tiab] OR dominant[tiab] OR missense[tiab] OR "dominant negative"[tiab])'; showing 12 (PubMed read it as: ("NRAP"[Title/Abstract] OR "nebulin-related anchoring protein"[Title/Abstract]) AND ("heterozygous"[Title/Abstract] OR "dominant"[Title/Abstract] OR "missense"[Title/Abstract] OR "dominant negative"[Title/Abstract]))
+{"pmid": "28600779", "title": "The landscape of genetic diseases in Saudi Arabia based on the first 1000 diagnostic panels and exomes.", "first_author": "Monies D", "year": "2017", "journal": "Hum Genet", "doi": "10.1007/s00439-017-1821-8", "pubtype": ["Journal Article"]}
+{"pmid": "36672924", "title": "Genetic Insights from Consanguineous Cardiomyopathy Families.", "first_author": "Maurer C", "year": "2023", "journal": "Genes (Basel)", "doi": "10.3390/genes14010182", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36661122", "title": "NRAP reduction rescues sarcomere defects in nebulin-related nemaline myopathy.", "first_author": "Casey JG", "year": "2023", "journal": "Hum Mol Genet", "doi": "10.1093/hmg/ddad011", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33534821", "title": "Biallelic loss-of-function in NRAP is a cause of recessive dilated cardiomyopathy.", "first_author": "Koskenvuo JW", "year": "2021", "journal": "PLoS One", "doi": "10.1371/journal.pone.0245681", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "32962862", "title": "Electrical stimulation applied during differentiation drives the hiPSC-CMs towards a mature cardiac conduction-like cells.", "first_author": "Crestani T", "year": "2020", "journal": "Biochem Biophys Res Commun", "doi": "10.1016/j.bbrc.2020.09.021", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+QUERY (NRAP[tiab] OR "nebulin-related anchoring protein"[tiab]) AND (homozygous[tiab] OR biallelic[tiab] OR truncating[tiab] OR "loss of function"[tiab])
+10 PubMed hits for '(NRAP[tiab] OR "nebulin-related anchoring protein"[tiab]) AND (homozygous[tiab] OR biallelic[tiab] OR truncating[tiab] OR "loss of function"[tiab])'; showing 10 (PubMed read it as: ("NRAP"[Title/Abstract] OR "nebulin-related anchoring protein"[Title/Abstract]) AND ("homozygous"[Title/Abstract] OR "biallelic"[Title/Abstract] OR "truncating"[Title/Abstract] OR "loss of function"[Title/Abstract]))
+{"pmid": "28600779", "title": "The landscape of genetic diseases in Saudi Arabia based on the first 1000 diagnostic panels and exomes.", "first_author": "Monies D", "year": "2017", "journal": "Hum Genet", "doi": "10.1007/s00439-017-1821-8", "pubtype": ["Journal Article"]}
+{"pmid": "36672924", "title": "Genetic Insights from Consanguineous Cardiomyopathy Families.", "first_author": "Maurer C", "year": "2023", "journal": "Genes (Basel)", "doi": "10.3390/genes14010182", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40925290", "title": "Generation of a biallelic NRAP-knockout mutant from a human iPSC line.", "first_author": "Raabe J", "year": "2025", "journal": "Stem Cell Res", "doi": "10.1016/j.scr.2025.103829", "pubtype": ["Journal Article"]}
+{"pmid": "36815016", "title": "A novel loss-of-function mutation in NRAP is associated with left ventricular non-compaction cardiomyopathy.", "first_author": "Zhang Z", "year": "2023", "journal": "Front Cardiovasc Med", "doi": "10.3389/fcvm.2023.1097957", "pubtype": ["Journal Article"]}
+{"pmid": "41033658", "title": "Reduced Penetrance and Variable Expression of Dilated Cardiomyopathy Associated With Homozygous Truncating Variants in NRAP Gene.", "first_author": "Alqahtani A", "year": "2026", "journal": "Clin Genet", "doi": "10.1111/cge.70078", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['28600779','33534821','36815016','36672924','30384889','41033658']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t8497da51cfdb9fcb--candidate_analysis.batch.1--404f4b
+ succeeded in 659ms:
+fetched 6 of 6 PMIDs
+{"pmid": "28600779", "title": "The landscape of genetic diseases in Saudi Arabia based on the first 1000 diagnostic panels and exomes.", "authors": ["Monies D", "Abouelhoda M", "AlSayed M", "Alhassnan Z", "Alotaibi M", "Kayyali H", "et al."], "year": "2017", "journal": "Human genetics", "doi": "10.1007/s00439-017-1821-8", "pubtype": ["Journal Article"], "mesh": ["Consanguinity", "Exome", "Female", "Genetic Diseases, Inborn", "Genetic Testing", "Genome, Human", "High-Throughput Nucleotide Sequencing", "Homozygote", "Humans", "Male", "Molecular Sequence Annotation", "Morbidity", "Mutation", "Phenotype", "Reproducibility of Results", "Saudi Arabia", "Sequence Analysis, DNA"], "abstract": "In this study, we report the experience of the only reference clinical next-generation sequencing lab in 
+{"pmid": "33534821", "title": "Biallelic loss-of-function in NRAP is a cause of recessive dilated cardiomyopathy.", "authors": ["Koskenvuo JW", "Saarinen I", "Ahonen S", "Tommiska J", "Weckstr\u00f6m S", "Sepp\u00e4l\u00e4 EH", "et al."], "year": "2021", "journal": "PloS one", "doi": "10.1371/journal.pone.0245681", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adult", "Cardiomyopathy, Dilated", "Child, Preschool", "Female", "Genetic Testing", "Humans", "Loss of Function Mutation", "Male", "Middle Aged", "Muscle Proteins", "Retrospective Studies", "Young Adult"], "abstract": "BACKGROUND: Familial dilated cardiomyopathy (DCM) is typically a monogenic disorder with dominant inheritance. Although over 40 genes have been linked to DCM, more than half of the patie
+{"pmid": "36815016", "title": "A novel loss-of-function mutation in NRAP is associated with left ventricular non-compaction cardiomyopathy.", "authors": ["Zhang Z", "Xu K", "Ji L", "Zhang H", "Yin J", "Zhou M", "et al."], "year": "2023", "journal": "Frontiers in cardiovascular medicine", "doi": "10.3389/fcvm.2023.1097957", "pubtype": ["Journal Article"], "mesh": [], "abstract": "BACKGROUND: The nebulin-related-anchoring protein (NRAP) gene encodes actin-associated ankyrin. Few studies reported the association of the NRAP gene with cardiomyopathy. Thus, the genetic role of this gene in cardiomyopathy remains to be investigated.\nMETHODS: The clinical data of the rare case of left ventricular non-compaction (LVNC) were collected and analyzed. Whole-exome sequencing (WES) was performed on rel
+{"pmid": "36672924", "title": "Genetic Insights from Consanguineous Cardiomyopathy Families.", "authors": ["Maurer C", "Boleti O", "Najarzadeh Torbati P", "Norouzi F", "Fowler ANR", "Minaee S", "et al."], "year": "2023", "journal": "Genes", "doi": "10.3390/genes14010182", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Child, Preschool", "Humans", "Consanguinity", "Cardiomyopathies", "Cardiomyopathy, Dilated", "Mutation", "Mutation, Missense", "Protein Serine-Threonine Kinases"], "abstract": "Inherited cardiomyopathies are a prevalent cause of heart failure and sudden cardiac death. Both hypertrophic (HCM) and dilated cardiomyopathy (DCM) are genetically heterogeneous and typically present with an autosomal dominant mode of transmission. Whole exome sequencing
+{"pmid": "30384889", "title": "Genetic Basis of Severe Childhood-Onset\u00a0Cardiomyopathies.", "authors": ["Vasilescu C", "Ojala TH", "Brilhante V", "Ojanen S", "Hinterding HM", "Palin E", "et al."], "year": "2018", "journal": "Journal of the American College of Cardiology", "doi": "10.1016/j.jacc.2018.08.2171", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Age of Onset", "Cardiomyopathies", "Child", "Child, Preschool", "Cohort Studies", "Female", "Finland", "Genetic Testing", "Humans", "Infant", "Infant, Newborn", "Male", "Pedigree", "Protein Structure, Secondary", "Severity of Illness Index"], "abstract": "BACKGROUND: Childhood cardiomyopathies are progressive and often lethal disorders, forming the most common cause of heart failure in chil
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+for p in ['28600779','33534821','36815016','36672924']:
+ print('\\nPMID',p)
+ print(s.pubmed_fetch(pmids=[p]))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t8497da51cfdb9fcb--candidate_analysis.batch.1--404f4b
+ succeeded in 2970ms:
+
+PMID 28600779
+fetched 1 of 1 PMIDs
+{"pmid": "28600779", "title": "The landscape of genetic diseases in Saudi Arabia based on the first 1000 diagnostic panels and exomes.", "authors": ["Monies D", "Abouelhoda M", "AlSayed M", "Alhassnan Z", "Alotaibi M", "Kayyali H", "et al."], "year": "2017", "journal": "Human genetics", "doi": "10.1007/s00439-017-1821-8", "pubtype": ["Journal Article"], "mesh": ["Consanguinity", "Exome", "Female", "Genetic Diseases, Inborn", "Genetic Testing", "Genome, Human", "High-Throughput Nucleotide Sequencing", "Homozygote", "Humans", "Male", "Molecular Sequence Annotation", "Morbidity", "Mutation", "Phenotype", "Reproducibility of Results", "Saudi Arabia", "Sequence Analysis, DNA"], "abstract": "In this study, we report the experience of the only reference clinical next-generation sequencing lab in 
+
+PMID 33534821
+fetched 1 of 1 PMIDs
+{"pmid": "33534821", "title": "Biallelic loss-of-function in NRAP is a cause of recessive dilated cardiomyopathy.", "authors": ["Koskenvuo JW", "Saarinen I", "Ahonen S", "Tommiska J", "Weckstr\u00f6m S", "Sepp\u00e4l\u00e4 EH", "et al."], "year": "2021", "journal": "PloS one", "doi": "10.1371/journal.pone.0245681", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adult", "Cardiomyopathy, Dilated", "Child, Preschool", "Female", "Genetic Testing", "Humans", "Loss of Function Mutation", "Male", "Middle Aged", "Muscle Proteins", "Retrospective Studies", "Young Adult"], "abstract": "BACKGROUND: Familial dilated cardiomyopathy (DCM) is typically a monogenic disorder with dominant inheritance. Although over 40 genes have been linked to DCM, more than half of the patie
+
+PMID 36815016
+fetched 1 of 1 PMIDs
+{"pmid": "36815016", "title": "A novel loss-of-function mutation in NRAP is associated with left ventricular non-compaction cardiomyopathy.", "authors": ["Zhang Z", "Xu K", "Ji L", "Zhang H", "Yin J", "Zhou M", "et al."], "year": "2023", "journal": "Frontiers in cardiovascular medicine", "doi": "10.3389/fcvm.2023.1097957", "pubtype": ["Journal Article"], "mesh": [], "abstract": "BACKGROUND: The nebulin-related-anchoring protein (NRAP) gene encodes actin-associated ankyrin. Few studies reported the association of the NRAP gene with cardiomyopathy. Thus, the genetic role of this gene in cardiomyopathy remains to be investigated.\nMETHODS: The clinical data of the rare case of left ventricular non-compaction (LVNC) were collected and analyzed. Whole-exome sequencing (WES) was performed on rel
+
+PMID 36672924
+fetched 1 of 1 PMIDs
+{"pmid": "36672924", "title": "Genetic Insights from Consanguineous Cardiomyopathy Families.", "authors": ["Maurer C", "Boleti O", "Najarzadeh Torbati P", "Norouzi F", "Fowler ANR", "Minaee S", "et al."], "year": "2023", "journal": "Genes", "doi": "10.3390/genes14010182", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Child, Preschool", "Humans", "Consanguinity", "Cardiomyopathies", "Cardiomyopathy, Dilated", "Mutation", "Mutation, Missense", "Protein Serine-Threonine Kinases"], "abstract": "Inherited cardiomyopathies are a prevalent cause of heart failure and sudden cardiac death. Both hypertrophic (HCM) and dilated cardiomyopathy (DCM) are genetically heterogeneous and typically present with an autosomal dominant mode of transmission. Whole exome sequencing
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+calls=[
+ ('older', '(NRAP[tiab] OR \"nebulin-related anchoring protein\"[tiab]) AND (patient*[tiab] OR famil*[tiab] OR mutation*[tiab] OR variant*[tiab]) AND (\"1900:2016\"[dp])'),
+ ('general', '(NRAP[tiab] OR \"nebulin-related anchoring protein\"[tiab]) AND Humans[mh]'),
+]
+for n,q in calls:
+ print('\\n',n);print(s.pubmed_search(query=q,max_results=100,sort='pub_date'))
+print('\\nreferences Koskenvuo');print(s.related_papers(pmid='33534821',relation='references',max_results=100))
+print('\\ncitedby Monies');print(s.related_papers(pmid='28600779',relation='cited_by',max_results=100))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t8497da51cfdb9fcb--candidate_analysis.batch.1--404f4b
+ succeeded in 6212ms:
+
+ older
+0 PubMed hits for '(NRAP[tiab] OR "nebulin-related anchoring protein"[tiab]) AND (patient*[tiab] OR famil*[tiab] OR mutation*[tiab] OR variant*[tiab]) AND ("1900:2016"[dp])'; showing 0 (PubMed read it as: (NRAP[tiab] OR "nebulin-related anchoring protein"[tiab]) AND (patient*[tiab] OR famil*[tiab] OR mutation*[tiab] OR variant*[tiab]) AND ("1900:2016"[dp]))
+
+ general
+60 PubMed hits for '(NRAP[tiab] OR "nebulin-related anchoring protein"[tiab]) AND Humans[mh]'; showing 60 (PubMed read it as: ("NRAP"[Title/Abstract] OR "nebulin-related anchoring protein"[Title/Abstract]) AND "humans"[MeSH Terms])
+{"pmid": "42708185", "title": "An Updated Evidence Assessment of the Genetic Causes of Dilated Cardiomyopathy.", "first_author": "Jordan E", "year": "2026", "journal": "Circulation", "doi": "10.1161/CIRCULATIONAHA.126.080302", "pubtype": ["Journal Article"]}
+{"pmid": "41033658", "title": "Reduced Penetrance and Variable Expression of Dilated Cardiomyopathy Associated With Homozygous Truncating Variants in NRAP Gene.", "first_author": "Alqahtani A", "year": "2026", "journal": "Clin Genet", "doi": "10.1111/cge.70078", "pubtype": ["Journal Article"]}
+{"pmid": "41465143", "title": "Common Ancestry from Southern Italy: Two Families with Dilated Cardiomyopathy Share the Same Homozygous Loss-of-Function Variant in NRAP.", "first_author": "Onore ME", "year": "2025", "journal": "Genes (Basel)", "doi": "10.3390/genes16121470", "pubtype": ["Journal Article", "Case Reports"]}
+{"pmid": "41192264", "title": "Generation of a NRAP-overexpressing mutant from a human iPSC line.", "first_author": "Raabe J", "year": "2025", "journal": "Stem Cell Res", "doi": "10.1016/j.scr.2025.103863", "pubtype": ["Journal Article"]}
+{"pmid": "40966864", "title": "Aspiration Pneumonia Incidence and Recurrence in Elderly Stroke Patients: Oral Hygiene and Functional Status.", "first_author": "Hombo A", "year": "2025", "journal": "Int Dent J", "doi": "10.1016/j.identj.2025.103902", "pubtype": ["Journal Article"]}
+
+references Koskenvuo
+30 'references' links for PMID 33534821; showing 30
+{"pmid": "31676867", "title": "PanelApp crowdsources expert knowledge to establish consensus diagnostic gene panels.", "first_author": "Martin AR", "year": "2019", "journal": "Nat Genet", "doi": "10.1038/s41588-019-0528-2", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "30384889", "title": "Genetic Basis of Severe Childhood-Onset\u00a0Cardiomyopathies.", "first_author": "Vasilescu C", "year": "2018", "journal": "J Am Coll Cardiol", "doi": "10.1016/j.jacc.2018.08.2171", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "29754768", "title": "Mutations in PPCS, Encoding Phosphopantothenoylcysteine Synthetase, Cause Autosomal-Recessive Dilated Cardiomyopathy.", "first_author": "Iuso A", "year": "2018", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2018.03.022", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "29095976", "title": "Lamin A/C cardiomyopathy: young onset, high penetrance, and frequent need for heart transplantation.", "first_author": "Hasselberg NE", "year": "2018", "journal": "Eur Heart J", "doi": "10.1093/eurheartj/ehx596", "pubtype": ["Journal Article", "Observational Study", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "28818065", "title": "Case reports of two pedigrees with recessive arrhythmogenic right ventricular cardiomyopathy associated with homozygous Thr335Ala variant in DSG2.", "first_author": "Qadri S", "year": "2017", "journal": "BMC Med Genet", "doi": "10.1186/s12881-017-0442-3", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+citedby Monies
+188 'cited_by' links for PMID 28600779; showing 50
+{"pmid": "43004291", "title": "A novel homozygous missense variant in the GAMT gene causing cerebral creatine deficiency syndrome 2 in an Iranian patient: molecular dynamics insights and literature review.", "first_author": "Al-Karim A", "year": "2026", "journal": "BMC Med Genomics", "doi": "10.1186/s12920-026-02451-1", "pubtype": ["Journal Article", "Case Reports", "Review"]}
+{"pmid": "42993336", "title": "Identification of AKAP6 as a candidate gene for charcot-marie-tooth disease: expanding the clinical and molecular spectrum.", "first_author": "Moghadam MG", "year": "2026", "journal": "Mol Biol Rep", "doi": "10.1007/s11033-026-13104-y", "pubtype": ["Journal Article", "Case Reports"]}
+{"pmid": "42675056", "title": "Decoding the mechanisms of cooperative DNA binding by the Paired-like homeodomain family.", "first_author": "Cain B", "year": "2026", "journal": "Nat Commun", "doi": "10.1038/s41467-026-76294-w", "pubtype": ["Journal Article"]}
+{"pmid": "42651318", "title": "Public Awareness of Genetic Diseases, Preventive Screening, and Genetic Healthcare Services in the Qassim Region, Saudi Arabia: A Cross-Sectional Study.", "first_author": "Aldharee H", "year": "2026", "journal": "Healthcare (Basel)", "doi": "10.3390/healthcare14162549", "pubtype": ["Journal Article"]}
+{"pmid": "42583500", "title": "Five-year outcomes of next-generation sequencing implementation at a Brazilian public health system reference centre for rare diseases.", "first_author": "Rabelo NC", "year": "2026", "journal": "Front Genet", "doi": "10.3389/fgene.2026.1850909", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+qs=[
+'NRAP[tiab] AND missense[tiab] AND cardiomyopathy[tiab]',
+'NRAP[tiab] AND heterozygous[tiab] AND cardiomyopathy[tiab]',
+'NRAP[tiab] AND dominant[tiab] AND cardiomyopathy[tiab]',
+'NRAP[tiab] AND (\"left ventricular noncompaction\"[tiab] OR \"non-compaction\"[tiab])',
+'NRAP[tiab] AND (dilated[tiab] OR DCM[tiab])'
+]
+for q in qs:
+ print('\\nQ',q);print(s.pubmed_search(query=q,max_results=50,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t8497da51cfdb9fcb--candidate_analysis.batch.1--404f4b
+ succeeded in 6588ms:
+
+Q NRAP[tiab] AND missense[tiab] AND cardiomyopathy[tiab]
+2 PubMed hits for 'NRAP[tiab] AND missense[tiab] AND cardiomyopathy[tiab]'; showing 2 (PubMed read it as: "NRAP"[Title/Abstract] AND "missense"[Title/Abstract] AND "cardiomyopathy"[Title/Abstract])
+{"pmid": "36672924", "title": "Genetic Insights from Consanguineous Cardiomyopathy Families.", "first_author": "Maurer C", "year": "2023", "journal": "Genes (Basel)", "doi": "10.3390/genes14010182", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33534821", "title": "Biallelic loss-of-function in NRAP is a cause of recessive dilated cardiomyopathy.", "first_author": "Koskenvuo JW", "year": "2021", "journal": "PLoS One", "doi": "10.1371/journal.pone.0245681", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+Q NRAP[tiab] AND heterozygous[tiab] AND cardiomyopathy[tiab]
+2 PubMed hits for 'NRAP[tiab] AND heterozygous[tiab] AND cardiomyopathy[tiab]'; showing 2 (PubMed read it as: "NRAP"[Title/Abstract] AND "heterozygous"[Title/Abstract] AND "cardiomyopathy"[Title/Abstract])
+{"pmid": "41033658", "title": "Reduced Penetrance and Variable Expression of Dilated Cardiomyopathy Associated With Homozygous Truncating Variants in NRAP Gene.", "first_author": "Alqahtani A", "year": "2026", "journal": "Clin Genet", "doi": "10.1111/cge.70078", "pubtype": ["Journal Article"]}
+{"pmid": "41465143", "title": "Common Ancestry from Southern Italy: Two Families with Dilated Cardiomyopathy Share the Same Homozygous Loss-of-Function Variant in NRAP.", "first_author": "Onore ME", "year": "2025", "journal": "Genes (Basel)", "doi": "10.3390/genes16121470", "pubtype": ["Journal Article", "Case Reports"]}
+
+Q NRAP[tiab] AND dominant[tiab] AND cardiomyopathy[tiab]
+4 PubMed hits for 'NRAP[tiab] AND dominant[tiab] AND cardiomyopathy[tiab]'; showing 4 (PubMed read it as: "NRAP"[Title/Abstract] AND "dominant"[Title/Abstract] AND "cardiomyopathy"[Title/Abstract])
+{"pmid": "41033658", "title": "Reduced Penetrance and Variable Expression of Dilated Cardiomyopathy Associated With Homozygous Truncating Variants in NRAP Gene.", "first_author": "Alqahtani A", "year": "2026", "journal": "Clin Genet", "doi": "10.1111/cge.70078", "pubtype": ["Journal Article"]}
+{"pmid": "36672924", "title": "Genetic Insights from Consanguineous Cardiomyopathy Families.", "first_author": "Maurer C", "year": "2023", "journal": "Genes (Basel)", "doi": "10.3390/genes14010182", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33534821", "title": "Biallelic loss-of-function in NRAP is a cause of recessive dilated cardiomyopathy.", "first_author": "Koskenvuo JW", "year": "2021", "journal": "PLoS One", "doi": "10.1371/journal.pone.0245681", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "42708185", "title": "An Updated Evidence Assessment of the Genetic Causes of Dilated Cardiomyopathy.", "first_author": "Jordan E", "year": "2026", "journal": "Circulation", "doi": "10.1161/CIRCULATIONAHA.126.080302", "pubtype": ["Journal Article"]}
+
+Q NRAP[tiab] AND ("left ventricular noncompaction"[tiab] OR "non-compaction"[tiab])
+? PubMed hits for 'NRAP[tiab] AND ("left ventricular noncompaction"[tiab] OR "non-compaction"[tiab])'; showing 0
+
+Q NRAP[tiab] AND (dilated[tiab] OR DCM[tiab])
+12 PubMed hits for 'NRAP[tiab] AND (dilated[tiab] OR DCM[tiab])'; showing 12 (PubMed read it as: "NRAP"[Title/Abstract] AND ("dilated"[Title/Abstract] OR "DCM"[Title/Abstract]))
+{"pmid": "41033658", "title": "Reduced Penetrance and Variable Expression of Dilated Cardiomyopathy Associated With Homozygous Truncating Variants in NRAP Gene.", "first_author": "Alqahtani A", "year": "2026", "journal": "Clin Genet", "doi": "10.1111/cge.70078", "pubtype": ["Journal Article"]}
+{"pmid": "30384889", "title": "Genetic Basis of Severe Childhood-Onset\u00a0Cardiomyopathies.", "first_author": "Vasilescu C", "year": "2018", "journal": "J Am Coll Cardiol", "doi": "10.1016/j.jacc.2018.08.2171", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36672924", "title": "Genetic Insights from Consanguineous Cardiomyopathy Families.", "first_author": "Maurer C", "year": "2023", "journal": "Genes (Basel)", "doi": "10.3390/genes14010182", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "21276443", "title": "Cardiac-specific NRAP overexpression causes right ventricular dysfunction in mice.", "first_author": "Lu S", "year": "2011", "journal": "Exp Cell Res", "doi": "10.1016/j.yexcr.2011.01.020", "pubtype": ["Journal Article", "Research Support, N.I.H., Intramural"]}
+{"pmid": "26321576", "title": "Roles of Nebulin Family Members in the Heart.", "first_author": "Bang ML", "year": "2015", "journal": "Circ J", "doi": "10.1253/circj.CJ-15-0854", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Review"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print('FETCH')
+print(s.pubmed_fetch(pmids=['41033658','41465143','30384889']))
+for p in ['36815016','41033658','41465143','30384889']:
+ print('\\nREF',p); print(s.related_papers(pmid=p,relation='references',max_results=50))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t8497da51cfdb9fcb--candidate_analysis.batch.1--404f4b
+ succeeded in 3019ms:
+FETCH
+fetched 3 of 3 PMIDs
+{"pmid": "41033658", "title": "Reduced Penetrance and Variable Expression of Dilated Cardiomyopathy Associated With Homozygous Truncating Variants in NRAP Gene.", "authors": ["Alqahtani A", "Tulbah S", "Alruwaili N", "Takroni S", "Alkorashy M", "Manea W", "et al."], "year": "2026", "journal": "Clinical genetics", "doi": "10.1111/cge.70078", "pubtype": ["Journal Article"], "mesh": ["Humans", "Cardiomyopathy, Dilated", "Male", "Female", "Homozygote", "Penetrance", "Child", "Adult", "Child, Preschool", "Adolescent", "Infant", "Middle Aged", "Pedigree", "Young Adult", "Exome Sequencing", "Genetic Predisposition to Disease", "Consanguinity", "Mutation", "Heterozygote"], "abstract": "Dilated Cardiomyopathy (DCM) is a genetically heterogeneous condition of left ventricular dilation and systolic d
+{"pmid": "41465143", "title": "Common Ancestry from Southern Italy: Two Families with Dilated Cardiomyopathy Share the Same Homozygous Loss-of-Function Variant in NRAP.", "authors": ["Onore ME", "Caiazza M", "Mio C", "Scarano G", "Di Letto P", "Rahman SI", "et al."], "year": "2025", "journal": "Genes", "doi": "10.3390/genes16121470", "pubtype": ["Journal Article", "Case Reports"], "mesh": ["Humans", "Cardiomyopathy, Dilated", "Italy", "Male", "Female", "Homozygote", "Pedigree", "Loss of Function Mutation", "Adult", "Consanguinity", "Muscle Proteins", "Adaptor Proteins, Signal Transducing", "Middle Aged"], "abstract": "Background: Cardiomyopathies are a heterogeneous group of heart muscle disorders with diverse genetic origins. Biallelic loss-of-function (LoF) variants in the nebulin-relate
+{"pmid": "30384889", "title": "Genetic Basis of Severe Childhood-Onset\u00a0Cardiomyopathies.", "authors": ["Vasilescu C", "Ojala TH", "Brilhante V", "Ojanen S", "Hinterding HM", "Palin E", "et al."], "year": "2018", "journal": "Journal of the American College of Cardiology", "doi": "10.1016/j.jacc.2018.08.2171", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Age of Onset", "Cardiomyopathies", "Child", "Child, Preschool", "Cohort Studies", "Female", "Finland", "Genetic Testing", "Humans", "Infant", "Infant, Newborn", "Male", "Pedigree", "Protein Structure, Secondary", "Severity of Illness Index"], "abstract": "BACKGROUND: Childhood cardiomyopathies are progressive and often lethal disorders, forming the most common cause of heart failure in chil
+
+REF 36815016
+24 'references' links for PMID 36815016; showing 24
+{"pmid": "33534821", "title": "Biallelic loss-of-function in NRAP is a cause of recessive dilated cardiomyopathy.", "first_author": "Koskenvuo JW", "year": "2021", "journal": "PLoS One", "doi": "10.1371/journal.pone.0245681", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33500567", "title": "Systematic large-scale assessment of the genetic architecture of left ventricular noncompaction reveals diverse etiologies.", "first_author": "Mazzarotto F", "year": "2021", "journal": "Genet Med", "doi": "10.1038/s41436-020-01049-x", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "30986853", "title": "Dysregulation of NRAP degradation by KLHL41 contributes to pathophysiology in nemaline myopathy.", "first_author": "Jirka C", "year": "2019", "journal": "Hum Mol Genet", "doi": "10.1093/hmg/ddz078", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "30384889", "title": "Genetic Basis of Severe Childhood-Onset\u00a0Cardiomyopathies.", "first_author": "Vasilescu C", "year": "2018", "journal": "J Am Coll Cardiol", "doi": "10.1016/j.jacc.2018.08.2171", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "28912186", "title": "Cardiomyopathies Due to Left Ventricular Noncompaction, Mitochondrial and Storage Diseases, and Inborn Errors of Metabolism.", "first_author": "Towbin JA", "year": "2017", "journal": "Circ Res", "doi": "10.1161/CIRCRESAHA.117.310987", "pubtype": ["Journal Article", "Review"]}
+
+REF 41033658
+0 'references' links for PMID 41033658; showing 0
+
+REF 41465143
+35 'references' links for PMID 41465143; showing 35
+{"pmid": "41033658", "title": "Reduced Penetrance and Variable Expression of Dilated Cardiomyopathy Associated With Homozygous Truncating Variants in NRAP Gene.", "first_author": "Alqahtani A", "year": "2026", "journal": "Clin Genet", "doi": "10.1111/cge.70078", "pubtype": ["Journal Article"]}
+{"pmid": "38837338", "title": "The impact of the European Society of Cardiology guidelines and whole exome sequencing on genetic testing in hereditary cardiac diseases.", "first_author": "Mio C", "year": "2024", "journal": "Clin Genet", "doi": "10.1111/cge.14569", "pubtype": ["Journal Article"]}
+{"pmid": "37622657", "title": "2023 ESC Guidelines for the management of cardiomyopathies.", "first_author": "Arbelo E", "year": "2023", "journal": "Eur Heart J", "doi": "10.1093/eurheartj/ehad194", "pubtype": ["Journal Article"]}
+{"pmid": "36815016", "title": "A novel loss-of-function mutation in NRAP is associated with left ventricular non-compaction cardiomyopathy.", "first_author": "Zhang Z", "year": "2023", "journal": "Front Cardiovasc Med", "doi": "10.3389/fcvm.2023.1097957", "pubtype": ["Journal Article"]}
+{"pmid": "36672924", "title": "Genetic Insights from Consanguineous Cardiomyopathy Families.", "first_author": "Maurer C", "year": "2023", "journal": "Genes (Basel)", "doi": "10.3390/genes14010182", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+REF 30384889
+0 'references' links for PMID 30384889; showing 0
+
+codex
+{"results":[{"file_path":"","statement":"Published human NRAP cardiomyopathy causation is supported by homozygous/biallelic loss-of-function reports, not a non-recessive missense or dominant-negative mechanism.","revision_basis":"evidence","rationale":"Targeted PubMed searches for heterozygous, dominant, and missense NRAP cardiomyopathy found only papers whose titles/records identify homozygous or biallelic loss-of-function disease; the primary DCM and LVNC reports likewise specify loss of function.","predicts_improvement":true,"notes":"Checked targeted variant/inheritance searches and confirmed the principal human reports: Koskenvuo 2021 (recessive biallelic LoF DCM), Zhang 2023 (LoF LVNC), Onore 2025 (homozygous LoF DCM), and Alqahtani 2026 (homozygous truncating DCM). No primary non-recessive causal report surfaced.","hypothesis":"h6","done":true},{"file_path":"","statement":"The currently identified NRAP patient-report chronology begins with the 2017/2018-era recessive DCM evidence; no earlier human primary NRAP cardiomyopathy report was found.","revision_basis":"evidence","rationale":"A PubMed search restricted to pre-2017 NRAP patient/family/mutation/variant literature returned zero results, and reference tracing from later primary LVNC/DCM reports converged on Vasilescu 2018 and Koskenvuo 2021 rather than an older human NRAP report.","predicts_improvement":true,"notes":"Checked pre-2017 patient-oriented NRAP literature, broad human NRAP results, and reference graphs from the 2021 DCM, 2023 LVNC, and 2025 DCM reports. The older 2011 NRAP cardiomyopathy hit is a mouse overexpression study, not a human case report.","hypothesis":"h7","done":true}],"observations":[{"content":"Targeted PubMed searches for NRAP plus missense/heterozygous/dominant cardiomyopathy produced 2, 2, and 4 hits respectively. The retrieved disease-oriented papers are titled as biallelic, homozygous truncating, or homozygous loss-of-function NRAP DCM; no hit identified a heterozygous/missense/dominant human causal mechanism.","region":"variant_and_pheno_searches","sources":["PMID:33534821","PMID:41033658","PMID:41465143","PMID:36672924","PMID:42708185"],"verdicts":[{"hypothesis":"h6","relation":"refutes","why":"The direct inheritance/variant-class sweeps did not yield the predicted non-recessive primary patient evidence and instead repeatedly returned recessive LoF reports."}]},{"content":"Primary human case/family records identify NRAP disease as recessive LoF: Koskenvuo et al. 2021 is explicitly 'Biallelic loss-of-function ... recessive dilated cardiomyopathy'; Zhang et al. 2023 reports a novel LoF variant in LVNC; Onore et al. 2025 reports two families sharing a homozygous LoF variant; Alqahtani et al. 2026 reports homozygous truncating variants.","region":"primary_case_or_family","sources":["PMID:33534821","PMID:36815016","PMID:41465143","PMID:41033658"],"verdicts":[{"hypothesis":"h6","relation":"refutes","why":"The independently retrieved human patient/family reports consistently describe biallelic/homozygous LoF rather than a non-recessive mechanism."},{"hypothesis":"h7","relation":"neutral","why":"These confirm later follow-up reports and phenotype expansion but do not themselves establish an earlier-than-2017 report."}]},{"content":"A PubMed query restricted to 1900–2016 for NRAP plus patient/family/mutation/variant terms returned zero hits. The broad DCM search does retrieve a 2011 NRAP paper, but its title is a mouse overexpression experiment ('Cardiac-specific NRAP overexpression causes right ventricular dysfunction in mice'), not a human patient report.","region":"earliest_and_followup_reports","sources":["PMID:21276443"],"verdicts":[{"hypothesis":"h7","relation":"refutes","why":"The pre-2017 patient-oriented search found no earlier human primary report; the only older cardiomyopathy-related NRAP result is non-human experimental context."},{"hypothesis":"h6","relation":"neutral","why":"Mouse overexpression is not evidence for a human dominant or dominant-negative disease mechanism."}]},{"content":"Reference tracing from the 2023 LVNC report includes Koskenvuo 2021 and Vasilescu 2018, while the 2021 recessive-DCM report also cites Vasilescu 2018. The later 2025 DCM family report cites the 2023 LVNC report and other recent NRAP literature; these graphs did not reveal an older human NRAP case series or family report.","region":"earliest_and_followup_reports","sources":["PMID:36815016","PMID:33534821","PMID:30384889","PMID:41465143"],"verdicts":[{"hypothesis":"h7","relation":"refutes","why":"Citation-graph checks converge on the established 2017/2018-era evidence and subsequent reports, without exposing an earlier primary human NRAP cardiomyopathy paper."},{"hypothesis":"h6","relation":"neutral","why":"This chronology check does not supply a non-recessive causal report."}]}]}
+tokens used
+27,912
+{"results":[{"file_path":"","statement":"Published human NRAP cardiomyopathy causation is supported by homozygous/biallelic loss-of-function reports, not a non-recessive missense or dominant-negative mechanism.","revision_basis":"evidence","rationale":"Targeted PubMed searches for heterozygous, dominant, and missense NRAP cardiomyopathy found only papers whose titles/records identify homozygous or biallelic loss-of-function disease; the primary DCM and LVNC reports likewise specify loss of function.","predicts_improvement":true,"notes":"Checked targeted variant/inheritance searches and confirmed the principal human reports: Koskenvuo 2021 (recessive biallelic LoF DCM), Zhang 2023 (LoF LVNC), Onore 2025 (homozygous LoF DCM), and Alqahtani 2026 (homozygous truncating DCM). No primary non-recessive causal report surfaced.","hypothesis":"h6","done":true},{"file_path":"","statement":"The currently identified NRAP patient-report chronology begins with the 2017/2018-era recessive DCM evidence; no earlier human primary NRAP cardiomyopathy report was found.","revision_basis":"evidence","rationale":"A PubMed search restricted to pre-2017 NRAP patient/family/mutation/variant literature returned zero results, and reference tracing from later primary LVNC/DCM reports converged on Vasilescu 2018 and Koskenvuo 2021 rather than an older human NRAP report.","predicts_improvement":true,"notes":"Checked pre-2017 patient-oriented NRAP literature, broad human NRAP results, and reference graphs from the 2021 DCM, 2023 LVNC, and 2025 DCM reports. The older 2011 NRAP cardiomyopathy hit is a mouse overexpression study, not a human case report.","hypothesis":"h7","done":true}],"observations":[{"content":"Targeted PubMed searches for NRAP plus missense/heterozygous/dominant cardiomyopathy produced 2, 2, and 4 hits respectively. The retrieved disease-oriented papers are titled as biallelic, homozygous truncating, or homozygous loss-of-function NRAP DCM; no hit identified a heterozygous/missense/dominant human causal mechanism.","region":"variant_and_pheno_searches","sources":["PMID:33534821","PMID:41033658","PMID:41465143","PMID:36672924","PMID:42708185"],"verdicts":[{"hypothesis":"h6","relation":"refutes","why":"The direct inheritance/variant-class sweeps did not yield the predicted non-recessive primary patient evidence and instead repeatedly returned recessive LoF reports."}]},{"content":"Primary human case/family records identify NRAP disease as recessive LoF: Koskenvuo et al. 2021 is explicitly 'Biallelic loss-of-function ... recessive dilated cardiomyopathy'; Zhang et al. 2023 reports a novel LoF variant in LVNC; Onore et al. 2025 reports two families sharing a homozygous LoF variant; Alqahtani et al. 2026 reports homozygous truncating variants.","region":"primary_case_or_family","sources":["PMID:33534821","PMID:36815016","PMID:41465143","PMID:41033658"],"verdicts":[{"hypothesis":"h6","relation":"refutes","why":"The independently retrieved human patient/family reports consistently describe biallelic/homozygous LoF rather than a non-recessive mechanism."},{"hypothesis":"h7","relation":"neutral","why":"These confirm later follow-up reports and phenotype expansion but do not themselves establish an earlier-than-2017 report."}]},{"content":"A PubMed query restricted to 1900–2016 for NRAP plus patient/family/mutation/variant terms returned zero hits. The broad DCM search does retrieve a 2011 NRAP paper, but its title is a mouse overexpression experiment ('Cardiac-specific NRAP overexpression causes right ventricular dysfunction in mice'), not a human patient report.","region":"earliest_and_followup_reports","sources":["PMID:21276443"],"verdicts":[{"hypothesis":"h7","relation":"refutes","why":"The pre-2017 patient-oriented search found no earlier human primary report; the only older cardiomyopathy-related NRAP result is non-human experimental context."},{"hypothesis":"h6","relation":"neutral","why":"Mouse overexpression is not evidence for a human dominant or dominant-negative disease mechanism."}]},{"content":"Reference tracing from the 2023 LVNC report includes Koskenvuo 2021 and Vasilescu 2018, while the 2021 recessive-DCM report also cites Vasilescu 2018. The later 2025 DCM family report cites the 2023 LVNC report and other recent NRAP literature; these graphs did not reveal an older human NRAP case series or family report.","region":"earliest_and_followup_reports","sources":["PMID:36815016","PMID:33534821","PMID:30384889","PMID:41465143"],"verdicts":[{"hypothesis":"h7","relation":"refutes","why":"Citation-graph checks converge on the established 2017/2018-era evidence and subsequent reports, without exposing an earlier primary human NRAP cardiomyopathy paper."},{"hypothesis":"h6","relation":"neutral","why":"This chronology check does not supply a non-recessive causal report."}]}]}

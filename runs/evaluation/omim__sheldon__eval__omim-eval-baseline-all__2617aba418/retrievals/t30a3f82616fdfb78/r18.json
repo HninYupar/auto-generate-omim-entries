@@ -1,0 +1,49 @@
+{
+  "id": "r18",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "MAX mutations hereditary pheochromocytoma 2011",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "3 PubMed hits for 'MAX mutations hereditary pheochromocytoma 2011'; showing 3 (PubMed read it as: \"MAX\"[All Fields] AND (\"mutate\"[All Fields] OR \"mutated\"[All Fields] OR \"mutates\"[All Fields] OR \"mutating\"[All Fields] OR \"mutation\"[MeSH Terms] OR \"mutation\"[All Fields] OR \"mutations\"[All Fields] OR \"mutation s\"[All Fields] OR \"mutational\"[All Fields] OR \"mutator\"[All Fields] OR \"mutators\"[All Fields]) AND \"hereditary\"[All Fields] AND (\"phaeochromocytoma\"[All Fields] OR \"pheochromocytoma\"[MeSH Terms] OR \"pheochromocytoma\"[All Fields] OR \"phaeochromocytomas\"[All Fields] OR \"pheochromocytomas\"[All Fields]) AND \"2011\"[All Fields])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "38937132",
+      "title": "[MAX germline mutation-associated pheochromocytoma-paraganglioma syndrome: multiple endocrine neoplasia type 5].",
+      "first_author": "Qi XP",
+      "year": "2024",
+      "journal": "Zhonghua Wai Ke Za Zhi",
+      "doi": "10.3760/cma.j.cn112139-20240102-00002",
+      "pubtype": [
+        "English Abstract",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "21685915",
+      "title": "Exome sequencing identifies MAX mutations as a cause of hereditary pheochromocytoma.",
+      "first_author": "Comino-M\u00e9ndez I",
+      "year": "2011",
+      "journal": "Nat Genet",
+      "doi": "10.1038/ng.861",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "22041710",
+      "title": "Genetics and clinical characteristics of hereditary pheochromocytomas and paragangliomas.",
+      "first_author": "Welander J",
+      "year": "2011",
+      "journal": "Endocr Relat Cancer",
+      "doi": "10.1530/ERC-11-0170",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    }
+  ]
+}

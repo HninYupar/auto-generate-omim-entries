@@ -1,0 +1,134 @@
+{
+  "id": "r1",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "SNX27[gene] AND (neurodevelopmental disorder OR developmental delay OR intellectual disability OR epilepsy OR ataxia)",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "15 PubMed hits for 'SNX27[gene] AND (neurodevelopmental disorder OR developmental delay OR intellectual disability OR epilepsy OR ataxia)'; showing 10 (PubMed read it as: \"SNX27\"[All Fields] AND (\"neurodevelopmental disorders\"[MeSH Terms] OR (\"neurodevelopmental\"[All Fields] AND \"disorders\"[All Fields]) OR \"neurodevelopmental disorders\"[All Fields] OR (\"neurodevelopmental\"[All Fields] AND \"disorder\"[All Fields]) OR \"neurodevelopmental disorder\"[All Fields] OR ((\"developmental\"[All Fields] OR \"developmentally\"[All Fields]) AND (\"delay\"[All Fields] OR \"delayed\"[All Fields] OR \"delaying\"[All Fields] OR \"delays\"[All Fields])) OR (\"intellectual disability\"[MeSH Terms] OR (\"intellectual\"[All Fields] AND \"disability\"[All Fields]) OR \"intellectual disability\"[All Fields]) OR (\"epilepsie\"[All Fields] OR \"epilepsy\"[MeSH Terms] OR \"epilepsy\"[All Fields] OR \"epilepsies\"[All Fields] OR \"epilepsy s\"[All Fields]) OR (\"ataxia\"[MeSH Terms] OR \"ataxia\"[All Fields] OR \"ataxias\"[All Fields])))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "34251337",
+      "title": "Sorting nexin-27 regulates AMPA receptor trafficking through the synaptic adhesion protein LRFN2.",
+      "first_author": "McMillan KJ",
+      "year": "2021",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.59432",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41260570",
+      "title": "Loss of Intestinal Endosome-associated Protein Sorting Nexin 27 Disrupts Epithelial Barrier and Promotes Inflammation.",
+      "first_author": "Deb S",
+      "year": "2026",
+      "journal": "Cell Mol Gastroenterol Hepatol",
+      "doi": "10.1016/j.jcmgh.2025.101682",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S.",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "34002021",
+      "title": "Kidins220 deficiency causes ventriculomegaly via SNX27-retromer-dependent AQP4 degradation.",
+      "first_author": "Del Puerto A",
+      "year": "2021",
+      "journal": "Mol Psychiatry",
+      "doi": "10.1038/s41380-021-01127-9",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41609011",
+      "title": "Novel Variants Identified in Families With SNX27 -Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum.",
+      "first_author": "Shan T",
+      "year": "2026",
+      "journal": "Am J Med Genet B Neuropsychiatr Genet",
+      "doi": "10.1002/ajmgb.70005",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31721175",
+      "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.",
+      "first_author": "Parente DJ",
+      "year": "2020",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.13675",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35338313",
+      "title": "Metabolic reprogramming in astrocytes results in neuronal dysfunction in intellectual disability.",
+      "first_author": "Zhang H",
+      "year": "2024",
+      "journal": "Mol Psychiatry",
+      "doi": "10.1038/s41380-022-01521-x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27270750",
+      "title": "SNX27, a protein involved in down syndrome, regulates GPR17 trafficking and oligodendrocyte differentiation.",
+      "first_author": "Meraviglia V",
+      "year": "2016",
+      "journal": "Glia",
+      "doi": "10.1002/glia.23015",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "25894286",
+      "title": "A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.",
+      "first_author": "Damseh N",
+      "year": "2015",
+      "journal": "Neurogenetics",
+      "doi": "10.1007/s10048-015-0446-0",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39939990",
+      "title": "Kidins220-deficient hydrocephalus mice exhibit altered glial phenotypes and AQP4 differential regulation in the retina and optic nerve, with preserved retinal ganglion cell survival.",
+      "first_author": "Fern\u00e1ndez-Albarral JA",
+      "year": "2025",
+      "journal": "Fluids Barriers CNS",
+      "doi": "10.1186/s12987-025-00626-z",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39975158",
+      "title": "Loss of intestinal endosome associated protein sorting nexin 27 disrupts epithelial barrier and promotes inflammation.",
+      "first_author": "Deb S",
+      "year": "2025",
+      "journal": "bioRxiv",
+      "doi": "10.1101/2025.02.05.635995",
+      "pubtype": [
+        "Journal Article",
+        "Preprint"
+      ]
+    }
+  ]
+}

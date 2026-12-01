@@ -1,0 +1,132 @@
+{
+  "id": "r2",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"SNX27\"[tiab] OR \"sorting nexin 27\"[tiab]) AND (patient OR patients OR syndrome OR disorder OR intellectual disability OR neurodevelopmental)",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "61 PubMed hits for '(\"SNX27\"[tiab] OR \"sorting nexin 27\"[tiab]) AND (patient OR patients OR syndrome OR disorder OR intellectual disability OR neurodevelopmental)'; showing 10 (PubMed read it as: (\"SNX27\"[Title/Abstract] OR \"sorting nexin 27\"[Title/Abstract]) AND (\"patient s\"[All Fields] OR \"patients\"[MeSH Terms] OR \"patients\"[All Fields] OR \"patient\"[All Fields] OR \"patients s\"[All Fields] OR (\"patient s\"[All Fields] OR \"patients\"[MeSH Terms] OR \"patients\"[All Fields] OR \"patient\"[All Fields] OR \"patients s\"[All Fields]) OR (\"syndrom\"[All Fields] OR \"syndromal\"[All Fields] OR \"syndromally\"[All Fields] OR \"syndrome\"[MeSH Terms] OR \"syndrome\"[All Fields] OR \"syndromes\"[All Fields] OR \"syndrome s\"[All Fields] OR \"syndromic\"[All Fields] OR \"syndroms\"[All Fields]) OR (\"disease\"[MeSH Terms] OR \"disease\"[All Fields] OR \"disorder\"[All Fields] OR \"disorders\"[All Fields] OR \"disorder s\"[All Fields] OR \"disordes\"[All Fields]) OR (\"intellectual disability\"[MeSH Terms] OR (\"intellectual\"[All Fields] AND \"disability\"[All Fields]) OR \"intellectual disability\"[All Fields]) OR (\"neurodevelopment\"[MeSH Terms] OR \"neurodevelopment\"[All Fields] OR \"neurodevelopmental\"[All Fields] OR \"neurodevelopmentally\"[All Fields])))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35022217",
+      "title": "SNX27 suppresses SARS-CoV-2 infection by inhibiting viral lysosome/late endosome entry.",
+      "first_author": "Yang B",
+      "year": "2022",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.2117576119",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34251337",
+      "title": "Sorting nexin-27 regulates AMPA receptor trafficking through the synaptic adhesion protein LRFN2.",
+      "first_author": "McMillan KJ",
+      "year": "2021",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.59432",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37386831",
+      "title": "Circ-SNX27 sponging miR-375/RPN1 axis contributes to hepatocellular carcinoma progression.",
+      "first_author": "Zheng C",
+      "year": "2023",
+      "journal": "Korean J Physiol Pharmacol",
+      "doi": "10.4196/kjpp.2023.27.4.333",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "39116126",
+      "title": "Structural basis for coupling of the WASH subunit FAM21 with the endosomal SNX27-Retromer complex.",
+      "first_author": "Guo Q",
+      "year": "2024",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.2405041121",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "39636867",
+      "title": "Endo-IP and lyso-IP toolkit for endolysosomal profiling of human-induced neurons.",
+      "first_author": "Hundley FV",
+      "year": "2024",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.2419079121",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26956659",
+      "title": "FAM21 directs SNX27-retromer cargoes to the plasma membrane by preventing transport to the Golgi apparatus.",
+      "first_author": "Lee S",
+      "year": "2016",
+      "journal": "Nat Commun",
+      "doi": "10.1038/ncomms10939",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39128090",
+      "title": "Circular RNA SNX27 Facilitates Gastric Cancer Progression By Sponging miR-638.",
+      "first_author": "Xi Y",
+      "year": "2024",
+      "journal": "Turk J Gastroenterol",
+      "doi": "10.5152/tjg.2024.23178",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "30030371",
+      "title": "Cholera toxin inhibits SNX27-retromer-mediated delivery of cargo proteins to the plasma membrane.",
+      "first_author": "Singh V",
+      "year": "2018",
+      "journal": "J Cell Sci",
+      "doi": "10.1242/jcs.218610",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39227431",
+      "title": "The schizophrenia risk gene C4 induces pathological synaptic loss by impairing AMPAR trafficking.",
+      "first_author": "Phadke RA",
+      "year": "2025",
+      "journal": "Mol Psychiatry",
+      "doi": "10.1038/s41380-024-02701-7",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "34002021",
+      "title": "Kidins220 deficiency causes ventriculomegaly via SNX27-retromer-dependent AQP4 degradation.",
+      "first_author": "Del Puerto A",
+      "year": "2021",
+      "journal": "Mol Psychiatry",
+      "doi": "10.1038/s41380-021-01127-9",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

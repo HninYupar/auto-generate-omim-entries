@@ -1,0 +1,47 @@
+{
+  "id": "r24",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "((DST-b[tiab] OR \"DST b\"[tiab] OR dystonin-b[tiab]) AND (congenital[tiab] OR myopathy[tiab] OR arthrogryposis[tiab] OR contracture*[tiab]))",
+    "max_results": 30,
+    "sort": "pub date"
+  },
+  "summary": "3 PubMed hits for '((DST-b[tiab] OR \"DST b\"[tiab] OR dystonin-b[tiab]) AND (congenital[tiab] OR myopathy[tiab] OR arthrogryposis[tiab] OR contracture*[tiab]))'; showing 3 (PubMed read it as: (\"dst b\"[Title/Abstract] OR \"dst b\"[Title/Abstract] OR \"dystonin-b\"[Title/Abstract]) AND (\"congenital\"[Title/Abstract] OR \"myopathy\"[Title/Abstract] OR \"arthrogryposis\"[Title/Abstract] OR \"contracture*\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "37603210",
+      "title": "Roles of dystonin isoforms in the maintenance of neural, muscle, and cutaneous tissues.",
+      "first_author": "Yoshioka N",
+      "year": "2024",
+      "journal": "Anat Sci Int",
+      "doi": "10.1007/s12565-023-00739-1",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "35942699",
+      "title": "Isoform-specific mutation in Dystonin-b gene causes late-onset protein aggregate myopathy and cardiomyopathy.",
+      "first_author": "Yoshioka N",
+      "year": "2022",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.78419",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40497796",
+      "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.",
+      "first_author": "Jacob M",
+      "year": "2026",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awaf227",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

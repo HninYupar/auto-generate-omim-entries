@@ -5,6 +5,13 @@
     python scripts/check_skills.py runs/<run_dir> --marker CANARY-7Q    # canary skill
     python scripts/check_skills.py runs/<run_dir> --min-year 2024       # "only papers from 2024 on"
 
+For a `skills_mode: select` run it also reports, per task, the skill plan the
+task chose (which skills for which stage) and why, and at the end how often
+each skill was chosen for each stage. The choosing call itself is shown only
+the menu, so it is not counted. Under `select` a stage given no skills still
+carries a "Skills for this stage" note but no "### Skill:" heading, so its
+`reached` reads NO by design.
+
 For every task and every stage call it reports:
 
   reached  the skills block ("### Skill:") was in what that call was sent
@@ -126,14 +133,32 @@ def main() -> None:
     years = years_seen(run_dir) if args.min_year else {}
 
     totals = defaultdict(lambda: [0, 0, 0])   # stage -> [calls, reached, obeyed]
+    picked: dict[str, dict[str, list[str]]] = {}   # select runs: task -> stage -> skills
+    offered: list[str] = []
     for path in traces:
         task = os.path.basename(path)[: -len(".jsonl")]
         trace = [json.loads(line) for line in open(path, encoding="utf-8")]
         loaded = [e for e in trace if e.get("kind") == "skills"]
-        names = [s["name"] for s in loaded[0]["skills"]] if loaded else []
-        print(f"\n=== {task}   skills loaded: {names or 'none'}")
+        if loaded and loaded[0].get("mode") == "select":
+            ev = loaded[0]
+            plan = ev.get("plan") or {}
+            picked[task] = plan
+            offered = ev.get("offered") or offered
+            print(f"\n=== {task}   skill plan (library: {ev.get('offered')})")
+            for stage, names in plan.items():
+                print(f"  {stage:<22} {', '.join(names) if names else '-'}")
+            if ev.get("reason"):
+                print(f"  why: {ev['reason']}")
+            if ev.get("unknown"):
+                print(f"  names not in the library, dropped: {ev['unknown']}")
+        else:
+            names = [s["name"] for s in loaded[0]["skills"]] if loaded else []
+            print(f"\n=== {task}   skills loaded: {names or 'none'}")
         print(f"  {'stage':<32} {'reached':<8} {'obeyed' if args.marker else ''}")
-        for stage, reached, obeyed in [*llm_rows(trace, args.marker), *codex_rows(run_dir, task, args.marker)]:
+        rows = [*llm_rows(trace, args.marker), *codex_rows(run_dir, task, args.marker)]
+        for stage, reached, obeyed in rows:
+            if stage == "choose_skills":
+                continue           # shown the menu, not the skills: not a stage that should carry them
             key = re.sub(r" \(r\d+\)$", "", stage)
             t = totals[key]
             t[0] += 1
@@ -155,6 +180,16 @@ def main() -> None:
             for p in answer:
                 print(f"    {p}  {years.get(p, '?')}")
             print(f"  PubMed queries with a date filter: {len(dated)}/{len(qs)}")
+
+    if picked:
+        stages = list(next(iter(picked.values())).keys())
+        names = offered or sorted({n for p in picked.values() for v in p.values() for n in v})
+        print(f"\n=== skill plans (select): tasks choosing each skill, by stage (of {len(picked)})")
+        print(f"  {'stage':<22} " + " ".join(f"{n[:18]:>18}" for n in names) + f" {'(none)':>8}")
+        for stage in stages:
+            row = [sum(n in p.get(stage, []) for p in picked.values()) for n in names]
+            none = sum(not p.get(stage) for p in picked.values())
+            print(f"  {stage:<22} " + " ".join(f"{c:>18}" for c in row) + f" {none:>8}")
 
     print("\n=== all tasks, by stage")
     print(f"  {'stage':<26} {'calls':>5} {'reached':>8} {'obeyed' if args.marker else ''}")

@@ -1,0 +1,60 @@
+{
+  "id": "r25",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(PFN1[tiab] OR profilin 1[tiab]) AND (Paget[tiab] OR osteitis deformans[mh]) AND (review[pt] OR review[ti])",
+    "max_results": 20,
+    "sort": "date"
+  },
+  "summary": "4 PubMed hits for '(PFN1[tiab] OR profilin 1[tiab]) AND (Paget[tiab] OR osteitis deformans[mh]) AND (review[pt] OR review[ti])'; showing 4 (PubMed read it as: (\"PFN1\"[Title/Abstract] OR \"profilin 1\"[Title/Abstract]) AND (\"Paget\"[Title/Abstract] OR \"osteitis deformans\"[MeSH Terms]) AND (\"review\"[Publication Type] OR \"review\"[Title]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "25905262",
+      "title": "Paget\u2019s Disease of Bone.",
+      "first_author": "Feingold KR",
+      "year": "2000",
+      "journal": "",
+      "doi": "",
+      "pubtype": [
+        "Review"
+      ]
+    },
+    {
+      "pmid": "36035996",
+      "title": "Update on the pathogenesis and genetics of Paget's disease of bone.",
+      "first_author": "Gennari L",
+      "year": "2022",
+      "journal": "Front Cell Dev Biol",
+      "doi": "10.3389/fcell.2022.932065",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "37180975",
+      "title": "Paget's disease: a review of the epidemiology, etiology, genetics, and treatment.",
+      "first_author": "Banaganapalli B",
+      "year": "2023",
+      "journal": "Front Genet",
+      "doi": "10.3389/fgene.2023.1131182",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "42208632",
+      "title": "From bone alterations to tumours: Genetic drivers linking Paget's disease of bone to cancer.",
+      "first_author": "Gianfrancesco F",
+      "year": "2026",
+      "journal": "Crit Rev Oncol Hematol",
+      "doi": "10.1016/j.critrevonc.2026.105387",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    }
+  ]
+}

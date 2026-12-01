@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from sheldon.core import skills as skill_lib
 from sheldon.core.probes import Retrieval
 from sheldon.core.types import Usage
 from sheldon.methods.base import answer_format_hint
@@ -22,6 +23,7 @@ from sheldon.methods.retrievals import has_retrievals, render_retrievals
 from sheldon.methods.sheldon.prompts import render
 from sheldon.methods.sheldon.run import Run, Step
 from sheldon.methods.sheldon.schemas import (
+    SkillPlanOut,
     SUBMIT_FINAL,
     SUBMIT_MERGES,
     SUBMIT_SELECTION,
@@ -58,6 +60,65 @@ async def plan(run: Run) -> Usage:
     if ok:
         run.plan = out
     ctx.trace.log("plan", accepted=ok, requirements=list(out.requirements)[:12] if out else [])
+    return res.usage
+
+
+# -- choosing skills (`skills_mode: select`) --------------------------------------
+
+CHOOSE_SKILLS_SYSTEM = """You plan which skills to use at each stage of a task, before any work on it begins.
+
+A skill is a short set of written instructions on how to do one kind of work well. The work goes through the stages listed below, each with its own job. For every stage, the skills you choose for it are added to your instructions at that stage only; a skill you choose for no stage is not seen again.
+
+- Read the task, the stages and each skill's description.
+- For each stage, choose the skills whose guidance fits that stage's job. A skill can be used at several stages, and different stages can use different skills.
+- Leave a skill out of a stage where it does not fit or would add nothing.
+- A stage may have any number of skills, all of them, or none.
+- Give each name exactly as it is listed."""
+
+
+async def choose_skills(run: Run) -> Usage:
+    """`skills_mode: select`: once per task, before the first round, show the
+    task, the stages and the library -- each skill's name and description --
+    and take back a skill plan: the skills for each stage. `Run.skills_block`
+    gives every stage its own from then on. A name the library does not have
+    is dropped and logged. A failed or empty call leaves every stage with no
+    skills, which the trace records."""
+    if skill_lib.check_mode(run.param("skills_mode", "inject")) != "select":
+        return Usage()
+    if run.chosen_skills is not None:  # chosen already (a resumed task)
+        return Usage()
+    offered = skill_lib.load(run.param("skills", None), run.param("skills_dir", None))
+    if not offered:
+        run.chosen_skills = {stage: [] for stage in skill_lib.STAGES}
+        return Usage()
+    ctx = run.ctx
+    user = (
+        "## Task\n\n"
+        f"{run.task.question}\n\n"
+        "## Stages\n\n"
+        f"{skill_lib.stage_menu()}\n\n"
+        "## Skills available\n\n"
+        f"{skill_lib.menu(offered)}\n\n"
+        "For each stage, which of these skills will you use?"
+    )
+    res = await ctx.llm.complete(user, system=CHOOSE_SKILLS_SYSTEM, schema=SkillPlanOut,
+                                 tag="choose_skills")
+    ctx.budget.charge(res.usage)
+    out: SkillPlanOut | None = res.parsed
+    plan: dict[str, list[str]] = {}
+    unknown: set[str] = set()
+    for stage in skill_lib.STAGES:
+        chosen, bad = skill_lib.pick(getattr(out, stage, []) if out else [], offered)
+        plan[stage] = [k.name for k in chosen]
+        unknown.update(bad)
+    run.chosen_skills = plan
+    digests = {k.name: k.digest for k in offered}
+    ctx.trace.log("skills", mode="select",
+                  offered=[k.name for k in offered],
+                  digests=digests,
+                  plan=plan,
+                  unknown=sorted(unknown), reason=(out.reason if out else ""),
+                  parsed=out is not None)
     return res.usage
 
 
@@ -145,7 +206,7 @@ def merge_step(run: Run, spaces: list[str]) -> Step:
     only applies it and keeps the history."""
     s = run.state
     ctx = dict(
-        run.base_context(), spaces=spaces, limit=s.region_limit, o_space=s.o_space, h_space=s.h_space,
+        run.base_context("explore"), spaces=spaces, limit=s.region_limit, o_space=s.o_space, h_space=s.h_space,
         h_regions=s.render_regions("h") if s.h_space else "", o_regions=s.render_regions("o"),
         hypotheses=s.render_hypotheses(), observations=s.render_observations(),
     )
@@ -191,7 +252,7 @@ def explore_step(run: Run) -> Step:
     n = int(run.param("n_initial", 5) if first else run.param("n_explore", 3))
     propose = explore_proposes(run)
     ctx = dict(
-        run.base_context(), first=first, n=n, propose=propose, limit=s.region_limit,
+        run.base_context("explore"), first=first, n=n, propose=propose, limit=s.region_limit,
         full=[space for space in spaces(run) if s.full(space)], o_space=s.o_space, h_space=s.h_space,
         h_regions=s.render_regions("h") if s.h_space else "", o_regions=s.render_regions("o"),
         hypotheses=s.render_hypotheses(), observations=s.render_observations(),
@@ -276,7 +337,7 @@ def select_needed(run: Run) -> bool:
 def select_step(run: Run) -> Step:
     s = run.state
     ctx = dict(
-        run.base_context(), k=int(run.param("select_k", 5)), h_space=s.h_space,
+        run.base_context("select"), k=int(run.param("select_k", 5)), h_space=s.h_space,
         h_regions=s.render_regions("h") if s.h_space else "",
         candidates=s.render_hypotheses((PENDING,)), kept=s.render_hypotheses((TESTED,)),
         observations=s.render_observations(),
@@ -335,7 +396,7 @@ def resumed_targets(run: Run) -> list[str]:
 def comparative_analysis_step(run: Run) -> Step:
     s = run.state
     ctx = dict(
-        run.base_context(), o_regions=s.render_regions("o"), o_space=s.o_space,
+        run.base_context("comparative_analysis"), o_regions=s.render_regions("o"), o_space=s.o_space,
         hypotheses=s.render_hypotheses((TESTED,)), observations=s.render_observations(),
         split=exploit_split(run),
     )
@@ -384,7 +445,7 @@ def apply_comparative_analysis(run: Run, out: EvidenceOut | None, retrievals: li
 
 def exploit_step(run: Run) -> Step:
     s = run.state
-    ctx = dict(run.base_context(), hypotheses=s.render_hypotheses((TESTED,)),
+    ctx = dict(run.base_context("exploit"), hypotheses=s.render_hypotheses((TESTED,)),
                observations=s.render_observations(), attached=s.attached,
                evidence=s.render_evidence([h.id for h in s.of(TESTED)]))
     split = exploit_split(run)
@@ -494,12 +555,12 @@ def final_step(run: Run) -> Step:
     deliverable, hint = run.deliverable(), answer_format_hint(run.ctx)
     if deliverable and deliverable.strip() != hint.strip():
         question = f"{question}\n\n{deliverable}"
-    if run.skills_block():
-        question = f"{question}\n\n{run.skills_block()}"
+    if run.skills_block("finalize"):
+        question = f"{question}\n\n{run.skills_block('finalize')}"
     record = run.visible_record()
     ranked = s.ranked()
     ctx = dict(
-        run.base_context(), question=question, answer_hint=hint, requirements=run.requirements(),
+        run.base_context("finalize"), question=question, answer_hint=hint, requirements=run.requirements(),
         hypotheses="\n".join(s.render_hypothesis(h) for h in ranked) or s.render_hypotheses((PENDING, TESTED, SHELVED)),
         observations=s.render_observations(),
         # Attached: the closing call sees only the evidence on the hypotheses,
@@ -531,8 +592,8 @@ def final_evidence_step(run: Run) -> Step:
     """
     s = run.state
     task = f"{run.task.question}\n\n{answer_format_hint(run.ctx)}".strip()
-    if run.skills_block():
-        task = f"{task}\n\n{run.skills_block()}"
+    if run.skills_block("finalize"):
+        task = f"{task}\n\n{run.skills_block('finalize')}"
     if s.attached:
         return final_attached_step(run, task)
     statements = [h.statement.strip() for h in s.hypotheses.values() if h.statement.strip()]
@@ -541,7 +602,7 @@ def final_evidence_step(run: Run) -> Step:
     evidence, stats = render_retrieved(run) if shown else ("", {"results": 0, "retrievals": "off"})
     run.ctx.trace.log("finalize.context", how="evidence", hypotheses=len(statements),
                       observations=len(observations), **stats)
-    ctx = dict(run.base_context(), task=task, evidence=evidence,
+    ctx = dict(run.base_context("finalize"), task=task, evidence=evidence,
                hypotheses="\n".join(f"- {x}" for x in statements),
                observations="\n".join(f"- {x}" for x in observations), show_retrievals=shown)
     return Step("finalize_evidence", ctx, FinalOut, SUBMIT_FINAL, "finalize",
@@ -560,7 +621,7 @@ def final_attached_step(run: Run, task: str) -> Step:
     evidence = "\n".join(blocks) or "(no hypotheses)"
     run.ctx.trace.log("finalize.context", how="evidence-attached", hypotheses=len(blocks),
                       observations=len(s.visible()), chars=len(evidence))
-    ctx = dict(run.base_context(), task=task, evidence=evidence, hypotheses="", observations="",
+    ctx = dict(run.base_context("finalize"), task=task, evidence=evidence, hypotheses="", observations="",
                attached=True)
     return Step("finalize_evidence", ctx, FinalOut, SUBMIT_FINAL, "finalize",
                 steps=int(run.param("finalize_probe_calls", 6)), required=True)

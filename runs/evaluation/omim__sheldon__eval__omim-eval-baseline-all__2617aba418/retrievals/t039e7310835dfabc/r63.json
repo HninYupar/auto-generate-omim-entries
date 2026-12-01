@@ -1,0 +1,27 @@
+{
+  "id": "r63",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TMEM127[tiab] AND (international[tiab] OR multicenter[tiab] OR \"multiple countries\"[tiab])",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for 'TMEM127[tiab] AND (international[tiab] OR multicenter[tiab] OR \"multiple countries\"[tiab])'; showing 1 (PubMed read it as: \"TMEM127\"[Title/Abstract] AND (\"international\"[Title/Abstract] OR \"multicenter\"[Title/Abstract] OR \"multiple countries\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "32677196",
+      "title": "A prospective multicenter phase II study on the efficacy and safety of dasatinib in the treatment of metastatic gastrointestinal stromal tumors failed by imatinib and sunitinib and analysis of NGS in peripheral blood.",
+      "first_author": "Zhou Y",
+      "year": "2020",
+      "journal": "Cancer Med",
+      "doi": "10.1002/cam4.3319",
+      "pubtype": [
+        "Clinical Trial, Phase II",
+        "Journal Article",
+        "Multicenter Study",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

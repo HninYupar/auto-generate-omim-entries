@@ -1,0 +1,69 @@
+{
+  "id": "r62",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "40065010",
+      "42537484"
+    ]
+  },
+  "summary": "fetched 2 of 2 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40065010",
+      "title": "EMD missense variant causes X-linked isolated dilated cardiomyopathy with myocardial emerin deficiency.",
+      "authors": [
+        "Bulmer L",
+        "Ljungman C",
+        "Hallin J",
+        "Dahlberg P",
+        "Polte CL",
+        "Hedberg-Oldfors C",
+        "et al."
+      ],
+      "year": "2025",
+      "journal": "European journal of human genetics : EJHG",
+      "doi": "10.1038/s41431-025-01827-8",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Humans",
+        "Male",
+        "Cardiomyopathy, Dilated",
+        "Mutation, Missense",
+        "Adult",
+        "Middle Aged",
+        "Membrane Proteins",
+        "Muscular Dystrophy, Emery-Dreifuss",
+        "Nuclear Proteins",
+        "Pedigree",
+        "Female",
+        "Myocardium"
+      ],
+      "abstract": "Pathogenic variants in the EMD gene cause X-linked Emery-Dreifuss muscular dystrophy type 1 (EDMD1), typically presenting with joint contractures and skeletal muscle atrophy, followed by atrial arrhythmias, cardiac conduction defects, and atrial dilatation. Although an association with isolated dilated cardiomyopathy (DCM) has been suggested, evidence is currently insufficient to verify the gene-disease association. We investigated the causality of a missense variant, c.23C>G, p.Ser8Trp, in EMD in a large family with a history of DCM and suspected sudden cardiac death (SCD) in males. DCM was diagnosed in six hemizygous males aged 36-50 and detailed phenotyping identified end-stage heart failure, cardiac conduction defects, and ventricular arrhythmias as prominent features. Cardiac magnetic resonance imaging showed late gadolinium enhancement with mixed ischemic and non-ischemic patterns. Muscular dystrophy was absent in all six males, of whom five underwent neuromuscular examination including serum-creatine kinase measurement. Immunohistochemical analysis showed greatly reduced levels of emerin in both cardiac and skeletal muscle samples. The EMD variant c.23C>G co-segregated with DCM, with an estimated LOD score of 3.9 and full-likelihood Bayes factor of >2500:1 in favor of causality. Among the 17 heterozygous females, ages 20-87, one developed DCM at age 72. We concluded that the EMD c.23C>G missense variant is associated with DCM in the absence of muscular dystrophy, thereby providing new evidence of isolated DCM as a distinct cardiac EMD-phenotype, separate from EDMD1. The phenotypic similarities with LMNA-DCM, with a high risk of cardiac conduction defects and ventricular arrhythmias, might warrant early interventions to prevent SCD."
+    },
+    {
+      "pmid": "42537484",
+      "title": "Genetic Testing After Heart Transplantation Uncovers Heritable Disease and Drives Family Screening.",
+      "authors": [
+        "Moliner-Ab\u00f3s C",
+        "Cabrera Arga\u00f1a D",
+        "Belmar Cliville D",
+        "Rivas S",
+        "Crespo-Leiro MG",
+        "Pe\u00f1a Hidalgo A",
+        "et al."
+      ],
+      "year": "2026",
+      "journal": "JACC. Advances",
+      "doi": "10.1016/j.jacadv.2026.103043",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [],
+      "abstract": "BACKGROUND: Genetic testing (GT) is established in ambulatory cardiomyopathy (CM), but its utility after heart transplantation (HTx) recipients remains poorly characterized.\nOBJECTIVES: This study aimed to evaluate the clinical utility of GT in adult HTx recipients with CM, focusing on etiologic reclassification, family cascade screening, and the genetic architecture of end-stage disease.\nMETHODS: GenbaseHTx is a nationwide, multicenter retrospective study of adult HTx recipients transplanted for CM across 12 Spanish centers (2010-2023). GT results were centrally adjudicated using American College of Medical Genetics and Genomics criteria. Outcomes included prevalence of pathogenic/likely pathogenic variants, etiologic reclassification after GT, and cascade screening activation.\nRESULTS: Among 657 HTx recipients, a pathogenic/likely pathogenic variant was identified in 53% (351/657). GT led to etiologic reclassification in 35% (231/657) (42% when performed post-HTx -106/253-). Family screening (performed in 69% of families -224/328-) identified affected relatives in 22% (19/90) of genotype-negative and 42% (49/107) of genotype-positive cases. Notably, a genetic etiology was identified in 36% (15/42) of CM initially attributed to acquired or \"second-hit\" causes. In dilated cardiomyopathy, the genetic architecture of transplanted patients differed from ambulatory cohorts, with lower TTN variant prevalence and enrichment of arrhythmogenic genes.\nCONCLUSIONS: GT remains clinically actionable after HTx, enabling etiologic reclassification and driving cascade screening. These findings support systematic GT in HTx recipients with CM, including those with prior environmental triggers or second-hit etiologies, and regardless of time from transplantation."
+    }
+  ]
+}

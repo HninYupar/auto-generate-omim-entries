@@ -1,0 +1,25 @@
+{
+  "id": "r9",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "31784481[pmid]",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '31784481[pmid]'; showing 1 (PubMed read it as: 31784481[UID])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "31784481",
+      "title": "Linked-read genome sequencing identifies biallelic pathogenic variants in DONSON as a novel cause of Meier-Gorlin syndrome.",
+      "first_author": "Knapp KM",
+      "year": "2020",
+      "journal": "J Med Genet",
+      "doi": "10.1136/jmedgenet-2019-106396",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

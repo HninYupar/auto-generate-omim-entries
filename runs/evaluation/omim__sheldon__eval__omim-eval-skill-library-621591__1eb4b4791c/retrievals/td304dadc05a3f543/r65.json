@@ -1,0 +1,25 @@
+{
+  "id": "r65",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "\"infantile myoclonic epilepsy\"[tiab] AND SNX27[tiab]",
+    "max_results": 50,
+    "sort": "date"
+  },
+  "summary": "1 PubMed hits for '\"infantile myoclonic epilepsy\"[tiab] AND SNX27[tiab]'; showing 1 (PubMed read it as: \"infantile myoclonic epilepsy\"[Title/Abstract] AND \"SNX27\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "25894286",
+      "title": "A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.",
+      "first_author": "Damseh N",
+      "year": "2015",
+      "journal": "Neurogenetics",
+      "doi": "10.1007/s10048-015-0446-0",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

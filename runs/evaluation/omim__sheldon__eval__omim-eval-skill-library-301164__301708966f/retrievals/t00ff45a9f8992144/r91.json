@@ -1,0 +1,147 @@
+{
+  "id": "r91",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "35344748",
+      "40943242",
+      "40427528",
+      "42371214"
+    ]
+  },
+  "summary": "fetched 4 of 4 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35344748",
+      "title": "Characterization of spontaneous seizures and EEG abnormalities in a mouse model of the human A350V IQSEC2 mutation and identification of a possible target for precision medicine based therapy.",
+      "authors": [
+        "Kane O",
+        "McCoy A",
+        "Jada R",
+        "Borisov V",
+        "Zag L",
+        "Zag A",
+        "et al."
+      ],
+      "year": "2022",
+      "journal": "Epilepsy research",
+      "doi": "10.1016/j.eplepsyres.2022.106907",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "mesh": [
+        "Animals",
+        "Disease Models, Animal",
+        "Drug Resistant Epilepsy",
+        "Electroencephalography",
+        "Guanine Nucleotide Exchange Factors",
+        "Humans",
+        "Male",
+        "Mice",
+        "Mutation",
+        "Nerve Tissue Proteins",
+        "Precision Medicine",
+        "Seizures"
+      ],
+      "abstract": "IQSEC2 is an X-linked gene localized to the post synaptic density encoding a GTP exchange factor that regulates NMDA mediated changes in synaptic function. Mutations in the IQSEC2 gene are associated with drug resistant epilepsy, intellectual disability and autism. Precision medicine based therapeutics to treat IQSEC2 associated epilepsy requires the development and characterization of mutation specific animal models. To date no EEG recordings have been presented for any mouse model of any IQSEC2 mutation showing seizures. In this study we characterize the seizures and EEG brain wave abnormalities present in mice with a A350V IQSEC2 missense mutation that is associated with drug resistant epilepsy in man. We show that seizures are associated with a greater than 40% mortality rate in male mice and occur exclusively from post-natal day 16-20. EEG recordings of mouse pups during this window demonstrate seizures and the presence of spikes with a marked increase in delta waves. EEG recordings in adult male mice have persistent excessive slow frequency activity and spikes, but seizures were not recorded. RNAseq analysis of the hippocampi of mice prior to the development of seizures demonstrated marked abnormalities in canonical pathways involved in synaptogenesis and dendritic maturation with the most prominently dysregulated gene being that for TRH suggesting a potential target for therapy given the previous demonstration of TRH to decrease seizures in several forms of drug resistant epilepsy."
+    },
+    {
+      "pmid": "40943242",
+      "title": "Rescue of Iqsec2 Knockout Mice with Human IQSEC2 Adeno-Associated Virus Mediated Gene Therapy.",
+      "authors": [
+        "Soundararajan D",
+        "Kouyama-Suzuki E",
+        "Shirai Y",
+        "Orth S",
+        "Borisov V",
+        "Israel Y",
+        "et al."
+      ],
+      "year": "2025",
+      "journal": "International journal of molecular sciences",
+      "doi": "10.3390/ijms26178311",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Animals",
+        "Dependovirus",
+        "Mice, Knockout",
+        "Guanine Nucleotide Exchange Factors",
+        "Mice",
+        "Humans",
+        "Genetic Therapy",
+        "Male",
+        "Disease Models, Animal",
+        "Genetic Vectors"
+      ],
+      "abstract": "The IQSEC2 protein is a guanine nucleotide exchange factor for Arf6. Pathogenic variants in the X-linked IQSEC2 gene are associated with drug-resistant epilepsy, severe intellectual disability, and autism. The vast majority of disease-causing variants introduce premature termination codons into the IQSEC2 gene, resulting in little or no IQSEC2 protein being produced. Approximately 20% of cases are missense variants in the seven functional domains of the IQSEC2 protein. We sought to determine whether an adeno-associated virus (AAV) containing the IQSEC2 gene could rescue abnormal phenotypes in mice in two different Iqsec2 mouse models with premature Iqsec2 termination codons resulting in a knockout of the Iqsec2 gene expression and in mice with an A350V Iqsec2 missense mutation. In the Iqsec2 knockout mice, the AAV significantly improved growth, corrected behavioral abnormalities, and normalized the seizure threshold. Behavioral abnormalities were partially rescued in A350V mice, which expression studies suggest may have been due to the feedback inhibition of the endogenous Iqsec2 allele by viral IQSEC2. We propose that the success in the Iqsec2 knockout mice warrants a proof-of-concept study for gene replacement therapy in boys with IQSEC2 premature termination variants."
+    },
+    {
+      "pmid": "40427528",
+      "title": "Structural and Functional Analysis of the Human IQSEC2 S1474Qfs*133 Mutation.",
+      "authors": [
+        "Israel Y",
+        "Lowenkamp A",
+        "Shokhen M",
+        "Netser S",
+        "Wagner S",
+        "Zarowin J",
+        "et al."
+      ],
+      "year": "2025",
+      "journal": "Biomolecules",
+      "doi": "10.3390/biom15050635",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Humans",
+        "Mice",
+        "Guanine Nucleotide Exchange Factors",
+        "Mice, Transgenic",
+        "Male",
+        "Mutation",
+        "Models, Molecular",
+        "Frameshift Mutation"
+      ],
+      "abstract": "IQSEC2 is a guanine nucleotide exchange factor that modulates synaptic transmission, the excitatory/inhibitor balance and memory consolidation. Pathogenic mutations in the IQSEC2 gene result in epilepsy, cognitive dysfunction and autism spectrum disorder. The most common de novo IQSEC2 mutation in the IQSEC2 gene, associated with a particularly severe phenotype in males as compared to other IQSEC2 mutations, is due to a frameshift mutation near the C terminus, resulting in an extension of the open reading frame [IQSEC2 S1474Qfs*133]. The objective of this study was to understand the pathophysiology of this specific IQSEC2 mutation using molecular modeling protein-protein interaction assays and a conditional transgenic mouse model of the mutation. Molecular modeling studies showed that the mutation results in the generation of a new domain that may bind ATP. The mutant IQSEC2 protein failed to interact with proteins that normally interact with IQSEC2, most notably with PSD-95. Finally, mice expressing the human mutation displayed marked developmental delays and abnormal social behavior. We conclude that diseases associated with the IQSEC2 S1474Qfs*133 may be due not only to the loss of function of IQSEC2 but also to the appearance of new detrimental activity. The conditional mouse model will allow for the identification of brain regions that are critical for IQSEC2 expression and will serve as a platform for the development of personalized therapies for this disease."
+    },
+    {
+      "pmid": "42371214",
+      "title": "Phenotypic expansion and structural analysis of the IQSEC2 p.Asp894Asn variant in a consanguineous Pashtun family.",
+      "authors": [
+        "Ayaz M",
+        "Khan I",
+        "Ahmed S",
+        "Bibi N",
+        "Abid MA",
+        "Rehman A",
+        "et al."
+      ],
+      "year": "2026",
+      "journal": "Neurogenetics",
+      "doi": "10.1007/s10048-026-00915-1",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Humans",
+        "Guanine Nucleotide Exchange Factors",
+        "Pedigree",
+        "Phenotype",
+        "Female",
+        "Molecular Dynamics Simulation",
+        "Consanguinity",
+        "Mutation",
+        "Protein Conformation",
+        "X-Linked Intellectual Disability"
+      ],
+      "abstract": "X-linked Intellectual Disability (XLID) is one of the heterogenous neurodevelopmental disorders caused by a gene defect on the X chromosome. Clinical symptoms of ID are comprised of the disability of adapting to social environments and cognitive dysfunction which is often defined by having an IQ of less than 70. Whole exome sequencing revealed a hemizygous variant c.2680G\u2009>\u2009A (p.Asp894Asn) in IQSEC2 in the proband, further validated by Sanger sequencing. Subsequently, the three-dimensional structures of the wild and mutated type (Asp894Asn) IQSEC2 were deduced by structural bioinformatics approaches in order to compare the structural changes in both the structures. Molecular dynamics simulations revealed that the D894N mutation significantly destabilizes the protein structure, as reflected by increased backbone RMSD, elevated residue-level fluctuations (RMSF), and altered intramolecular interactions, collectively leading to enhanced conformational variability in the mutant protein compared with the wild type. The results obtained from this study will pave the way for early diagnosis, genetic counseling, and better therapeutic interventions."
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td2d4228494b150ea--candidate_analysis.batch.1--573203
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22e8e-8daa-7db2-871e-d194efb5d432
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: PAGET DISEASE OF BONE 7, EARLY-ONSET
+Symbol: PDB7
+Phenotype MIM number: 621600
+Gene: PFN1
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Hypotheses under test**
+
+### h6
+
+- [h6] A direct human pedigree/case report establishes PFN1 as the causal gene for early-onset Paget disease of bone 7, with segregation or explicit causal claim in affected patients.  (pending, region `direct-human-causality`)
+  - rationale: This would capture the primary literature most directly answering the disease-gene question and differs from cohort screening or contextual mentions.
+
+### h7
+
+- [h7] A later human report expands the PFN1/Paget phenotype spectrum beyond the first families by adding a distinct clinical presentation or variant class (for example giant cell tumors or a missense change near ALS-linked PFN1 sites).  (pending, region `variant-spectrum-expansion`)
+  - rationale: The current literature suggests more than one direct human PFN1 report; a spectrum-expansion hypothesis tests whether follow-on papers broaden genotype/phenotype beyond the initial causal families.
+
+**Observation regions** (kinds of evidence)
+
+5 of 10 regions (room for more)
+- axis `evidence-type`  [5 regions, 10 observations]
+  - `human-cases`: Primary human case reports, family studies, or cohort papers that include affected patients with Paget disease of bone and a PFN1 variant.  [4 observations]
+  - `genetic-context`: Association/screening papers, reviews, or mechanistic/animal studies that mention PFN1 in the context of Paget disease of bone but may not establish causality in humans.  [3 observations]
+  - `primary-human-case-series`: Human case reports, family studies, or pedigree-based papers on Paget disease of bone with PFN1 variants/loss and explicit phenotype details.  [2 observations]
+  - `screening-mechanistic-review`: Cohort screens, association studies, reviews, and animal/mechanistic follow-up papers mentioning PFN1 in the context of Paget disease of bone.  [1 observations]
+  - `citation-graph-clues`: Reference lists, cited-by links, and similar-article neighborhoods that reveal whether PFN1 papers are primary human reports or later contextual follow-up.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.63 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll search PubMed directly for the primary PFN1/Paget reports, then verify the key papers’ abstracts and trace their citation neighborhood for later human spectrum evidence.
+exec
+/bin/zsh -lc "rg -n \"def (pubmed_search|pubmed_fetch|related_papers)|class\" sheldon_probes.py && sed -n '1,240p' sheldon_probes.py" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td2d4228494b150ea--candidate_analysis.batch.1--573203
+ succeeded in 0ms:
+37:def pubmed_fetch(pmids=None):
+42:def pubmed_search(query=None, max_results=None, sort=None):
+47:def related_papers(pmid=None, relation=None, max_results=None):
+"""The harness's probes, callable from this workspace.
+
+Each function forwards to the running sheldon process and returns the probe's
+result as text. They are the same probe objects every other method is offered —
+the same per-task budgets, the same recorded retrievals — so a call here counts
+exactly as it would anywhere else.
+
+    python3 sheldon_probes.py <name> '<json arguments>'
+"""
+
+import json
+import sys
+import urllib.request
+
+URL = 'http://127.0.0.1:61459/mcp'
+TIMEOUT = 600.0
+
+
+def call(name, **arguments):
+    """Invoke a probe by name. Returns its result as a string."""
+    request = {
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": name, "arguments": arguments},
+    }
+    body = json.dumps(request).encode()
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    with urllib.request.urlopen(
+        urllib.request.Request(URL, data=body, headers=headers), timeout=TIMEOUT
+    ) as response:
+        payload = json.load(response)
+    if "error" in payload:
+        return "probe error: " + json.dumps(payload["error"])
+    content = (payload.get("result") or {}).get("content") or []
+    return "\n".join(part.get("text", "") for part in content)
+
+
+def pubmed_fetch(pmids=None):
+    """Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms and variants for further searches."""
+    arguments = {k: v for k, v in dict(pmids=pmids).items() if v is not None}
+    return call("pubmed_fetch", **arguments)
+
+def pubmed_search(query=None, max_results=None, sort=None):
+    """Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary the angle (disease name, synonyms, gene symbol, phenotype terms, variant notation) to find reports that do not use the current name."""
+    arguments = {k: v for k, v in dict(query=query, max_results=max_results, sort=sort).items() if v is not None}
+    return call("pubmed_search", **arguments)
+
+def related_papers(pmid=None, relation=None, max_results=None):
+    """Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID, title, year, journal."""
+    arguments = {k: v for k, v in dict(pmid=pmid, relation=relation, max_results=max_results).items() if v is not None}
+    return call("related_papers", **arguments)
+
+
+if __name__ == "__main__":
+    name = sys.argv[1]
+    arguments = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+    print(call(name, **arguments))
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+for q in ['PFN1 Paget disease bone', 'profilin 1 Paget disease bone', 'PFN1 giant cell tumor Paget']:
+ print('\\nQUERY:',q)
+ print(sheldon_probes.pubmed_search(query=q,max_results=20,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td2d4228494b150ea--candidate_analysis.batch.1--573203
+ succeeded in 3116ms:
+
+QUERY: PFN1 Paget disease bone
+14 PubMed hits for 'PFN1 Paget disease bone'; showing 14 (PubMed read it as: "PFN1"[All Fields] AND ("osteitis deformans"[MeSH Terms] OR ("osteitis"[All Fields] AND "deformans"[All Fields]) OR "osteitis deformans"[All Fields] OR ("paget"[All Fields] AND "disease"[All Fields]) OR "paget disease"[All Fields]) AND ("bone and bones"[MeSH Terms] OR ("bone"[All Fields] AND "bones"[All Fields]) OR "bone and bones"[All Fields] OR "bone"[All Fields]))
+{"pmid": "25905262", "title": "Paget\u2019s Disease of Bone.", "first_author": "Feingold KR", "year": "2000", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "42208632", "title": "From bone alterations to tumours: Genetic drivers linking Paget's disease of bone to cancer.", "first_author": "Gianfrancesco F", "year": "2026", "journal": "Crit Rev Oncol Hematol", "doi": "10.1016/j.critrevonc.2026.105387", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "31991009", "title": "The Loss of Profilin 1 Causes Early Onset Paget's Disease of Bone.", "first_author": "Scotto di Carlo F", "year": "2020", "journal": "J Bone Miner Res", "doi": "10.1002/jbmr.3964", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36035996", "title": "Update on the pathogenesis and genetics of Paget's disease of bone.", "first_author": "Gennari L", "year": "2022", "journal": "Front Cell Dev Biol", "doi": "10.3389/fcell.2022.932065", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "37895866", "title": "Osteolytic Bone Loss and Skeletal Deformities in a Mouse Model for Early-Onset Paget's Disease of Bone with PFN1 Mutation Are Treatable by Alendronate.", "first_author": "Ling Z", "year": "2023", "journal": "Pharmaceuticals (Basel)", "doi": "10.3390/ph16101395", "pubtype": ["Journal Article"]}
+
+QUERY: profilin 1 Paget disease bone
+9 PubMed hits for 'profilin 1 Paget disease bone'; showing 9 (PubMed read it as: ("profilins"[Supplementary Concept] OR "profilins"[All Fields] OR "profilin 1"[All Fields] OR "pfn1 protein human"[Supplementary Concept] OR "pfn1 protein human"[All Fields] OR "profilins"[MeSH Terms]) AND ("osteitis deformans"[MeSH Terms] OR ("osteitis"[All Fields] AND "deformans"[All Fields]) OR "osteitis deformans"[All Fields] OR ("paget"[All Fields] AND "disease"[All Fields]) OR "paget disease"[All Fields]) AND ("bone and bones"[MeSH Terms] OR ("bone"[All Fields] AND "bones"[All Fields]) OR "bone and bones"[All Fields] OR "bone"[All Fields]))
+{"pmid": "31991009", "title": "The Loss of Profilin 1 Causes Early Onset Paget's Disease of Bone.", "first_author": "Scotto di Carlo F", "year": "2020", "journal": "J Bone Miner Res", "doi": "10.1002/jbmr.3964", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "32392277", "title": "Mutation of PFN1 Gene in an Early Onset, Polyostotic Paget-like Disease.", "first_author": "Merlotti D", "year": "2020", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/clinem/dgaa252", "pubtype": ["Journal Article", "Observational Study", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "32589291", "title": "A New Gene for Susceptibility to Paget's Disease of Bone and for Multisystem Proteinopathy.", "first_author": "Ralston SH", "year": "2020", "journal": "J Bone Miner Res", "doi": "10.1002/jbmr.4090", "pubtype": ["Editorial", "Research Support, Non-U.S. Gov't", "Comment"]}
+{"pmid": "37728743", "title": "Genetic Screening of ZNF687 and PFN1 in a Paget's Disease of Bone Cohort Indicates an Important Role for the Nuclear Localization Signal of ZNF687.", "first_author": "Huybrechts Y", "year": "2023", "journal": "Calcif Tissue Int", "doi": "10.1007/s00223-023-01137-5", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37895866", "title": "Osteolytic Bone Loss and Skeletal Deformities in a Mouse Model for Early-Onset Paget's Disease of Bone with PFN1 Mutation Are Treatable by Alendronate.", "first_author": "Ling Z", "year": "2023", "journal": "Pharmaceuticals (Basel)", "doi": "10.3390/ph16101395", "pubtype": ["Journal Article"]}
+
+QUERY: PFN1 giant cell tumor Paget
+5 PubMed hits for 'PFN1 giant cell tumor Paget'; showing 5 (PubMed read it as: "PFN1"[All Fields] AND ("giant cell tumour"[All Fields] OR "giant cell tumors"[MeSH Terms] OR ("giant"[All Fields] AND "cell"[All Fields] AND "tumors"[All Fields]) OR "giant cell tumors"[All Fields] OR ("giant"[All Fields] AND "cell"[All Fields] AND "tumor"[All Fields]) OR "giant cell tumor"[All Fields]) AND ("paget"[All Fields] OR "paget s"[All Fields] OR "pagetic"[All Fields] OR "pagets"[All Fields]))
+{"pmid": "36035996", "title": "Update on the pathogenesis and genetics of Paget's disease of bone.", "first_author": "Gennari L", "year": "2022", "journal": "Front Cell Dev Biol", "doi": "10.3389/fcell.2022.932065", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "37728743", "title": "Genetic Screening of ZNF687 and PFN1 in a Paget's Disease of Bone Cohort Indicates an Important Role for the Nuclear Localization Signal of ZNF687.", "first_author": "Huybrechts Y", "year": "2023", "journal": "Calcif Tissue Int", "doi": "10.1007/s00223-023-01137-5", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40458045", "title": "A Missense Mutation in Close Proximity of ALS-linked PFN1 Mutations Causes Only Early-onset Paget Disease of Bone.", "first_author": "Weng R", "year": "2025", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/clinem/dgaf314", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33599011", "title": "Mutations in Profilin 1 Cause Early-Onset Paget's Disease of Bone With Giant Cell Tumors.", "first_author": "Wei Z", "year": "2021", "journal": "J Bone Miner Res", "doi": "10.1002/jbmr.4275", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "42208632", "title": "From bone alterations to tumours: Genetic drivers linking Paget's disease of bone to cancer.", "first_author": "Gianfrancesco F", "year": "2026", "journal": "Crit Rev Oncol Hematol", "doi": "10.1016/j.critrevonc.2026.105387", "pubtype": ["Journal Article", "Review"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+print(sheldon_probes.pubmed_fetch(pmids=['31991009','32392277','33599011','40458045','37728743']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td2d4228494b150ea--candidate_analysis.batch.1--573203
+ succeeded in 353ms:
+fetched 5 of 5 PMIDs
+{"pmid": "31991009", "title": "The Loss of Profilin 1 Causes Early Onset Paget's Disease of Bone.", "authors": ["Scotto di Carlo F", "Pazzaglia L", "Esposito T", "Gianfrancesco F"], "year": "2020", "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research", "doi": "10.1002/jbmr.3964", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Bone and Bones", "Humans", "Osteitis Deformans", "Osteosarcoma", "Pedigree", "Profilins", "Sequestosome-1 Protein"], "abstract": "Paget's disease of bone (PDB) is a late-onset disorder frequently caused by mutations in the SQSTM1 gene, leading to hyperactive osteoclasts and resulting in bone pain, deformities, and fractures. However, some more severe forms of PDB-ne
+{"pmid": "32392277", "title": "Mutation of PFN1 Gene in an Early Onset, Polyostotic Paget-like Disease.", "authors": ["Merlotti D", "Materozzi M", "Bianciardi S", "Guarnieri V", "Rendina D", "Volterrani L", "et al."], "year": "2020", "journal": "The Journal of clinical endocrinology and metabolism", "doi": "10.1210/clinem/dgaa252", "pubtype": ["Journal Article", "Observational Study", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adult", "Age of Onset", "Bone and Bones", "DNA Mutational Analysis", "Frameshift Mutation", "Gene Silencing", "Heterozygote", "Humans", "Middle Aged", "Monocytes", "Osteitis Deformans", "Osteogenesis", "Pedigree", "Primary Cell Culture", "Profilins", "Radiography", "Severity of Illness Index", "Exome Sequencing", "Young Adult"], "abstract": "CONTEXT
+{"pmid": "33599011", "title": "Mutations in Profilin 1 Cause Early-Onset Paget's Disease of Bone With Giant Cell Tumors.", "authors": ["Wei Z", "Li S", "Tao X", "Zhu G", "Sun Z", "Wei Z", "et al."], "year": "2021", "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research", "doi": "10.1002/jbmr.4275", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Animals", "Giant Cell Tumors", "Humans", "Mice", "Mice, Inbred C57BL", "Mutation", "Osteitis Deformans", "Profilins", "Sequestosome-1 Protein"], "abstract": "Paget's disease of bone (PDB) is a late-onset chronic progressive bone disease characterized by abnormal activation of osteoclasts that results in bone pain, deformities, and fractures. PDB is 
+{"pmid": "40458045", "title": "A Missense Mutation in Close Proximity of ALS-linked PFN1 Mutations Causes Only Early-onset Paget Disease of Bone.", "authors": ["Weng R", "Li X", "Yue H", "Xu Y", "Wei Z", "Xu S", "et al."], "year": "2025", "journal": "The Journal of clinical endocrinology and metabolism", "doi": "10.1210/clinem/dgaf314", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Osteitis Deformans", "Profilins", "Humans", "Mutation, Missense", "Animals", "Mice", "Male", "Female", "Amyotrophic Lateral Sclerosis", "Pedigree", "Middle Aged", "Denosumab", "Disease Models, Animal", "Adult", "Age of Onset", "Bone Density Conservation Agents", "Osteoclasts"], "abstract": "CONTEXT: Paget disease of bone (PDB) is a metabolic disorder characterized by abnormal oste
+{"pmid": "37728743", "title": "Genetic Screening of ZNF687 and PFN1 in a Paget's Disease of Bone Cohort Indicates an Important Role for the Nuclear Localization Signal of ZNF687.", "authors": ["Huybrechts Y", "De Ridder R", "Steenackers E", "Devogelaer JP", "Mortier G", "Hendrickx G", "et al."], "year": "2023", "journal": "Calcified tissue international", "doi": "10.1007/s00223-023-01137-5", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Osteitis Deformans", "Nuclear Localization Signals", "Sequestosome-1 Protein", "Genetic Testing", "Transcription Factors", "Mutation", "Profilins"], "abstract": "Paget's disease of bone (PDB) is a common, late-onset bone disorder, characterized by focal increases of bone turnover that can result in bone lesions. Het
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+for p in ['31991009','32392277','33599011','40458045']:
+ print('\\nPMID',p)
+ print(sheldon_probes.pubmed_fetch(pmids=[p]))
+ print('CITED_BY')
+ print(sheldon_probes.related_papers(pmid=p,relation='cited_by',max_results=20))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td2d4228494b150ea--candidate_analysis.batch.1--573203
+ succeeded in 4341ms:
+
+PMID 31991009
+fetched 1 of 1 PMIDs
+{"pmid": "31991009", "title": "The Loss of Profilin 1 Causes Early Onset Paget's Disease of Bone.", "authors": ["Scotto di Carlo F", "Pazzaglia L", "Esposito T", "Gianfrancesco F"], "year": "2020", "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research", "doi": "10.1002/jbmr.3964", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Bone and Bones", "Humans", "Osteitis Deformans", "Osteosarcoma", "Pedigree", "Profilins", "Sequestosome-1 Protein"], "abstract": "Paget's disease of bone (PDB) is a late-onset disorder frequently caused by mutations in the SQSTM1 gene, leading to hyperactive osteoclasts and resulting in bone pain, deformities, and fractures. However, some more severe forms of PDB-ne
+CITED_BY
+24 'cited_by' links for PMID 31991009; showing 20
+{"pmid": "42359209", "title": "Paget's Disease of the Spine as a Catalyst for Osteosarcoma: A Narrative Review.", "first_author": "Del Rio Montesinos GF", "year": "2026", "journal": "Cureus", "doi": "10.7759/cureus.109625", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42327017", "title": "Profilin-1 Deficiency Activates STING to Drive T Cell-Mediated Anti-Tumor Immunity in Breast Cancer.", "first_author": "Eder I", "year": "2026", "journal": "bioRxiv", "doi": "10.64898/2026.06.05.730362", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "40981267", "title": "Profilin and Non-Canonical Wnt Signaling: Coordinating Cytoskeletal Dynamics from Development to Disease.", "first_author": "Alam S", "year": "2025", "journal": "J Dev Biol", "doi": "10.3390/jdb13030031", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "40458045", "title": "A Missense Mutation in Close Proximity of ALS-linked PFN1 Mutations Causes Only Early-onset Paget Disease of Bone.", "first_author": "Weng R", "year": "2025", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/clinem/dgaf314", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38405902", "title": "Integrated transcriptomic analysis of human induced pluripotent stem cell-derived osteogenic differentiation reveals a regulatory role of KLF16.", "first_author": "Ru Y", "year": "2025", "journal": "bioRxiv", "doi": "10.1101/2024.02.11.579844", "pubtype": ["Journal Article", "Preprint"]}
+
+PMID 32392277
+fetched 1 of 1 PMIDs
+{"pmid": "32392277", "title": "Mutation of PFN1 Gene in an Early Onset, Polyostotic Paget-like Disease.", "authors": ["Merlotti D", "Materozzi M", "Bianciardi S", "Guarnieri V", "Rendina D", "Volterrani L", "et al."], "year": "2020", "journal": "The Journal of clinical endocrinology and metabolism", "doi": "10.1210/clinem/dgaa252", "pubtype": ["Journal Article", "Observational Study", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adult", "Age of Onset", "Bone and Bones", "DNA Mutational Analysis", "Frameshift Mutation", "Gene Silencing", "Heterozygote", "Humans", "Middle Aged", "Monocytes", "Osteitis Deformans", "Osteogenesis", "Pedigree", "Primary Cell Culture", "Profilins", "Radiography", "Severity of Illness Index", "Exome Sequencing", "Young Adult"], "abstract": "CONTEXT
+CITED_BY
+15 'cited_by' links for PMID 32392277; showing 15
+{"pmid": "42329359", "title": "Proteomic profile of bone in patients with acromegaly: new insights from a pilot exploratory study.", "first_author": "Demarchis L", "year": "2026", "journal": "J Endocrinol Invest", "doi": "10.1007/s40618-026-02936-x", "pubtype": ["Journal Article"]}
+{"pmid": "40981267", "title": "Profilin and Non-Canonical Wnt Signaling: Coordinating Cytoskeletal Dynamics from Development to Disease.", "first_author": "Alam S", "year": "2025", "journal": "J Dev Biol", "doi": "10.3390/jdb13030031", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "40458045", "title": "A Missense Mutation in Close Proximity of ALS-linked PFN1 Mutations Causes Only Early-onset Paget Disease of Bone.", "first_author": "Weng R", "year": "2025", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/clinem/dgaf314", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38488978", "title": "Diagnosis and treatment of Paget's disease of bone: position paper from the Italian Society of Osteoporosis, Mineral Metabolism and Skeletal Diseases (SIOMMMS).", "first_author": "Rendina D", "year": "2024", "journal": "J Endocrinol Invest", "doi": "10.1007/s40618-024-02318-1", "pubtype": ["Journal Article", "Review", "Consensus Statement"]}
+{"pmid": "38467645", "title": "Bone scan findings of Paget's disease of bone in patients with VCP Multisystem Proteinopathy 1.", "first_author": "Columbres RCA", "year": "2024", "journal": "Sci Rep", "doi": "10.1038/s41598-024-54526-7", "pubtype": ["Journal Article"]}
+
+PMID 33599011
+fetched 1 of 1 PMIDs
+{"pmid": "33599011", "title": "Mutations in Profilin 1 Cause Early-Onset Paget's Disease of Bone With Giant Cell Tumors.", "authors": ["Wei Z", "Li S", "Tao X", "Zhu G", "Sun Z", "Wei Z", "et al."], "year": "2021", "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research", "doi": "10.1002/jbmr.4275", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Animals", "Giant Cell Tumors", "Humans", "Mice", "Mice, Inbred C57BL", "Mutation", "Osteitis Deformans", "Profilins", "Sequestosome-1 Protein"], "abstract": "Paget's disease of bone (PDB) is a late-onset chronic progressive bone disease characterized by abnormal activation of osteoclasts that results in bone pain, deformities, and fractures. PDB is 
+CITED_BY
+19 'cited_by' links for PMID 33599011; showing 19
+{"pmid": "42864320", "title": "Bi-allelic EPHA2 mutations cause dysosteosclerosis by inhibiting osteoclastogenesis and enhancing osteoblastogenesis.", "first_author": "Chen X", "year": "2026", "journal": "Bone Res", "doi": "10.1038/s41413-026-00565-x", "pubtype": ["Journal Article"]}
+{"pmid": "42359209", "title": "Paget's Disease of the Spine as a Catalyst for Osteosarcoma: A Narrative Review.", "first_author": "Del Rio Montesinos GF", "year": "2026", "journal": "Cureus", "doi": "10.7759/cureus.109625", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "42329359", "title": "Proteomic profile of bone in patients with acromegaly: new insights from a pilot exploratory study.", "first_author": "Demarchis L", "year": "2026", "journal": "J Endocrinol Invest", "doi": "10.1007/s40618-026-02936-x", "pubtype": ["Journal Article"]}
+{"pmid": "42327017", "title": "Profilin-1 Deficiency Activates STING to Drive T Cell-Mediated Anti-Tumor Immunity in Breast Cancer.", "first_author": "Eder I", "year": "2026", "journal": "bioRxiv", "doi": "10.64898/2026.06.05.730362", "pubtype": ["Journal Article", "Preprint"]}
+{"pmid": "41461829", "title": "The effect of postoperative chemotherapy on survival outcomes and a nomogram for predicting overall survival in chondroblastic osteosarcoma.", "first_author": "Li R", "year": "2025", "journal": "Sci Rep", "doi": "10.1038/s41598-025-31032-y", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+PMID 40458045
+fetched 1 of 1 PMIDs
+{"pmid": "40458045", "title": "A Missense Mutation in Close Proximity of ALS-linked PFN1 Mutations Causes Only Early-onset Paget Disease of Bone.", "authors": ["Weng R", "Li X", "Yue H", "Xu Y", "Wei Z", "Xu S", "et al."], "year": "2025", "journal": "The Journal of clinical endocrinology and metabolism", "doi": "10.1210/clinem/dgaf314", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Osteitis Deformans", "Profilins", "Humans", "Mutation, Missense", "Animals", "Mice", "Male", "Female", "Amyotrophic Lateral Sclerosis", "Pedigree", "Middle Aged", "Denosumab", "Disease Models, Animal", "Adult", "Age of Onset", "Bone Density Conservation Agents", "Osteoclasts"], "abstract": "CONTEXT: Paget disease of bone (PDB) is a metabolic disorder characterized by abnormal oste
+CITED_BY
+1 'cited_by' links for PMID 40458045; showing 1
+{"pmid": "42359209", "title": "Paget's Disease of the Spine as a Catalyst for Osteosarcoma: A Narrative Review.", "first_author": "Del Rio Montesinos GF", "year": "2026", "journal": "Cureus", "doi": "10.7759/cureus.109625", "pubtype": ["Journal Article", "Review"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes
+for q in ['\"The Loss of Profilin 1 Causes Early Onset Paget\\'s Disease of Bone\"','\"Mutation of PFN1 Gene in an Early Onset, Polyostotic Paget-like Disease\"','\"Mutations in Profilin 1 Cause Early-Onset Paget\\'s Disease of Bone With Giant Cell Tumors\"','\"A Missense Mutation in Close Proximity of ALS-linked PFN1 Mutations\"']:
+ print('\\nQUERY:',q)
+ print(sheldon_probes.pubmed_search(query=q,max_results=5,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td2d4228494b150ea--candidate_analysis.batch.1--573203
+ succeeded in 2751ms:
+
+QUERY: "The Loss of Profilin 1 Causes Early Onset Paget's Disease of Bone"
+3 PubMed hits for '"The Loss of Profilin 1 Causes Early Onset Paget\'s Disease of Bone"'; showing 3 (PubMed read it as: "loss"[All Fields] AND ("profilins"[Supplementary Concept] OR "profilins"[All Fields] OR "profilin 1"[All Fields] OR "pfn1 protein human"[Supplementary Concept] OR "pfn1 protein human"[All Fields] OR "profilins"[MeSH Terms]) AND ("causative"[All Fields] OR "causatively"[All Fields] OR "causatives"[All Fields] OR "cause"[All Fields] OR "caused"[All Fields] OR "causing"[All Fields] OR "etiology"[MeSH Subheading] OR "etiology"[All Fields] OR "causes"[All Fields] OR "causality"[MeSH Terms] OR "causality"[All Fields]) AND "early"[All Fields] AND ("age of onset"[MeSH Terms] OR ("age"[All Fields] AND "onset"[All Fields]) OR "age of onset"[All Fields] OR "onset"[All Fields] OR "onsets"[All Fields] OR "onsetting"[All Fields]) AND ("osteitis deformans"[MeSH Terms] OR ("osteitis"[All Fields] AND "deformans"[All Fields]) OR "osteitis deformans"[All Fields] OR ("paget s"[All Fields] AND "disease"[All Fields] AND "bone"[All Fields]) OR "paget s disease of bone"[All Fields]))
+{"pmid": "31991009", "title": "The Loss of Profilin 1 Causes Early Onset Paget's Disease of Bone.", "first_author": "Scotto di Carlo F", "year": "2020", "journal": "J Bone Miner Res", "doi": "10.1002/jbmr.3964", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "32392277", "title": "Mutation of PFN1 Gene in an Early Onset, Polyostotic Paget-like Disease.", "first_author": "Merlotti D", "year": "2020", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/clinem/dgaa252", "pubtype": ["Journal Article", "Observational Study", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33599011", "title": "Mutations in Profilin 1 Cause Early-Onset Paget's Disease of Bone With Giant Cell Tumors.", "first_author": "Wei Z", "year": "2021", "journal": "J Bone Miner Res", "doi": "10.1002/jbmr.4275", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+QUERY: "Mutation of PFN1 Gene in an Early Onset, Polyostotic Paget-like Disease"
+0 PubMed hits for '"Mutation of PFN1 Gene in an Early Onset, Polyostotic Paget-like Disease"'; showing 0 (PubMed read it as: ("mutate"[All Fields] OR "mutated"[All Fields] OR "mutates"[All Fields] OR "mutating"[All Fields] OR "mutation"[MeSH Terms] OR "mutation"[All Fields] OR "mutations"[All Fields] OR "mutation s"[All Fields] OR "mutational"[All Fields] OR "mutator"[All Fields] OR "mutators"[All Fields]) AND "pfn1"[All Fields] AND ("genes"[MeSH Terms] OR "genes"[All Fields] OR "gene"[All Fields]) AND (an, in[Author] OR in an[Author]) AND "early"[All Fields] AND ("age of onset"[MeSH Terms] OR ("age"[All Fields] AND "onset"[All Fields]) OR "age of onset"[All Fields] OR "onset"[All Fields] OR "onsets"[All Fields] OR "onsetting"[All Fields]) AND "polyostotic"[All Fields] AND "paget like"[All Fields] AND ("disease"[MeSH Terms] OR "disease"[All Fields] OR "diseases"[All Fields] OR "disease s"[All Fields] OR "diseased"[All Fields]))
+
+QUERY: "Mutations in Profilin 1 Cause Early-Onset Paget's Disease of Bone With Giant Cell Tumors"
+3 PubMed hits for '"Mutations in Profilin 1 Cause Early-Onset Paget\'s Disease of Bone With Giant Cell Tumors"'; showing 3 (PubMed read it as: ("mutate"[All Fields] OR "mutated"[All Fields] OR "mutates"[All Fields] OR "mutating"[All Fields] OR "mutation"[MeSH Terms] OR "mutation"[All Fields] OR "mutations"[All Fields] OR "mutation s"[All Fields] OR "mutational"[All Fields] OR "mutator"[All Fields] OR "mutators"[All Fields]) AND ("profilins"[Supplementary Concept] OR "profilins"[All Fields] OR "profilin 1"[All Fields] OR "pfn1 protein human"[Supplementary Concept] OR "pfn1 protein human"[All Fields] OR "profilins"[MeSH Terms]) AND ("causative"[All Fields] OR "causatively"[All Fields] OR "causatives"[All Fields] OR "cause"[All Fields] OR "caused"[All Fields] OR "causing"[All Fields] OR "etiology"[MeSH Subheading] OR "etiology"[All Fields] OR "causes"[All Fields] OR "causality"[MeSH Terms] OR "causality"[All Fields]) AND "early onset"[All Fields] AND ("osteitis deformans"[MeSH Terms] OR ("osteitis"[All Fields] AND "deformans"[All Fields]) OR "osteitis deformans"[All Fields] OR ("paget s"[All Fields] AND "disease"[All Fields] AND "bone"[All Fields]) OR "paget s disease of bone"[All Fields]) AND ("giant cell tumours"[All Fields] OR "giant cell tumors"[MeSH Terms] OR ("giant"[All Fields] AND "cell"[All Fields] AND "tumors"[All Fields]) OR "giant cell tumors"[All Fields]))
+{"pmid": "37728743", "title": "Genetic Screening of ZNF687 and PFN1 in a Paget's Disease of Bone Cohort Indicates an Important Role for the Nuclear Localization Signal of ZNF687.", "first_author": "Huybrechts Y", "year": "2023", "journal": "Calcif Tissue Int", "doi": "10.1007/s00223-023-01137-5", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40458045", "title": "A Missense Mutation in Close Proximity of ALS-linked PFN1 Mutations Causes Only Early-onset Paget Disease of Bone.", "first_author": "Weng R", "year": "2025", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/clinem/dgaf314", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33599011", "title": "Mutations in Profilin 1 Cause Early-Onset Paget's Disease of Bone With Giant Cell Tumors.", "first_author": "Wei Z", "year": "2021", "journal": "J Bone Miner Res", "doi": "10.1002/jbmr.4275", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+QUERY: "A Missense Mutation in Close Proximity of ALS-linked PFN1 Mutations"
+1 PubMed hits for '"A Missense Mutation in Close Proximity of ALS-linked PFN1 Mutations"'; showing 1 (PubMed read it as: ("mutation, missense"[MeSH Terms] OR ("mutation"[All Fields] AND "missense"[All Fields]) OR "missense mutation"[All Fields] OR ("missense"[All Fields] AND "mutation"[All Fields])) AND ("close"[All Fields] OR "closed"[All Fields] OR "closely"[All Fields] OR "closeness"[All Fields] OR "closes"[All Fields] OR "closing"[All Fields] OR "closings"[All Fields]) AND ("proximities"[All Fields] OR "proximity"[All Fields]) AND "als linked"[All Fields] AND "pfn1"[All Fields] AND ("mutate"[All Fields] OR "mutated"[All Fields] OR "mutates"[All Fields] OR "mutating"[All Fields] OR "mutation"[MeSH Terms] OR "mutation"[All Fields] OR "mutations"[All Fields] OR "mutation s"[All Fields] OR "mutational"[All Fields] OR "mutator"[All Fields] OR "mutators"[All Fields]))
+{"pmid": "40458045", "title": "A Missense Mutation in Close Proximity of ALS-linked PFN1 Mutations Causes Only Early-onset Paget Disease of Bone.", "first_author": "Weng R", "year": "2025", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/clinem/dgaf314", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Confirmed direct human PFN1/Paget literature: Scotto di Carlo et al. 2020 (PMID 31991009), Merlotti et al. 2020 (PMID 32392277), Wei et al. 2021 (PMID 33599011), and Weng et al. 2025 (PMID 40458045). The first two are the strongest primary causal/family reports; PubMed records label them human studies with Pedigree, and their titles explicitly state PFN1 loss/mutation in early-onset Paget disease. Done.","hypothesis":"h6","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Confirmed later direct human spectrum reports. Wei et al. 2021 explicitly reports early-onset PDB with giant cell tumors, and Weng et al. 2025 explicitly reports a missense PFN1 mutation near ALS-linked sites causing only early-onset PDB. Citation tracing shows Weng cites both 2020 primary reports. Done.","hypothesis":"h7","done":true}],"observations":[{"content":"PubMed search for PFN1/profilin 1 and Paget disease retrieved two 2020 primary human papers: Scotto di Carlo et al., “The Loss of Profilin 1 Causes Early Onset Paget's Disease of Bone” (PMID 31991009), and Merlotti et al., “Mutation of PFN1 Gene in an Early Onset, Polyostotic Paget-like Disease” (PMID 32392277). Fetch records classify both as human studies and include Pedigree; the Merlotti record additionally indexes exome sequencing, heterozygosity, frameshift mutation, and early age of onset. These are direct patient/family genetic-causality evidence, rather than merely contextual PFN1 mentions.","region":"primary-human-case-series","sources":["PMID:31991009","PMID:32392277"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"Both primary human pedigree-indexed papers explicitly connect PFN1 loss/mutation to early-onset Paget disease."},{"hypothesis":"h7","relation":"neutral","why":"They establish the initial direct-human evidence but do not by themselves show later expansion beyond it."}]},{"content":"The later paper Wei et al., “Mutations in Profilin 1 Cause Early-Onset Paget's Disease of Bone With Giant Cell Tumors” (PMID 33599011), is indexed for Humans, Osteitis Deformans, Giant Cell Tumors, Mutation, and Profilins. Its title provides explicit evidence of a clinical presentation—giant cell tumors—beyond uncomplicated early-onset PDB.","region":"human-cases","sources":["PMID:33599011"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"It is a direct human PFN1/Paget report whose title explicitly asserts causation."},{"hypothesis":"h7","relation":"supports","why":"It adds giant cell tumors to the reported PFN1-associated early-onset PDB phenotype."}]},{"content":"Weng et al. 2025, “A Missense Mutation in Close Proximity of ALS-linked PFN1 Mutations Causes Only Early-onset Paget Disease of Bone” (PMID 40458045), is indexed for Humans, Pedigree, missense mutation, ALS, PFN1/profilins, and Paget disease. Citation-graph retrieval identifies it as citing both 2020 PFN1 primary reports. This is a later family-associated missense-variant report with an explicitly distinct phenotype statement (‘only’ early-onset PDB).","region":"citation-graph-clues","sources":["PMID:40458045","PMID:31991009","PMID:32392277"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"The human pedigree-indexed paper explicitly states that a PFN1 missense mutation causes early-onset PDB."},{"hypothesis":"h7","relation":"supports","why":"It provides the predicted later variant-class expansion near ALS-linked PFN1 sites and distinguishes the phenotype from ALS."}]},{"content":"Huybrechts et al. 2023, “Genetic Screening of ZNF687 and PFN1 in a Paget's Disease of Bone Cohort” (PMID 37728743), is a human genetic-testing cohort paper, not titled as a PFN1 causal family/case report. It is useful genetic context but does not independently establish a PFN1 patient pedigree or a new PFN1 phenotype.","region":"screening-mechanistic-review","sources":["PMID:37728743"],"verdicts":[{"hypothesis":"h6","relation":"neutral","why":"It does not refute direct causal reports, but it is insufficient on its own for the direct-human-causality claim."},{"hypothesis":"h7","relation":"neutral","why":"It does not provide evidence of a distinct PFN1 phenotype or variant-class expansion."}]}]}
+tokens used
+24,681
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Confirmed direct human PFN1/Paget literature: Scotto di Carlo et al. 2020 (PMID 31991009), Merlotti et al. 2020 (PMID 32392277), Wei et al. 2021 (PMID 33599011), and Weng et al. 2025 (PMID 40458045). The first two are the strongest primary causal/family reports; PubMed records label them human studies with Pedigree, and their titles explicitly state PFN1 loss/mutation in early-onset Paget disease. Done.","hypothesis":"h6","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Confirmed later direct human spectrum reports. Wei et al. 2021 explicitly reports early-onset PDB with giant cell tumors, and Weng et al. 2025 explicitly reports a missense PFN1 mutation near ALS-linked sites causing only early-onset PDB. Citation tracing shows Weng cites both 2020 primary reports. Done.","hypothesis":"h7","done":true}],"observations":[{"content":"PubMed search for PFN1/profilin 1 and Paget disease retrieved two 2020 primary human papers: Scotto di Carlo et al., “The Loss of Profilin 1 Causes Early Onset Paget's Disease of Bone” (PMID 31991009), and Merlotti et al., “Mutation of PFN1 Gene in an Early Onset, Polyostotic Paget-like Disease” (PMID 32392277). Fetch records classify both as human studies and include Pedigree; the Merlotti record additionally indexes exome sequencing, heterozygosity, frameshift mutation, and early age of onset. These are direct patient/family genetic-causality evidence, rather than merely contextual PFN1 mentions.","region":"primary-human-case-series","sources":["PMID:31991009","PMID:32392277"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"Both primary human pedigree-indexed papers explicitly connect PFN1 loss/mutation to early-onset Paget disease."},{"hypothesis":"h7","relation":"neutral","why":"They establish the initial direct-human evidence but do not by themselves show later expansion beyond it."}]},{"content":"The later paper Wei et al., “Mutations in Profilin 1 Cause Early-Onset Paget's Disease of Bone With Giant Cell Tumors” (PMID 33599011), is indexed for Humans, Osteitis Deformans, Giant Cell Tumors, Mutation, and Profilins. Its title provides explicit evidence of a clinical presentation—giant cell tumors—beyond uncomplicated early-onset PDB.","region":"human-cases","sources":["PMID:33599011"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"It is a direct human PFN1/Paget report whose title explicitly asserts causation."},{"hypothesis":"h7","relation":"supports","why":"It adds giant cell tumors to the reported PFN1-associated early-onset PDB phenotype."}]},{"content":"Weng et al. 2025, “A Missense Mutation in Close Proximity of ALS-linked PFN1 Mutations Causes Only Early-onset Paget Disease of Bone” (PMID 40458045), is indexed for Humans, Pedigree, missense mutation, ALS, PFN1/profilins, and Paget disease. Citation-graph retrieval identifies it as citing both 2020 PFN1 primary reports. This is a later family-associated missense-variant report with an explicitly distinct phenotype statement (‘only’ early-onset PDB).","region":"citation-graph-clues","sources":["PMID:40458045","PMID:31991009","PMID:32392277"],"verdicts":[{"hypothesis":"h6","relation":"supports","why":"The human pedigree-indexed paper explicitly states that a PFN1 missense mutation causes early-onset PDB."},{"hypothesis":"h7","relation":"supports","why":"It provides the predicted later variant-class expansion near ALS-linked PFN1 sites and distinguishes the phenotype from ALS."}]},{"content":"Huybrechts et al. 2023, “Genetic Screening of ZNF687 and PFN1 in a Paget's Disease of Bone Cohort” (PMID 37728743), is a human genetic-testing cohort paper, not titled as a PFN1 causal family/case report. It is useful genetic context but does not independently establish a PFN1 patient pedigree or a new PFN1 phenotype.","region":"screening-mechanistic-review","sources":["PMID:37728743"],"verdicts":[{"hypothesis":"h6","relation":"neutral","why":"It does not refute direct causal reports, but it is insufficient on its own for the direct-human-causality claim."},{"hypothesis":"h7","relation":"neutral","why":"It does not provide evidence of a distinct PFN1 phenotype or variant-class expansion."}]}]}

@@ -1,0 +1,135 @@
+{
+  "id": "r1",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "SNX27[gene] AND (neurodevelopmental OR developmental OR intellectual disability OR syndrome OR disorder)",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "63 PubMed hits for 'SNX27[gene] AND (neurodevelopmental OR developmental OR intellectual disability OR syndrome OR disorder)'; showing 10 (PubMed read it as: \"SNX27\"[All Fields] AND (\"neurodevelopment\"[MeSH Terms] OR \"neurodevelopment\"[All Fields] OR \"neurodevelopmental\"[All Fields] OR \"neurodevelopmentally\"[All Fields] OR (\"developmental\"[All Fields] OR \"developmentally\"[All Fields]) OR (\"intellectual disability\"[MeSH Terms] OR (\"intellectual\"[All Fields] AND \"disability\"[All Fields]) OR \"intellectual disability\"[All Fields]) OR (\"syndrom\"[All Fields] OR \"syndromal\"[All Fields] OR \"syndromally\"[All Fields] OR \"syndrome\"[MeSH Terms] OR \"syndrome\"[All Fields] OR \"syndromes\"[All Fields] OR \"syndrome s\"[All Fields] OR \"syndromic\"[All Fields] OR \"syndroms\"[All Fields]) OR (\"disease\"[MeSH Terms] OR \"disease\"[All Fields] OR \"disorder\"[All Fields] OR \"disorders\"[All Fields] OR \"disorder s\"[All Fields] OR \"disordes\"[All Fields])))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "39116126",
+      "title": "Structural basis for coupling of the WASH subunit FAM21 with the endosomal SNX27-Retromer complex.",
+      "first_author": "Guo Q",
+      "year": "2024",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.2405041121",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "34251337",
+      "title": "Sorting nexin-27 regulates AMPA receptor trafficking through the synaptic adhesion protein LRFN2.",
+      "first_author": "McMillan KJ",
+      "year": "2021",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.59432",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40920104",
+      "title": "PI(3)P coordinates SNX17- and SNX27-dependent protein recycling for long-term synaptic plasticity.",
+      "first_author": "Rivero-R\u00edos P",
+      "year": "2025",
+      "journal": "J Cell Biol",
+      "doi": "10.1083/jcb.202411198",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "39636867",
+      "title": "Endo-IP and lyso-IP toolkit for endolysosomal profiling of human-induced neurons.",
+      "first_author": "Hundley FV",
+      "year": "2024",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.2419079121",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "33937239",
+      "title": "Toward Understanding the Molecular Role of SNX27/Retromer in Human Health and Disease.",
+      "first_author": "Chandra M",
+      "year": "2021",
+      "journal": "Front Cell Dev Biol",
+      "doi": "10.3389/fcell.2021.642378",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "37386831",
+      "title": "Circ-SNX27 sponging miR-375/RPN1 axis contributes to hepatocellular carcinoma progression.",
+      "first_author": "Zheng C",
+      "year": "2023",
+      "journal": "Korean J Physiol Pharmacol",
+      "doi": "10.4196/kjpp.2023.27.4.333",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41260570",
+      "title": "Loss of Intestinal Endosome-associated Protein Sorting Nexin 27 Disrupts Epithelial Barrier and Promotes Inflammation.",
+      "first_author": "Deb S",
+      "year": "2026",
+      "journal": "Cell Mol Gastroenterol Hepatol",
+      "doi": "10.1016/j.jcmgh.2025.101682",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S.",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "41609011",
+      "title": "Novel Variants Identified in Families With SNX27 -Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum.",
+      "first_author": "Shan T",
+      "year": "2026",
+      "journal": "Am J Med Genet B Neuropsychiatr Genet",
+      "doi": "10.1002/ajmgb.70005",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41238049",
+      "title": "Dual endomembrane recycling pathways function in parallel to support synapse maintenance and plasticity.",
+      "first_author": "Chavis GD",
+      "year": "2025",
+      "journal": "Neuroscience",
+      "doi": "10.1016/j.neuroscience.2025.11.009",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "42289963",
+      "title": "Geranylgeranylacetone-Induced HSP70 Modulates AQP4 Trafficking via SNX27-Retromer to Alleviate Retinal Ischemia/Reperfusion Injury.",
+      "first_author": "Qian W",
+      "year": "2026",
+      "journal": "Glia",
+      "doi": "10.1002/glia.70184",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

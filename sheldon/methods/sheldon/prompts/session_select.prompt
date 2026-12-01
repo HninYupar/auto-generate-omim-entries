@@ -1,6 +1,10 @@
 {# Session turn: select. Only what changed since the last turn is sent; the rest is already in the conversation. #}
 [user]
 Next stage: select.
+{% if stage_skills | default('') %}
+
+{{ stage_skills }}
+{% endif %}
 
 ## Choose
 

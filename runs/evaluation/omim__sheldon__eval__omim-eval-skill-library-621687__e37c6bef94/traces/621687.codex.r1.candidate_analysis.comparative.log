@@ -1,0 +1,183 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t039e7310835dfabc--candidate_analysis.batch.1--2f7a57
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22e9e-8240-7522-81f1-628456831435
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: PHEOCHROMOCYTOMA/PARAGANGLIOMA SYNDROME 8
+Symbol: PPGL8
+Phenotype MIM number: 621687
+Gene: TMEM127
+
+Use PubMed; do not consult OMIM.
+
+**Skills for this stage**
+
+For the `comparative_analysis` stage you chose these skills: apply them here.
+Any other skill shown earlier in this conversation was chosen for a different stage: do not apply it here.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**What counts.** A paper belongs in the literature of a disease if it does any of these:
+- reports one or more patients with the disease, including in a case report, a family study, or a larger sequencing or cohort study in which affected patients appear, even when the title names neither the gene nor the disease;
+- establishes or supports the cause of the disease, including functional, cellular or animal-model studies of the gene or its variants that bear on the disease;
+- describes or reviews the disease, its features, or its range of presentations.
+
+**Write the criteria first.** Before judging any paper, restate these criteria for this task in your own words. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Screen inclusively.** Judge each candidate on its title, abstract and record. When a paper plausibly meets a criterion, include it; when you are unsure, look again rather than leaving it out by default, and include it if it still plausibly qualifies. Exclude a paper only on clear evidence that it is about something else: a different disorder, or a topic unrelated to this disease. A paper that covers several genes or conditions is included if it covers this one. A paper that describes this disease under an older or different name is included. Record one line of why for each decision.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a paper that was judged include because it seems minor, indirect or old, and do not add one that was not checked.
+
+### Skill: rare-disease-genetics
+
+Use whichever part fits the stage you are in.
+
+**What the literature on a genetic disease consists of.** It is usually several kinds of paper, and a search tuned to one kind misses the others:
+- the first report(s) of affected patients with variants in the gene, often one or a few families;
+- later case reports, family studies and cohort studies that confirm it and widen the phenotype;
+- large sequencing studies of a patient group (exome or genome studies of a clinical population) in which the first or further patients appear, often with neither the gene nor the disease in the title;
+- functional, cellular and animal-model studies of the gene or its variants, including ones published before any patient was described;
+- reviews and overviews of the disease or of the group of disorders it belongs to.
+
+**Names vary.** A disease is often described before it has its current name, or only by its gene and main features ("biallelic variants in GENE cause ..."), and eponymous names rarely appear in the papers. Search by gene plus phenotype words, not only by the disease name. Genes have former symbols, aliases and protein names; include them. Variant notation (c. and p. changes) and terms for inheritance (de novo, biallelic, homozygous, compound heterozygous, dominant, X-linked, somatic) are useful search terms.
+
+**One gene can cause distinct disorders.** The same gene may cause different conditions depending on inheritance, the kind of variant or the part of the protein affected; numbered or lettered series of a disease name often mark such differences. Work out early which disorder the task concerns: its inheritance, typical onset and main features. Then tell two cases apart:
+- a paper about a distinct disorder of the same gene (different inheritance or a clearly different condition) does not belong;
+- a paper about this disorder under an older or different name, or as part of a broader spectrum that includes it, does belong.
+
+**New diseases have short literatures.** A recently described disorder may rest on one or two papers. Make sure the founding paper is found, then check for later reports before concluding there are none.
+
+**Observation regions**
+
+2 of 10 regions (room for more)
+- axis `source angle`  [2 regions, 3 observations]
+  - `seed papers and citation graph`: Key TMEM127 papers, their references, and papers citing them, to capture older names and follow-on reports.  [1 observations]
+  - `query variations`: PubMed searches using disease names, gene symbol, phenotype terms, familial/hereditary wording, and publication dates.  [2 observations]
+
+**Hypotheses**
+
+- [h1] Published TMEM127 literature on PPGL8 includes multiple clinical reports and family studies showing germline TMEM127 variants in pheochromocytoma/paraganglioma patients, beyond the first family report.  (tested, region `clinical cases`)
+  - rationale: Rare-disease genetics papers usually begin with one index family and are followed by case reports and cohort screening studies. Searches using TMEM127 plus pheochromocytoma/paraganglioma and citation chasing from the 2011 and 2016 papers should recover these reports if they exist.
+  - evidence: 2 supporting, 0 refuting
+  - local test notes: Included and checked the founding report (PMID 20154675) plus independent clinical evidence: spectrum/prevalence study (21156949), familial bilateral case report (20923864), large PPGL screening cohort (22419703), multicenter clinical characterization (28384794), 10-year genotype-phenotype cohort update (33051659), and later case/cohort reports (26960314, 33416299, 37529773).
+- [h2] TMEM127 literature also includes mechanistic studies showing TMEM127 functions as a tumor suppressor in mTORC1/RET or membrane-trafficking pathways relevant to PPGL8.  (tested, region `mechanistic studies`)
+  - rationale: For genetic cancer syndromes, functional papers often precede or accompany case series and help establish mechanism. Searches combining TMEM127 with functional terms should recover such work if it is part of the PPGL8 literature.
+  - evidence: 1 supporting, 0 refuting
+  - local test notes: Included and checked mechanistic records: TMEM127 in the mTORC1 lysosomal nutrient-sensing complex (29547888), endolysosomal function (24334765), RET ubiquitination/positioning/degradation (37659079), and RET-mediated transformation through membrane dynamics after TMEM127 loss (38687678).
+
+**Observations so far**
+
+- [o1] Gene-plus-PPGL searches retrieved a founding germline-susceptibility report and several subsequent clinical publications. Fetch-confirmed titles, abstracts, and indexing identify germline TMEM127 mutations in pheochromocytoma/paraganglioma patients: a prevalence/spectrum study, familial bilateral case report, large screening cohort, and later clinical/genotype-phenotype cohorts. These meet the fixed inclusion criterion of reporting affected PPGL patients or families with relevant germline TMEM127 variants.  [region `query variations`, sources 20154675, 21156949, 20923864, 22419703, 26960314, 28384794, 33051659, 33416299, 37529773]
+  - supports h1: Multiple independently retrieved clinical, family, and cohort records exist beyond the founding report.
+  - neutral h2: These records establish clinical breadth but do not by themselves demonstrate mechanism.
+- [o2] Citation-graph follow-up from the founding TMEM127 paper returned later directly relevant clinical papers, including the spectrum/prevalence study, familial bilateral case report, 2017 clinical characterization, and 2021 10-year update; the founding paper's reference list also shows its mTOR-pathway context. This corroborates that the clinical literature is a follow-on body rather than a single index-family report.  [region `seed papers and citation graph`, sources 20154675, 21156949, 20923864, 28384794, 33051659]
+  - supports h1: Similar/cited-by retrieval from the seed recovers multiple later TMEM127 PPGL clinical studies.
+  - neutral h2: The graph establishes search coverage but is not direct functional evidence.
+- [o3] A targeted functional query and record fetch identified direct mechanistic TMEM127 studies. PMID 29547888 defines TMEM127 as a human tumor suppressor in the mTORC1 lysosomal nutrient-sensing complex; PMID 24334765 reports endolysosomal function; PMID 37659079 reports RET ubiquitination, positioning, and degradation; and PMID 38687678 reports RET-mediated transformation caused by TMEM127 loss and disrupted membrane dynamics. The records explicitly connect the work to pheochromocytoma or adrenal neoplasms where applicable.  [region `query variations`, sources 29547888, 24334765, 37659079, 38687678]
+  - neutral h1: These are functional studies rather than additional clinical/family reports.
+  - supports h2: They directly support the claimed tumor-suppressor roles in mTORC1, RET, and membrane-trafficking pathways.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.87 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m applying the same inclusion rule for comparison: include PPGL8 patient/family/cohort records and TMEM127 functional work that bears on the PPGL mechanism; exclude same-gene papers about an unrelated cancer from the disease list. I’ll check whether the mechanistic records themselves connect to PPGL, so the two evidence streams are compared on relevance rather than raw hit counts.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print('### direct clinical and functional record re-check')
+print(s.pubmed_fetch(['21156949','22419703','29547888','37659079','38687678','33037176']))
+print('### citation links from RET mechanism')
+print(s.related_papers('37659079','references',30))
+print('### recent PPGL-gene search')
+print(s.pubmed_search('TMEM127[tiab] AND (pheochromocytoma[tiab] OR paraganglioma[tiab])',30,'date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t039e7310835dfabc--candidate_analysis.batch.1--2f7a57
+ succeeded in 2446ms:
+### direct clinical and functional record re-check
+fetched 6 of 6 PMIDs
+{"pmid": "21156949", "title": "Spectrum and prevalence of FP/TMEM127 gene mutations in pheochromocytomas and paragangliomas.", "authors": ["Yao L", "Schiavi F", "Cascon A", "Qin Y", "Inglada-P\u00e9rez L", "King EE", "et al."], "year": "2010", "journal": "JAMA", "doi": "10.1001/jama.2010.1830", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adrenal Gland Neoplasms", "Adult", "Age of Onset", "Aged", "Aged, 80 and over", "Child", "Child, Preschool", "Female", "Gene Expression Regulation, Neoplastic", "Germ-Line Mutation", "Humans", "Male", "Membrane Proteins", "Microscopy, Confocal", "Middle Aged", "Paraganglioma", "Pheochromocytoma", "Polymerase Chain Reaction", "Sequence Analysis, DNA"], "abstract": "CONTE
+{"pmid": "22419703", "title": "TMEM127 screening in a large cohort of patients with pheochromocytoma and/or paraganglioma.", "authors": ["Abermil N", "Guillaud-Bataille M", "Burnichon N", "Venisse A", "Manivet P", "Guignat L", "et al."], "year": "2012", "journal": "The Journal of clinical endocrinology and metabolism", "doi": "10.1210/jc.2011-3360", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adrenal Gland Neoplasms", "Adult", "Cohort Studies", "DNA Mutational Analysis", "Female", "Genetic Predisposition to Disease", "Genetic Testing", "Head and Neck Neoplasms", "Humans", "Male", "Mass Screening", "Membrane Proteins", "Middle Aged", "Mutation", "Paraganglioma", "Pheochromocytoma"], "abstract": "CONTEXT: TMEM127 is a novel pheochromocytoma (PCC) susceptibil
+{"pmid": "29547888", "title": "The TMEM127 human tumor suppressor is a component of the mTORC1 lysosomal nutrient-sensing complex.", "authors": ["Deng Y", "Qin Y", "Srikantan S", "Luo A", "Cheng ZM", "Flores SK", "et al."], "year": "2018", "journal": "Human molecular genetics", "doi": "10.1093/hmg/ddy095", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S."], "mesh": ["Adrenal Gland Neoplasms", "Amino Acids", "Animals", "Carrier Proteins", "Gene Expression Regulation", "Genes, Tumor Suppressor", "Humans", "Intracellular Signaling Peptides and Proteins", "Lysosomes", "Mechanistic Target of Rapamycin Complex 1", "Membrane Proteins", "Mice", "Multiprotein Complexes", "Mutation", "Pheochromocytoma
+{"pmid": "37659079", "title": "TMEM127 suppresses tumor development by promoting RET ubiquitination, positioning, and degradation.", "authors": ["Guo Q", "Cheng ZM", "Gonzalez-Cant\u00fa H", "Rotondi M", "Huelgas-Morales G", "Ethiraj P", "et al."], "year": "2023", "journal": "Cell reports", "doi": "10.1016/j.celrep.2023.113070", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S."], "mesh": ["Humans", "Animals", "Mice", "Pheochromocytoma", "Germ-Line Mutation", "Adrenal Gland Neoplasms", "Mutation", "Ubiquitination", "Proto-Oncogene Proteins c-ret", "Membrane Proteins"], "abstract": "The TMEM127 gene encodes a transmembrane protein of poorly known function that is mutated in pheochromocytomas, 
+{"pmid": "38687678", "title": "Loss of tumor suppressor TMEM127 drives RET-mediated transformation through disrupted membrane dynamics.", "authors": ["Walker TJ", "Reyes-Alvarez E", "Hyndman BD", "Sugiyama MG", "Oliveira LCB", "Rekab AN", "et al."], "year": "2024", "journal": "eLife", "doi": "10.7554/eLife.89100", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"], "mesh": ["Proto-Oncogene Proteins c-ret", "Humans", "Membrane Proteins", "Cell Membrane", "Signal Transduction", "Protein Transport", "Cell Transformation, Neoplastic", "Cell Proliferation", "Adrenal Gland Neoplasms"], "abstract": "Internalization from the cell membrane and endosomal trafficking of receptor tyrosine kinases (RTKs) are important regulators of signaling in no
+### citation links from RET mechanism
+83 'references' links for PMID 37659079; showing 30
+{"pmid": "36271074", "title": "Single-nuclei and bulk-tissue gene-expression analysis of pheochromocytoma and paraganglioma links disease subtypes with tumor microenvironment.", "first_author": "Zethoven M", "year": "2022", "journal": "Nat Commun", "doi": "10.1038/s41467-022-34011-3", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Intramural"]}
+{"pmid": "35858593", "title": "A RET::GRB2 fusion in pheochromocytoma defies the classic paradigm of RET oncogenic fusions.", "first_author": "Estrada-Zuniga CM", "year": "2022", "journal": "Cell Rep Med", "doi": "10.1016/j.xcrm.2022.100686", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S.", "Research Support, N.I.H., Extramural"]}
+{"pmid": "34572828", "title": "Insights into Mechanisms of Pheochromocytomas and Paragangliomas Driven by Known or New Genetic Drivers.", "first_author": "Flores SK", "year": "2021", "journal": "Cancers (Basel)", "doi": "10.3390/cancers13184602", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "34493726", "title": "Single-nuclei transcriptomes from human adrenal gland reveal distinct cellular identities of low and high-risk neuroblastoma tumors.", "first_author": "Bedoya-Reina OC", "year": "2021", "journal": "Nat Commun", "doi": "10.1038/s41467-021-24870-7", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S."]}
+{"pmid": "34391699", "title": "Precision therapy for RET-altered cancers with RET inhibitors.", "first_author": "Thein KZ", "year": "2021", "journal": "Trends Cancer", "doi": "10.1016/j.trecan.2021.07.003", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Review"]}
+### recent PPGL-gene search
+125 PubMed hits for 'TMEM127[tiab] AND (pheochromocytoma[tiab] OR paraganglioma[tiab])'; showing 30 (PubMed read it as: "TMEM127"[Title/Abstract] AND ("pheochromocytoma"[Title/Abstract] OR "paraganglioma"[Title/Abstract]))
+{"pmid": "20301715", "title": "Hereditary Paraganglioma-Pheochromocytoma Syndromes.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "28384794", "title": "Clinical Characterization of the Pheochromocytoma and Paraganglioma Susceptibility Genes SDHA, TMEM127, MAX, and SDHAF2 for Gene-Informed Prevention.", "first_author": "Bausch B", "year": "2017", "journal": "JAMA Oncol", "doi": "10.1001/jamaoncol.2017.0223", "pubtype": ["Journal Article"]}
+{"pmid": "40549645", "title": "Update on Tumor Surveillance for Children with Hereditary Pheochromocytoma/Paraganglioma Syndromes.", "first_author": "Rednam SP", "year": "2025", "journal": "Clin Cancer Res", "doi": "10.1158/1078-0432.CCR-24-4354", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "33764930", "title": "Genetics of pheochromocytoma and paraganglioma.", "first_author": "Wachtel H", "year": "2021", "journal": "Curr Opin Endocrinol Diabetes Obes", "doi": "10.1097/MED.0000000000000634", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Review"]}
+{"pmid": "26960314", "title": "Novel SDHB and TMEM127 Mutations in Patients with Pheochromocytoma/Paraganglioma Syndrome.", "first_author": "Pat\u00f3cs A", "year": "2016", "journal": "Pathol Oncol Res", "doi": "10.1007/s12253-016-0050-0", "pubtype": ["Journal Article"]}
+
+codex
+{"observations":[{"content":"Re-fetched representative clinical and mechanistic records and applied one fixed screen: include PPGL patient/family/cohort studies with germline TMEM127 variants and TMEM127 functional studies bearing on PPGL biology; exclude same-gene studies clearly limited to another disorder. PMID 21156949 is a spectrum/prevalence PPGL mutation study and PMID 22419703 is a large PPGL screening cohort, both indexed for germ-line mutation, pheochromocytoma, and/or paraganglioma. PMID 29547888 is indexed for pheochromocytoma, tumor-suppressor genes, lysosomes, and mTORC1; PMID 37659079 is indexed for pheochromocytoma, germ-line mutation, RET, and ubiquitination; PMID 38687678 reports TMEM127 loss, RET-mediated transformation, and membrane dynamics.","region":"query variations","sources":["21156949","22419703","29547888","37659079","38687678"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"Two independently rechecked clinical records directly document the predicted mutation-spectrum and large-cohort evidence."},{"hypothesis":"h2","relation":"supports","why":"Three independently rechecked records directly document mTORC1/lysosomal and RET/membrane-trafficking mechanisms relevant to PPGL."}]},{"content":"The mechanistic RET paper's PubMed reference graph contains PPGL-specific mechanistic context, including a review of genetic PPGL drivers (PMID 34572828), PPGL gene-expression work (36271074), and a RET fusion in pheochromocytoma (35858593). Thus the RET mechanism was not inferred merely from an unrelated TMEM127 cancer search. In contrast, the functional query also retrieved PMID 33037176, whose title is explicitly gastric cancer; it was excluded from the PPGL8 inclusion list rather than counted as support.","region":"seed papers and citation graph","sources":["37659079","34572828","36271074","35858593","33037176"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"This check concerns mechanistic-pathway relevance, not additional TMEM127 clinical cases."},{"hypothesis":"h2","relation":"supports","why":"The PPGL-specific citation context supports relevance of the RET mechanism, while excluding the gastric-cancer hit prevents inflated functional evidence."}]}],"summary":"Both hypotheses remain supported on distinct evidence streams: h1 by multiple directly screened PPGL germline clinical/cohort records, and h2 by directly screened mTORC1/lysosomal and RET/membrane-dynamics studies with PPGL linkage. Neither is refuted; h1 has broader clinical-record coverage, whereas h2 has fewer but direct mechanistic records."}
+tokens used
+37,061
+{"observations":[{"content":"Re-fetched representative clinical and mechanistic records and applied one fixed screen: include PPGL patient/family/cohort studies with germline TMEM127 variants and TMEM127 functional studies bearing on PPGL biology; exclude same-gene studies clearly limited to another disorder. PMID 21156949 is a spectrum/prevalence PPGL mutation study and PMID 22419703 is a large PPGL screening cohort, both indexed for germ-line mutation, pheochromocytoma, and/or paraganglioma. PMID 29547888 is indexed for pheochromocytoma, tumor-suppressor genes, lysosomes, and mTORC1; PMID 37659079 is indexed for pheochromocytoma, germ-line mutation, RET, and ubiquitination; PMID 38687678 reports TMEM127 loss, RET-mediated transformation, and membrane dynamics.","region":"query variations","sources":["21156949","22419703","29547888","37659079","38687678"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"Two independently rechecked clinical records directly document the predicted mutation-spectrum and large-cohort evidence."},{"hypothesis":"h2","relation":"supports","why":"Three independently rechecked records directly document mTORC1/lysosomal and RET/membrane-trafficking mechanisms relevant to PPGL."}]},{"content":"The mechanistic RET paper's PubMed reference graph contains PPGL-specific mechanistic context, including a review of genetic PPGL drivers (PMID 34572828), PPGL gene-expression work (36271074), and a RET fusion in pheochromocytoma (35858593). Thus the RET mechanism was not inferred merely from an unrelated TMEM127 cancer search. In contrast, the functional query also retrieved PMID 33037176, whose title is explicitly gastric cancer; it was excluded from the PPGL8 inclusion list rather than counted as support.","region":"seed papers and citation graph","sources":["37659079","34572828","36271074","35858593","33037176"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"This check concerns mechanistic-pathway relevance, not additional TMEM127 clinical cases."},{"hypothesis":"h2","relation":"supports","why":"The PPGL-specific citation context supports relevance of the RET mechanism, while excluding the gastric-cancer hit prevents inflated functional evidence."}]}],"summary":"Both hypotheses remain supported on distinct evidence streams: h1 by multiple directly screened PPGL germline clinical/cohort records, and h2 by directly screened mTORC1/lysosomal and RET/membrane-dynamics studies with PPGL linkage. Neither is refuted; h1 has broader clinical-record coverage, whereas h2 has fewer but direct mechanistic records."}

@@ -1,0 +1,24 @@
+{
+  "id": "r27",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TMEM127[tiab] AND founder[tiab] AND (pheochromocytoma[tiab] OR paraganglioma[tiab])",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for 'TMEM127[tiab] AND founder[tiab] AND (pheochromocytoma[tiab] OR paraganglioma[tiab])'; showing 1 (PubMed read it as: \"TMEM127\"[Title/Abstract] AND \"founder\"[Title/Abstract] AND (\"pheochromocytoma\"[Title/Abstract] OR \"paraganglioma\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33308260",
+      "title": "Characteristics and genetic testing outcomes of patients with clinically suspected paraganglioma/pheochromocytoma (PGL/PCC) syndrome in Singapore.",
+      "first_author": "Ting KR",
+      "year": "2020",
+      "journal": "Hered Cancer Clin Pract",
+      "doi": "10.1186/s13053-020-00156-9",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

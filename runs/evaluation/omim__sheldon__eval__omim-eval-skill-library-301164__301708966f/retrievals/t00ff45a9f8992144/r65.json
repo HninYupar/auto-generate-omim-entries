@@ -1,0 +1,85 @@
+{
+  "id": "r65",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(IQSEC2[tiab] OR BRAG1[tiab]) AND (functional[tiab] OR synaptic[tiab] OR ARF6[tiab]) AND 1900:2010[dp]",
+    "max_results": 50,
+    "sort": "date"
+  },
+  "summary": "6 PubMed hits for '(IQSEC2[tiab] OR BRAG1[tiab]) AND (functional[tiab] OR synaptic[tiab] OR ARF6[tiab]) AND 1900:2010[dp]'; showing 6 (PubMed read it as: (\"IQSEC2\"[Title/Abstract] OR \"BRAG1\"[Title/Abstract]) AND (\"functional\"[Title/Abstract] OR \"synaptic\"[Title/Abstract] OR \"ARF6\"[Title/Abstract]) AND 1900/01/01:2010/12/31[Date - Publication])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "19811534",
+      "title": "IQ-ArfGEF/BRAG1 is associated with synaptic ribbons in the mouse retina.",
+      "first_author": "Katsumata O",
+      "year": "2009",
+      "journal": "Eur J Neurosci",
+      "doi": "10.1111/j.1460-9568.2009.06943.x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17045249",
+      "title": "BRAG1, a Sec7 domain-containing protein, is a component of the postsynaptic density of excitatory synapses.",
+      "first_author": "Murphy JA",
+      "year": "2006",
+      "journal": "Brain Res",
+      "doi": "10.1016/j.brainres.2006.08.096",
+      "pubtype": [
+        "Comparative Study",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "19083995",
+      "title": "The postsynaptic density protein, IQ-ArfGEF/BRAG1, can interact with IRSp53 through its proline-rich sequence.",
+      "first_author": "Sanda M",
+      "year": "2009",
+      "journal": "Brain Res",
+      "doi": "10.1016/j.brainres.2008.11.061",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17623647",
+      "title": "Composition of the synaptic PSD-95 complex.",
+      "first_author": "Dosemeci A",
+      "year": "2007",
+      "journal": "Mol Cell Proteomics",
+      "doi": "10.1074/mcp.M700040-MCP200",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Intramural"
+      ]
+    },
+    {
+      "pmid": "18164504",
+      "title": "IQ-ArfGEF/BRAG1 is a guanine nucleotide exchange factor for Arf6 that interacts with PSD-95 at postsynaptic density of excitatory synapses.",
+      "first_author": "Sakagami H",
+      "year": "2008",
+      "journal": "Neurosci Res",
+      "doi": "10.1016/j.neures.2007.10.013",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "21686261",
+      "title": "Subtle functional defects in the Arf-specific guanine nucleotide exchange factor IQSEC2 cause non-syndromic X-linked intellectual disability.",
+      "first_author": "Shoubridge C",
+      "year": "2010",
+      "journal": "Small GTPases",
+      "doi": "10.4161/sgtp.1.2.13285",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

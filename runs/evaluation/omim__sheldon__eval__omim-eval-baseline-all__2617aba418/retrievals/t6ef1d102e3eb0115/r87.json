@@ -1,0 +1,48 @@
+{
+  "id": "r87",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "emerin mutation dilated cardiomyopathy Chinese family",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "3 PubMed hits for 'emerin mutation dilated cardiomyopathy Chinese family'; showing 3 (PubMed read it as: (\"emerin\"[Supplementary Concept] OR \"emerin\"[All Fields]) AND (\"mutate\"[All Fields] OR \"mutated\"[All Fields] OR \"mutates\"[All Fields] OR \"mutating\"[All Fields] OR \"mutation\"[MeSH Terms] OR \"mutation\"[All Fields] OR \"mutations\"[All Fields] OR \"mutation s\"[All Fields] OR \"mutational\"[All Fields] OR \"mutator\"[All Fields] OR \"mutators\"[All Fields]) AND (\"cardiomyopathy, dilated\"[MeSH Terms] OR (\"cardiomyopathy\"[All Fields] AND \"dilated\"[All Fields]) OR \"dilated cardiomyopathy\"[All Fields] OR (\"dilated\"[All Fields] AND \"cardiomyopathy\"[All Fields])) AND (\"chinese people\"[Supplementary Concept] OR \"chinese people\"[All Fields] OR \"chinese\"[All Fields] OR \"chineses\"[All Fields]) AND (\"familialities\"[All Fields] OR \"familiality\"[All Fields] OR \"familially\"[All Fields] OR \"familials\"[All Fields] OR \"familie\"[All Fields] OR \"family\"[MeSH Terms] OR \"family\"[All Fields] OR \"familial\"[All Fields] OR \"families\"[All Fields] OR \"family s\"[All Fields] OR \"familys\"[All Fields]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "16630578",
+      "title": "Mutation Glu82Lys in lamin A/C gene is associated with cardiomyopathy and conduction defect.",
+      "first_author": "Wang H",
+      "year": "2006",
+      "journal": "Biochem Biophys Res Commun",
+      "doi": "10.1016/j.bbrc.2006.03.149",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "30506906",
+      "title": "A novel EMD mutation in a Chinese family with initial diagnosis of conduction cardiomyopathy.",
+      "first_author": "Zhou J",
+      "year": "2019",
+      "journal": "Brain Behav",
+      "doi": "10.1002/brb3.1167",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24997722",
+      "title": "Whole exome sequencing identifies a novel EMD mutation in a Chinese family with dilated cardiomyopathy.",
+      "first_author": "Zhang M",
+      "year": "2014",
+      "journal": "BMC Med Genet",
+      "doi": "10.1186/1471-2350-15-77",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

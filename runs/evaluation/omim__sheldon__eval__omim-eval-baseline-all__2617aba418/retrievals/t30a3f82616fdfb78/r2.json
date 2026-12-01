@@ -1,0 +1,133 @@
+{
+  "id": "r2",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "MAX[gene] AND (pheochromocytoma OR paraganglioma OR endocrine) AND (patient OR familial OR germline OR mutation)",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "1280 PubMed hits for 'MAX[gene] AND (pheochromocytoma OR paraganglioma OR endocrine) AND (patient OR familial OR germline OR mutation)'; showing 10 (PubMed read it as: \"MAX\"[All Fields] AND (\"phaeochromocytoma\"[All Fields] OR \"pheochromocytoma\"[MeSH Terms] OR \"pheochromocytoma\"[All Fields] OR \"phaeochromocytomas\"[All Fields] OR \"pheochromocytomas\"[All Fields] OR (\"paraganglioma\"[MeSH Terms] OR \"paraganglioma\"[All Fields] OR \"paragangliomas\"[All Fields]) OR (\"endocrinal\"[All Fields] OR \"endocrine system\"[MeSH Terms] OR (\"endocrine\"[All Fields] AND \"system\"[All Fields]) OR \"endocrine system\"[All Fields] OR \"endocrine\"[All Fields] OR \"endocrines\"[All Fields] OR \"endocrinic\"[All Fields] OR \"endocrinous\"[All Fields])) AND (\"patient s\"[All Fields] OR \"patients\"[MeSH Terms] OR \"patients\"[All Fields] OR \"patient\"[All Fields] OR \"patients s\"[All Fields] OR (\"familialities\"[All Fields] OR \"familiality\"[All Fields] OR \"familially\"[All Fields] OR \"familials\"[All Fields] OR \"familie\"[All Fields] OR \"family\"[MeSH Terms] OR \"family\"[All Fields] OR \"familial\"[All Fields] OR \"families\"[All Fields] OR \"family s\"[All Fields] OR \"familys\"[All Fields]) OR (\"germline\"[All Fields] OR \"germlines\"[All Fields]) OR (\"mutate\"[All Fields] OR \"mutated\"[All Fields] OR \"mutates\"[All Fields] OR \"mutating\"[All Fields] OR \"mutation\"[MeSH Terms] OR \"mutation\"[All Fields] OR \"mutations\"[All Fields] OR \"mutation s\"[All Fields] OR \"mutational\"[All Fields] OR \"mutator\"[All Fields] OR \"mutators\"[All Fields])))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "26168399",
+      "title": "Comprehensive genomic profiles of small cell lung cancer.",
+      "first_author": "George J",
+      "year": "2015",
+      "journal": "Nature",
+      "doi": "10.1038/nature14664",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "20301715",
+      "title": "Hereditary Paraganglioma-Pheochromocytoma Syndromes.",
+      "first_author": "Adam MP",
+      "year": "1993",
+      "journal": "",
+      "doi": "",
+      "pubtype": [
+        "Review"
+      ]
+    },
+    {
+      "pmid": "35175514",
+      "title": "Overview of the 2022 WHO Classification of Parathyroid Tumors.",
+      "first_author": "Erickson LA",
+      "year": "2022",
+      "journal": "Endocr Pathol",
+      "doi": "10.1007/s12022-022-09709-1",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "35285002",
+      "title": "Overview of the 2022 WHO Classification of Paragangliomas and Pheochromocytomas.",
+      "first_author": "Mete O",
+      "year": "2022",
+      "journal": "Endocr Pathol",
+      "doi": "10.1007/s12022-022-09704-6",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "40684265",
+      "title": "Comprehensive genotype-phenotype analysis in POLR3-related disorders.",
+      "first_author": "Michell-Robinson MA",
+      "year": "2025",
+      "journal": "HGG Adv",
+      "doi": "10.1016/j.xhgg.2025.100481",
+      "pubtype": [
+        "Journal Article",
+        "Systematic Review"
+      ]
+    },
+    {
+      "pmid": "28384794",
+      "title": "Clinical Characterization of the Pheochromocytoma and Paraganglioma Susceptibility Genes SDHA, TMEM127, MAX, and SDHAF2 for Gene-Informed Prevention.",
+      "first_author": "Bausch B",
+      "year": "2017",
+      "journal": "JAMA Oncol",
+      "doi": "10.1001/jamaoncol.2017.0223",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40549645",
+      "title": "Update on Tumor Surveillance for Children with Hereditary Pheochromocytoma/Paraganglioma Syndromes.",
+      "first_author": "Rednam SP",
+      "year": "2025",
+      "journal": "Clin Cancer Res",
+      "doi": "10.1158/1078-0432.CCR-24-4354",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "38902423",
+      "title": "The maintenance of oocytes in the mammalian ovary involves extreme protein longevity.",
+      "first_author": "Harasimov K",
+      "year": "2024",
+      "journal": "Nat Cell Biol",
+      "doi": "10.1038/s41556-024-01442-7",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33764930",
+      "title": "Genetics of pheochromocytoma and paraganglioma.",
+      "first_author": "Wachtel H",
+      "year": "2021",
+      "journal": "Curr Opin Endocrinol Diabetes Obes",
+      "doi": "10.1097/MED.0000000000000634",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "39457697",
+      "title": "Pheochromocytoma-Paraganglioma Syndrome: A Multiform Disease with Different Genotype and Phenotype Features.",
+      "first_author": "Giacch\u00e9 M",
+      "year": "2024",
+      "journal": "Biomedicines",
+      "doi": "10.3390/biomedicines12102385",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    }
+  ]
+}

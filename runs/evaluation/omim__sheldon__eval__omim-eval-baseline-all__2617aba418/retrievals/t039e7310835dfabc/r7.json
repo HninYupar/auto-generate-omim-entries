@@ -1,0 +1,52 @@
+{
+  "id": "r7",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "\"TMEM127\"[tiab] AND 2010[dp]",
+    "max_results": 100,
+    "sort": "relevance"
+  },
+  "summary": "3 PubMed hits for '\"TMEM127\"[tiab] AND 2010[dp]'; showing 3 (PubMed read it as: \"TMEM127\"[Title/Abstract] AND 2010/01/01:2010/12/31[Date - Publication])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "20154675",
+      "title": "Germline mutations in TMEM127 confer susceptibility to pheochromocytoma.",
+      "first_author": "Qin Y",
+      "year": "2010",
+      "journal": "Nat Genet",
+      "doi": "10.1038/ng.533",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "20923864",
+      "title": "A novel TMEM127 mutation in a patient with familial bilateral pheochromocytoma.",
+      "first_author": "Burnichon N",
+      "year": "2011",
+      "journal": "Eur J Endocrinol",
+      "doi": "10.1530/EJE-10-0758",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "21156949",
+      "title": "Spectrum and prevalence of FP/TMEM127 gene mutations in pheochromocytomas and paragangliomas.",
+      "first_author": "Yao L",
+      "year": "2010",
+      "journal": "JAMA",
+      "doi": "10.1001/jama.2010.1830",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

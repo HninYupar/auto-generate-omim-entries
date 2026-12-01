@@ -1,0 +1,63 @@
+{
+  "id": "r60",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TMEM127[tiab] AND truncating[tiab]",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "4 PubMed hits for 'TMEM127[tiab] AND truncating[tiab]'; showing 4 (PubMed read it as: \"TMEM127\"[Title/Abstract] AND \"truncating\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "20154675",
+      "title": "Germline mutations in TMEM127 confer susceptibility to pheochromocytoma.",
+      "first_author": "Qin Y",
+      "year": "2010",
+      "journal": "Nat Genet",
+      "doi": "10.1038/ng.533",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "32321919",
+      "title": "A high definition picture of somatic mutations in chronic lymphoproliferative disorder of natural killer cells.",
+      "first_author": "Gasparini VR",
+      "year": "2020",
+      "journal": "Blood Cancer J",
+      "doi": "10.1038/s41408-020-0309-2",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33051659",
+      "title": "Genotype-Phenotype Features of Germline Variants of the TMEM127 Pheochromocytoma Susceptibility Gene: A 10-Year Update.",
+      "first_author": "Armaiz-Pena G",
+      "year": "2021",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/clinem/dgaa741",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23010473",
+      "title": "Integrative genomics reveals frequent somatic NF1 mutations in sporadic pheochromocytomas.",
+      "first_author": "Welander J",
+      "year": "2012",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/dds402",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

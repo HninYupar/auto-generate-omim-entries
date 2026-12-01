@@ -1,0 +1,338 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tdc8c66985c1dfd44--candidate_analysis.batch.1--ca59bd
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22f1f-a640-7401-a23b-6ece564cf228
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: MEIER-GORLIN SYNDROME 10
+Symbol: MGORS10
+Phenotype MIM number: 621528
+Gene: DONSON
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills for this stage**
+
+For the `candidate_analysis` stage you chose these skills: apply them here.
+Any other skill shown earlier in this conversation was chosen for a different stage: do not apply it here.
+
+### Skill: literature-search
+
+Use whichever part fits the stage you are in: plan searches when exploring, run them when testing, judge coverage when comparing and deciding.
+
+**Build queries from concepts.** Split the topic into its two or three core concepts (for example: the condition, the cause, the population). For each concept list every way it is written: current and former names, abbreviations, spelling variants, broader and narrower terms, and the database's controlled vocabulary. Join synonyms within a concept with OR and join concepts with AND. Use field tags to control precision: title/abstract for free text, subject headings for indexed concepts, and fields such as gene or author where the database has them.
+
+**Adjust by result count.** A query that returns nothing or a handful is too narrow: drop a concept, widen a term, or remove a field tag. A query that returns hundreds is too broad: add a concept or restrict to title/abstract. Do not conclude that literature is absent from one failed query; reformulate at least twice from a different angle.
+
+**Chase citations from every key paper.** Once a paper is clearly on topic, use it as a seed: look at papers related to it, papers that cite it, and papers it cites. Relevant work often uses different vocabulary from the query that found the seed, and this is how it is found. Repeat from each new key paper.
+
+**Look beyond titles.** Some relevant papers do not name the topic in their title: broad studies of a whole population or group of conditions, methods papers, and papers on a related topic that contain the relevant finding. Search the abstract and indexing fields as well as titles, and use citation chasing from key papers to reach them.
+
+**Search more than one way.** Combine at least: the topic's names; its defining features described in plain words; and citation chasing. Sort by date at least once so recent papers are not buried under older, highly ranked ones.
+
+**Stop at saturation, not at the first good result.** Keep a running list of the relevant papers found. Stop when two or three new searches from different angles add nothing to the list.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**What counts.** A paper belongs in the literature of a disease if it does any of these:
+- reports one or more patients with the disease, including in a case report, a family study, or a larger sequencing or cohort study in which affected patients appear, even when the title names neither the gene nor the disease;
+- establishes or supports the cause of the disease, including functional, cellular or animal-model studies of the gene or its variants that bear on the disease;
+- describes or reviews the disease, its features, or its range of presentations.
+
+**Write the criteria first.** Before judging any paper, restate these criteria for this task in your own words. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Screen inclusively.** Judge each candidate on its title, abstract and record. When a paper plausibly meets a criterion, include it; when you are unsure, look again rather than leaving it out by default, and include it if it still plausibly qualifies. Exclude a paper only on clear evidence that it is about something else: a different disorder, or a topic unrelated to this disease. A paper that covers several genes or conditions is included if it covers this one. A paper that describes this disease under an older or different name is included. Record one line of why for each decision.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a paper that was judged include because it seems minor, indirect or old, and do not add one that was not checked.
+
+### Skill: rare-disease-genetics
+
+Use whichever part fits the stage you are in.
+
+**What the literature on a genetic disease consists of.** It is usually several kinds of paper, and a search tuned to one kind misses the others:
+- the first report(s) of affected patients with variants in the gene, often one or a few families;
+- later case reports, family studies and cohort studies that confirm it and widen the phenotype;
+- large sequencing studies of a patient group (exome or genome studies of a clinical population) in which the first or further patients appear, often with neither the gene nor the disease in the title;
+- functional, cellular and animal-model studies of the gene or its variants, including ones published before any patient was described;
+- reviews and overviews of the disease or of the group of disorders it belongs to.
+
+**Names vary.** A disease is often described before it has its current name, or only by its gene and main features ("biallelic variants in GENE cause ..."), and eponymous names rarely appear in the papers. Search by gene plus phenotype words, not only by the disease name. Genes have former symbols, aliases and protein names; include them. Variant notation (c. and p. changes) and terms for inheritance (de novo, biallelic, homozygous, compound heterozygous, dominant, X-linked, somatic) are useful search terms.
+
+**One gene can cause distinct disorders.** The same gene may cause different conditions depending on inheritance, the kind of variant or the part of the protein affected; numbered or lettered series of a disease name often mark such differences. Work out early which disorder the task concerns: its inheritance, typical onset and main features. Then tell two cases apart:
+- a paper about a distinct disorder of the same gene (different inheritance or a clearly different condition) does not belong;
+- a paper about this disorder under an older or different name, or as part of a broader spectrum that includes it, does belong.
+
+**New diseases have short literatures.** A recently described disorder may rest on one or two papers. Make sure the founding paper is found, then check for later reports before concluding there are none.
+
+**Hypotheses under test**
+
+### h1
+
+- [h1] The first published genetic report establishing MGORS10 is a case/family study of biallelic DONSON variants in patients with a Meier-Gorlin or closely overlapping microcephalic primordial dwarfism phenotype.  (pending, region `founding-causal-report`)
+  - rationale: For rare recessive syndromes, the founding literature is usually a patient report rather than a mechanistic paper; later case reports and reviews should cite that initial report.
+
+### h2
+
+- [h2] Later DONSON papers report additional patients with Meier-Gorlin-spectrum disease, including atypical or expanded features, and use terms such as MISSLA or microcephalic primordial dwarfism rather than only MGORS10.  (pending, region `phenotypic-expansion`)
+  - rationale: Rare-disease literatures often split across evolving names and phenotype labels; later reports can be missed if searching only the current disease name.
+
+**Observation regions** (kinds of evidence)
+
+3 of 10 regions (room for more)
+- axis `paper-type`  [3 regions, 0 observations]
+  - `case-report-and-family-study`: Individual patient reports, pedigrees, and family studies describing affected individuals with DONSON variants and clinical phenotypes.  [0 observations]
+  - `review-and-syndrome-overview`: Reviews or syndrome overviews summarizing Meier-Gorlin syndrome / DONSON-associated disease and citing the primary patient reports.  [0 observations]
+  - `functional-mechanism`: Cellular or organismal studies of DONSON function that help establish gene-disease plausibility but are not themselves patient reports.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.98 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll search PubMed by DONSON, phenotype/name variants, and citation trails, then confirm candidates from their PubMed records before judging both hypotheses.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+queries=[
+'DONSON[gene]',
+'(DONSON[tiab]) AND (Meier-Gorlin[tiab] OR MISSLA[tiab] OR \"microcephalic primordial dwarfism\"[tiab])',
+'(\"Meier-Gorlin syndrome 10\"[tiab] OR MGORS10[tiab] OR MISSLA[tiab])'
+]
+for q in queries:
+ print('\\nQUERY',q)
+ print(s.pubmed_search(query=q,max_results=30,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tdc8c66985c1dfd44--candidate_analysis.batch.1--ca59bd
+ succeeded in 2181ms:
+
+QUERY DONSON[gene]
+226 PubMed hits for 'DONSON[gene]'; showing 30 (PubMed read it as: "DONSON"[All Fields])
+{"pmid": "37781960", "title": "DONSON is required for CMG helicase assembly in the mammalian cell cycle.", "first_author": "Evrin C", "year": "2023", "journal": "EMBO Rep", "doi": "10.15252/embr.202357677", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33739968", "title": "The microcephaly gene Donson is essential for progenitors of cortical glutamatergic and GABAergic neurons.", "first_author": "Venkataramanappa S", "year": "2021", "journal": "PLoS Genet", "doi": "10.1371/journal.pgen.1009441", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37820732", "title": "The structural mechanism of dimeric DONSON in replicative helicase activation.", "first_author": "Cvetkovic MA", "year": "2023", "journal": "Mol Cell", "doi": "10.1016/j.molcel.2023.09.029", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37590370", "title": "In silico protein interaction screening uncovers DONSON's role in replication initiation.", "first_author": "Lim Y", "year": "2023", "journal": "Science", "doi": "10.1126/science.adi3448", "pubtype": ["Journal Article"]}
+{"pmid": "25965575", "title": "Molecular Classification of Ependymal Tumors across All CNS Compartments, Histopathological Grades, and Age Groups.", "first_author": "Pajtler KW", "year": "2015", "journal": "Cancer Cell", "doi": "10.1016/j.ccell.2015.04.002", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+
+QUERY (DONSON[tiab]) AND (Meier-Gorlin[tiab] OR MISSLA[tiab] OR "microcephalic primordial dwarfism"[tiab])
+14 PubMed hits for '(DONSON[tiab]) AND (Meier-Gorlin[tiab] OR MISSLA[tiab] OR "microcephalic primordial dwarfism"[tiab])'; showing 14 (PubMed read it as: "DONSON"[Title/Abstract] AND ("Meier-Gorlin"[Title/Abstract] OR "MISSLA"[Title/Abstract] OR "microcephalic primordial dwarfism"[Title/Abstract]))
+{"pmid": "37781960", "title": "DONSON is required for CMG helicase assembly in the mammalian cell cycle.", "first_author": "Evrin C", "year": "2023", "journal": "EMBO Rep", "doi": "10.15252/embr.202357677", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38159447", "title": "DONSON: Slding in 2 the limelight.", "first_author": "Stewart GS", "year": "2024", "journal": "DNA Repair (Amst)", "doi": "10.1016/j.dnarep.2023.103616", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37590370", "title": "In silico protein interaction screening uncovers DONSON's role in replication initiation.", "first_author": "Lim Y", "year": "2023", "journal": "Science", "doi": "10.1126/science.adi3448", "pubtype": ["Journal Article"]}
+{"pmid": "37638758", "title": "DONSON facilitates Cdc45 and GINS chromatin association and is essential for DNA replication initiation.", "first_author": "Kingsley G", "year": "2023", "journal": "Nucleic Acids Res", "doi": "10.1093/nar/gkad694", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "31784481", "title": "Linked-read genome sequencing identifies biallelic pathogenic variants in DONSON as a novel cause of Meier-Gorlin syndrome.", "first_author": "Knapp KM", "year": "2020", "journal": "J Med Genet", "doi": "10.1136/jmedgenet-2019-106396", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+QUERY ("Meier-Gorlin syndrome 10"[tiab] OR MGORS10[tiab] OR MISSLA[tiab])
+3 PubMed hits for '("Meier-Gorlin syndrome 10"[tiab] OR MGORS10[tiab] OR MISSLA[tiab])'; showing 3 (PubMed read it as: "MISSLA"[Title/Abstract])
+{"pmid": "31407851", "title": "Biallelic and De Novo Variants in DONSON Reveal a Clinical Spectrum of Cell Cycle-opathies with Microcephaly, Dwarfism and Skeletal Abnormalities.", "first_author": "Karaca E", "year": "2019", "journal": "Am J Med Genet A", "doi": "10.1002/ajmg.a.61315", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "31320746", "title": "Differentiation of MISSLA and Fanconi anaemia by computer-aided image analysis and presentation of two novel MISSLA siblings.", "first_author": "Danyel M", "year": "2019", "journal": "Eur J Hum Genet", "doi": "10.1038/s41431-019-0469-3", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "42938328", "title": "DONSON-Associated MISSLA with Co-Occurring p.Arg442Ter and p.Lys489Thr Variants: Longitudinal Clinical and Genomic Characterization.", "first_author": "Gonz\u00e1lez-Andrade F", "year": "2026", "journal": "Genes (Basel)", "doi": "10.3390/genes17101211", "pubtype": ["Journal Article", "Case Reports"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+ids=['31784481','31407851','31320746','42938328','37781960','38159447','37638758','37590370']
+print(s.pubmed_fetch(pmids=ids))
+print('\\nREFERENCES KNAPP')
+print(s.related_papers(pmid='31784481',relation='references',max_results=30))
+print('\\nCITED BY KNAPP')
+print(s.related_papers(pmid='31784481',relation='cited_by',max_results=50))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tdc8c66985c1dfd44--candidate_analysis.batch.1--ca59bd
+ succeeded in 1939ms:
+fetched 8 of 8 PMIDs
+{"pmid": "31784481", "title": "Linked-read genome sequencing identifies biallelic pathogenic variants in DONSON as a novel cause of Meier-Gorlin syndrome.", "authors": ["Knapp KM", "Sullivan R", "Murray J", "Gimenez G", "Arn P", "D'Souza P", "et al."], "year": "2020", "journal": "Journal of medical genetics", "doi": "10.1136/jmedgenet-2019-106396", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adult", "Alleles", "Base Sequence", "Cell Cycle Proteins", "Child", "Congenital Microtia", "DNA Replication", "Female", "Genetic Predisposition to Disease", "Genome, Human", "Growth Disorders", "Humans", "Male", "Micrognathism", "Nuclear Proteins", "Patella", "Pregnancy"], "abstract": "MATERIAL: Linked-read whole genome sequencing (WGS) presents a new opportunity for c
+{"pmid": "31407851", "title": "Biallelic and De Novo Variants in DONSON Reveal a Clinical Spectrum of Cell Cycle-opathies with Microcephaly, Dwarfism and Skeletal Abnormalities.", "authors": ["Karaca E", "Posey JE", "Bostwick B", "Liu P", "Gezdirici A", "Yesil G", "et al."], "year": "2019", "journal": "American journal of medical genetics. Part A", "doi": "10.1002/ajmg.a.61315", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Alleles", "Bone and Bones", "Cell Cycle", "Cell Cycle Proteins", "Child", "Child, Preschool", "Dwarfism", "Family", "Female", "Humans", "Infant", "Infant, Newborn", "Male", "Microcephaly", "Nuclear Proteins", "Pedigree", "Phenotype"], "abstract": "Co-occurrence of primordial dwarfism and microcephal
+{"pmid": "31320746", "title": "Differentiation of MISSLA and Fanconi anaemia by computer-aided image analysis and presentation of two novel MISSLA siblings.", "authors": ["Danyel M", "Cheng Z", "Jung C", "Boschann F", "Pantel JT", "Hajjir N", "et al."], "year": "2019", "journal": "European journal of human genetics : EJHG", "doi": "10.1038/s41431-019-0469-3", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Abnormalities, Multiple", "Cell Cycle Proteins", "Dwarfism", "Fanconi Anemia", "Female", "Humans", "Infant", "Infant, Newborn", "Male", "Microcephaly", "Mutation", "Nuclear Proteins", "Phenotype", "Siblings"], "abstract": "Variants in DONSON were recently identified as the cause of microcephaly, short stature, and limb abnormalities syndrome (MISSLA). The cl
+{"pmid": "42938328", "title": "DONSON-Associated MISSLA with Co-Occurring p.Arg442Ter and p.Lys489Thr Variants: Longitudinal Clinical and Genomic Characterization.", "authors": ["Gonz\u00e1lez-Andrade F"], "year": "2026", "journal": "Genes", "doi": "10.3390/genes17101211", "pubtype": ["Journal Article", "Case Reports"], "mesh": ["Humans", "Infant", "Dwarfism", "Exome Sequencing", "Fetal Growth Retardation", "Limb Deformities, Congenital", "Longitudinal Studies", "Microcephaly", "Nonsense Mediated mRNA Decay", "Phenotype", "Retrospective Studies"], "abstract": "Background: Microcephaly, short stature, and limb abnormalities syndrome (MISSLA) is an ultra-rare developmental disorder associated with biallelic DONSON variation and characterized by prenatal-onset growth restriction, congenital m
+{"pmid": "37781960", "title": "DONSON is required for CMG helicase assembly in the mammalian cell cycle.", "authors": ["Evrin C", "Alvarez V", "Ainsworth J", "Fujisawa R", "Alabert C", "Labib KP"], "year": "2023", "journal": "EMBO reports", "doi": "10.15252/embr.202357677", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Growth Disorders", "Minichromosome Maintenance Proteins", "Patella", "Chromosome Duplication", "Congenital Microtia", "Mammals", "Humans", "Micrognathism", "Cell Cycle Proteins", "Mice", "Animals", "Cell Cycle", "DNA Replication"], "abstract": "DONSON is one of 13 genes mutated in a form of primordial microcephalic dwarfism known as Meier-Gorlin syndrome. The other 12 encode components of the CDC45-MCM-GINS helicase, around which the eukaryoti
+
+REFERENCES KNAPP
+29 'references' links for PMID 31784481; showing 29
+{"pmid": "30503519", "title": "DNA Polymerase Epsilon Deficiency Causes IMAGe Syndrome with Variable Immunodeficiency.", "first_author": "Logan CV", "year": "2018", "journal": "Am J Hum Genet", "doi": "10.1016/j.ajhg.2018.10.024", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "29760432", "title": "Microcephaly, short stature, and limb abnormality disorder due to novel autosomal biallelic DONSON mutations in two German siblings.", "first_author": "Schulz S", "year": "2018", "journal": "Eur J Hum Genet", "doi": "10.1038/s41431-018-0128-0", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "28630177", "title": "Integrated genome and transcriptome sequencing identifies a noncoding mutation in the genome replication factor DONSON as the cause of microcephaly-micromelia syndrome.", "first_author": "Evrony GD", "year": "2017", "journal": "Genome Res", "doi": "10.1101/gr.219899.116", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"]}
+{"pmid": "28198391", "title": "MCM5: a new actor in the link between DNA replication and Meier-Gorlin syndrome.", "first_author": "Vetro A", "year": "2017", "journal": "Eur J Hum Genet", "doi": "10.1038/ejhg.2017.5", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "28191891", "title": "Mutations in DONSON disrupt replication fork stability and cause microcephalic dwarfism.", "first_author": "Reynolds JJ", "year": "2017", "journal": "Nat Genet", "doi": "10.1038/ng.3790", "pubtype": ["Journal Article"]}
+
+CITED BY KNAPP
+25 'cited_by' links for PMID 31784481; showing 25
+{"pmid": "42496035", "title": "Endocrine Phenotypes and Hormonal Treatment in Meier-Gorlin Syndrome: Report of Two Cases and a Systematic Review of Literature.", "first_author": "Swapnil K", "year": "2026", "journal": "Clin Endocrinol (Oxf)", "doi": "10.1111/cen.70183", "pubtype": ["Journal Article", "Case Reports", "Systematic Review"]}
+{"pmid": "41612845", "title": "Meier-Gorlin syndrome due to a recurrent DONSON variant in a Turkish family: first report of thumb aplasia and long-term growth data.", "first_author": "Sezer A", "year": "2026", "journal": "J Pediatr Endocrinol Metab", "doi": "10.1515/jpem-2025-0470", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "41448435", "title": "Molecular impacts of Meier-Gorlin syndrome mutations on human origin licensing.", "first_author": "Yang R", "year": "2026", "journal": "J Biol Chem", "doi": "10.1016/j.jbc.2025.111100", "pubtype": ["Journal Article"]}
+{"pmid": "40189669", "title": "The genetic basis of human height.", "first_author": "Bicknell LS", "year": "2025", "journal": "Nat Rev Genet", "doi": "10.1038/s41576-025-00834-1", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "40027236", "title": "CFTR haplotype phasing using long-read genome sequencing from ultralow input DNA.", "first_author": "Gandotra N", "year": "2025", "journal": "Genet Med Open", "doi": "10.1016/j.gimo.2025.101962", "pubtype": ["Journal Article"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+ids=['28191891','28630177','29760432','41612845','41448435','42496035']
+print(s.pubmed_fetch(pmids=ids))
+for p in ['28191891','29760432','31407851','31320746']:
+ print('\\nCITED_BY',p)
+ print(s.related_papers(pmid=p,relation='cited_by',max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tdc8c66985c1dfd44--candidate_analysis.batch.1--ca59bd
+ succeeded in 3357ms:
+fetched 6 of 6 PMIDs
+{"pmid": "28191891", "title": "Mutations in DONSON disrupt replication fork stability and cause microcephalic dwarfism.", "authors": ["Reynolds JJ", "Bicknell LS", "Carroll P", "Higgs MR", "Shaheen R", "Murray JE", "et al."], "year": "2017", "journal": "Nature genetics", "doi": "10.1038/ng.3790", "pubtype": ["Journal Article"], "mesh": ["Cell Line", "DNA Damage", "DNA Replication", "DNA-Binding Proteins", "Dwarfism", "Female", "Genomic Instability", "Humans", "Male", "Microcephaly", "Mutation"], "abstract": "To ensure efficient genome duplication, cells have evolved numerous factors that promote unperturbed DNA replication and protect, repair and restart damaged forks. Here we identify downstream neighbor of SON (DONSON) as a novel fork protection factor and report biallelic DONSON mutatio
+{"pmid": "28630177", "title": "Integrated genome and transcriptome sequencing identifies a noncoding mutation in the genome replication factor DONSON as the cause of microcephaly-micromelia syndrome.", "authors": ["Evrony GD", "Cordero DR", "Shen J", "Partlow JN", "Yu TW", "Rodin RE", "et al."], "year": "2017", "journal": "Genome research", "doi": "10.1101/gr.219899.116", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"], "mesh": ["Animals", "Cell Cycle Proteins", "Chromosome Mapping", "DNA Replication", "Female", "Genetic Linkage", "Genomic Instability", "High-Throughput Nucleotide Sequencing", "Humans", "Male", "Mice", "Mice, Knockout", "Microcephaly", "Mutation", "Nuclear Proteins", "Osteochondrodysplasias", "Pedigree", "Pregnancy
+{"pmid": "29760432", "title": "Microcephaly, short stature, and limb abnormality disorder due to novel autosomal biallelic DONSON mutations in two German siblings.", "authors": ["Schulz S", "Mensah MA", "de Vries H", "Fr\u00f6ber R", "Romeike B", "Schneider U", "et al."], "year": "2018", "journal": "European journal of human genetics : EJHG", "doi": "10.1038/s41431-018-0128-0", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Aborted Fetus", "Cell Cycle Proteins", "Dwarfism", "Female", "Heterozygote", "Humans", "Infant", "Limb Deformities, Congenital", "Microcephaly", "Mutation", "Nuclear Proteins", "Phenotype", "Syndrome"], "abstract": "Recently, variants in DONSON have been reported to cause different disorders of the microcephalic primordial 
+{"pmid": "41612845", "title": "Meier-Gorlin syndrome due to a recurrent DONSON variant in a Turkish family: first report of thumb aplasia and long-term growth data.", "authors": ["Sezer A", "Yal\u00e7\u0131n FZ", "Kolk\u0131ran A", "\u00c7etinkaya S"], "year": "2026", "journal": "Journal of pediatric endocrinology & metabolism : JPEM", "doi": "10.1515/jpem-2025-0470", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Humans", "Male", "Congenital Microtia", "Child", "Female", "Dwarfism", "Micrognathism", "Patella", "Thumb", "Turkey", "Prognosis", "Pedigree", "Growth Disorders", "Mutation", "Follow-Up Studies", "Phenotype"], "abstract": "OBJECTIVES: Meier-Gorlin syndrome (MGORS) is a rare primordial dwarfism characterized by microtia, patellar hypoplasia/aplasia, and short stature. A
+{"pmid": "41448435", "title": "Molecular impacts of Meier-Gorlin syndrome mutations on human origin licensing.", "authors": ["Yang R", "Hunker O", "Kim J", "Bleichert F"], "year": "2026", "journal": "The Journal of biological chemistry", "doi": "10.1016/j.jbc.2025.111100", "pubtype": ["Journal Article"], "mesh": ["Humans", "Micrognathism", "Cell Cycle Proteins", "Origin Recognition Complex", "Congenital Microtia", "Growth Disorders", "Patella", "Mutation, Missense", "Minichromosome Maintenance Proteins", "DNA Replication", "Replication Origin", "Mutation", "Nuclear Proteins"], "abstract": "Meier-Gorlin syndrome (MGS) is a form of primordial dwarfism linked to mutations in DNA replication initiation factors. Many MGS variants affect proteins required for the first step of replication initia
+
+CITED_BY 28191891
+86 'cited_by' links for PMID 28191891; showing 30
+{"pmid": "42938328", "title": "DONSON-Associated MISSLA with Co-Occurring p.Arg442Ter and p.Lys489Thr Variants: Longitudinal Clinical and Genomic Characterization.", "first_author": "Gonz\u00e1lez-Andrade F", "year": "2026", "journal": "Genes (Basel)", "doi": "10.3390/genes17101211", "pubtype": ["Journal Article", "Case Reports"]}
+{"pmid": "42806161", "title": "MCM10 and SLD-2/RECQL4 jointly activate the CMG helicase during metazoan DNA replication initiation.", "first_author": "Sonneville R", "year": "2026", "journal": "EMBO J", "doi": "10.1038/s44318-026-00915-9", "pubtype": ["Journal Article"]}
+{"pmid": "42791421", "title": "DONSON links tumor-cell survival to MIF-associated macrophage remodeling in small cell lung cancer.", "first_author": "Du Q", "year": "2026", "journal": "Apoptosis", "doi": "10.1007/s10495-026-02441-9", "pubtype": ["Journal Article"]}
+{"pmid": "42629508", "title": "MCM3 Safeguards Neural Progenitor Maintenance and Cortical Development Against Replication-Associated Stress.", "first_author": "Xu Z", "year": "2026", "journal": "Mol Neurobiol", "doi": "10.1007/s12035-026-06156-5", "pubtype": ["Journal Article"]}
+{"pmid": "41975004", "title": "Rare genetic diseases associated with G-quadruplex-induced replication stress.", "first_author": "Herr LM", "year": "2026", "journal": "Commun Biol", "doi": "10.1038/s42003-026-09966-4", "pubtype": ["Journal Article", "Review"]}
+
+CITED_BY 29760432
+12 'cited_by' links for PMID 29760432; showing 12
+{"pmid": "42938328", "title": "DONSON-Associated MISSLA with Co-Occurring p.Arg442Ter and p.Lys489Thr Variants: Longitudinal Clinical and Genomic Characterization.", "first_author": "Gonz\u00e1lez-Andrade F", "year": "2026", "journal": "Genes (Basel)", "doi": "10.3390/genes17101211", "pubtype": ["Journal Article", "Case Reports"]}
+{"pmid": "42806161", "title": "MCM10 and SLD-2/RECQL4 jointly activate the CMG helicase during metazoan DNA replication initiation.", "first_author": "Sonneville R", "year": "2026", "journal": "EMBO J", "doi": "10.1038/s44318-026-00915-9", "pubtype": ["Journal Article"]}
+{"pmid": "37915702", "title": "Thanatophoric dysplasia in nonadherent to antenatal care in low middle income country: a rare case reports.", "first_author": "Shrestha AB", "year": "2023", "journal": "Ann Med Surg (Lond)", "doi": "10.1097/MS9.0000000000001356", "pubtype": ["Journal Article"]}
+{"pmid": "37781960", "title": "DONSON is required for CMG helicase assembly in the mammalian cell cycle.", "first_author": "Evrin C", "year": "2023", "journal": "EMBO Rep", "doi": "10.15252/embr.202357677", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37458194", "title": "Novel role of DONSON in CMG helicase assembly during vertebrate DNA replication initiation.", "first_author": "Hashimoto Y", "year": "2023", "journal": "EMBO J", "doi": "10.15252/embj.2023114131", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+CITED_BY 31407851
+14 'cited_by' links for PMID 31407851; showing 14
+{"pmid": "42938328", "title": "DONSON-Associated MISSLA with Co-Occurring p.Arg442Ter and p.Lys489Thr Variants: Longitudinal Clinical and Genomic Characterization.", "first_author": "Gonz\u00e1lez-Andrade F", "year": "2026", "journal": "Genes (Basel)", "doi": "10.3390/genes17101211", "pubtype": ["Journal Article", "Case Reports"]}
+{"pmid": "41975004", "title": "Rare genetic diseases associated with G-quadruplex-induced replication stress.", "first_author": "Herr LM", "year": "2026", "journal": "Commun Biol", "doi": "10.1038/s42003-026-09966-4", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "41612845", "title": "Meier-Gorlin syndrome due to a recurrent DONSON variant in a Turkish family: first report of thumb aplasia and long-term growth data.", "first_author": "Sezer A", "year": "2026", "journal": "J Pediatr Endocrinol Metab", "doi": "10.1515/jpem-2025-0470", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "41448435", "title": "Molecular impacts of Meier-Gorlin syndrome mutations on human origin licensing.", "first_author": "Yang R", "year": "2026", "journal": "J Biol Chem", "doi": "10.1016/j.jbc.2025.111100", "pubtype": ["Journal Article"]}
+{"pmid": "40673520", "title": "Humeroradial Synostosis: An Updated Classification and Differential Diagnosis Based on Genetic Aetiology.", "first_author": "Leduc F", "year": "2025", "journal": "Clin Genet", "doi": "10.1111/cge.70023", "pubtype": ["Journal Article", "Review", "Research Support, Non-U.S. Gov't"]}
+
+CITED_BY 31320746
+5 'cited_by' links for PMID 31320746; showing 5
+{"pmid": "38477981", "title": "Validation of 3 Computer-Aided Facial Phenotyping Tools (DeepGestalt, GestaltMatcher, and D-Score): Comparative Diagnostic Accuracy Study.", "first_author": "Reiter AMV", "year": "2024", "journal": "J Med Internet Res", "doi": "10.2196/42904", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37059840", "title": "The expanding genetic and clinical landscape associated with Meier-Gorlin syndrome.", "first_author": "Nielsen-Dandoroff E", "year": "2023", "journal": "Eur J Hum Genet", "doi": "10.1038/s41431-023-01359-z", "pubtype": ["Journal Article", "Review", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "36017394", "title": "Image Genetic Analysis and Application Research Based on QRFPR and Other Neural Network-Related SNP Loci.", "first_author": "Liu Z", "year": "2022", "journal": "Biomed Res Int", "doi": "10.1155/2022/5861928", "pubtype": ["Journal Article", "Retracted Publication"]}
+{"pmid": "33739968", "title": "The microcephaly gene Donson is essential for progenitors of cortical glutamatergic and GABAergic neurons.", "first_author": "Venkataramanappa S", "year": "2021", "journal": "PLoS Genet", "doi": "10.1371/journal.pgen.1009441", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "33090109", "title": "Efficiency of Computer-Aided Facial Phenotyping (DeepGestalt) in Individuals With and Without a Genetic Syndrome: Diagnostic Accuracy Study.", "first_author": "Pantel JT", "year": "2020", "journal": "J Med Internet Res", "doi": "10.2196/19263", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+queries=[
+'(DONSON[tiab]) AND (biallelic[tiab] OR homozygous[tiab] OR \"compound heterozygous\"[tiab])',
+'(DONSON[tiab]) AND (microcephaly[tiab] AND (dwarfism[tiab] OR short stature[tiab] OR limb abnormalit*[tiab]))',
+'(\"Meier-Gorlin\"[tiab]) AND DONSON[tiab]'
+]
+for q in queries:
+ print('\\n',q); print(s.pubmed_search(query=q,max_results=50,sort='date'))
+print('\\nFETCH REVIEW'); print(s.pubmed_fetch(pmids=['37059840','33739968','37458194']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tdc8c66985c1dfd44--candidate_analysis.batch.1--ca59bd
+ succeeded in 2652ms:
+
+ (DONSON[tiab]) AND (biallelic[tiab] OR homozygous[tiab] OR "compound heterozygous"[tiab])
+13 PubMed hits for '(DONSON[tiab]) AND (biallelic[tiab] OR homozygous[tiab] OR "compound heterozygous"[tiab])'; showing 13 (PubMed read it as: "DONSON"[Title/Abstract] AND ("biallelic"[Title/Abstract] OR "homozygous"[Title/Abstract] OR "compound heterozygous"[Title/Abstract]))
+{"pmid": "33739968", "title": "The microcephaly gene Donson is essential for progenitors of cortical glutamatergic and GABAergic neurons.", "first_author": "Venkataramanappa S", "year": "2021", "journal": "PLoS Genet", "doi": "10.1371/journal.pgen.1009441", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "31784481", "title": "Linked-read genome sequencing identifies biallelic pathogenic variants in DONSON as a novel cause of Meier-Gorlin syndrome.", "first_author": "Knapp KM", "year": "2020", "journal": "J Med Genet", "doi": "10.1136/jmedgenet-2019-106396", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "28191891", "title": "Mutations in DONSON disrupt replication fork stability and cause microcephalic dwarfism.", "first_author": "Reynolds JJ", "year": "2017", "journal": "Nat Genet", "doi": "10.1038/ng.3790", "pubtype": ["Journal Article"]}
+{"pmid": "29760432", "title": "Microcephaly, short stature, and limb abnormality disorder due to novel autosomal biallelic DONSON mutations in two German siblings.", "first_author": "Schulz S", "year": "2018", "journal": "Eur J Hum Genet", "doi": "10.1038/s41431-018-0128-0", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "31818869", "title": "Tissue-Specific DNA Replication Defects in Drosophila melanogaster Caused by a Meier-Gorlin Syndrome Mutation in Orc4.", "first_author": "McDaniel SL", "year": "2020", "journal": "Genetics", "doi": "10.1534/genetics.119.302938", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+
+ (DONSON[tiab]) AND (microcephaly[tiab] AND (dwarfism[tiab] OR short stature[tiab] OR limb abnormalit*[tiab]))
+9 PubMed hits for '(DONSON[tiab]) AND (microcephaly[tiab] AND (dwarfism[tiab] OR short stature[tiab] OR limb abnormalit*[tiab]))'; showing 9 (PubMed read it as: "DONSON"[Title/Abstract] AND ("microcephaly"[Title/Abstract] AND ("dwarfism"[Title/Abstract] OR "short stature"[Title/Abstract] OR "limb abnormalit*"[Title/Abstract])))
+{"pmid": "38159447", "title": "DONSON: Slding in 2 the limelight.", "first_author": "Stewart GS", "year": "2024", "journal": "DNA Repair (Amst)", "doi": "10.1016/j.dnarep.2023.103616", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "29760432", "title": "Microcephaly, short stature, and limb abnormality disorder due to novel autosomal biallelic DONSON mutations in two German siblings.", "first_author": "Schulz S", "year": "2018", "journal": "Eur J Hum Genet", "doi": "10.1038/s41431-018-0128-0", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "42938328", "title": "DONSON-Associated MISSLA with Co-Occurring p.Arg442Ter and p.Lys489Thr Variants: Longitudinal Clinical and Genomic Characterization.", "first_author": "Gonz\u00e1lez-Andrade F", "year": "2026", "journal": "Genes (Basel)", "doi": "10.3390/genes17101211", "pubtype": ["Journal Article", "Case Reports"]}
+{"pmid": "31784481", "title": "Linked-read genome sequencing identifies biallelic pathogenic variants in DONSON as a novel cause of Meier-Gorlin syndrome.", "first_author": "Knapp KM", "year": "2020", "journal": "J Med Genet", "doi": "10.1136/jmedgenet-2019-106396", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "31320746", "title": "Differentiation of MISSLA and Fanconi anaemia by computer-aided image analysis and presentation of two novel MISSLA siblings.", "first_author": "Danyel M", "year": "2019", "journal": "Eur J Hum Genet", "doi": "10.1038/s41431-019-0469-3", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+ ("Meier-Gorlin"[tiab]) AND DONSON[tiab]
+10 PubMed hits for '("Meier-Gorlin"[tiab]) AND DONSON[tiab]'; showing 10 (PubMed read it as: "Meier-Gorlin"[Title/Abstract] AND "DONSON"[Title/Abstract])
+{"pmid": "37781960", "title": "DONSON is required for CMG helicase assembly in the mammalian cell cycle.", "first_author": "Evrin C", "year": "2023", "journal": "EMBO Rep", "doi": "10.15252/embr.202357677", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35298084", "title": "Microcephalic primordial dwarfism with predominant Meier-Gorlin phenotype, ichthyosis, and multiple joint deformities-Further expansion of DONSON Cell Cycle-opathy phenotypic spectrum.", "first_author": "Nerakh G", "year": "2022", "journal": "Am J Med Genet A", "doi": "10.1002/ajmg.a.62725", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "37638758", "title": "DONSON facilitates Cdc45 and GINS chromatin association and is essential for DNA replication initiation.", "first_author": "Kingsley G", "year": "2023", "journal": "Nucleic Acids Res", "doi": "10.1093/nar/gkad694", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37059840", "title": "The expanding genetic and clinical landscape associated with Meier-Gorlin syndrome.", "first_author": "Nielsen-Dandoroff E", "year": "2023", "journal": "Eur J Hum Genet", "doi": "10.1038/s41431-023-01359-z", "pubtype": ["Journal Article", "Review", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38159447", "title": "DONSON: Slding in 2 the limelight.", "first_author": "Stewart GS", "year": "2024", "journal": "DNA Repair (Amst)", "doi": "10.1016/j.dnarep.2023.103616", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+FETCH REVIEW
+fetched 3 of 3 PMIDs
+{"pmid": "37059840", "title": "The expanding genetic and clinical landscape associated with Meier-Gorlin syndrome.", "authors": ["Nielsen-Dandoroff E", "Ruegg MSG", "Bicknell LS"], "year": "2023", "journal": "European journal of human genetics : EJHG", "doi": "10.1038/s41431-023-01359-z", "pubtype": ["Journal Article", "Review", "Research Support, Non-U.S. Gov't"], "mesh": ["Micrognathism", "Growth Disorders", "Musculoskeletal Abnormalities", "Female", "Patella", "Humans", "Congenital Microtia"], "abstract": "High-throughput sequencing has become a standard first-tier approach for both diagnostics and research-based genetic testing. Consequently, this hypothesis-free testing\u00a0manner has revealed the true breadth of clinical features for many established genetic disorders, including Mei
+{"pmid": "33739968", "title": "The microcephaly gene Donson is essential for progenitors of cortical glutamatergic and GABAergic neurons.", "authors": ["Venkataramanappa S", "Sch\u00fctz D", "Saaber F", "Kumar PA", "Abe P", "Schulz S", "et al."], "year": "2021", "journal": "PLoS genetics", "doi": "10.1371/journal.pgen.1009441", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Animals", "Apoptosis", "Cell Cycle Proteins", "Cell Differentiation", "Cerebral Cortex", "GABAergic Neurons", "Gene Expression Regulation, Developmental", "Hippocampus", "Mice", "Neocortex", "Neural Stem Cells", "Neurogenesis", "Neurons", "Nuclear Proteins", "Telencephalon"], "abstract": "Biallelic mutations in DONSON, an essential gene encoding for a replication fork protection factor, we
+{"pmid": "37458194", "title": "Novel role of DONSON in CMG helicase assembly during vertebrate DNA replication initiation.", "authors": ["Hashimoto Y", "Sadano K", "Miyata N", "Ito H", "Tanaka H"], "year": "2023", "journal": "The EMBO journal", "doi": "10.15252/embj.2023114131", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Animals", "Humans", "Minichromosome Maintenance Proteins", "Cell Cycle Proteins", "DNA-Binding Proteins", "Saccharomyces cerevisiae Proteins", "DNA Replication", "Saccharomyces cerevisiae", "Vertebrates"], "abstract": "CMG (Cdc45-MCM-GINS) helicase assembly at the replication origin is the culmination of eukaryotic DNA replication initiation. This process can be reconstructed in vitro using defined factors in Saccharomyces cerevisiae; how
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['35298084','38159447','31784481','31407851','31320746']))
+print(s.related_papers(pmid='35298084',relation='references',max_results=20))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/tdc8c66985c1dfd44--candidate_analysis.batch.1--ca59bd
+ succeeded in 682ms:
+fetched 5 of 5 PMIDs
+{"pmid": "35298084", "title": "Microcephalic primordial dwarfism with predominant Meier-Gorlin phenotype, ichthyosis, and multiple joint deformities-Further expansion of DONSON Cell Cycle-opathy phenotypic spectrum.", "authors": ["Nerakh G", "Vineeth VS", "Tallapaka K", "Nair L", "Dalal A", "Aggarwal S"], "year": "2022", "journal": "American journal of medical genetics. Part A", "doi": "10.1002/ajmg.a.62725", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Cell Cycle", "Dwarfism", "Facies", "Female", "Humans", "Ichthyosis", "Microcephaly", "Mutation", "Phenotype"], "abstract": "We report a patient with microcephalic primordial dwarfism with predominant Meier-Gorlin syndrome phenotype with ichthyosis and disabling multiple joint deformities in addition to classic features of the s
+{"pmid": "38159447", "title": "DONSON: Slding in 2 the limelight.", "authors": ["Stewart GS"], "year": "2024", "journal": "DNA repair", "doi": "10.1016/j.dnarep.2023.103616", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Saccharomyces cerevisiae", "Cell Cycle Proteins", "DNA-Binding Proteins", "Saccharomyces cerevisiae Proteins", "DNA Replication"], "abstract": "For over a decade, it has been known that yeast Sld2, Dpb11, GINS and Pol\u03b5 form the pre-loading complex (pre-LC), which is recruited to a CDC45-bound MCM2-7 complex by the Sld3/Sld7 heterodimer in a phospho-dependent manner. Whilst functional orthologs of Dbp11 (TOPBP1), Sld3 (TICRR) and Sld7 (MTBP) have been identified in metazoans, controversy has surrounded the identity of the Sld2 ortholog. 
+{"pmid": "31784481", "title": "Linked-read genome sequencing identifies biallelic pathogenic variants in DONSON as a novel cause of Meier-Gorlin syndrome.", "authors": ["Knapp KM", "Sullivan R", "Murray J", "Gimenez G", "Arn P", "D'Souza P", "et al."], "year": "2020", "journal": "Journal of medical genetics", "doi": "10.1136/jmedgenet-2019-106396", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adult", "Alleles", "Base Sequence", "Cell Cycle Proteins", "Child", "Congenital Microtia", "DNA Replication", "Female", "Genetic Predisposition to Disease", "Genome, Human", "Growth Disorders", "Humans", "Male", "Micrognathism", "Nuclear Proteins", "Patella", "Pregnancy"], "abstract": "MATERIAL: Linked-read whole genome sequencing (WGS) presents a new opportunity for c
+{"pmid": "31407851", "title": "Biallelic and De Novo Variants in DONSON Reveal a Clinical Spectrum of Cell Cycle-opathies with Microcephaly, Dwarfism and Skeletal Abnormalities.", "authors": ["Karaca E", "Posey JE", "Bostwick B", "Liu P", "Gezdirici A", "Yesil G", "et al."], "year": "2019", "journal": "American journal of medical genetics. Part A", "doi": "10.1002/ajmg.a.61315", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Alleles", "Bone and Bones", "Cell Cycle", "Cell Cycle Proteins", "Child", "Child, Preschool", "Dwarfism", "Family", "Female", "Humans", "Infant", "Infant, Newborn", "Male", "Microcephaly", "Nuclear Proteins", "Pedigree", "Phenotype"], "abstract": "Co-occurrence of primordial dwarfism and microcephal
+{"pmid": "31320746", "title": "Differentiation of MISSLA and Fanconi anaemia by computer-aided image analysis and presentation of two novel MISSLA siblings.", "authors": ["Danyel M", "Cheng Z", "Jung C", "Boschann F", "Pantel JT", "Hajjir N", "et al."], "year": "2019", "journal": "European journal of human genetics : EJHG", "doi": "10.1038/s41431-019-0469-3", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Abnormalities, Multiple", "Cell Cycle Proteins", "Dwarfism", "Fanconi Anemia", "Female", "Humans", "Infant", "Infant, Newborn", "Male", "Microcephaly", "Mutation", "Nuclear Proteins", "Phenotype", "Siblings"], "abstract": "Variants in DONSON were recently identified as the cause of microcephaly, short stature, and limb abnormalities syndrome (MISSLA). The cl
+0 'references' links for PMID 35298084; showing 0
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Screening criterion: include PubMed papers that report DONSON-variant patients with the MGORS10/MISSLA microcephalic primordial dwarfism spectrum or establish DONSON causality; exclude unrelated cancer/basic-replication papers. Founding causal patient literature includes Reynolds 2017 (PMID:28191891) and Evrony 2017 (PMID:28630177). The former is the earliest identified report and explicitly reports biallelic DONSON mutations causing microcephalic dwarfism. Later directly relevant patient/genetic reports: Schulz 2018 (29760432), Danyel 2019 (31320746), Karaca 2019 (31407851), Knapp 2020 (31784481), Nerakh 2022 (35298084), Sezer 2026 (41612845), and González-Andrade 2026 (42938328).","hypothesis":"h1","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Phenotype/name-variant searches and citation chasing confirmed later patient reports under MISSLA, microcephalic primordial dwarfism, and DONSON cell-cycle-opathy terminology. Particularly clear are Schulz 2018 (29760432; two siblings), Danyel 2019 (31320746; two novel MISSLA siblings), Karaca 2019 (31407851; biallelic and de novo spectrum), Nerakh 2022 (35298084; expanded phenotype), and González-Andrade 2026 (42938328; longitudinal MISSLA case). The Meier-Gorlin review Nielsen-Dandoroff 2023 (37059840) and functional studies Reynolds 2017 (28191891), Evrin 2023 (37781960), and Venkataramanappa 2021 (33739968) provide corroborating syndrome/mechanistic context, but the listed patient papers are the core requested literature.","hypothesis":"h2","done":true}],"observations":[{"content":"The earliest causal DONSON paper located through phenotype searches and the reference trail is Reynolds et al., 2017, “Mutations in DONSON disrupt replication fork stability and cause microcephalic dwarfism.” Its PubMed record identifies it as a human microcephaly/dwarfism mutation study, and its title/abstract state that biallelic DONSON mutations cause the phenotype. Knapp 2020’s references also identify this as earlier DONSON disease literature; Evrony 2017 is a second early causal report using the name microcephaly-micromelia syndrome.","region":"case-report-and-family-study","sources":["PMID:28191891","PMID:28630177","PMID:31784481"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"This is a genetic patient/family-style causal report with biallelic DONSON variants and the closely overlapping microcephalic primordial dwarfism phenotype predicted by h1."},{"hypothesis":"h2","relation":"supports","why":"The founding literature uses microcephalic dwarfism/microcephaly-micromelia terminology rather than MGORS10, demonstrating nomenclature variation."}]},{"content":"Multiple later papers report additional DONSON-affected patients under MISSLA or broader phenotype labels: Schulz 2018 reports two German siblings with autosomal-biallelic DONSON mutations; Danyel 2019 reports two novel MISSLA siblings and states DONSON variants cause MISSLA; Karaca 2019 reports biallelic and de novo DONSON variants across a microcephaly/dwarfism/skeletal-abnormality spectrum; Nerakh 2022 reports a patient with predominant Meier-Gorlin phenotype plus ichthyosis and joint deformities; González-Andrade 2026 is a longitudinal DONSON-associated MISSLA case report.","region":"case-report-and-family-study","sources":["PMID:29760432","PMID:31320746","PMID:31407851","PMID:35298084","PMID:42938328"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"These independent patient reports reinforce that the causal literature is patient-based rather than solely mechanistic."},{"hypothesis":"h2","relation":"supports","why":"They directly establish later additional patients, use MISSLA/microcephalic primordial dwarfism/cell-cycle-opathy labels, and document expanded or atypical features."}]},{"content":"Knapp 2020 uses linked-read genome sequencing to identify biallelic pathogenic DONSON variants as a novel cause of Meier-Gorlin syndrome. Later Sezer 2026 reports a Turkish family with recurrent DONSON-associated Meier-Gorlin syndrome, thumb aplasia, and long-term growth data. These connect the older MISSLA/microcephalic dwarfism literature to the current Meier-Gorlin-spectrum designation.","region":"case-report-and-family-study","sources":["PMID:31784481","PMID:41612845"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"Knapp’s genetic patient study explicitly supports the causal Meier-Gorlin-spectrum relationship, although it is later than the 2017 founding report."},{"hypothesis":"h2","relation":"supports","why":"The later family report adds an atypical feature (thumb aplasia) and confirms continued Meier-Gorlin-spectrum case ascertainment."}]},{"content":"The 2023 Meier-Gorlin review describes the expanding genetic and clinical landscape, while DONSON functional studies identify its replication-fork/CMG-helicase role. These studies support biological plausibility and show the patient literature is interpreted within a replication-disorder framework, but they are not substitutes for the patient reports.","region":"review-and-syndrome-overview","sources":["PMID:37059840","PMID:37781960","PMID:33739968","PMID:37458194"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The review and functional literature are consistent with, but do not supersede, a founding patient-based genetic report."},{"hypothesis":"h2","relation":"neutral","why":"They corroborate the broader spectrum context but do not themselves establish additional human MISSLA/MGORS10 cases."}]},{"content":"Targeted searches also retrieved unrelated DONSON biology and papers about other Meier-Gorlin genes (for example, cancer, CMG assembly without patient data, and ORC4 disease). These were screened out as not reporting MGORS10/MISSLA patients or establishing the DONSON disease association.","region":"functional-mechanism","sources":["PMID:31818869","PMID:38159447","PMID:42806161"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"Exclusions refine the evidence set but do not challenge the founding patient-report claim."},{"hypothesis":"h2","relation":"neutral","why":"Exclusions do not bear on whether later DONSON patient reports use alternate phenotype names."}]}]}
+tokens used
+29,174
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Screening criterion: include PubMed papers that report DONSON-variant patients with the MGORS10/MISSLA microcephalic primordial dwarfism spectrum or establish DONSON causality; exclude unrelated cancer/basic-replication papers. Founding causal patient literature includes Reynolds 2017 (PMID:28191891) and Evrony 2017 (PMID:28630177). The former is the earliest identified report and explicitly reports biallelic DONSON mutations causing microcephalic dwarfism. Later directly relevant patient/genetic reports: Schulz 2018 (29760432), Danyel 2019 (31320746), Karaca 2019 (31407851), Knapp 2020 (31784481), Nerakh 2022 (35298084), Sezer 2026 (41612845), and González-Andrade 2026 (42938328).","hypothesis":"h1","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Phenotype/name-variant searches and citation chasing confirmed later patient reports under MISSLA, microcephalic primordial dwarfism, and DONSON cell-cycle-opathy terminology. Particularly clear are Schulz 2018 (29760432; two siblings), Danyel 2019 (31320746; two novel MISSLA siblings), Karaca 2019 (31407851; biallelic and de novo spectrum), Nerakh 2022 (35298084; expanded phenotype), and González-Andrade 2026 (42938328; longitudinal MISSLA case). The Meier-Gorlin review Nielsen-Dandoroff 2023 (37059840) and functional studies Reynolds 2017 (28191891), Evrin 2023 (37781960), and Venkataramanappa 2021 (33739968) provide corroborating syndrome/mechanistic context, but the listed patient papers are the core requested literature.","hypothesis":"h2","done":true}],"observations":[{"content":"The earliest causal DONSON paper located through phenotype searches and the reference trail is Reynolds et al., 2017, “Mutations in DONSON disrupt replication fork stability and cause microcephalic dwarfism.” Its PubMed record identifies it as a human microcephaly/dwarfism mutation study, and its title/abstract state that biallelic DONSON mutations cause the phenotype. Knapp 2020’s references also identify this as earlier DONSON disease literature; Evrony 2017 is a second early causal report using the name microcephaly-micromelia syndrome.","region":"case-report-and-family-study","sources":["PMID:28191891","PMID:28630177","PMID:31784481"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"This is a genetic patient/family-style causal report with biallelic DONSON variants and the closely overlapping microcephalic primordial dwarfism phenotype predicted by h1."},{"hypothesis":"h2","relation":"supports","why":"The founding literature uses microcephalic dwarfism/microcephaly-micromelia terminology rather than MGORS10, demonstrating nomenclature variation."}]},{"content":"Multiple later papers report additional DONSON-affected patients under MISSLA or broader phenotype labels: Schulz 2018 reports two German siblings with autosomal-biallelic DONSON mutations; Danyel 2019 reports two novel MISSLA siblings and states DONSON variants cause MISSLA; Karaca 2019 reports biallelic and de novo DONSON variants across a microcephaly/dwarfism/skeletal-abnormality spectrum; Nerakh 2022 reports a patient with predominant Meier-Gorlin phenotype plus ichthyosis and joint deformities; González-Andrade 2026 is a longitudinal DONSON-associated MISSLA case report.","region":"case-report-and-family-study","sources":["PMID:29760432","PMID:31320746","PMID:31407851","PMID:35298084","PMID:42938328"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"These independent patient reports reinforce that the causal literature is patient-based rather than solely mechanistic."},{"hypothesis":"h2","relation":"supports","why":"They directly establish later additional patients, use MISSLA/microcephalic primordial dwarfism/cell-cycle-opathy labels, and document expanded or atypical features."}]},{"content":"Knapp 2020 uses linked-read genome sequencing to identify biallelic pathogenic DONSON variants as a novel cause of Meier-Gorlin syndrome. Later Sezer 2026 reports a Turkish family with recurrent DONSON-associated Meier-Gorlin syndrome, thumb aplasia, and long-term growth data. These connect the older MISSLA/microcephalic dwarfism literature to the current Meier-Gorlin-spectrum designation.","region":"case-report-and-family-study","sources":["PMID:31784481","PMID:41612845"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"Knapp’s genetic patient study explicitly supports the causal Meier-Gorlin-spectrum relationship, although it is later than the 2017 founding report."},{"hypothesis":"h2","relation":"supports","why":"The later family report adds an atypical feature (thumb aplasia) and confirms continued Meier-Gorlin-spectrum case ascertainment."}]},{"content":"The 2023 Meier-Gorlin review describes the expanding genetic and clinical landscape, while DONSON functional studies identify its replication-fork/CMG-helicase role. These studies support biological plausibility and show the patient literature is interpreted within a replication-disorder framework, but they are not substitutes for the patient reports.","region":"review-and-syndrome-overview","sources":["PMID:37059840","PMID:37781960","PMID:33739968","PMID:37458194"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The review and functional literature are consistent with, but do not supersede, a founding patient-based genetic report."},{"hypothesis":"h2","relation":"neutral","why":"They corroborate the broader spectrum context but do not themselves establish additional human MISSLA/MGORS10 cases."}]},{"content":"Targeted searches also retrieved unrelated DONSON biology and papers about other Meier-Gorlin genes (for example, cancer, CMG assembly without patient data, and ORC4 disease). These were screened out as not reporting MGORS10/MISSLA patients or establishing the DONSON disease association.","region":"functional-mechanism","sources":["PMID:31818869","PMID:38159447","PMID:42806161"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"Exclusions refine the evidence set but do not challenge the founding patient-report claim."},{"hypothesis":"h2","relation":"neutral","why":"Exclusions do not bear on whether later DONSON patient reports use alternate phenotype names."}]}]}

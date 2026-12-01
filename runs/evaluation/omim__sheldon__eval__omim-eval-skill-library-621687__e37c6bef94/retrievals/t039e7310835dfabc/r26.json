@@ -1,0 +1,160 @@
+{
+  "id": "r26",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "29547888",
+      "24334765",
+      "37659079",
+      "38687678"
+    ]
+  },
+  "summary": "fetched 4 of 4 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "29547888",
+      "title": "The TMEM127 human tumor suppressor is a component of the mTORC1 lysosomal nutrient-sensing complex.",
+      "authors": [
+        "Deng Y",
+        "Qin Y",
+        "Srikantan S",
+        "Luo A",
+        "Cheng ZM",
+        "Flores SK",
+        "et al."
+      ],
+      "year": "2018",
+      "journal": "Human molecular genetics",
+      "doi": "10.1093/hmg/ddy095",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ],
+      "mesh": [
+        "Adrenal Gland Neoplasms",
+        "Amino Acids",
+        "Animals",
+        "Carrier Proteins",
+        "Gene Expression Regulation",
+        "Genes, Tumor Suppressor",
+        "Humans",
+        "Intracellular Signaling Peptides and Proteins",
+        "Lysosomes",
+        "Mechanistic Target of Rapamycin Complex 1",
+        "Membrane Proteins",
+        "Mice",
+        "Multiprotein Complexes",
+        "Mutation",
+        "Pheochromocytoma",
+        "Signal Transduction"
+      ],
+      "abstract": "The TMEM127 tumor suppressor gene encodes a transmembrane protein of unknown function mutated in pheochromocytomas and, rarely, in renal cancers. Tumors with inactivating TMEM127 mutations have increased mTORC1 signaling by undefined mechanisms. Here we report that TMEM127 interacts with the lysosome-anchored complex comprised of Rag GTPases, the LAMTOR pentamer (or 'ragulator') and vATPase, which controls amino acid-mediated mTORC1 activation. We found that under nutrient-rich conditions TMEM127 expression reduces mTORC1 recruitment to Rags. In addition, TMEM127 interacts with LAMTOR in an amino acid-dependent manner and decreases the LAMTOR1-vATPase association, while TMEM127-vATPase binding requires intact lysosomal acidification but is amino acid independent. Conversely, both murine and human cells lacking TMEM127 accumulate LAMTOR proteins in the lysosome. Consistent with these findings, pheochromocytomas with TMEM127 mutations have increased levels of LAMTOR proteins. These results suggest that TMEM127 interactions with ragulator and vATPase at the lysosome contribute to restrain mTORC1 signaling in response to amino acids, thus explaining the increased mTORC1 activation seen in TMEM127-deficient tumors."
+    },
+    {
+      "pmid": "24334765",
+      "title": "The tumor susceptibility gene TMEM127 is mutated in renal cell carcinomas and modulates endolysosomal function.",
+      "authors": [
+        "Qin Y",
+        "Deng Y",
+        "Ricketts CJ",
+        "Srikantan S",
+        "Wang E",
+        "Maher ER",
+        "et al."
+      ],
+      "year": "2014",
+      "journal": "Human molecular genetics",
+      "doi": "10.1093/hmg/ddt638",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Animals",
+        "Carcinoma, Renal Cell",
+        "Cell Line",
+        "Endosomes",
+        "HeLa Cells",
+        "Humans",
+        "Membrane Proteins",
+        "Mice",
+        "Mice, Knockout",
+        "Microscopy, Fluorescence",
+        "Real-Time Polymerase Chain Reaction"
+      ],
+      "abstract": "TMEM127 is an endosome-associated tumor suppressor gene in pheochromocytomas, neuroendocrine tumors that can co-occur with renal cell carcinomas (RCCs). TMEM127 loss leads to increased mTOR signaling. However, the spectrum of tumors with TMEM127 mutation and how TMEM127 and mTOR interact in tumorigenesis remains unknown. Here, we report that germline TMEM127 mutations occur in RCCs and that some mutant proteins, unlike wild-type (WT) TMEM127, fail to cooperate with activated early endosomal GTPase, Rab5, to inhibit mTOR signaling. Tmem127-null mouse embryonic fibroblasts (MEFs) are deficient in generating early-to-late hybrid endosomes upon constitutive Rab5 activation, a defect rescued by WT, but not mutant, TMEM127. This endosomal dysfunction results in diminished mTOR colocalization with Rab5-positive vesicles. Conversely, active, lysosomal-bound mTOR is increased in Tmem127-null MEFs, which also display enhanced lysosomal biogenesis. Our data map the tumor-suppressive properties of TMEM127 to modulation of mTOR function in the endolysosome, a feature that may contribute to both pheochromocytoma and RCC pathogenesis."
+    },
+    {
+      "pmid": "37659079",
+      "title": "TMEM127 suppresses tumor development by promoting RET ubiquitination, positioning, and degradation.",
+      "authors": [
+        "Guo Q",
+        "Cheng ZM",
+        "Gonzalez-Cant\u00fa H",
+        "Rotondi M",
+        "Huelgas-Morales G",
+        "Ethiraj P",
+        "et al."
+      ],
+      "year": "2023",
+      "journal": "Cell reports",
+      "doi": "10.1016/j.celrep.2023.113070",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ],
+      "mesh": [
+        "Humans",
+        "Animals",
+        "Mice",
+        "Pheochromocytoma",
+        "Germ-Line Mutation",
+        "Adrenal Gland Neoplasms",
+        "Mutation",
+        "Ubiquitination",
+        "Proto-Oncogene Proteins c-ret",
+        "Membrane Proteins"
+      ],
+      "abstract": "The TMEM127 gene encodes a transmembrane protein of poorly known function that is mutated in pheochromocytomas, neural crest-derived tumors of adrenomedullary cells. Here, we report that, at single-nucleus resolution, TMEM127-mutant tumors share precursor cells and transcription regulatory elements with pheochromocytomas carrying mutations of the tyrosine kinase receptor RET. Additionally, TMEM127-mutant pheochromocytomas, human cells, and mouse knockout models of TMEM127 accumulate RET and increase its signaling. TMEM127 contributes to RET cellular positioning, trafficking, and lysosome-mediated degradation. Mechanistically, TMEM127 binds to RET and recruits the NEDD4 E3 ubiquitin ligase for RET ubiquitination and degradation via TMEM127 C-terminal PxxY motifs. Lastly, increased cell proliferation and tumor burden after TMEM127 loss can be reversed by selective RET inhibitors in\u00a0vitro and in\u00a0vivo. Our results define TMEM127 as a component of the ubiquitin system and identify aberrant RET stabilization as a likely mechanism through which TMEM127 loss-of-function mutations cause pheochromocytoma."
+    },
+    {
+      "pmid": "38687678",
+      "title": "Loss of tumor suppressor TMEM127 drives RET-mediated transformation through disrupted membrane dynamics.",
+      "authors": [
+        "Walker TJ",
+        "Reyes-Alvarez E",
+        "Hyndman BD",
+        "Sugiyama MG",
+        "Oliveira LCB",
+        "Rekab AN",
+        "et al."
+      ],
+      "year": "2024",
+      "journal": "eLife",
+      "doi": "10.7554/eLife.89100",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "mesh": [
+        "Proto-Oncogene Proteins c-ret",
+        "Humans",
+        "Membrane Proteins",
+        "Cell Membrane",
+        "Signal Transduction",
+        "Protein Transport",
+        "Cell Transformation, Neoplastic",
+        "Cell Proliferation",
+        "Adrenal Gland Neoplasms"
+      ],
+      "abstract": "Internalization from the cell membrane and endosomal trafficking of receptor tyrosine kinases (RTKs) are important regulators of signaling in normal cells that can frequently be disrupted in cancer. The adrenal tumor pheochromocytoma (PCC) can be caused by activating mutations of the rearranged during transfection (RET) receptor tyrosine kinase, or inactivation of TMEM127, a transmembrane tumor suppressor implicated in trafficking of endosomal cargos. However, the role of aberrant receptor trafficking in PCC is not well understood. Here, we show that loss of TMEM127 causes wildtype RET protein accumulation on the cell surface, where increased receptor density facilitates constitutive ligand-independent activity and downstream signaling, driving cell proliferation. Loss of TMEM127 altered normal cell membrane organization and recruitment and stabilization of membrane protein complexes, impaired assembly, and maturation of clathrin-coated pits, and reduced internalization and degradation of cell surface RET. In addition to RTKs, TMEM127 depletion also promoted surface accumulation of several other transmembrane proteins, suggesting it may cause global defects in surface protein activity and function. Together, our data identify TMEM127 as an important determinant of membrane organization including membrane protein diffusability and protein complex assembly and provide a novel paradigm for oncogenesis in PCC where altered membrane dynamics promotes cell surface accumulation and constitutive activity of growth factor receptors to drive aberrant signaling and promote transformation."
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td304dadc05a3f543--candidate_analysis.batch.1--5d3496
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22f18-c418-7e11-8306-8eba93165242
+--------
+user
+You test 2 hypotheses, each on its own. This is iteration 1 of at most 1; each iteration builds on the last.
+
+## This iteration
+
+- Test every hypothesis listed below. Give each comparable effort; do not settle one and skim the rest.
+- For each hypothesis, look for evidence that supports and that refutes it. The observation regions below are kinds of evidence to look for, not tools.
+- When one check bears on several hypotheses, run it once and judge it against each of them.
+- A hypothesis being true does not make another false. Judge each against the evidence, not against the others.
+- Revise a claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better result (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+
+## What to submit
+
+- `observations`: what you found, each with its region, the retrieval ids it rests on, and a verdict on every hypothesis below that it bears on.
+- `results`: one entry per hypothesis, with its id in `hypothesis`, what you built or checked in `notes`, and `done` when another iteration on it would not add anything.
+- A hypothesis that no observation judges counts as not tested this iteration.
+- Separate a flaw in an artifact from a flaw in a claim; a crash is not a refutation.
+- End with submit_local_batch: your final answer in its shape.
+
+## Context
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: DAMSEH-DANSON NEURODEVELOPMENTAL DISORDER
+Symbol: DADAND
+Phenotype MIM number: 621591
+Gene: SNX27
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills for this stage**
+
+For the `candidate_analysis` stage you chose these skills: apply them here.
+Any other skill shown earlier in this conversation was chosen for a different stage: do not apply it here.
+
+### Skill: literature-search
+
+Use whichever part fits the stage you are in: plan searches when exploring, run them when testing, judge coverage when comparing and deciding.
+
+**Build queries from concepts.** Split the topic into its two or three core concepts (for example: the condition, the cause, the population). For each concept list every way it is written: current and former names, abbreviations, spelling variants, broader and narrower terms, and the database's controlled vocabulary. Join synonyms within a concept with OR and join concepts with AND. Use field tags to control precision: title/abstract for free text, subject headings for indexed concepts, and fields such as gene or author where the database has them.
+
+**Adjust by result count.** A query that returns nothing or a handful is too narrow: drop a concept, widen a term, or remove a field tag. A query that returns hundreds is too broad: add a concept or restrict to title/abstract. Do not conclude that literature is absent from one failed query; reformulate at least twice from a different angle.
+
+**Chase citations from every key paper.** Once a paper is clearly on topic, use it as a seed: look at papers related to it, papers that cite it, and papers it cites. Relevant work often uses different vocabulary from the query that found the seed, and this is how it is found. Repeat from each new key paper.
+
+**Look beyond titles.** Some relevant papers do not name the topic in their title: broad studies of a whole population or group of conditions, methods papers, and papers on a related topic that contain the relevant finding. Search the abstract and indexing fields as well as titles, and use citation chasing from key papers to reach them.
+
+**Search more than one way.** Combine at least: the topic's names; its defining features described in plain words; and citation chasing. Sort by date at least once so recent papers are not buried under older, highly ranked ones.
+
+**Stop at saturation, not at the first good result.** Keep a running list of the relevant papers found. Stop when two or three new searches from different angles add nothing to the list.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**What counts.** A paper belongs in the literature of a disease if it does any of these:
+- reports one or more patients with the disease, including in a case report, a family study, or a larger sequencing or cohort study in which affected patients appear, even when the title names neither the gene nor the disease;
+- establishes or supports the cause of the disease, including functional, cellular or animal-model studies of the gene or its variants that bear on the disease;
+- describes or reviews the disease, its features, or its range of presentations.
+
+**Write the criteria first.** Before judging any paper, restate these criteria for this task in your own words. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Screen inclusively.** Judge each candidate on its title, abstract and record. When a paper plausibly meets a criterion, include it; when you are unsure, look again rather than leaving it out by default, and include it if it still plausibly qualifies. Exclude a paper only on clear evidence that it is about something else: a different disorder, or a topic unrelated to this disease. A paper that covers several genes or conditions is included if it covers this one. A paper that describes this disease under an older or different name is included. Record one line of why for each decision.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a paper that was judged include because it seems minor, indirect or old, and do not add one that was not checked.
+
+### Skill: rare-disease-genetics
+
+Use whichever part fits the stage you are in.
+
+**What the literature on a genetic disease consists of.** It is usually several kinds of paper, and a search tuned to one kind misses the others:
+- the first report(s) of affected patients with variants in the gene, often one or a few families;
+- later case reports, family studies and cohort studies that confirm it and widen the phenotype;
+- large sequencing studies of a patient group (exome or genome studies of a clinical population) in which the first or further patients appear, often with neither the gene nor the disease in the title;
+- functional, cellular and animal-model studies of the gene or its variants, including ones published before any patient was described;
+- reviews and overviews of the disease or of the group of disorders it belongs to.
+
+**Names vary.** A disease is often described before it has its current name, or only by its gene and main features ("biallelic variants in GENE cause ..."), and eponymous names rarely appear in the papers. Search by gene plus phenotype words, not only by the disease name. Genes have former symbols, aliases and protein names; include them. Variant notation (c. and p. changes) and terms for inheritance (de novo, biallelic, homozygous, compound heterozygous, dominant, X-linked, somatic) are useful search terms.
+
+**One gene can cause distinct disorders.** The same gene may cause different conditions depending on inheritance, the kind of variant or the part of the protein affected; numbered or lettered series of a disease name often mark such differences. Work out early which disorder the task concerns: its inheritance, typical onset and main features. Then tell two cases apart:
+- a paper about a distinct disorder of the same gene (different inheritance or a clearly different condition) does not belong;
+- a paper about this disorder under an older or different name, or as part of a broader spectrum that includes it, does belong.
+
+**New diseases have short literatures.** A recently described disorder may rest on one or two papers. Make sure the founding paper is found, then check for later reports before concluding there are none.
+
+**Hypotheses under test**
+
+### h3
+
+- [h3] SNX27-related disease should be captured as a small citation-linked clinical literature centered on one founding report and a small number of later family/spectrum papers, rather than a broad collection of independent syndromic entities.  (pending, region `literature_scope`)
+  - rationale: This is testable by citation chasing and by counting distinct patient reports that actually describe affected individuals with SNX27 variants. It would be false if PubMed revealed several additional independent case series or a separate syndrome using different terminology.
+
+### h4
+
+- [h4] Published papers on DADAND are likely to include mechanistic retromer/endosomal recycling discussion, but the human disease itself is caused by deleterious SNX27 variants and not by a broader, separate pathway entity.  (pending, region `pathway_extension`)
+  - rationale: This can be tested by checking whether the patient papers themselves identify SNX27 variants and whether broader pathway papers report the same patients or merely model biology. It would be false if the key human papers were actually about a different retromer gene or a distinct pathway disorder without SNX27 patient evidence.
+
+**Observation regions** (kinds of evidence)
+
+4 of 10 regions (room for more)
+- axis `evidence type`  [2 regions, 7 observations]
+  - `founding_case_report`: First or key patient reports, including families/case series describing affected individuals with SNX27 variants and clinical features.  [3 observations]
+  - `later_spectrum_or_review`: Subsequent reports, broader cohorts, and review articles that expand the phenotype or summarize SNX27-related neurodevelopmental disorder.  [4 observations]
+- axis `citation network`  [1 regions, 0 observations]
+  - `seed_and_chase`: PubMed records reachable by chaining cited-by, similar articles, and reference lists from the founding SNX27 patient paper and later family papers.  [0 observations]
+- axis `paper type`  [1 regions, 0 observations]
+  - `patient_reports_vs_reviews`: Separate patient case/family reports from review articles and mechanistic studies, using title/abstract and indexing to exclude non-patient pathway literature.  [0 observations]
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.80 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"LocalResult": {"properties": {"file_path": {"default": "", "description": "Path of the artifact this iteration built, if any", "title": "File Path", "type": "string"}, "statement": {"default": "", "description": "Only with a revision_basis: the revised claim, stated as a claim (what will happen), never as a summary of results. Else empty", "title": "Statement", "type": "string"}, "revision_basis": {"default": "", "description": "Why the claim is revised: 'evidence' you gathered contradicts it, or a small change of 'approach' (not a code fix) should help. Empty when the claim stands", "enum": ["", "evidence", "approach"], "title": "Revision Basis", "type": "string"}, "rationale": {"default": "", "description": "The evidence or the reasoning behind the revision; empty if none", "title": "Rationale", "type": "string"}, "predicts_improvement": {"default": false, "description": "True only if the revised claim predicts a better score than the best so far on this line. A finding that something does not help is an observation, not a revision", "title": "Predicts Improvement", "type": "boolean"}, "notes": {"default": "", "description": "What you built or checked, and what it showed", "title": "Notes", "type": "string"}, "hypothesis": {"default": "", "description": "Id of the hypothesis this result is for", "title": "Hypothesis", "type": "string"}, "done": {"default": false, "description": "True when another iteration on this hypothesis would not add anything", "title": "Done", "type": "boolean"}}, "title": "LocalResult", "type": "object", "additionalProperties": false, "required": ["file_path", "statement", "revision_basis", "rationale", "predicts_improvement", "notes", "hypothesis", "done"]}, "ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "description": "One iteration over several hypotheses at once: a result per hypothesis,\nand observations shared between them, each judged against every\nhypothesis it bears on.", "properties": {"results": {"items": {"$ref": "#/$defs/LocalResult"}, "title": "Results", "type": "array"}, "observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}}, "type": "object", "additionalProperties": false, "required": ["results", "observations"]}
+```
+codex
+I’ll search PubMed from disease, gene/phenotype, and citation-network angles, then screen the actual records for patient evidence versus pathway-only work.
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+queries=[
+ '\"SNX27\"[tiab]',
+ '(\"Damseh-Danson\"[tiab] OR DADAND[tiab] OR \"SNX27-related\"[tiab])',
+ '(SNX27[tiab]) AND (\"developmental delay\"[tiab] OR \"intellectual disability\"[tiab] OR neurodevelopmental[tiab])',
+ '(SNX27[tiab]) AND (homozygous[tiab] OR biallelic[tiab] OR variant*[tiab] OR mutation*[tiab])'
+]
+for q in queries:
+ print('\\nQUERY',q)
+ print(s.pubmed_search(query=q,max_results=30,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td304dadc05a3f543--candidate_analysis.batch.1--5d3496
+ succeeded in 3053ms:
+
+QUERY "SNX27"[tiab]
+166 PubMed hits for '"SNX27"[tiab]'; showing 30 (PubMed read it as: "SNX27"[Title/Abstract])
+{"pmid": "35022217", "title": "SNX27 suppresses SARS-CoV-2 infection by inhibiting viral lysosome/late endosome entry.", "first_author": "Yang B", "year": "2022", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.2117576119", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39359939", "title": "SNX27:Retromer:ESCPE-1-mediated early endosomal tubulation impacts cytomegalovirus replication.", "first_author": "\u0160timac I", "year": "2024", "journal": "Front Cell Infect Microbiol", "doi": "10.3389/fcimb.2024.1399761", "pubtype": ["Journal Article"]}
+{"pmid": "38500791", "title": "SNX27: A trans-species cognitive modulator with implications for anxiety and stress susceptibility.", "first_author": "Armada G", "year": "2024", "journal": "Neurobiol Stress", "doi": "10.1016/j.ynstr.2024.100619", "pubtype": ["Journal Article"]}
+{"pmid": "31775031", "title": "SNX27-Mediated Recycling of Neuroligin-2 Regulates Inhibitory Signaling.", "first_author": "Halff EF", "year": "2019", "journal": "Cell Rep", "doi": "10.1016/j.celrep.2019.10.096", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37386831", "title": "Circ-SNX27 sponging miR-375/RPN1 axis contributes to hepatocellular carcinoma progression.", "first_author": "Zheng C", "year": "2023", "journal": "Korean J Physiol Pharmacol", "doi": "10.4196/kjpp.2023.27.4.333", "pubtype": ["Journal Article"]}
+
+QUERY ("Damseh-Danson"[tiab] OR DADAND[tiab] OR "SNX27-related"[tiab])
+7 PubMed hits for '("Damseh-Danson"[tiab] OR DADAND[tiab] OR "SNX27-related"[tiab])'; showing 7 (PubMed read it as: "DADAND"[Title/Abstract] OR "SNX27-related"[Title/Abstract])
+{"pmid": "38084542", "title": "Histopathological changes in lungs of patients with fatal COVID 19 infection: A series of 15 cases.", "first_author": "Medhi P", "year": "2023", "journal": "Indian J Pathol Microbiol", "doi": "10.4103/ijpm.ijpm_866_21", "pubtype": ["Case Reports", "Journal Article"]}
+{"pmid": "30989985", "title": "[Analysis of lipophilic components of Salvia miltiorrhiza roots and S. yunnanensis roots by UPLC and LC-MS/MS].", "first_author": "Zhang LG", "year": "2019", "journal": "Zhongguo Zhong Yao Za Zhi", "doi": "10.19540/j.cnki.cjcmm.20181226.020", "pubtype": ["Journal Article"]}
+{"pmid": "32797853", "title": "A green - high throughput -extraction method based on hydrophobic natural deep eutectic solvent for the determination of emerging contaminants in water by high performance liquid chromatography - diode array detection.", "first_author": "Morelli DC", "year": "2020", "journal": "J Chromatogr A", "doi": "10.1016/j.chroma.2020.461377", "pubtype": ["Journal Article"]}
+{"pmid": "28495796", "title": "Phosphorylation of NHE3-S(719) regulates NHE3 activity through the formation of multiple signaling complexes.", "first_author": "Sarker R", "year": "2017", "journal": "Mol Biol Cell", "doi": "10.1091/mbc.E16-12-0862", "pubtype": ["Journal Article"]}
+{"pmid": "40921299", "title": "EcSnx27 facilitates in vitro release of Singapore grouper iridovirus and interacts with its major capsid protein.", "first_author": "Zhao Z", "year": "2025", "journal": "Dev Comp Immunol", "doi": "10.1016/j.dci.2025.105455", "pubtype": ["Journal Article"]}
+
+QUERY (SNX27[tiab]) AND ("developmental delay"[tiab] OR "intellectual disability"[tiab] OR neurodevelopmental[tiab])
+8 PubMed hits for '(SNX27[tiab]) AND ("developmental delay"[tiab] OR "intellectual disability"[tiab] OR neurodevelopmental[tiab])'; showing 8 (PubMed read it as: "SNX27"[Title/Abstract] AND ("developmental delay"[Title/Abstract] OR "intellectual disability"[Title/Abstract] OR "neurodevelopmental"[Title/Abstract]))
+{"pmid": "34002021", "title": "Kidins220 deficiency causes ventriculomegaly via SNX27-retromer-dependent AQP4 degradation.", "first_author": "Del Puerto A", "year": "2021", "journal": "Mol Psychiatry", "doi": "10.1038/s41380-021-01127-9", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "32877683", "title": "An Epilepsy-Associated GRIN2A Rare Variant Disrupts CaMKII\u03b1 Phosphorylation of GluN2A and NMDA Receptor Trafficking.", "first_author": "Mota Vieira M", "year": "2020", "journal": "Cell Rep", "doi": "10.1016/j.celrep.2020.108104", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41260570", "title": "Loss of Intestinal Endosome-associated Protein Sorting Nexin 27 Disrupts Epithelial Barrier and Promotes Inflammation.", "first_author": "Deb S", "year": "2026", "journal": "Cell Mol Gastroenterol Hepatol", "doi": "10.1016/j.jcmgh.2025.101682", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S.", "Research Support, N.I.H., Extramural"]}
+{"pmid": "41609011", "title": "Novel Variants Identified in Families With SNX27 -Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum.", "first_author": "Shan T", "year": "2026", "journal": "Am J Med Genet B Neuropsychiatr Genet", "doi": "10.1002/ajmgb.70005", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "31721175", "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.", "first_author": "Parente DJ", "year": "2020", "journal": "Clin Genet", "doi": "10.1111/cge.13675", "pubtype": ["Journal Article"]}
+
+QUERY (SNX27[tiab]) AND (homozygous[tiab] OR biallelic[tiab] OR variant*[tiab] OR mutation*[tiab])
+26 PubMed hits for '(SNX27[tiab]) AND (homozygous[tiab] OR biallelic[tiab] OR variant*[tiab] OR mutation*[tiab])'; showing 26 (PubMed read it as: "SNX27"[Title/Abstract] AND ("homozygous"[Title/Abstract] OR "biallelic"[Title/Abstract] OR "variant*"[Title/Abstract] OR "mutation*"[Title/Abstract]))
+{"pmid": "39636867", "title": "Endo-IP and lyso-IP toolkit for endolysosomal profiling of human-induced neurons.", "first_author": "Hundley FV", "year": "2024", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.2419079121", "pubtype": ["Journal Article"]}
+{"pmid": "39116126", "title": "Structural basis for coupling of the WASH subunit FAM21 with the endosomal SNX27-Retromer complex.", "first_author": "Guo Q", "year": "2024", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.2405041121", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "29117568", "title": "PTEN Regulates Glucose Transporter Recycling by Impairing SNX27 Retromer Assembly.", "first_author": "Shinde SR", "year": "2017", "journal": "Cell Rep", "doi": "10.1016/j.celrep.2017.10.053", "pubtype": ["Journal Article"]}
+{"pmid": "31000624", "title": "Diacylglycerol kinase control of protein kinase C.", "first_author": "M\u00e9rida I", "year": "2019", "journal": "Biochem J", "doi": "10.1042/BCJ20180620", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "38142947", "title": "PDZome-wide and structural characterization of the PDZ-binding motif of VANGL2.", "first_author": "Montserrat-Gomez M", "year": "2024", "journal": "Biochim Biophys Acta Proteins Proteom", "doi": "10.1016/j.bbapap.2023.140989", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+pm=['31721175','41609011']
+print(s.pubmed_fetch(pmids=pm))
+for p in pm:
+ for rel in ['references','cited_by','similar']:
+  print('\\n',p,rel)
+  print(s.related_papers(pmid=p,relation=rel,max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td304dadc05a3f543--candidate_analysis.batch.1--5d3496
+ succeeded in 4337ms:
+fetched 2 of 2 PMIDs
+{"pmid": "31721175", "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.", "authors": ["Parente DJ", "Morris SM", "McKinstry RC", "Brandt T", "Gabau E", "Ruiz A", "et al."], "year": "2020", "journal": "Clinical genetics", "doi": "10.1111/cge.13675", "pubtype": ["Journal Article"], "mesh": ["Animals", "Brain", "Brain Diseases", "Developmental Disabilities", "Endosomes", "Epilepsies, Myoclonic", "HEK293 Cells", "Humans", "Mice", "Mice, Knockout", "Proteomics", "Seizures", "Sorting Nexins"], "abstract": "Sorting nexin 27 (SNX27) influences the composition of the cellular membrane via regulation of selective endosomal recycling. Molecular analysis indicates that SNX27 regulates numerous cellular
+{"pmid": "41609011", "title": "Novel Variants Identified in Families With SNX27 -Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum.", "authors": ["Shan T", "Hussain A", "Acharya A", "Hussain M", "Li Y", "Hussain HMJ", "et al."], "year": "2026", "journal": "American journal of medical genetics. Part B, Neuropsychiatric genetics : the official publication of the International Society of Psychiatric Genetics", "doi": "10.1002/ajmgb.70005", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Sorting Nexins", "Neurodevelopmental Disorders", "Phenotype", "Male", "Pedigree", "Female", "Child", "Child, Preschool", "Genotype", "Mutation, Missense", "Frameshift Mutation", "Mu
+
+ 31721175 references
+0 'references' links for PMID 31721175; showing 0
+
+ 31721175 cited_by
+9 'cited_by' links for PMID 31721175; showing 9
+{"pmid": "41609011", "title": "Novel Variants Identified in Families With SNX27 -Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum.", "first_author": "Shan T", "year": "2026", "journal": "Am J Med Genet B Neuropsychiatr Genet", "doi": "10.1002/ajmgb.70005", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41260570", "title": "Loss of Intestinal Endosome-associated Protein Sorting Nexin 27 Disrupts Epithelial Barrier and Promotes Inflammation.", "first_author": "Deb S", "year": "2026", "journal": "Cell Mol Gastroenterol Hepatol", "doi": "10.1016/j.jcmgh.2025.101682", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S.", "Research Support, N.I.H., Extramural"]}
+{"pmid": "38500791", "title": "SNX27: A trans-species cognitive modulator with implications for anxiety and stress susceptibility.", "first_author": "Armada G", "year": "2024", "journal": "Neurobiol Stress", "doi": "10.1016/j.ynstr.2024.100619", "pubtype": ["Journal Article"]}
+{"pmid": "35338313", "title": "Metabolic reprogramming in astrocytes results in neuronal dysfunction in intellectual disability.", "first_author": "Zhang H", "year": "2024", "journal": "Mol Psychiatry", "doi": "10.1038/s41380-022-01521-x", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "35011709", "title": "Endosomal Recycling Defects and Neurodevelopmental Disorders.", "first_author": "Saitoh S", "year": "2022", "journal": "Cells", "doi": "10.3390/cells11010148", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+
+ 31721175 similar
+95 'similar' links for PMID 31721175; showing 30
+{"pmid": "25894286", "title": "A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.", "first_author": "Damseh N", "year": "2015", "journal": "Neurogenetics", "doi": "10.1007/s10048-015-0446-0", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "27008860", "title": "Actin-Sorting Nexin 27 (SNX27)-Retromer Complex Mediates Rapid Parathyroid Hormone Receptor Recycling.", "first_author": "McGarvey JC", "year": "2016", "journal": "J Biol Chem", "doi": "10.1074/jbc.M115.697045", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "25136126", "title": "A unique PDZ domain and arrestin-like fold interaction reveals mechanistic details of endocytic recycling by SNX27-retromer.", "first_author": "Gallon M", "year": "2014", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.1410552111", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "26912788", "title": "Sorting nexin 27 couples PTHR trafficking to retromer for signal regulation in osteoblasts during bone growth.", "first_author": "Chan AS", "year": "2016", "journal": "Mol Biol Cell", "doi": "10.1091/mbc.E15-12-0851", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "26956659", "title": "FAM21 directs SNX27-retromer cargoes to the plasma membrane by preventing transport to the Golgi apparatus.", "first_author": "Lee S", "year": "2016", "journal": "Nat Commun", "doi": "10.1038/ncomms10939", "pubtype": ["Journal Article", "Research Support, N.I.H., Intramural", "Research Support, Non-U.S. Gov't"]}
+
+ 41609011 references
+29 'references' links for PMID 41609011; showing 29
+{"pmid": "39323725", "title": "Clinical Profile of Neurodevelopmental Disorders in Children at a Tertiary Care Center.", "first_author": "Bahal M", "year": "2024", "journal": "Cureus", "doi": "10.7759/cureus.67819", "pubtype": ["Journal Article"]}
+{"pmid": "38453143", "title": "Comparative analysis of in-silico tools in identifying pathogenic variants in dominant inherited retinal diseases.", "first_author": "Brock DC", "year": "2024", "journal": "Hum Mol Genet", "doi": "10.1093/hmg/ddae028", "pubtype": ["Journal Article", "Comparative Study", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"]}
+{"pmid": "37774136", "title": "UCSF ChimeraX: Tools for structure building and analysis.", "first_author": "Meng EC", "year": "2023", "journal": "Protein Sci", "doi": "10.1002/pro.4792", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "37090188", "title": "A Novel Variant in VPS13B Underlying Cohen Syndrome.", "first_author": "Hussain A", "year": "2023", "journal": "Biomed Res Int", "doi": "10.1155/2023/9993801", "pubtype": ["Journal Article"]}
+{"pmid": "36833373", "title": "Novel Pathogenic Mutations Identified from Whole-Genome Sequencing in Unsolved Cases of Patients Affected with Inherited Retinal Diseases.", "first_author": "Hussain HMJ", "year": "2023", "journal": "Genes (Basel)", "doi": "10.3390/genes14020447", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+
+ 41609011 cited_by
+0 'cited_by' links for PMID 41609011; showing 0
+
+ 41609011 similar
+99 'similar' links for PMID 41609011; showing 30
+{"pmid": "41387281", "title": "Novel RORA Variants Reveal Genotype-Phenotype Diversity and Variable Expressivity in Neurodevelopmental Disorders.", "first_author": "Unsel-Bolat G", "year": "2026", "journal": "Clin Genet", "doi": "10.1111/cge.70120", "pubtype": ["Journal Article"]}
+{"pmid": "31721175", "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.", "first_author": "Parente DJ", "year": "2020", "journal": "Clin Genet", "doi": "10.1111/cge.13675", "pubtype": ["Journal Article"]}
+{"pmid": "40576023", "title": "ELFN1 deficiency: The mechanistic basis and phenotypic spectrum of a neurodevelopmental disorder with epilepsy.", "first_author": "Dore R", "year": "2025", "journal": "Genet Med", "doi": "10.1016/j.gim.2025.101506", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"]}
+{"pmid": "42510805", "title": "PURA-Related Neurodevelopmental Disorder: Insight from Eight New Cases.", "first_author": "Madej-Pilarczyk A", "year": "2026", "journal": "Genes (Basel)", "doi": "10.3390/genes17070765", "pubtype": ["Journal Article", "Case Reports", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40465813", "title": "Cat Eye Syndrome (Schmid-Fraccaro Syndrome).", "first_author": "Firn K", "year": "2025", "journal": "", "doi": "", "pubtype": ["Study Guide"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+pm=['25894286','31721175','41609011','35011709','38500791','41260570']
+print(s.pubmed_fetch(pmids=pm))
+for rel in ['cited_by','references','similar']:
+ print('\\nFOUNDING',rel)
+ print(s.related_papers(pmid='25894286',relation=rel,max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td304dadc05a3f543--candidate_analysis.batch.1--5d3496
+ succeeded in 3013ms:
+fetched 6 of 6 PMIDs
+{"pmid": "25894286", "title": "A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.", "authors": ["Damseh N", "Danson CM", "Al-Ashhab M", "Abu-Libdeh B", "Gallon M", "Sharma K", "et al."], "year": "2015", "journal": "Neurogenetics", "doi": "10.1007/s10048-015-0446-0", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Brain", "Epilepsies, Myoclonic", "Female", "Fibroblasts", "Humans", "Infant", "Infant, Newborn", "Male", "Mutation", "Neurodegenerative Diseases", "Pedigree", "Sorting Nexins"], "abstract": "The composition of the neuronal cell surface dictates synaptic plasticity and thereby cognitive development. This remodeling of the synapses is governed by the endocytic network which internalize tra
+{"pmid": "31721175", "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.", "authors": ["Parente DJ", "Morris SM", "McKinstry RC", "Brandt T", "Gabau E", "Ruiz A", "et al."], "year": "2020", "journal": "Clinical genetics", "doi": "10.1111/cge.13675", "pubtype": ["Journal Article"], "mesh": ["Animals", "Brain", "Brain Diseases", "Developmental Disabilities", "Endosomes", "Epilepsies, Myoclonic", "HEK293 Cells", "Humans", "Mice", "Mice, Knockout", "Proteomics", "Seizures", "Sorting Nexins"], "abstract": "Sorting nexin 27 (SNX27) influences the composition of the cellular membrane via regulation of selective endosomal recycling. Molecular analysis indicates that SNX27 regulates numerous cellular
+{"pmid": "41609011", "title": "Novel Variants Identified in Families With SNX27 -Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum.", "authors": ["Shan T", "Hussain A", "Acharya A", "Hussain M", "Li Y", "Hussain HMJ", "et al."], "year": "2026", "journal": "American journal of medical genetics. Part B, Neuropsychiatric genetics : the official publication of the International Society of Psychiatric Genetics", "doi": "10.1002/ajmgb.70005", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Sorting Nexins", "Neurodevelopmental Disorders", "Phenotype", "Male", "Pedigree", "Female", "Child", "Child, Preschool", "Genotype", "Mutation, Missense", "Frameshift Mutation", "Mu
+{"pmid": "35011709", "title": "Endosomal Recycling Defects and Neurodevelopmental Disorders.", "authors": ["Saitoh S"], "year": "2022", "journal": "Cells", "doi": "10.3390/cells11010148", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"], "mesh": ["Animals", "Disease Models, Animal", "Endosomes", "Humans", "Mice", "Neurodevelopmental Disorders", "Protein Transport"], "abstract": "The quality and quantity of membrane proteins are precisely and dynamically maintained through an endosomal recycling process. This endosomal recycling is executed by two protein complexes: retromer and recently identified retriever. Defects in the function of retromer or retriever cause dysregulation of many membrane proteins and result in several human disorders, including neurodegener
+{"pmid": "38500791", "title": "SNX27: A trans-species cognitive modulator with implications for anxiety and stress susceptibility.", "authors": ["Armada G", "Roque S", "Serre-Miranda C", "Ferreira L", "Vale A", "Rodrigues AJ", "et al."], "year": "2024", "journal": "Neurobiology of stress", "doi": "10.1016/j.ynstr.2024.100619", "pubtype": ["Journal Article"], "mesh": [], "abstract": "Sorting Nexin 27 (SNX27) is a brain-enriched endosome-associated cargo adaptor that shapes excitatory control, being relevant for cognitive and reward processing, and for several neurological conditions. Despite this, SNX27's role in the nervous system remains poorly explored. To further understand SNX27 function, we performed an extensive behavioral characterization comprising motor, cognitive and emotional di
+
+FOUNDING cited_by
+31 'cited_by' links for PMID 25894286; showing 30
+{"pmid": "41609011", "title": "Novel Variants Identified in Families With SNX27 -Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum.", "first_author": "Shan T", "year": "2026", "journal": "Am J Med Genet B Neuropsychiatr Genet", "doi": "10.1002/ajmgb.70005", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38903913", "title": "Direct modulation of G protein-gated inwardly rectifying potassium (GIRK) channels.", "first_author": "Nguyen H", "year": "2024", "journal": "Front Physiol", "doi": "10.3389/fphys.2024.1386645", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "38606629", "title": "Mapping the global interactome of the ARF family reveals spatial organization in cellular signaling pathways.", "first_author": "Quirion L", "year": "2024", "journal": "J Cell Sci", "doi": "10.1242/jcs.262140", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"]}
+{"pmid": "36612066", "title": "Endosomal Sorting Protein SNX27 and Its Emerging Roles in Human Cancers.", "first_author": "Deb S", "year": "2022", "journal": "Cancers (Basel)", "doi": "10.3390/cancers15010070", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "35338313", "title": "Metabolic reprogramming in astrocytes results in neuronal dysfunction in intellectual disability.", "first_author": "Zhang H", "year": "2024", "journal": "Mol Psychiatry", "doi": "10.1038/s41380-022-01521-x", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+FOUNDING references
+57 'references' links for PMID 25894286; showing 30
+{"pmid": "25475142", "title": "Genetic variability of the retromer cargo recognition complex in parkinsonism.", "first_author": "Gustavsson EK", "year": "2015", "journal": "Mov Disord", "doi": "10.1002/mds.26104", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "25416282", "title": "Retromer-dependent neurotransmitter receptor trafficking to synapses is altered by the Parkinson's disease VPS35 mutation p.D620N.", "first_author": "Munsie LN", "year": "2015", "journal": "Hum Mol Genet", "doi": "10.1093/hmg/ddu582", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "25332075", "title": "The role of the retromer complex in aging-related neurodegeneration: a molecular and genomic review.", "first_author": "Reitz C", "year": "2015", "journal": "Mol Genet Genomics", "doi": "10.1007/s00438-014-0939-9", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Review"]}
+{"pmid": "25278552", "title": "Identification of molecular heterogeneity in SNX27-retromer-mediated endosome-to-plasma-membrane recycling.", "first_author": "McGough IJ", "year": "2014", "journal": "J Cell Sci", "doi": "10.1242/jcs.156299", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "25136126", "title": "A unique PDZ domain and arrestin-like fold interaction reveals mechanistic details of endocytic recycling by SNX27-retromer.", "first_author": "Gallon M", "year": "2014", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.1410552111", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+FOUNDING similar
+99 'similar' links for PMID 25894286; showing 30
+{"pmid": "31721175", "title": "Sorting nexin 27 (SNX27) variants associated with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities.", "first_author": "Parente DJ", "year": "2020", "journal": "Clin Genet", "doi": "10.1111/cge.13675", "pubtype": ["Journal Article"]}
+{"pmid": "27008860", "title": "Actin-Sorting Nexin 27 (SNX27)-Retromer Complex Mediates Rapid Parathyroid Hormone Receptor Recycling.", "first_author": "McGarvey JC", "year": "2016", "journal": "J Biol Chem", "doi": "10.1074/jbc.M115.697045", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "25136126", "title": "A unique PDZ domain and arrestin-like fold interaction reveals mechanistic details of endocytic recycling by SNX27-retromer.", "first_author": "Gallon M", "year": "2014", "journal": "Proc Natl Acad Sci U S A", "doi": "10.1073/pnas.1410552111", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "23563491", "title": "A global analysis of SNX27-retromer assembly and cargo specificity reveals a function in glucose and metal ion transport.", "first_author": "Steinberg F", "year": "2013", "journal": "Nat Cell Biol", "doi": "10.1038/ncb2721", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "26956659", "title": "FAM21 directs SNX27-retromer cargoes to the plasma membrane by preventing transport to the Golgi apparatus.", "first_author": "Lee S", "year": "2016", "journal": "Nat Commun", "doi": "10.1038/ncomms10939", "pubtype": ["Journal Article", "Research Support, N.I.H., Intramural", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python - <<'PY'
+import sheldon_probes as s
+queries=[
+ 'SNX27[tiab] AND (epilepsy[tiab] OR seizure*[tiab] OR neurodegeneration[tiab])',
+ 'SNX27[tiab] AND (patient*[tiab] OR famil*[tiab] OR pedigree[tiab] OR \"case report\"[pt])',
+ 'SNX27[gene]',
+ '\"A defect in the retromer accessory protein\"[tiab]'
+]
+for q in queries:
+ print('\\nQ',q); print(s.pubmed_search(query=q,max_results=50,sort='date'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/td304dadc05a3f543--candidate_analysis.batch.1--5d3496
+ succeeded in 3109ms:
+
+Q SNX27[tiab] AND (epilepsy[tiab] OR seizure*[tiab] OR neurodegeneration[tiab])
+7 PubMed hits for 'SNX27[tiab] AND (epilepsy[tiab] OR seizure*[tiab] OR neurodegeneration[tiab])'; showing 7 (PubMed read it as: "SNX27"[Title/Abstract] AND ("epilepsy"[Title/Abstract] OR "seizure*"[Title/Abstract] OR "neurodegeneration"[Title/Abstract]))
+{"pmid": "34251337", "title": "Sorting nexin-27 regulates AMPA receptor trafficking through the synaptic adhesion protein LRFN2.", "first_author": "McMillan KJ", "year": "2021", "journal": "Elife", "doi": "10.7554/eLife.59432", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "40920104", "title": "PI(3)P coordinates SNX17- and SNX27-dependent protein recycling for long-term synaptic plasticity.", "first_author": "Rivero-R\u00edos P", "year": "2025", "journal": "J Cell Biol", "doi": "10.1083/jcb.202411198", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"]}
+{"pmid": "25894286", "title": "A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.", "first_author": "Damseh N", "year": "2015", "journal": "Neurogenetics", "doi": "10.1007/s10048-015-0446-0", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41609011", "title": "Novel Variants Identified in Families With SNX27 -Related Neurodevelopmental Disorder, Aiding in Characterizing Its Genotypic and Phenotypic Spectrum.", "first_author": "Shan T", "year": "2026", "journal": "Am J Med Genet B Neuropsychiatr Genet", "doi": "10.1002/ajmgb.70005", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "32877683", "title": "An Epilepsy-Associated GRIN2A Rare Variant Disrupts CaMKII\u03b1 Phosphorylation of GluN2A and NMDA Receptor Trafficking.", "first_author": "Mota Vieira M", "year": "2020", "journal": "Cell Rep", "doi": "10.1016/j.celrep.2020.108104", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+
+Q SNX27[tiab] AND (patient*[tiab] OR famil*[tiab] OR pedigree[tiab] OR "case report"[pt])
+52 PubMed hits for 'SNX27[tiab] AND (patient*[tiab] OR famil*[tiab] OR pedigree[tiab] OR "case report"[pt])'; showing 50 (PubMed read it as: "SNX27"[Title/Abstract] AND ("patient*"[Title/Abstract] OR "famil*"[Title/Abstract] OR "pedigree"[Title/Abstract]))
+{"pmid": "34315543", "title": "SNX27-driven membrane localisation of OTULIN antagonises linear ubiquitination and NF-\u03baB signalling activation.", "first_author": "Shi R", "year": "2021", "journal": "Cell Biosci", "doi": "10.1186/s13578-021-00659-5", "pubtype": ["Journal Article"]}
+{"pmid": "37386831", "title": "Circ-SNX27 sponging miR-375/RPN1 axis contributes to hepatocellular carcinoma progression.", "first_author": "Zheng C", "year": "2023", "journal": "Korean J Physiol Pharmacol", "doi": "10.4196/kjpp.2023.27.4.333", "pubtype": ["Journal Article"]}
+{"pmid": "30797171", "title": "Downregulation of SNX27 expression does not exacerbate amyloidogenesis in the APP/PS1 Alzheimer's disease mouse model.", "first_author": "Milne MR", "year": "2019", "journal": "Neurobiol Aging", "doi": "10.1016/j.neurobiolaging.2019.01.011", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "34002021", "title": "Kidins220 deficiency causes ventriculomegaly via SNX27-retromer-dependent AQP4 degradation.", "first_author": "Del Puerto A", "year": "2021", "journal": "Mol Psychiatry", "doi": "10.1038/s41380-021-01127-9", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "31000624", "title": "Diacylglycerol kinase control of protein kinase C.", "first_author": "M\u00e9rida I", "year": "2019", "journal": "Biochem J", "doi": "10.1042/BCJ20180620", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+
+Q SNX27[gene]
+176 PubMed hits for 'SNX27[gene]'; showing 50 (PubMed read it as: "SNX27"[All Fields])
+{"pmid": "34315543", "title": "SNX27-driven membrane localisation of OTULIN antagonises linear ubiquitination and NF-\u03baB signalling activation.", "first_author": "Shi R", "year": "2021", "journal": "Cell Biosci", "doi": "10.1186/s13578-021-00659-5", "pubtype": ["Journal Article"]}
+{"pmid": "34251337", "title": "Sorting nexin-27 regulates AMPA receptor trafficking through the synaptic adhesion protein LRFN2.", "first_author": "McMillan KJ", "year": "2021", "journal": "Elife", "doi": "10.7554/eLife.59432", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "39128090", "title": "Circular RNA SNX27 Facilitates Gastric Cancer Progression By Sponging miR-638.", "first_author": "Xi Y", "year": "2024", "journal": "Turk J Gastroenterol", "doi": "10.5152/tjg.2024.23178", "pubtype": ["Journal Article"]}
+{"pmid": "40920104", "title": "PI(3)P coordinates SNX17- and SNX27-dependent protein recycling for long-term synaptic plasticity.", "first_author": "Rivero-R\u00edos P", "year": "2025", "journal": "J Cell Biol", "doi": "10.1083/jcb.202411198", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"]}
+{"pmid": "40071387", "title": "PCSK9 Promotes LDLR Degradation by Preventing SNX17-Mediated LDLR Recycling.", "first_author": "Guan Y", "year": "2025", "journal": "Circulation", "doi": "10.1161/CIRCULATIONAHA.124.072336", "pubtype": ["Journal Article"]}
+
+Q "A defect in the retromer accessory protein"[tiab]
+0 PubMed hits for '"A defect in the retromer accessory protein"[tiab]'; showing 0 (PubMed read it as: "A defect in the retromer accessory protein"[tiab])
+
+codex
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Screened PubMed disease-name, SNX27-plus-neurodevelopmental/phenotype, and variant/inheritance queries, then chased cited-by, similar, and reference links from the founding paper. The included patient/genetic-cause literature is PMID 25894286 (Damseh 2015; founding SNX27 defect with infantile myoclonic epilepsy/neurodegeneration), PMID 31721175 (Parente 2020; SNX27 variants with seizures, developmental delay, behavioral and brain findings), and PMID 41609011 (Shan 2026; new affected families and expanded genotype/phenotype). Citation chasing added no further SNX27 patient report. Done.","hypothesis":"h3","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked the clinical papers against pathway-oriented retrievals and citation neighbors. The three included clinical papers explicitly concern SNX27 variants/defect in humans; their PubMed records include human, pedigree/genotype/mutation or developmental-disorder indexing. Retromer/endosomal-recycling papers and the review PMID 35011709 provide mechanistic context, while representative pathway studies (for example PMID 34251337 and PMID 38500791) are model/functional work rather than additional human DADAND cohorts. Done.","hypothesis":"h4","done":true}],"observations":[{"content":"The founding clinical paper is Damseh et al., 2015, “A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.” Its PubMed record is indexed for Humans, Pedigree, Mutation, infant/newborn patients, myoclonic epilepsy, neurodegeneration, and Sorting Nexins, supporting a human SNX27 genetic disease rather than a pathway-only association.","region":"founding_case_report","sources":["25894286"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"Identifies the expected founding SNX27 patient report."},{"hypothesis":"h4","relation":"supports","why":"Directly ties human disease to an SNX27 defect while framing its retromer biology."}]},{"content":"Two later clinical reports were retrieved and screened: Parente et al., 2020 reports SNX27 variants with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities; Shan et al., 2026 reports novel SNX27 variants in families and expanded genotype/phenotype. Both records are human clinical/genetic papers, not distinct named pathway disorders.","region":"later_spectrum_or_review","sources":["31721175","41609011"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The later literature is a small sequence of phenotype/family expansion papers."},{"hypothesis":"h4","relation":"supports","why":"Later patient evidence remains specifically centered on SNX27 variants."}]},{"content":"Citation chasing from the 2015 founding report retrieved the 2020 and 2026 clinical papers among similar/citing records. Its cited-by list otherwise contained mechanistic, cancer, and general pathway papers; chasing the 2020 report likewise identified the 2026 family paper but no additional SNX27 patient series. The 2026 paper’s similar-record list returned the 2020 paper.","region":"seed_and_chase","sources":["25894286","31721175","41609011","36612066","35338313","38500791","41260570"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The patient literature forms a small citation-linked cluster around the founding report, with no separate clinical series found by the network checks."},{"hypothesis":"h4","relation":"supports","why":"The network distinguishes a small human SNX27 clinical cluster from much broader pathway biology."}]},{"content":"Screening separated patient reports from pathway-only literature. PMID 35011709 is a review of endosomal recycling defects and neurodevelopmental disorders; PMID 34251337 is synaptic trafficking work and PMID 38500791 is a trans-species behavioral study. These support mechanistic retromer/endosomal-recycling context but do not report additional DADAND patients. Disease-name searching was noisy (DADAND did not reliably retrieve the disease), whereas gene-plus-phenotype searching retrieved all three clinical papers.","region":"patient_reports_vs_reviews","sources":["35011709","34251337","38500791","25894286","31721175","41609011"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"Most SNX27 retrievals are nonclinical biology, leaving a compact patient-report set rather than many independent syndromes."},{"hypothesis":"h4","relation":"supports","why":"Mechanistic pathway papers are contextual rather than evidence for a separate pathway entity; the human papers retain SNX27 as the causal focus."}]}]}
+tokens used
+27,104
+{"results":[{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Screened PubMed disease-name, SNX27-plus-neurodevelopmental/phenotype, and variant/inheritance queries, then chased cited-by, similar, and reference links from the founding paper. The included patient/genetic-cause literature is PMID 25894286 (Damseh 2015; founding SNX27 defect with infantile myoclonic epilepsy/neurodegeneration), PMID 31721175 (Parente 2020; SNX27 variants with seizures, developmental delay, behavioral and brain findings), and PMID 41609011 (Shan 2026; new affected families and expanded genotype/phenotype). Citation chasing added no further SNX27 patient report. Done.","hypothesis":"h3","done":true},{"file_path":"","statement":"","revision_basis":"","rationale":"","predicts_improvement":false,"notes":"Checked the clinical papers against pathway-oriented retrievals and citation neighbors. The three included clinical papers explicitly concern SNX27 variants/defect in humans; their PubMed records include human, pedigree/genotype/mutation or developmental-disorder indexing. Retromer/endosomal-recycling papers and the review PMID 35011709 provide mechanistic context, while representative pathway studies (for example PMID 34251337 and PMID 38500791) are model/functional work rather than additional human DADAND cohorts. Done.","hypothesis":"h4","done":true}],"observations":[{"content":"The founding clinical paper is Damseh et al., 2015, “A defect in the retromer accessory protein, SNX27, manifests by infantile myoclonic epilepsy and neurodegeneration.” Its PubMed record is indexed for Humans, Pedigree, Mutation, infant/newborn patients, myoclonic epilepsy, neurodegeneration, and Sorting Nexins, supporting a human SNX27 genetic disease rather than a pathway-only association.","region":"founding_case_report","sources":["25894286"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"Identifies the expected founding SNX27 patient report."},{"hypothesis":"h4","relation":"supports","why":"Directly ties human disease to an SNX27 defect while framing its retromer biology."}]},{"content":"Two later clinical reports were retrieved and screened: Parente et al., 2020 reports SNX27 variants with seizures, developmental delay, behavioral disturbance, and subcortical brain abnormalities; Shan et al., 2026 reports novel SNX27 variants in families and expanded genotype/phenotype. Both records are human clinical/genetic papers, not distinct named pathway disorders.","region":"later_spectrum_or_review","sources":["31721175","41609011"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The later literature is a small sequence of phenotype/family expansion papers."},{"hypothesis":"h4","relation":"supports","why":"Later patient evidence remains specifically centered on SNX27 variants."}]},{"content":"Citation chasing from the 2015 founding report retrieved the 2020 and 2026 clinical papers among similar/citing records. Its cited-by list otherwise contained mechanistic, cancer, and general pathway papers; chasing the 2020 report likewise identified the 2026 family paper but no additional SNX27 patient series. The 2026 paper’s similar-record list returned the 2020 paper.","region":"seed_and_chase","sources":["25894286","31721175","41609011","36612066","35338313","38500791","41260570"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"The patient literature forms a small citation-linked cluster around the founding report, with no separate clinical series found by the network checks."},{"hypothesis":"h4","relation":"supports","why":"The network distinguishes a small human SNX27 clinical cluster from much broader pathway biology."}]},{"content":"Screening separated patient reports from pathway-only literature. PMID 35011709 is a review of endosomal recycling defects and neurodevelopmental disorders; PMID 34251337 is synaptic trafficking work and PMID 38500791 is a trans-species behavioral study. These support mechanistic retromer/endosomal-recycling context but do not report additional DADAND patients. Disease-name searching was noisy (DADAND did not reliably retrieve the disease), whereas gene-plus-phenotype searching retrieved all three clinical papers.","region":"patient_reports_vs_reviews","sources":["35011709","34251337","38500791","25894286","31721175","41609011"],"verdicts":[{"hypothesis":"h3","relation":"supports","why":"Most SNX27 retrievals are nonclinical biology, leaving a compact patient-report set rather than many independent syndromes."},{"hypothesis":"h4","relation":"supports","why":"Mechanistic pathway papers are contextual rather than evidence for a separate pathway entity; the human papers retain SNX27 as the causal focus."}]}]}

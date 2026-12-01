@@ -1,0 +1,300 @@
+{
+ "301163": {
+  "plan": {
+   "explore": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "select": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "candidate_analysis": [
+    "literature-search",
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "comparative_analysis": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "exploit": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "finalize": [
+    "screening",
+    "rare-disease-genetics"
+   ]
+  },
+  "reason": "This is a rare Mendelian disease literature task, so I\u2019d use literature-search to build and refine PubMed queries, and rare-disease-genetics to handle naming, allelic heterogeneity, and gene/disease relationships. Screening is most important once candidate papers are retrieved, to decide which truly report affected patients or establish EMD as the cause and to keep the final list inclusive but precise."
+ },
+ "301164": {
+  "plan": {
+   "explore": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "select": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "candidate_analysis": [
+    "literature-search",
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "comparative_analysis": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "exploit": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "finalize": [
+    "screening",
+    "rare-disease-genetics"
+   ]
+  },
+  "reason": "This is a rare Mendelian disease literature task, so I need literature-search to build and refine PubMed queries, rare-disease-genetics to handle disease naming, allelic heterogeneity, and gene\u2013phenotype relationships, and screening to decide which retrieved papers truly report affected patients or establish causality. Screening becomes increasingly important after retrieval to keep only verified papers through comparison and final compilation."
+ },
+ "621511": {
+  "plan": {
+   "explore": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "select": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "candidate_analysis": [
+    "literature-search",
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "comparative_analysis": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "exploit": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "finalize": [
+    "screening",
+    "rare-disease-genetics"
+   ]
+  },
+  "reason": "This is a rare Mendelian disease literature task, so we need literature-search to build and test PubMed queries and rare-disease-genetics to handle naming, allelic heterogeneity, and gene/disease relationships. Screening is essential once records are retrieved to determine which papers truly report affected patients or establish the genetic cause and to keep the final list inclusive but precise."
+ },
+ "621528": {
+  "plan": {
+   "explore": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "select": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "candidate_analysis": [
+    "literature-search",
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "comparative_analysis": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "exploit": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "finalize": [
+    "screening",
+    "rare-disease-genetics"
+   ]
+  },
+  "reason": "This is a rare Mendelian disease literature task, so literature-search is needed to build a thorough PubMed query and rare-disease-genetics helps account for naming/gene/disorder variability. Screening is essential once records are retrieved to determine which papers truly report MGORS10 patients or establish DONSON as the causal gene, and to keep the final list inclusive and accurate."
+ },
+ "621591": {
+  "plan": {
+   "explore": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "select": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "candidate_analysis": [
+    "literature-search",
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "comparative_analysis": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "exploit": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "finalize": [
+    "screening"
+   ]
+  },
+  "reason": "This is a rare Mendelian disease literature task, so literature-search is needed to find the relevant PubMed records and rare-disease-genetics helps with naming, gene/disease synonyms, and interpreting what counts as causal or patient-reporting evidence. Screening is important once candidate papers are retrieved so only verified patient reports or gene-establishing papers are kept through to the final list."
+ },
+ "621595": {
+  "plan": {
+   "explore": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "select": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "candidate_analysis": [
+    "literature-search",
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "comparative_analysis": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "exploit": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "finalize": [
+    "screening",
+    "rare-disease-genetics"
+   ]
+  },
+  "reason": "This is a rare Mendelian disease literature task, so I need rare-disease-genetics to interpret naming, allelic relationships, and what counts as causal evidence. literature-search is needed to map PubMed efficiently and comprehensively, while screening is needed to keep only papers that truly report patients or establish NRAP as the cause and to carry verified papers through to the final list."
+ },
+ "621600": {
+  "plan": {
+   "explore": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "select": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "candidate_analysis": [
+    "literature-search",
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "comparative_analysis": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "exploit": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "finalize": [
+    "screening",
+    "rare-disease-genetics"
+   ]
+  },
+  "reason": "This is a rare Mendelian disease literature task, so I need rare-disease-genetics to interpret naming, allelic heterogeneity, and the kinds of papers likely to count. literature-search is needed to systematically find PubMed records, and screening is needed to decide which papers truly report patients with PDB7 or establish PFN1 as the cause and to keep the final list inclusive and verified."
+ },
+ "621655": {
+  "plan": {
+   "explore": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "select": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "candidate_analysis": [
+    "literature-search",
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "comparative_analysis": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "exploit": [
+    "screening"
+   ],
+   "finalize": [
+    "screening"
+   ]
+  },
+  "reason": "This is a rare Mendelian disease literature task, so literature-search is needed to build a thorough PubMed search and rare-disease-genetics helps account for naming/gene variability and gene-disease relationships. Screening is important once records are retrieved to determine which papers truly report affected patients or establish causality, and it remains useful through comparison, exploitation, and final curation."
+ },
+ "621678": {
+  "plan": {
+   "explore": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "select": [
+    "literature-search",
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "candidate_analysis": [
+    "literature-search",
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "comparative_analysis": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "exploit": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "finalize": [
+    "screening",
+    "rare-disease-genetics"
+   ]
+  },
+  "reason": "This is a rare Mendelian disease literature task, so literature-search is needed to find the relevant PubMed records and rare-disease-genetics helps account for naming/gene variation and the kinds of papers that establish causality. Screening is important once records are retrieved so only papers that truly report MEN5 patients or establish MAX as the cause are kept through to the final set."
+ },
+ "621687": {
+  "plan": {
+   "explore": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "select": [
+    "literature-search",
+    "rare-disease-genetics"
+   ],
+   "candidate_analysis": [
+    "literature-search",
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "comparative_analysis": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "exploit": [
+    "screening",
+    "rare-disease-genetics"
+   ],
+   "finalize": [
+    "screening",
+    "rare-disease-genetics"
+   ]
+  },
+  "reason": "This is a rare Mendelian disease literature task, so the search strategy should use literature-search plus rare-disease-genetics to account for gene/disease naming and paper types. Screening is needed once records are retrieved to determine which papers truly report patients or establish causality, and it remains useful through comparison, exploitation, and final write-up to ensure the final bibliography is complete and correctly scoped."
+ }
+}

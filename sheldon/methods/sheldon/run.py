@@ -55,6 +55,9 @@ class Run:
     chosen: list[str] = field(default_factory=list)
     #: round -> index into the retrieval record where the round began
     round_start: dict[int, int] = field(default_factory=dict)
+    #: `skills_mode: select`: stage -> the skills this task chose for it, None
+    #: until it has chosen
+    chosen_skills: dict[str, list[str]] | None = None
 
     def round_memory(self) -> bool:
         """`observation_memory: round`: nothing observed or retrieved in one
@@ -175,15 +178,33 @@ class Run:
         score = f"scores {s.seed_score:.6g}" if s.seed_score is not None else "could not be scored"
         return f"The starting program `{s.seed_path}` {score}."
 
-    def skills_block(self) -> str:
+    def skills_block(self, stage: str | None = None) -> str:
         """`params.skills`: the skills this run is handed, as the block every
         deciding stage carries beside the task (see `sheldon.core.skills`).
-        Loaded once per run and logged, so a trace shows which skills, at
-        which file versions, a run had."""
+        Under `inject` every stage gets the same block; under `select` the
+        block is `stage`'s own, from the plan the task chose. Loaded once per
+        run and logged, so a trace shows which skills, at which file versions,
+        a run had."""
+        mode = skill_lib.check_mode(self.param("skills_mode", "inject"))
+        if mode == "select":
+            # The library is only a menu until the task has chosen
+            # (`stages.choose_skills`); before then no stage carries a skill,
+            # and nothing is cached, so the plan takes effect when it lands.
+            if self.chosen_skills is None or stage is None:
+                return ""
+            blocks = getattr(self, "_stage_blocks", None)
+            if blocks is None:
+                blocks = self._stage_blocks = {}
+            if stage not in blocks:
+                if stage not in skill_lib.STAGES:
+                    raise ValueError(f"skills: unknown stage {stage!r}; stages are {list(skill_lib.STAGES)}")
+                loaded = skill_lib.load(self.param("skills", None), self.param("skills_dir", None))
+                mine = self.chosen_skills.get(stage, [])
+                blocks[stage] = skill_lib.render_stage([k for k in loaded if k.name in mine], stage)
+            return blocks[stage]
         cached = getattr(self, "_skills_block", None)
         if cached is not None:
             return cached
-        skill_lib.check_mode(self.param("skills_mode", "inject"))
         loaded = skill_lib.load(self.param("skills", None), self.param("skills_dir", None))
         block = skill_lib.render(loaded)
         if loaded:
@@ -193,13 +214,16 @@ class Run:
         self._skills_block = block
         return block
 
-    def situation_with_skills(self) -> str:
-        """The task as the stages see it, with the skills after it."""
-        block = self.skills_block()
+    def situation_with_skills(self, stage: str | None = None) -> str:
+        """The task as the stages see it, with the skills after it: `stage`'s
+        own under `skills_mode: select`."""
+        block = self.skills_block(stage)
         return f"{self.situation()}\n\n{block}" if block else self.situation()
 
-    def base_context(self) -> dict[str, Any]:
-        return {"situation": self.situation_with_skills(), "tools": self.has_tools(),
+    def base_context(self, stage: str | None = None) -> dict[str, Any]:
+        """What every stage prompt starts from. `stage` names the stage (one of
+        `sheldon.core.skills.STAGES`) so that it carries its own skills."""
+        return {"situation": self.situation_with_skills(stage), "tools": self.has_tools(),
                 "executable": self.executable(), "seed": self.seed_text()}
 
 

@@ -1,0 +1,42 @@
+{
+  "run_id": "omim__sheldon__eval__omim-eval-skill-library-combined",
+  "benchmark": "omim",
+  "method": "sheldon",
+  "split": "eval",
+  "model": "gpt-5.4-mini",
+  "tag": "omim-eval-skill-library",
+  "n": 10,
+  "score": 0.6221,
+  "stderr": 0.0694,
+  "metrics": {
+    "recall": 0.6221,
+    "precision": 0.5757,
+    "n_found": 11.3,
+    "n_gold": 7.5,
+    "n_gold_with_pmid": 7.5,
+    "scored": 1.0
+  },
+  "errors": 0,
+  "mean_rounds": 3.9,
+  "cost_usd": 9.2036,
+  "cost_per_task": 0.9204,
+  "tasks_at_budget_cap": [
+    "301163",
+    "301164",
+    "621595",
+    "621655"
+  ],
+  "combined_from": [
+    "runs/evaluation/omim__sheldon__eval__omim-eval-skill-library-301163__d870877377",
+    "runs/evaluation/omim__sheldon__eval__omim-eval-skill-library-301164__301708966f",
+    "runs/evaluation/omim__sheldon__eval__omim-eval-skill-library-621511__0d01703388",
+    "runs/evaluation/omim__sheldon__eval__omim-eval-skill-library-621528__9dba83eb92",
+    "runs/evaluation/omim__sheldon__eval__omim-eval-skill-library-621591__1eb4b4791c",
+    "runs/evaluation/omim__sheldon__eval__omim-eval-skill-library-621595__e6cf365db2",
+    "runs/evaluation/omim__sheldon__eval__omim-eval-skill-library-621600__99b047cd35",
+    "runs/evaluation/omim__sheldon__eval__omim-eval-skill-library-621655__ff009a94b2",
+    "runs/evaluation/omim__sheldon__eval__omim-eval-skill-library-621678__d3a59c9396",
+    "runs/evaluation/omim__sheldon__eval__omim-eval-skill-library-621687__e37c6bef94"
+  ],
+  "note": "Ten single-disease runs of configs/omim/evaluation/omim_skill_library.yaml, one per evaluation disease. All ten have identical settings apart from tag and task, the same code version and the same skill files; combined here so the result reads as one 10-disease run."
+}

@@ -1,0 +1,369 @@
+{
+  "id": "r42",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(IQSEC2[tiab] OR IQSEC2[gene]) AND (intellectual disability[tiab] OR neurodevelopmental[tiab] OR epilepsy[tiab] OR seizure*[tiab] OR speech[tiab])",
+    "max_results": 30,
+    "sort": "date"
+  },
+  "summary": "95 PubMed hits for '(IQSEC2[tiab] OR IQSEC2[gene]) AND (intellectual disability[tiab] OR neurodevelopmental[tiab] OR epilepsy[tiab] OR seizure*[tiab] OR speech[tiab])'; showing 30 (PubMed read it as: (\"IQSEC2\"[Title/Abstract] OR (\"iqsec2 protein human\"[Supplementary Concept] OR \"iqsec2 protein human\"[All Fields] OR \"IQSEC2\"[All Fields])) AND (\"intellectual disability\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"epilepsy\"[Title/Abstract] OR \"seizure*\"[Title/Abstract] OR \"speech\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "38612920",
+      "title": "X-Linked Epilepsies: A Narrative Review.",
+      "first_author": "Bernardo P",
+      "year": "2024",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms25074110",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "36902414",
+      "title": "Molecular Insights into IQSEC2 Disease.",
+      "first_author": "Levy NS",
+      "year": "2023",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms24054984",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "23934111",
+      "title": "De novo mutations in epileptic encephalopathies.",
+      "first_author": "Epi4K Consortium",
+      "year": "2013",
+      "journal": "Nature",
+      "doi": "10.1038/nature12439",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, American Recovery and Reinvestment Act",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41123449",
+      "title": "IQSEC2/BRAG1 may modulate postsynaptic density assembly through Ca2+-induced phase separation.",
+      "first_author": "Bai G",
+      "year": "2025",
+      "journal": "J Cell Biol",
+      "doi": "10.1083/jcb.202503076",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31234416",
+      "title": "IQSEC2-Associated Intellectual Disability and Autism.",
+      "first_author": "Levy NS",
+      "year": "2019",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms20123038",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "24896178",
+      "title": "Genome sequencing identifies major causes of severe intellectual disability.",
+      "first_author": "Gilissen C",
+      "year": "2014",
+      "journal": "Nature",
+      "doi": "10.1038/nature13394",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39431217",
+      "title": "Conformational analysis of the IQSEC2 protein by statistical thermodynamics.",
+      "first_author": "Shokhen M",
+      "year": "2024",
+      "journal": "Curr Res Struct Biol",
+      "doi": "10.1016/j.crstbi.2024.100158",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35347702",
+      "title": "IQSEC2-related encephalopathy in males due to missense variants in the pleckstrin homology domain.",
+      "first_author": "Shoubridge C",
+      "year": "2022",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.14136",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40943242",
+      "title": "Rescue of Iqsec2 Knockout Mice with Human IQSEC2 Adeno-Associated Virus Mediated Gene Therapy.",
+      "first_author": "Soundararajan D",
+      "year": "2025",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms26178311",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37761403",
+      "title": "Natural Course of IQSEC2-Related Encephalopathy: An Italian National Structured Survey.",
+      "first_author": "Leoncini S",
+      "year": "2023",
+      "journal": "Children (Basel)",
+      "doi": "10.3390/children10091442",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "30185235",
+      "title": "Novel and de novo mutations in pediatric refractory epilepsy.",
+      "first_author": "Liu J",
+      "year": "2018",
+      "journal": "Mol Brain",
+      "doi": "10.1186/s13041-018-0392-5",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "26795593",
+      "title": "Diagnostic exome sequencing provides a molecular diagnosis for a significant proportion of patients with epilepsy.",
+      "first_author": "Helbig KL",
+      "year": "2016",
+      "journal": "Genet Med",
+      "doi": "10.1038/gim.2015.186",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37078745",
+      "title": "Molecular modeling of ARF6 dysregulation caused by mutations in IQSEC2.",
+      "first_author": "Shokhen M",
+      "year": "2024",
+      "journal": "J Biomol Struct Dyn",
+      "doi": "10.1080/07391102.2023.2199085",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37787765",
+      "title": "Ca2+-induced release of IQSEC2/BRAG1 autoinhibition under physiological and pathological conditions.",
+      "first_author": "Bai G",
+      "year": "2023",
+      "journal": "J Cell Biol",
+      "doi": "10.1083/jcb.202307117",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40047847",
+      "title": "[Perampanel treatment in IQSEC2-associated epileptic encephalopathy].",
+      "first_author": "Gamirova RG",
+      "year": "2025",
+      "journal": "Zh Nevrol Psikhiatr Im S S Korsakova",
+      "doi": "10.17116/jnevro2025125021143",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "English Abstract"
+      ]
+    },
+    {
+      "pmid": "34685703",
+      "title": "IQSEC2 Deficiency Results in Abnormal Social Behaviors Relevant to Autism by Affecting Functions of Neural Circuits in the Medial Prefrontal Cortex.",
+      "first_author": "Mehta A",
+      "year": "2021",
+      "journal": "Cells",
+      "doi": "10.3390/cells10102724",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "39764171",
+      "title": "Adult neurogenesis in the ventral hippocampus decreased among animal models of neurodevelopmental disorders.",
+      "first_author": "Sun L",
+      "year": "2024",
+      "journal": "Front Neural Circuits",
+      "doi": "10.3389/fncir.2024.1504191",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "38827181",
+      "title": "Preliminary Study on Clinical Characteristics and Pathogenesis of IQSEC2 Mutations Patients.",
+      "first_author": "Ren Y",
+      "year": "2024",
+      "journal": "Pharmgenomics Pers Med",
+      "doi": "10.2147/PGPM.S455840",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "28815955",
+      "title": "The role of IQSEC2 in syndromic intellectual disability: Narrowing the diagnostic odyssey.",
+      "first_author": "Helm BM",
+      "year": "2017",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.38404",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "31415821",
+      "title": "Genotype-phenotype correlation: Inheritance and variant-type infer pathogenicity in IQSEC2 gene.",
+      "first_author": "Barrie ES",
+      "year": "2020",
+      "journal": "Eur J Med Genet",
+      "doi": "10.1016/j.ejmg.2019.103735",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36684544",
+      "title": "Response to Steroids in IQSEC2-Related Encephalopathy Presenting with Rett-Like Phenotype and Infantile Spasms.",
+      "first_author": "Nagabushana D",
+      "year": "2023",
+      "journal": "J Pediatr Genet",
+      "doi": "10.1055/s-0040-1721371",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "31906484",
+      "title": "Targeted Next-Generation Sequencing in Patients with Suggestive X-Linked Intellectual Disability.",
+      "first_author": "Ibarluzea N",
+      "year": "2020",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes11010051",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36267700",
+      "title": "IQSEC2-related encephalopathy in male children: Novel mutations and phenotypes.",
+      "first_author": "Liu X",
+      "year": "2022",
+      "journal": "Front Mol Neurosci",
+      "doi": "10.3389/fnmol.2022.984776",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40427528",
+      "title": "Structural and Functional Analysis of the Human IQSEC2 S1474Qfs*133 Mutation.",
+      "first_author": "Israel Y",
+      "year": "2025",
+      "journal": "Biomolecules",
+      "doi": "10.3390/biom15050635",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33368194",
+      "title": "IQSEC2 disorder: A new disease entity or a Rett spectrum continuum?",
+      "first_author": "Lopergolo D",
+      "year": "2021",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.13908",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "38684296",
+      "title": "[Clinical features and genetic analysis of 17 Chinese pedigrees affected with X-linked intellectual disability].",
+      "first_author": "Li Y",
+      "year": "2024",
+      "journal": "Zhonghua Yi Xue Yi Chuan Xue Za Zhi",
+      "doi": "10.3760/cma.j.cn511374-20230808-00048",
+      "pubtype": [
+        "English Abstract",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "23674175",
+      "title": "Expanding the phenotype of IQSEC2 mutations: truncating mutations in severe intellectual disability.",
+      "first_author": "Tran Mau-Them F",
+      "year": "2014",
+      "journal": "Eur J Hum Genet",
+      "doi": "10.1038/ejhg.2013.113",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31439632",
+      "title": "Heterozygous loss of function of IQSEC2/Iqsec2 leads to increased activated Arf6 and severe neurocognitive seizure phenotype in females.",
+      "first_author": "Jackson MR",
+      "year": "2019",
+      "journal": "Life Sci Alliance",
+      "doi": "10.26508/lsa.201900386",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36444437",
+      "title": "[Genotypes and phenotypes of IQSEC2 gene variants related epilepsy].",
+      "first_author": "Wang DH",
+      "year": "2022",
+      "journal": "Zhonghua Er Ke Za Zhi",
+      "doi": "10.3760/cma.j.cn112140-20220614-00550",
+      "pubtype": [
+        "English Abstract",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35174982",
+      "title": "Phenotype and genotype spectrum of variants in guanine nucleotide exchange factor genes in a broad cohort of Iranian patients.",
+      "first_author": "Mosallaei M",
+      "year": "2022",
+      "journal": "Mol Genet Genomic Med",
+      "doi": "10.1002/mgg3.1894",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

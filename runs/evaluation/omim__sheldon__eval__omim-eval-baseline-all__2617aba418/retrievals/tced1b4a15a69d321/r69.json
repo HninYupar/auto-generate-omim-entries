@@ -1,0 +1,51 @@
+{
+  "id": "r69",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TUBB3[tiab] AND \"developmental delay\"[tiab] AND CFEOM3[tiab]",
+    "max_results": 50,
+    "sort": "pub date"
+  },
+  "summary": "3 PubMed hits for 'TUBB3[tiab] AND \"developmental delay\"[tiab] AND CFEOM3[tiab]'; showing 3 (PubMed read it as: \"TUBB3\"[Title/Abstract] AND \"developmental delay\"[Title/Abstract] AND \"CFEOM3\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "26639658",
+      "title": "Two unique TUBB3 mutations cause both CFEOM3 and malformations of cortical development.",
+      "first_author": "Whitman MC",
+      "year": "2016",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.37362",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "34562182",
+      "title": "A Novel De Novo TUBB3 Variant Causing Developmental Delay, Epilepsy and Mild Ophthalmological Symptoms in a Chinese Child.",
+      "first_author": "Xue J",
+      "year": "2022",
+      "journal": "J Mol Neurosci",
+      "doi": "10.1007/s12031-021-01909-4",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32705776",
+      "title": "The recurrent TUBB3 Gly98Ser substitution is the first described to inconsistently result in CFEOM3.",
+      "first_author": "Smith SC",
+      "year": "2020",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.61747",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    }
+  ]
+}

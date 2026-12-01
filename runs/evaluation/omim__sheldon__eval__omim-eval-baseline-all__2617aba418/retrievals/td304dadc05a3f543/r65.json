@@ -1,0 +1,50 @@
+{
+  "id": "r65",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "SNX27[tiab] AND (mutation* OR variant* OR \"neurodevelopmental disorder\") AND (review[pt] OR review[ti])",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "3 PubMed hits for 'SNX27[tiab] AND (mutation* OR variant* OR \"neurodevelopmental disorder\") AND (review[pt] OR review[ti])'; showing 3 (PubMed read it as: \"SNX27\"[Title/Abstract] AND (\"mutation*\"[All Fields] OR \"variant*\"[All Fields] OR \"neurodevelopmental disorder\"[All Fields]) AND (\"review\"[Publication Type] OR \"review\"[Title]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "31000624",
+      "title": "Diacylglycerol kinase control of protein kinase C.",
+      "first_author": "M\u00e9rida I",
+      "year": "2019",
+      "journal": "Biochem J",
+      "doi": "10.1042/BCJ20180620",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "29632483",
+      "title": "The Retromer Complex and Sorting Nexins in Neurodegenerative Diseases.",
+      "first_author": "Zhang H",
+      "year": "2018",
+      "journal": "Front Aging Neurosci",
+      "doi": "10.3389/fnagi.2018.00079",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "26973516",
+      "title": "Role of the Retromer Complex in Neurodegenerative Diseases.",
+      "first_author": "Li C",
+      "year": "2016",
+      "journal": "Front Aging Neurosci",
+      "doi": "10.3389/fnagi.2016.00042",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "r100",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "32573066[pmid] AND (CFEOM[tiab] OR \"congenital fibrosis\"[tiab])",
+    "max_results": 5,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for '32573066[pmid] AND (CFEOM[tiab] OR \"congenital fibrosis\"[tiab])'; showing 1 (PubMed read it as: 32573066[UID] AND (\"CFEOM\"[Title/Abstract] OR \"congenital fibrosis\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "32573066",
+      "title": "TUBB3 E410K syndrome: Case report and review of the clinical spectrum of TUBB3 mutations.",
+      "first_author": "Dentici ML",
+      "year": "2020",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.61719",
+      "pubtype": [
+        "Case Reports",
+        "Research Support, Non-U.S. Gov't",
+        "Journal Article"
+      ]
+    }
+  ]
+}

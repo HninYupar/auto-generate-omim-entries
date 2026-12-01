@@ -1,6 +1,10 @@
 {# Session turn: global test. Carries the local results, which happened outside the conversation. #}
 [user]
 Next stage: global test. {{ tested | join(", ") }} are tested; the local results that came back are below.
+{% if stage_skills | default('') %}
+
+{{ stage_skills }}
+{% endif %}
 
 ## Read the local results with care
 

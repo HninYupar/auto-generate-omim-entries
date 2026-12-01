@@ -14,11 +14,26 @@ A config names the skills a run gets:
       skills: [literature-search]     # names of folders under skills/
       skills_dir: skills              # optional; relative to the repo root
 
-`inject` (the only mode so far) puts every named skill's body into the prompt
-of every deciding stage, beside the task: explore, select, the region merge,
-candidate analysis, comparative analysis, exploit (on codex as well, since
-codex is sent the same prompts) and the closing call. The plan stage is left
-as it is: its job is to restate the task, and a skill is not part of the task.
+`skills_mode` says how the named skills reach the run:
+
+  `inject` (the default) puts every named skill's body into the prompt of
+  every deciding stage, beside the task: explore, select, the region merge,
+  candidate analysis, comparative analysis, exploit (on codex as well, since
+  codex is sent the same prompts) and the closing call. The plan stage is
+  left as it is: its job is to restate the task, and a skill is not part of
+  the task.
+
+  `select` makes the named skills a library the run chooses from, stage by
+  stage. Once per task, after the plan and before the first round, one call
+  is shown the task, the stages of the method (`STAGES`) and each skill's
+  name and description -- not its body -- and returns a skill plan: for every
+  stage, the skills to use there (any number, none included). From then on
+  each stage carries only its own skills (`render_stage`). A stage that
+  continues a conversation can still see an earlier stage's skills above it,
+  so its block says those were for other stages and are not to be applied.
+  The plan and its reason are logged as a `skills` trace event, so every task
+  shows which skills it picked for which stage. `params.skills` is the
+  library: list every skill the run may choose from.
 
 A skill's text is part of what a run is, so `fingerprint` -- a hash of every
 named skill's file -- goes into the config hash: editing a skill gives the
@@ -37,7 +52,20 @@ import yaml
 from sheldon.core.io import REPO_ROOT
 
 SKILL_FILE = "SKILL.md"
-MODES = ("inject",)
+MODES = ("inject", "select")
+
+
+#: The deciding stages a `select` plan assigns skills to, with the line the
+#: choosing call is shown for each. Every stage call is tagged with one of
+#: these (the region merge counts as explore).
+STAGES: dict[str, str] = {
+    "explore": "survey the task, search to map the area, and propose hypotheses to test",
+    "select": "choose which of the proposed hypotheses to test this round",
+    "candidate_analysis": "test each chosen hypothesis by searching and reading the records",
+    "comparative_analysis": "weigh the tested hypotheses against each other and gather evidence that tells them apart",
+    "exploit": "decide for each tested hypothesis whether to keep it, refine it or set it aside",
+    "finalize": "write the final answer from everything found",
+}
 
 
 @dataclass(frozen=True)
@@ -122,6 +150,48 @@ def render(skills: list[Skill]) -> str:
     for s in skills:
         parts += ["", f"### Skill: {s.name}", "", s.body]
     return "\n".join(parts)
+
+
+def menu(skills: list[Skill]) -> str:
+    """The library as `select` shows it: each skill's name and description,
+    never its body, so the choice is made the way a person scans a list."""
+    return "\n".join(f"- `{s.name}`: {s.description or '(no description)'}" for s in skills)
+
+
+def stage_menu() -> str:
+    """The stages as the choosing call is shown them."""
+    return "\n".join(f"- `{name}`: {what}" for name, what in STAGES.items())
+
+
+def render_stage(skills: list[Skill], stage: str) -> str:
+    """The block one stage carries under `select`: the skills the plan gave
+    this stage, or a line saying it has none. Either way it says that a skill
+    seen earlier in the conversation belonged to another stage, because a
+    stage that continues a conversation sees the earlier stages' messages."""
+    head = [
+        "**Skills for this stage**",
+        "",
+        (f"For the `{stage}` stage you chose these skills: apply them here."
+         if skills else f"For the `{stage}` stage you chose no skills."),
+        "Any other skill shown earlier in this conversation was chosen for a different stage: "
+        "do not apply it here.",
+    ]
+    for s in skills:
+        head += ["", f"### Skill: {s.name}", "", s.body]
+    return "\n".join(head)
+
+
+def pick(chosen: Any, offered: list[Skill]) -> tuple[list[Skill], list[str]]:
+    """The offered skills a `select` call named, in library order, and the
+    names it gave that the library does not have. A name is matched without
+    regard to case, spaces or surrounding backticks; anything else is dropped,
+    never guessed at."""
+    def norm(x: Any) -> str:
+        return str(x).strip().strip("`'\"").strip().lower()
+    wanted = {norm(n) for n in _names(chosen) if norm(n)}
+    by_name = {norm(s.name): s for s in offered}
+    unknown = sorted(n for n in wanted if n not in by_name)
+    return [s for s in offered if norm(s.name) in wanted], unknown
 
 
 def check_mode(mode: Any) -> str:

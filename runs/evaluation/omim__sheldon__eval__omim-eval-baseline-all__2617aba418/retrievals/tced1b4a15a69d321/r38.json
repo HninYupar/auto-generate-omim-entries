@@ -1,0 +1,27 @@
+{
+  "id": "r38",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TUBB3 M323V congenital fibrosis",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for 'TUBB3 M323V congenital fibrosis'; showing 1 (PubMed read it as: (\"tubb3 protein human\"[Supplementary Concept] OR \"tubb3 protein human\"[All Fields] OR \"tubb3\"[All Fields]) AND \"M323V\"[All Fields] AND (\"congenital\"[MeSH Subheading] OR \"congenital\"[All Fields] OR \"congenitally\"[All Fields]) AND (\"fibrosi\"[All Fields] OR \"fibrosing\"[All Fields] OR \"fibrosis\"[MeSH Terms] OR \"fibrosis\"[All Fields] OR \"fibrose\"[All Fields] OR \"fibroses\"[All Fields]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33921132",
+      "title": "TUBB3 M323V Syndrome Presents with Infantile Nystagmus.",
+      "first_author": "Jin S",
+      "year": "2021",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes12040575",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    }
+  ]
+}

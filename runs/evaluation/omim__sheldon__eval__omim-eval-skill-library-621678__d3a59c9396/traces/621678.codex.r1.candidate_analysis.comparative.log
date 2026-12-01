@@ -1,0 +1,211 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t30a3f82616fdfb78--candidate_analysis.batch.1--9570d9
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22ea7-0e72-7222-ad99-6cfb50a94c24
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: MULTIPLE ENDOCRINE NEOPLASIA, TYPE V
+Symbol: MEN5
+Phenotype MIM number: 621678
+Gene: MAX
+
+Find the papers that report patients with this disease or establish its genetic cause. Use PubMed; do not consult OMIM.
+
+**Skills for this stage**
+
+For the `comparative_analysis` stage you chose these skills: apply them here.
+Any other skill shown earlier in this conversation was chosen for a different stage: do not apply it here.
+
+### Skill: screening
+
+Use whichever part fits the stage you are in.
+
+**What counts.** A paper belongs in the literature of a disease if it does any of these:
+- reports one or more patients with the disease, including in a case report, a family study, or a larger sequencing or cohort study in which affected patients appear, even when the title names neither the gene nor the disease;
+- establishes or supports the cause of the disease, including functional, cellular or animal-model studies of the gene or its variants that bear on the disease;
+- describes or reviews the disease, its features, or its range of presentations.
+
+**Write the criteria first.** Before judging any paper, restate these criteria for this task in your own words. Keep them fixed for the whole investigation; if new evidence shows a criterion was wrong, change it openly and re-check the papers it affected.
+
+**Screen inclusively.** Judge each candidate on its title, abstract and record. When a paper plausibly meets a criterion, include it; when you are unsure, look again rather than leaving it out by default, and include it if it still plausibly qualifies. Exclude a paper only on clear evidence that it is about something else: a different disorder, or a topic unrelated to this disease. A paper that covers several genes or conditions is included if it covers this one. A paper that describes this disease under an older or different name is included. Record one line of why for each decision.
+
+**Keep a running inclusion list.** Every paper judged include goes on the list with its identifier and the reason.
+
+**The final answer is the inclusion list.** Before answering, go through every paper the investigation retrieved, not only the ones discussed most, and make sure each one that meets the criteria is on the list. Do not drop a paper that was judged include because it seems minor, indirect or old, and do not add one that was not checked.
+
+### Skill: rare-disease-genetics
+
+Use whichever part fits the stage you are in.
+
+**What the literature on a genetic disease consists of.** It is usually several kinds of paper, and a search tuned to one kind misses the others:
+- the first report(s) of affected patients with variants in the gene, often one or a few families;
+- later case reports, family studies and cohort studies that confirm it and widen the phenotype;
+- large sequencing studies of a patient group (exome or genome studies of a clinical population) in which the first or further patients appear, often with neither the gene nor the disease in the title;
+- functional, cellular and animal-model studies of the gene or its variants, including ones published before any patient was described;
+- reviews and overviews of the disease or of the group of disorders it belongs to.
+
+**Names vary.** A disease is often described before it has its current name, or only by its gene and main features ("biallelic variants in GENE cause ..."), and eponymous names rarely appear in the papers. Search by gene plus phenotype words, not only by the disease name. Genes have former symbols, aliases and protein names; include them. Variant notation (c. and p. changes) and terms for inheritance (de novo, biallelic, homozygous, compound heterozygous, dominant, X-linked, somatic) are useful search terms.
+
+**One gene can cause distinct disorders.** The same gene may cause different conditions depending on inheritance, the kind of variant or the part of the protein affected; numbered or lettered series of a disease name often mark such differences. Work out early which disorder the task concerns: its inheritance, typical onset and main features. Then tell two cases apart:
+- a paper about a distinct disorder of the same gene (different inheritance or a clearly different condition) does not belong;
+- a paper about this disorder under an older or different name, or as part of a broader spectrum that includes it, does belong.
+
+**New diseases have short literatures.** A recently described disorder may rest on one or two papers. Make sure the founding paper is found, then check for later reports before concluding there are none.
+
+**Observation regions**
+
+2 of 10 regions (room for more)
+- axis `evidence-source`  [2 regions, 4 observations]
+  - `title-abstract-indexing`: PubMed titles, abstracts, MeSH terms, and publication types identifying MEN5, MAX, pheochromocytoma, paraganglioma, pituitary adenoma, prolactinoma, GH-secreting tumors, and germline mutation evidence.  [3 observations]
+  - `citation-graph`: Papers found by following references, cited-by links, and similar-article links from key MAX/MEN5 papers.  [1 observations]
+
+**Hypotheses**
+
+- [h1] Published literature on MEN5 includes a founding genetic-cause paper or early case series showing germline MAX variants in patients with a MEN5-like phenotype, and later papers treat this as a recognized MAX-associated syndrome.  (tested, region `founding-causal-report`)
+  - rationale: MEN5 is rare and may have been named after the underlying gene was linked to pheochromocytoma/paraganglioma and later broadened to include pituitary disease. A positive test would be papers with MEN5/MAX in patient cohorts or family reports, especially in titles/abstracts and citation trails.
+  - evidence: 4 supporting, 0 refuting
+  - local test notes: Applied fixed inclusion criteria: include papers reporting MAX-germline patients with MEN5/MEN5-like multiple endocrine tumors or hereditary PPGL, papers supporting MAX causality, and disease/MAX reviews; exclude unrelated uses of the string MEN5/MAX. Checked disease-name, MAX+PPGL, MAX+pituitary/endocrine queries, date-sorted broad retrieval, and citation/similar-paper links. Found a founding causal report (PMID 21685915), confirmation cohorts/case reports, and later explicit MEN5 recognition (PMIDs 33367756, 38937132).
+- [h2] The MEN5 literature is limited and largely consists of MAX-focused pheochromocytoma/paraganglioma case reports and reviews, with only sparse explicit MEN5 patient reports and little direct evidence of broader endocrine tumor involvement.  (tested, region `phenotypic-expansion-reports`)
+  - rationale: Because the syndrome is recently recognized and uncommon, many papers may discuss MAX-related PPGL without naming MEN5 or may be reviews/functional studies rather than distinct patient reports. A negative test would be an absence of clear MEN5 patient papers beyond a small number of case reports.
+  - evidence: 3 supporting, 1 refuting
+  - local test notes: Screened the same retrieval set for phenotype breadth. The literature is dominated by hereditary pheochromocytoma/paraganglioma reports and MAX-focused cohorts (PMIDs 21685915, 22452945, 28384794, 39279998), but the explicit MEN5 case-report paper documents multiple endocrine tumors (PMID 33367756). Thus the claim is supported for scarcity/PPGL emphasis but overstated regarding lack of direct broader-endocrine evidence.
+
+**Observations so far**
+
+- [o1] The targeted MAX+phea/paraganglioma searches retrieved the founding genetic-cause paper, Comino-Méndez et al. 2011, “Exome sequencing identifies MAX mutations as a cause of hereditary pheochromocytoma.” Its PubMed record is indexed for germ-line mutation, genetic predisposition, and pheochromocytoma. A 2012 follow-up explicitly states that MAX mutations cause hereditary and sporadic pheochromocytoma and paraganglioma.  [region `title-abstract-indexing`, sources 21685915, 22452945]
+  - supports h1: This is direct founding and confirmatory patient/genetic-cause evidence for germline MAX-associated disease.
+  - supports h2: Both early causal papers frame the condition chiefly as hereditary PPGL rather than an established broad MEN syndrome.
+- [o2] The MAX+pituitary/endocrine query retrieved Seabrook et al. 2021, titled “Multiple Endocrine Tumors Associated with Germline MAX Mutations: Multiple Endocrine Neoplasia Type 5?” PubMed designates it a Case Reports article and indexes it under Multiple Endocrine Neoplasia, germ-line mutation, family, multiple primary neoplasms, and pheochromocytoma.  [region `title-abstract-indexing`, sources 33367756]
+  - supports h1: It is an early explicit MEN5/MAX patient-family case report.
+  - refutes h2: An explicit MEN5 case report of multiple endocrine tumors is direct evidence of broader endocrine involvement, so the ‘little direct evidence’ portion is too strong.
+- [o3] Explicit disease-name retrieval produced the 2021 MEN5 case report and a 2024 article titled “MAX germline mutation-associated pheochromocytoma-paraganglioma syndrome: multiple endocrine neoplasia type 5.” The latter is indexed for germ-line mutation, pheochromocytoma, and paraganglioma. The disease-name query otherwise had very few on-topic results; several hits were false string matches or general later reviews.  [region `title-abstract-indexing`, sources 33367756, 38937132]
+  - supports h1: The 2024 title shows later literature explicitly treats MAX-associated PPGL as MEN5.
+  - supports h2: The sparse explicit MEN5 retrieval, alongside PPGL framing, supports a limited literature with few directly named MEN5 reports.
+- [o4] Citation/similar-paper chasing from the 2021 MEN5 report recovered the 2024 MEN5-named paper, a 2024 MAX germline PPGL genotype/phenotype study, the 2017 MAX susceptibility-gene cohort, the 2012 hereditary/sporadic PPGL paper, and MAX family case reports. The related record set is principally MAX/PPGL-focused; its notable broader-endocrine seed is the 2021 MEN5 report itself.  [region `citation-graph`, sources 33367756, 38937132, 39279998, 28384794, 22452945, 33815275]
+  - supports h1: The citation neighborhood connects the founding MAX cause to later cohort, case-report, and explicit MEN5 literature.
+  - supports h2: Most citation-linked patient literature is PPGL-focused, consistent with the proposed emphasis and limited explicit MEN5 corpus.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.86 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’m applying the fixed screening rule here: a record counts if it reports MAX-germline affected patients, supports MAX causality, or describes the syndrome; I’ll now directly contrast broader-endocrine versus PPGL-only records.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+for label,q in [
+ ('broader','(MAX[tiab] OR \"MYC-associated factor X\"[tiab]) AND (prolactinoma[tiab] OR \"pituitary adenoma\"[tiab] OR acromegaly[tiab] OR \"multiple endocrine tumors\"[tiab])'),
+ ('men','(\"multiple endocrine neoplasia type 5\"[tiab] OR (MEN5[tiab] AND MAX[tiab]))'),
+ ('ppgl','MAX[tiab] AND (pheochromocytoma[tiab] OR paraganglioma[tiab])')]:
+ print('\\n###',label); print(s.pubmed_search(query=q,max_results=100,sort='date'))
+print('\\n### fetch discriminating')
+print(s.pubmed_fetch(pmids=['33367756','39279998','38937132','33805450']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t30a3f82616fdfb78--candidate_analysis.batch.1--9570d9
+ succeeded in 3718ms:
+
+### broader
+78 PubMed hits for '(MAX[tiab] OR "MYC-associated factor X"[tiab]) AND (prolactinoma[tiab] OR "pituitary adenoma"[tiab] OR acromegaly[tiab] OR "multiple endocrine tumors"[tiab])'; showing 78 (PubMed read it as: ("MAX"[Title/Abstract] OR "MYC-associated factor X"[Title/Abstract]) AND ("prolactinoma"[Title/Abstract] OR "pituitary adenoma"[Title/Abstract] OR "acromegaly"[Title/Abstract] OR "multiple endocrine tumors"[Title/Abstract]))
+{"pmid": "37104368", "title": "Validation of Myc-Associated Protein X (MAX) regulation in growth hormone secreting and nonfunctional pituitary adenoma.", "first_author": "Tucker DW", "year": "2023", "journal": "PLoS One", "doi": "10.1371/journal.pone.0284949", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"]}
+{"pmid": "40279415", "title": "MAX inactivation deregulates the MYC network and induces neuroendocrine neoplasia in multiple tissues.", "first_author": "Freie B", "year": "2025", "journal": "Sci Adv", "doi": "10.1126/sciadv.adt3177", "pubtype": ["Journal Article"]}
+{"pmid": "35074338", "title": "Capillary microarchitectural changes in Cushing's syndrome.", "first_author": "Apaydin T", "year": "2022", "journal": "Microvasc Res", "doi": "10.1016/j.mvr.2022.104323", "pubtype": ["Journal Article", "Observational Study"]}
+{"pmid": "31154607", "title": "Hyperprolactinemia diagnosis in elderly men: a cohort of 28 patients over 65 years.", "first_author": "Shimon I", "year": "2019", "journal": "Endocrine", "doi": "10.1007/s12020-019-01962-5", "pubtype": ["Journal Article", "Multicenter Study"]}
+{"pmid": "33420960", "title": "Assessment of non-traumatic vertebral fractures in Cushing's syndrome patients.", "first_author": "Apayd\u0131n T", "year": "2021", "journal": "J Endocrinol Invest", "doi": "10.1007/s40618-020-01496-y", "pubtype": ["Journal Article"]}
+
+### men
+11 PubMed hits for '("multiple endocrine neoplasia type 5"[tiab] OR (MEN5[tiab] AND MAX[tiab]))'; showing 11 (PubMed read it as: "multiple endocrine neoplasia type 5"[Title/Abstract] OR ("MEN5"[Title/Abstract] AND "MAX"[Title/Abstract]))
+{"pmid": "33367756", "title": "Multiple Endocrine Tumors Associated with Germline MAX Mutations: Multiple Endocrine Neoplasia Type 5?", "first_author": "Seabrook AJ", "year": "2021", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/clinem/dgaa957", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "41911373", "title": "Multiple Endocrine Neoplasia Type 5.", "first_author": "Feingold KR", "year": "2000", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "38937132", "title": "[MAX germline mutation-associated pheochromocytoma-paraganglioma syndrome: multiple endocrine neoplasia type 5].", "first_author": "Qi XP", "year": "2024", "journal": "Zhonghua Wai Ke Za Zhi", "doi": "10.3760/cma.j.cn112139-20240102-00002", "pubtype": ["English Abstract", "Journal Article"]}
+{"pmid": "38325596", "title": "Updates on the genetics of multiple endocrine neoplasia.", "first_author": "Sahakian N", "year": "2024", "journal": "Ann Endocrinol (Paris)", "doi": "10.1016/j.ando.2023.11.005", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "41521775", "title": "Histological evidence of familial GH-PitNET associated with germline MAX mutation.", "first_author": "Salle L", "year": "2026", "journal": "Eur J Endocrinol", "doi": "10.1093/ejendo/lvag006", "pubtype": ["Journal Article"]}
+
+### ppgl
+219 PubMed hits for 'MAX[tiab] AND (pheochromocytoma[tiab] OR paraganglioma[tiab])'; showing 100 (PubMed read it as: "MAX"[Title/Abstract] AND ("pheochromocytoma"[Title/Abstract] OR "paraganglioma"[Title/Abstract]))
+{"pmid": "28384794", "title": "Clinical Characterization of the Pheochromocytoma and Paraganglioma Susceptibility Genes SDHA, TMEM127, MAX, and SDHAF2 for Gene-Informed Prevention.", "first_author": "Bausch B", "year": "2017", "journal": "JAMA Oncol", "doi": "10.1001/jamaoncol.2017.0223", "pubtype": ["Journal Article"]}
+{"pmid": "39279998", "title": "Genotype and clinical phenotype characteristics of MAX germline mutation-associated pheochromocytoma/paraganglioma syndrome.", "first_author": "Lian B", "year": "2024", "journal": "Front Endocrinol (Lausanne)", "doi": "10.3389/fendo.2024.1442691", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "20301715", "title": "Hereditary Paraganglioma-Pheochromocytoma Syndromes.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "35285002", "title": "Overview of the 2022 WHO Classification of Paragangliomas and Pheochromocytomas.", "first_author": "Mete O", "year": "2022", "journal": "Endocr Pathol", "doi": "10.1007/s12022-022-09704-6", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "30954939", "title": "(68)Ga-FAPI PET/CT: Tracer Uptake in 28 Different Kinds of Cancer.", "first_author": "Kratochwil C", "year": "2019", "journal": "J Nucl Med", "doi": "10.2967/jnumed.119.227967", "pubtype": ["Journal Article"]}
+
+### fetch discriminating
+fetched 4 of 4 PMIDs
+{"pmid": "33367756", "title": "Multiple Endocrine Tumors Associated with Germline MAX Mutations: Multiple Endocrine Neoplasia Type 5?", "authors": ["Seabrook AJ", "Harris JE", "Velosa SB", "Kim E", "McInerney-Leo AM", "Dwight T", "et al."], "year": "2021", "journal": "The Journal of clinical endocrinology and metabolism", "doi": "10.1210/clinem/dgaa957", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Adolescent", "Adrenal Gland Neoplasms", "Adult", "Aged", "Australia", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Child, Preschool", "Family", "Female", "Germ-Line Mutation", "Humans", "Infant", "Male", "Middle Aged", "Multiple Endocrine Neoplasia", "Neoplasms, Multiple Primary", "Neuroendocrine Tumors", "Pedigree", "Pheochromo
+{"pmid": "39279998", "title": "Genotype and clinical phenotype characteristics of MAX germline mutation-associated pheochromocytoma/paraganglioma syndrome.", "authors": ["Lian B", "Lu J", "Fang X", "Zhang Y", "Wang W", "He Y", "et al."], "year": "2024", "journal": "Frontiers in endocrinology", "doi": "10.3389/fendo.2024.1442691", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"], "mesh": ["Humans", "Pheochromocytoma", "Germ-Line Mutation", "Female", "Male", "Adrenal Gland Neoplasms", "Adult", "Paraganglioma", "Adolescent", "Middle Aged", "Young Adult", "Phenotype", "Retrospective Studies", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Genotype", "Aged", "Aged, 80 and over", "Pedigree", "Genetic Predisposition to Disease"], "abstract": "OBJECTIVE: The aim 
+{"pmid": "38937132", "title": "[MAX germline mutation-associated pheochromocytoma-paraganglioma syndrome: multiple endocrine neoplasia type 5].", "authors": ["Qi XP", "Chen WY", "Fang XD", "Lian BJ", "Yu HY", "Wang JW"], "year": "2024", "journal": "Zhonghua wai ke za zhi [Chinese journal of surgery]", "doi": "10.3760/cma.j.cn112139-20240102-00002", "pubtype": ["English Abstract", "Journal Article"], "mesh": ["Humans", "Pheochromocytoma", "Germ-Line Mutation", "Paraganglioma", "Adrenal Gland Neoplasms", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Male", "Female"], "abstract": "The individualized precision management of hereditary pheochromocytoma (PHEO) and paraganglioma (PGL) syndromes (PPGLs) based on molecular diagnosis and molecular subtype is becoming more popular. 
+{"pmid": "33805450", "title": "Genetics of Acromegaly and Gigantism.", "authors": ["Bogus\u0142awska A", "Korbonits M"], "year": "2021", "journal": "Journal of clinical medicine", "doi": "10.3390/jcm10071377", "pubtype": ["Journal Article", "Review"], "mesh": [], "abstract": "Growth hormone (GH)-secreting pituitary tumours represent the most genetically determined pituitary tumour type. This is true both for germline and somatic mutations. Germline mutations occur in several known genes (AIP, PRKAR1A, GPR101, GNAS, MEN1, CDKN1B, SDHx, MAX) as well as familial cases with currently unknown genes, while somatic mutations in GNAS are present in up to 40% of tumours. If the disease starts before the fusion of the epiphysis, then accelerated growth and increased final height, or gigantism, can d
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['41521775','37104368','40279415','38325596']))
+print(s.related_papers(pmid='41521775',relation='references',max_results=30))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t30a3f82616fdfb78--candidate_analysis.batch.1--9570d9
+ succeeded in 1110ms:
+fetched 4 of 4 PMIDs
+{"pmid": "41521775", "title": "Histological evidence of familial GH-PitNET associated with germline MAX mutation.", "authors": ["Salle L", "Buffet A", "Raverot G", "Cazabat L", "Villa C", "Charnay T", "et al."], "year": "2026", "journal": "European journal of endocrinology", "doi": "10.1093/ejendo/lvag006", "pubtype": ["Journal Article"], "mesh": [], "abstract": ""}
+{"pmid": "37104368", "title": "Validation of Myc-Associated Protein X (MAX) regulation in growth hormone secreting and nonfunctional pituitary adenoma.", "authors": ["Tucker DW", "Pangal DJ", "Du R", "Gogia AS", "Tafreshi A", "Ruzevick J", "et al."], "year": "2023", "journal": "PloS one", "doi": "10.1371/journal.pone.0284949", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural"], "mesh": ["Humans", "Adenoma", "Growth Hormone", "Growth Hormone-Secreting Pituitary Adenoma", "Human Growth Hormone", "Pituitary Neoplasms", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors"], "abstract": "INTRODUCTION: Many patients with growth hormone-secreting pituitary adenoma (GHPA) fail to achieve biochemical remission, warranting investigation into epigenetic and molecular sign
+{"pmid": "40279415", "title": "MAX inactivation deregulates the MYC network and induces neuroendocrine neoplasia in multiple tissues.", "authors": ["Freie B", "Ibrahim AH", "Carroll PA", "Bronson RT", "Augert A", "MacPherson D", "et al."], "year": "2025", "journal": "Science advances", "doi": "10.1126/sciadv.adt3177", "pubtype": ["Journal Article"], "mesh": ["Animals", "Proto-Oncogene Proteins c-myc", "Mice", "Neuroendocrine Tumors", "Basic Helix-Loop-Helix Leucine Zipper Transcription Factors", "Gene Expression Regulation, Neoplastic", "Cell Line, Tumor", "Humans", "Gene Regulatory Networks", "Carcinoma, Neuroendocrine", "Tumor Suppressor Protein p53", "Cell Proliferation"], "abstract": "The MYC transcription factor requires MAX for DNA binding and widespread activation of gene expression
+{"pmid": "38325596", "title": "Updates on the genetics of multiple endocrine neoplasia.", "authors": ["Sahakian N", "Castinetti F", "Romanet P", "Reznik Y", "Brue T"], "year": "2024", "journal": "Annales d'endocrinologie", "doi": "10.1016/j.ando.2023.11.005", "pubtype": ["Journal Article", "Review"], "mesh": ["Humans", "Multiple Endocrine Neoplasia", "Pheochromocytoma", "Thyroid Neoplasms", "Adrenal Gland Neoplasms", "Carcinoma, Neuroendocrine"], "abstract": "Multiple endocrine neoplasia (MEN) is a group of syndromes with a genetic predisposition to the appearance of endocrine tumors, and shows autosomal dominant transmission. The advent of molecular genetics has led to improvements in the management of MEN in terms of diagnosis, prognosis and therapy. The genetics of MEN is the subject of
+0 'references' links for PMID 41521775; showing 0
+
+codex
+{"observations":[{"content":"I reran a restrictive disease-name/genotype query: (\"multiple endocrine neoplasia type 5\"[tiab] OR (MEN5[tiab] AND MAX[tiab])). It returned 11 records, including the 2021 MAX-germline multiple-endocrine-tumor case report, the 2024 MAX-associated PPGL/MEN5 article, a 2024 MEN genetics review, and a 2026 familial germline-MAX GH-PitNET report. This is stronger evidence than the earlier unqualified MEN5 string search because it removes unrelated text matches.","region":"title-abstract-indexing","sources":["33367756","38937132","38325596","41521775"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The records span an explicit MEN5 case report, later MEN5 recognition, review treatment, and a later familial MAX-associated pituitary report."},{"hypothesis":"h2","relation":"refutes","why":"The disease-specific retrieval contains more than an isolated PPGL case and includes direct familial pituitary/endocrine expansion evidence."}]},{"content":"I compared phenotype-oriented retrievals. MAX+PPGL returned 219 PubMed records (100 displayed), whereas the restrictive MEN5/MAX query returned 11; representative screened PPGL records were the 2011 causal paper, 2012 confirmation, 2017 susceptibility cohort, and 2024 genotype/phenotype cohort. Their titles and PubMed indexing center pheochromocytoma/paraganglioma and germline MAX.","region":"title-abstract-indexing","sources":["21685915","22452945","28384794","39279998"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The PPGL series supplies the founding genetic-cause report and continuing patient-cohort confirmation of MAX association."},{"hypothesis":"h2","relation":"supports","why":"The markedly larger MAX-PPGL retrieval and its patient cohorts show that the literature remains principally PPGL-focused."}]},{"content":"I screened the newly found familial GH-PitNET record. Its PubMed title explicitly identifies histological evidence of a familial GH-PitNET associated with a germline MAX mutation. This meets the fixed inclusion rule as a patient/family report of a MAX-associated endocrine manifestation, although PubMed currently provides no abstract or MeSH terms. In contrast, the 2023 GH-pituitary paper concerns MAX regulation in adenomas rather than germline patients, so it was not treated as a MEN5 patient report.","region":"title-abstract-indexing","sources":["41521775","37104368"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"A later familial germline-MAX pituitary-tumor report supports a recognized MAX-associated syndrome extending beyond the founding PPGL phenotype."},{"hypothesis":"h2","relation":"refutes","why":"It is direct published evidence of broader endocrine tumor involvement, not merely a MAX-focused PPGL report."}]},{"content":"I also checked whether broad-endocrine hits were artifacts. The 2025 MAX-inactivation study is an animal/cellular neuroendocrine-neoplasia model, and the 2023 pituitary study is molecular regulation in adenoma tissue; neither itself reports germline-MAX MEN5 patients. The discriminating patient evidence is instead the 2021 MEN5 case report and 2026 familial GH-PitNET report.","region":"title-abstract-indexing","sources":["40279415","37104368","33367756","41521775"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"The model and tissue studies are mechanistically relevant but do not independently establish the patient syndrome; the patient records already support h1."},{"hypothesis":"h2","relation":"neutral","why":"Removing non-patient broad-endocrine hits avoids overstating phenotype expansion, while the two germline patient/family reports still refute its claim of little direct evidence."}]}],"summary":"Comparative screening favors h1 on both its causal foundation and subsequent syndrome recognition. h2 correctly describes the numerical and historical PPGL predominance, but loses its distinguishing prediction that broader endocrine involvement has little direct evidence: PubMed contains the explicit 2021 MEN5 case report and a later familial germline-MAX GH-PitNET report."}
+tokens used
+39,316
+{"observations":[{"content":"I reran a restrictive disease-name/genotype query: (\"multiple endocrine neoplasia type 5\"[tiab] OR (MEN5[tiab] AND MAX[tiab])). It returned 11 records, including the 2021 MAX-germline multiple-endocrine-tumor case report, the 2024 MAX-associated PPGL/MEN5 article, a 2024 MEN genetics review, and a 2026 familial germline-MAX GH-PitNET report. This is stronger evidence than the earlier unqualified MEN5 string search because it removes unrelated text matches.","region":"title-abstract-indexing","sources":["33367756","38937132","38325596","41521775"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The records span an explicit MEN5 case report, later MEN5 recognition, review treatment, and a later familial MAX-associated pituitary report."},{"hypothesis":"h2","relation":"refutes","why":"The disease-specific retrieval contains more than an isolated PPGL case and includes direct familial pituitary/endocrine expansion evidence."}]},{"content":"I compared phenotype-oriented retrievals. MAX+PPGL returned 219 PubMed records (100 displayed), whereas the restrictive MEN5/MAX query returned 11; representative screened PPGL records were the 2011 causal paper, 2012 confirmation, 2017 susceptibility cohort, and 2024 genotype/phenotype cohort. Their titles and PubMed indexing center pheochromocytoma/paraganglioma and germline MAX.","region":"title-abstract-indexing","sources":["21685915","22452945","28384794","39279998"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"The PPGL series supplies the founding genetic-cause report and continuing patient-cohort confirmation of MAX association."},{"hypothesis":"h2","relation":"supports","why":"The markedly larger MAX-PPGL retrieval and its patient cohorts show that the literature remains principally PPGL-focused."}]},{"content":"I screened the newly found familial GH-PitNET record. Its PubMed title explicitly identifies histological evidence of a familial GH-PitNET associated with a germline MAX mutation. This meets the fixed inclusion rule as a patient/family report of a MAX-associated endocrine manifestation, although PubMed currently provides no abstract or MeSH terms. In contrast, the 2023 GH-pituitary paper concerns MAX regulation in adenomas rather than germline patients, so it was not treated as a MEN5 patient report.","region":"title-abstract-indexing","sources":["41521775","37104368"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"A later familial germline-MAX pituitary-tumor report supports a recognized MAX-associated syndrome extending beyond the founding PPGL phenotype."},{"hypothesis":"h2","relation":"refutes","why":"It is direct published evidence of broader endocrine tumor involvement, not merely a MAX-focused PPGL report."}]},{"content":"I also checked whether broad-endocrine hits were artifacts. The 2025 MAX-inactivation study is an animal/cellular neuroendocrine-neoplasia model, and the 2023 pituitary study is molecular regulation in adenoma tissue; neither itself reports germline-MAX MEN5 patients. The discriminating patient evidence is instead the 2021 MEN5 case report and 2026 familial GH-PitNET report.","region":"title-abstract-indexing","sources":["40279415","37104368","33367756","41521775"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"The model and tissue studies are mechanistically relevant but do not independently establish the patient syndrome; the patient records already support h1."},{"hypothesis":"h2","relation":"neutral","why":"Removing non-patient broad-endocrine hits avoids overstating phenotype expansion, while the two germline patient/family reports still refute its claim of little direct evidence."}]}],"summary":"Comparative screening favors h1 on both its causal foundation and subsequent syndrome recognition. h2 correctly describes the numerical and historical PPGL predominance, but loses its distinguishing prediction that broader endocrine involvement has little direct evidence: PubMed contains the explicit 2021 MEN5 case report and a later familial germline-MAX GH-PitNET report."}

@@ -1,0 +1,162 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t039e7310835dfabc--candidate_analysis.batch.1--97a32f
+model: gpt-5.6-terra
+provider: sheldon
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22e8c-79cb-7732-8d4c-6a87b8bf3351
+--------
+user
+You gather evidence that tells hypotheses apart. Each was tested on its own; now they are weighed against each other.
+
+## Read the local results with care
+
+- Scores and support/refute counts come from experiments that can themselves be flawed: a bug, a bad measurement, a narrow check.
+- Look at the artifacts and the evidence behind each result before trusting it.
+- Where two hypotheses predict different things, find out which happened. Compare their metrics part by part: a claim that loses overall can win somewhere.
+
+## What to submit
+
+- New observations, each with its observation region and the retrieval ids it rests on.
+- For each observation, a verdict (supports, refutes, neutral) on every hypothesis it bears on, with one line why.
+- Record what you checked, not what you expect. Call submit_evidence once.
+
+This continues the conversation in which you just tested these hypotheses. Everything you ran and saw above is evidence here too: use it, and say in each observation what you checked.
+
+**Task**
+
+Find the published literature on this rare disease.
+
+Disease: PHEOCHROMOCYTOMA/PARAGANGLIOMA SYNDROME 8
+Symbol: PPGL8
+Phenotype MIM number: 621687
+Gene: TMEM127
+
+Use PubMed; do not consult OMIM.
+
+**Observation regions**
+
+2 of 10 regions (room for more)
+- axis `evidence source`  [2 regions, 4 observations]
+  - `case_reports`: Primary case reports, family reports, and cohort papers describing patients with TMEM127 variants and PPGL.  [3 observations]
+  - `review_guidelines`: Reviews, clinical characterization papers, and surveillance/gene-informed prevention papers that summarize the TMEM127 literature.  [1 observations]
+
+**Hypotheses**
+
+- [h1] Published TMEM127/PPGL8 literature is mainly built around recurrent familial or founder TMEM127 variants repeatedly reported in related kindreds, rather than many unrelated sporadic cases.  (tested, region `founder_vs_sporadic`)
+  - rationale: TMEM127 is a rare susceptibility gene, so the first literature map may cluster around a few repeatedly observed pathogenic variants and families; this would be falsified if papers instead show broad allelic heterogeneity dominated by unrelated singletons.
+  - evidence: 0 supporting, 2 refuting
+  - local test notes: Checked PubMed discovery, spectrum, large-cohort, 10-year TMEM127 characterization, familial case reports, and targeted founder/sporadic searches. The literature is better characterized as allelicly heterogeneous and includes sporadic cohorts; isolated familial reports do not establish a founder/recurrently shared-kindred-dominated literature.
+- [h2] TMEM127-associated PPGL8 is reported predominantly as adrenal pheochromocytoma rather than extra-adrenal paraganglioma.  (tested, region `adrenal_vs_extraadrenal`)
+  - rationale: Gene-specific phenotype is often organ-skewed in hereditary PPGL syndromes; this would be falsified if the literature shows equal or greater emphasis on extra-adrenal paragangliomas or mixed distribution.
+  - evidence: 2 supporting, 1 refuting
+  - local test notes: Checked TMEM127-specific cohort/10-year characterization and adrenal and extra-adrenal case reports. The TMEM127-specific 10-year update is indexed to adrenal-gland neoplasms and pheochromocytoma, while published extra-adrenal neck paraganglioma is a documented exception.
+
+**Observations so far**
+
+- [o1] Primary TMEM127 literature consists of a discovery study, a study explicitly assessing the 'spectrum and prevalence' of mutations, a large cohort screen, and a 10-year genotype-phenotype update. A targeted PubMed search retrieved 40 TMEM127 PPGL records containing 'sporadic' but only one containing 'founder'; the latter was a general Singapore PPGL testing cohort rather than a TMEM127 founder-series report. This favors heterogeneous, including apparently sporadic, ascertainment over a literature mainly organized around recurrent founder variants in related kindreds.  [region `case_reports`, sources 20154675, 21156949, 22419703, 33051659, 26960314, 33308260]
+  - refutes h1: The spectrum/cohort framing, novel-variant report, and search pattern do not support founder or repeatedly shared-kindred dominance.
+  - neutral h2: These records establish relevant TMEM127 PPGL literature but this observation does not compare sites.
+- [o2] Familial and bilateral adrenal pheochromocytoma is repeatedly documented in primary TMEM127 case reports: Burnichon et al. report a novel mutation in familial bilateral pheochromocytoma; Delgado et al. report bilateral pheochromocytoma with a TMEM127 mutation; Fernández-Pombo et al. report a novel variant with bilateral pheochromocytoma. These are genuine familial/adrenal examples, but their explicitly novel variants also weigh against a small set of recurrent founder variants.  [region `case_reports`, sources 20923864, 37358160, 31781416]
+  - refutes h1: The reports support familial disease but label their TMEM127 variants as novel, rather than repeatedly reporting a shared founder variant across kindreds.
+  - supports h2: All three are bilateral adrenal pheochromocytoma reports.
+- [o3] Extra-adrenal disease is documented but appears as an exception in the retrieved TMEM127-specific literature: Stütz et al. describe a patient with a TMEM127 variant and symptomatic neck paraganglioma. This prevents treating adrenal localization as exclusive.  [region `case_reports`, sources 33416299]
+  - neutral h1: The single extra-adrenal case does not address founder versus sporadic variant structure.
+  - refutes h2: It is direct evidence that TMEM127-associated disease can be extra-adrenal, though it does not outweigh the adrenal-centered cohort and case evidence.
+- [o4] The TMEM127-specific 10-year genotype-phenotype update is indexed in PubMed with 'Adrenal Gland Neoplasms' and 'Pheochromocytoma' and not 'Paraganglioma.' In contrast, broad PPGL reviews explain that pheochromocytoma is adrenal while paraganglioma can be extra-adrenal, providing the anatomical distinction used in this assessment.  [region `review_guidelines`, sources 33051659, 24899893, 28384794]
+  - neutral h1: These clinical-characterization/review records do not establish that recurrent founder variants dominate.
+  - supports h2: The dedicated TMEM127 update's PubMed indexing is adrenal/pheochromocytoma-centered, consistent with predominantly adrenal presentation.
+
+## Tools available in this workspace
+
+`sheldon_probes.py` is already written in your working directory. It exposes the
+investigation tools for this task. Import it and call the functions -- this is
+the only way to reach the task's data, and answering without it means answering
+without evidence.
+
+```python
+import sheldon_probes
+print(sheldon_probes.NAME(arg=...))
+```
+
+Only calls made through `sheldon_probes` are on the record. A command you run in
+this shell is invisible to the investigation: an artifact you test only here is
+recorded as never run, and is sent back. Whatever the task must see you run --
+the artifact you submit, the check that measures it -- run it through these
+tools, by its file path where a tool takes one.
+
+- `pubmed_fetch(pmids)` -- Read papers by PMID: full author list, abstract, publication type and MeSH terms. Use it to confirm that a paper really reports the disease (patients, gene, phenotype) before listing it, and to pick up names, synonyms an
+- `pubmed_search(query, max_results, sort)` -- Search PubMed and get back matching papers (PMID, title, first author, year, journal). Accepts full PubMed query syntax: field tags such as [gene], [tiab], [mh], [au], [dp], and AND / OR / NOT. One query per call; vary t
+- `related_papers(pmid, relation, max_results)` -- Follow the citation graph from one paper: 'cited_by' (later papers citing it, e.g. follow-up case reports), 'references' (what it cites, e.g. earlier reports), or 'similar' (PubMed's similar-articles list). Returns PMID,
+
+## Spend limit
+
+About $0.85 of model usage remains for this task. The harness stops this session when it is spent; stopping earlier forfeits the remainder.
+
+## Answer format
+
+End with your final message as one JSON object that matches this schema, and nothing else in that message:
+
+```json
+{"$defs": {"ObservationDraft": {"properties": {"content": {"default": "", "description": "What was found, checkable by another reader", "title": "Content", "type": "string"}, "region": {"default": "", "description": "The observation region it belongs to", "title": "Region", "type": "string"}, "sources": {"description": "Retrieval ids it rests on", "items": {"type": "string"}, "title": "Sources", "type": "array"}, "verdicts": {"items": {"$ref": "#/$defs/VerdictDraft"}, "title": "Verdicts", "type": "array"}}, "title": "ObservationDraft", "type": "object", "additionalProperties": false, "required": ["content", "region", "sources", "verdicts"]}, "VerdictDraft": {"properties": {"hypothesis": {"default": "", "description": "Hypothesis id", "title": "Hypothesis", "type": "string"}, "relation": {"default": "neutral", "enum": ["supports", "refutes", "neutral"], "title": "Relation", "type": "string"}, "why": {"default": "", "title": "Why", "type": "string"}}, "title": "VerdictDraft", "type": "object", "additionalProperties": false, "required": ["hypothesis", "relation", "why"]}}, "properties": {"observations": {"items": {"$ref": "#/$defs/ObservationDraft"}, "title": "Observations", "type": "array"}, "summary": {"default": "", "title": "Summary", "type": "string"}}, "type": "object", "additionalProperties": false, "required": ["observations", "summary"]}
+```
+codex
+I’ll add a focused PubMed comparison aimed at the two weak points in the earlier evidence: whether a shared founder signal appears, and whether TMEM127 reports are site-balanced rather than merely containing occasional paragangliomas.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+queries = [
+ 'TMEM127[tiab] AND (\"pheochromocytoma\"[tiab] NOT \"paraganglioma\"[tiab])',
+ 'TMEM127[tiab] AND (\"paraganglioma\"[tiab] NOT \"pheochromocytoma\"[tiab])',
+ 'TMEM127[tiab] AND (\"families\"[tiab] OR kindred[tiab] OR founder[tiab] OR recurrent[tiab])'
+]
+for q in queries:
+ print('\\nQUERY:',q)
+ print(s.pubmed_search(query=q,max_results=100,sort='relevance'))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t039e7310835dfabc--candidate_analysis.batch.1--97a32f
+ succeeded in 5948ms:
+
+QUERY: TMEM127[tiab] AND ("pheochromocytoma"[tiab] NOT "paraganglioma"[tiab])
+20 PubMed hits for 'TMEM127[tiab] AND ("pheochromocytoma"[tiab] NOT "paraganglioma"[tiab])'; showing 20 (PubMed read it as: "TMEM127"[Title/Abstract] AND ("pheochromocytoma"[Title/Abstract] NOT "paraganglioma"[Title/Abstract]))
+{"pmid": "20154675", "title": "Germline mutations in TMEM127 confer susceptibility to pheochromocytoma.", "first_author": "Qin Y", "year": "2010", "journal": "Nat Genet", "doi": "10.1038/ng.533", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "38687678", "title": "Loss of tumor suppressor TMEM127 drives RET-mediated transformation through disrupted membrane dynamics.", "first_author": "Walker TJ", "year": "2024", "journal": "Elife", "doi": "10.7554/eLife.89100", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"]}
+{"pmid": "39171965", "title": "PRAP study-partial versus radical adrenalectomy in hereditary pheochromocytomas.", "first_author": "Xu K", "year": "2024", "journal": "Eur J Endocrinol", "doi": "10.1093/ejendo/lvae108", "pubtype": ["Journal Article", "Comparative Study", "Multicenter Study"]}
+{"pmid": "37425958", "title": "Loss of Tumour Suppressor TMEM127 Drives RET-mediated Transformation Through Disrupted Membrane Dynamics.", "first_author": "Walker TJ", "year": "2024", "journal": "bioRxiv", "doi": "10.1101/2023.06.28.546955", "pubtype": ["Preprint", "Journal Article"]}
+{"pmid": "25389632", "title": "Penetrance and clinical features of pheochromocytoma in a six-generation family carrying a germline TMEM127 mutation.", "first_author": "Toledo SP", "year": "2015", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/jc.2014-2473", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S."]}
+
+QUERY: TMEM127[tiab] AND ("paraganglioma"[tiab] NOT "pheochromocytoma"[tiab])
+15 PubMed hits for 'TMEM127[tiab] AND ("paraganglioma"[tiab] NOT "pheochromocytoma"[tiab])'; showing 15 (PubMed read it as: "TMEM127"[Title/Abstract] AND ("paraganglioma"[Title/Abstract] NOT "pheochromocytoma"[Title/Abstract]))
+{"pmid": "37354038", "title": "Genotype-phenotype associations in paragangliomas of the temporal bone in a multi-ethnic cohort.", "first_author": "Angeli SI", "year": "2023", "journal": "Acta Otolaryngol", "doi": "10.1080/00016489.2023.2222149", "pubtype": ["Journal Article"]}
+{"pmid": "23778871", "title": "A MEN1 syndrome with a paraganglioma.", "first_author": "Jamilloux Y", "year": "2014", "journal": "Eur J Hum Genet", "doi": "10.1038/ejhg.2013.128", "pubtype": ["Case Reports", "Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "21896620", "title": "The genetics of phaeochromocytoma: using clinical features to guide genetic testing.", "first_author": "Jafri M", "year": "2012", "journal": "Eur J Endocrinol", "doi": "10.1530/EJE-11-0497", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"]}
+{"pmid": "23889685", "title": "Phospho-mTOR is not upregulated in metastatic SDHB paragangliomas.", "first_author": "Ghayee HK", "year": "2013", "journal": "Eur J Clin Invest", "doi": "10.1111/eci.12127", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't"]}
+{"pmid": "23551308", "title": "Novel mutation in the TMEM127 gene associated with phaeochromocytoma.", "first_author": "Elston MS", "year": "2013", "journal": "Intern Med J", "doi": "10.1111/imj.12088", "pubtype": ["Case Reports", "Journal Article"]}
+
+QUERY: TMEM127[tiab] AND ("families"[tiab] OR kindred[tiab] OR founder[tiab] OR recurrent[tiab])
+20 PubMed hits for 'TMEM127[tiab] AND ("families"[tiab] OR kindred[tiab] OR founder[tiab] OR recurrent[tiab])'; showing 20 (PubMed read it as: "TMEM127"[Title/Abstract] AND ("families"[Title/Abstract] OR "kindred"[Title/Abstract] OR "founder"[Title/Abstract] OR "recurrent"[Title/Abstract]))
+{"pmid": "41094176", "title": "Updated penetrance estimates for recurrent copy number variants - an improved definition and formula.", "first_author": "Goh S", "year": "2026", "journal": "Eur J Hum Genet", "doi": "10.1038/s41431-025-01948-0", "pubtype": ["Journal Article"]}
+{"pmid": "20301715", "title": "Hereditary Paraganglioma-Pheochromocytoma Syndromes.", "first_author": "Adam MP", "year": "1993", "journal": "", "doi": "", "pubtype": ["Review"]}
+{"pmid": "33764930", "title": "Genetics of pheochromocytoma and paraganglioma.", "first_author": "Wachtel H", "year": "2021", "journal": "Curr Opin Endocrinol Diabetes Obes", "doi": "10.1097/MED.0000000000000634", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Review"]}
+{"pmid": "30306232", "title": "[Genetics of pheochromocytoma and the relevance in surgery].", "first_author": "von Dobsch\u00fctz E", "year": "2019", "journal": "Chirurg", "doi": "10.1007/s00104-018-0741-z", "pubtype": ["Journal Article", "Review"]}
+{"pmid": "33051659", "title": "Genotype-Phenotype Features of Germline Variants of the TMEM127 Pheochromocytoma Susceptibility Gene: A 10-Year Update.", "first_author": "Armaiz-Pena G", "year": "2021", "journal": "J Clin Endocrinol Metab", "doi": "10.1210/clinem/dgaa741", "pubtype": ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import sheldon_probes as s
+print(s.pubmed_fetch(pmids=['25389632','23551308','21896620','37354038']))
+PY" in /Users/hninyuparmon/Documents/CS224V/final_project/sheldon-omim/scratch/omim-codex-work/t039e7310835dfabc--candidate_analysis.batch.1--97a32f
+ succeeded in 921ms:
+fetched 4 of 4 PMIDs
+{"pmid": "25389632", "title": "Penetrance and clinical features of pheochromocytoma in a six-generation family carrying a germline TMEM127 mutation.", "authors": ["Toledo SP", "Louren\u00e7o DM", "Sekiya T", "Lucon AM", "Baena ME", "Castro CC", "et al."], "year": "2015", "journal": "The Journal of clinical endocrinology and metabolism", "doi": "10.1210/jc.2014-2473", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S."], "mesh": ["Adrenal Gland Neoplasms", "Adult", "Age of Onset", "Family", "Female", "Genetic Predisposition to Disease", "Germ-Line Mutation", "Humans", "Male", "Membrane Proteins", "Middle Aged", "Pedigree", "Penetrance", "Phenotype", "Pheochromocytoma", "Young Adult"], "abstract": "CONTEXT: The phenotype of familial p
+{"pmid": "23551308", "title": "Novel mutation in the TMEM127 gene associated with phaeochromocytoma.", "authors": ["Elston MS", "Meyer-Rochow GY", "Prosser D", "Love DR", "Conaglen JV"], "year": "2013", "journal": "Internal medicine journal", "doi": "10.1111/imj.12088", "pubtype": ["Case Reports", "Journal Article"], "mesh": ["Adrenal Gland Neoplasms", "Adult", "Germ-Line Mutation", "Humans", "Male", "Membrane Proteins", "Pheochromocytoma"], "abstract": "Phaeochromocytomas and paragangliomas are rare neuroendocrine tumours that arise from the adrenal glands or paraganglia (paragangliomas) within the abdomen, thorax and neck. Although it was originally suggested that approximately 10% of these tumours were inherited, it is now recognised that up to approximately 30% of these tumours are ass
+{"pmid": "21896620", "title": "The genetics of phaeochromocytoma: using clinical features to guide genetic testing.", "authors": ["Jafri M", "Maher ER"], "year": "2012", "journal": "European journal of endocrinology", "doi": "10.1530/EJE-11-0497", "pubtype": ["Journal Article", "Research Support, Non-U.S. Gov't", "Review"], "mesh": ["Adrenal Gland Neoplasms", "Genes, Neurofibromatosis 1", "Genetic Predisposition to Disease", "Genetic Testing", "Germ-Line Mutation", "Humans", "Molecular Diagnostic Techniques", "Paraganglioma", "Pheochromocytoma", "Practice Guidelines as Topic", "Proto-Oncogene Proteins c-ret", "Von Hippel-Lindau Tumor Suppressor Protein"], "abstract": "Phaeochromocytoma is a rare, usually benign, tumour predominantly managed by endocrinologists. Over the last decade, major 
+{"pmid": "37354038", "title": "Genotype-phenotype associations in paragangliomas of the temporal bone in a multi-ethnic cohort.", "authors": ["Angeli SI", "Chiossone K JA", "Goncalves S", "Telischi FF"], "year": "2023", "journal": "Acta oto-laryngologica", "doi": "10.1080/00016489.2023.2222149", "pubtype": ["Journal Article"], "mesh": ["Humans", "Middle Aged", "Succinate Dehydrogenase", "Germ-Line Mutation", "Paraganglioma", "Mutation", "Genetic Association Studies"], "abstract": "BACKGROUND: Temporal bone paragangliomas are rare tumours with variable presentation that can be hereditary. Identification of clinical and genetic factors of aggressive tumour behaviour is important.\nOBJECTIVE: To determine the underlying genetic mutations and genotype/phenotype correlations in a multi-ethnic p
+
+codex
+{"observations":[{"content":"A targeted PubMed comparison found 20 TMEM127 records with pheochromocytoma but not paraganglioma in title/abstract, versus 15 with paraganglioma but not pheochromocytoma. The pheochromocytoma-only set includes the original TMEM127 susceptibility paper and a six-generation-family study; the paraganglioma-only set includes several papers not reporting TMEM127 PPGL cases. This is a retrieval-count check, not a patient-level prevalence estimate.","region":"case_reports","sources":["20154675","25389632","37354038","23551308"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"The comparison is organized by tumor terminology and cannot determine whether variants recur across unrelated kindreds."},{"hypothesis":"h2","relation":"supports","why":"The TMEM127-relevant pheochromocytoma-only literature is more prominent in this targeted retrieval than paraganglioma-only reporting, though the counts are not patient denominators."}]},{"content":"PubMed confirms a substantial familial signal: Toledo et al. specifically report penetrance and clinical features of pheochromocytoma in a six-generation family carrying a germline TMEM127 mutation. Its MeSH terms include Family, Pedigree, Penetrance, Adrenal Gland Neoplasms, and Pheochromocytoma.","region":"case_reports","sources":["25389632"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"A six-generation TMEM127 pedigree is direct evidence that some published literature is family-based, although it does not show that such pedigrees dominate the whole literature."},{"hypothesis":"h2","relation":"supports","why":"This multigenerational TMEM127 report concerns adrenal pheochromocytoma."}]},{"content":"The same focused retrieval also confirmed a separate 2013 TMEM127 case report titled 'Novel mutation in the TMEM127 gene associated with phaeochromocytoma.' Together with the previously checked 2011, 2016, and 2019 novel-variant reports, this is a repeated finding of newly described variants rather than repeated reporting of one identified founder allele.","region":"case_reports","sources":["23551308","20923864","26960314","31781416"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"Multiple independently titled novel-variant reports favor allelic heterogeneity over a literature mainly centered on recurrent founder variants."},{"hypothesis":"h2","relation":"supports","why":"The 2013 novel-variant report is a pheochromocytoma report and is indexed to adrenal-gland neoplasms."}]}],"summary":"The additional checks strengthen the contrast within h1: real multigenerational TMEM127 families exist, but multiple novel-variant reports and spectrum/cohort studies make founder-family dominance unlikely. For h2, the family study, original susceptibility paper, adrenal case series, and TMEM127-specific update align toward adrenal pheochromocytoma, while the verified neck-paraganglioma case remains an exception rather than evidence of site balance."}
+tokens used
+39,167
+{"observations":[{"content":"A targeted PubMed comparison found 20 TMEM127 records with pheochromocytoma but not paraganglioma in title/abstract, versus 15 with paraganglioma but not pheochromocytoma. The pheochromocytoma-only set includes the original TMEM127 susceptibility paper and a six-generation-family study; the paraganglioma-only set includes several papers not reporting TMEM127 PPGL cases. This is a retrieval-count check, not a patient-level prevalence estimate.","region":"case_reports","sources":["20154675","25389632","37354038","23551308"],"verdicts":[{"hypothesis":"h1","relation":"neutral","why":"The comparison is organized by tumor terminology and cannot determine whether variants recur across unrelated kindreds."},{"hypothesis":"h2","relation":"supports","why":"The TMEM127-relevant pheochromocytoma-only literature is more prominent in this targeted retrieval than paraganglioma-only reporting, though the counts are not patient denominators."}]},{"content":"PubMed confirms a substantial familial signal: Toledo et al. specifically report penetrance and clinical features of pheochromocytoma in a six-generation family carrying a germline TMEM127 mutation. Its MeSH terms include Family, Pedigree, Penetrance, Adrenal Gland Neoplasms, and Pheochromocytoma.","region":"case_reports","sources":["25389632"],"verdicts":[{"hypothesis":"h1","relation":"supports","why":"A six-generation TMEM127 pedigree is direct evidence that some published literature is family-based, although it does not show that such pedigrees dominate the whole literature."},{"hypothesis":"h2","relation":"supports","why":"This multigenerational TMEM127 report concerns adrenal pheochromocytoma."}]},{"content":"The same focused retrieval also confirmed a separate 2013 TMEM127 case report titled 'Novel mutation in the TMEM127 gene associated with phaeochromocytoma.' Together with the previously checked 2011, 2016, and 2019 novel-variant reports, this is a repeated finding of newly described variants rather than repeated reporting of one identified founder allele.","region":"case_reports","sources":["23551308","20923864","26960314","31781416"],"verdicts":[{"hypothesis":"h1","relation":"refutes","why":"Multiple independently titled novel-variant reports favor allelic heterogeneity over a literature mainly centered on recurrent founder variants."},{"hypothesis":"h2","relation":"supports","why":"The 2013 novel-variant report is a pheochromocytoma report and is indexed to adrenal-gland neoplasms."}]}],"summary":"The additional checks strengthen the contrast within h1: real multigenerational TMEM127 families exist, but multiple novel-variant reports and spectrum/cohort studies make founder-family dominance unlikely. For h2, the family study, original susceptibility paper, adrenal case series, and TMEM127-specific update align toward adrenal pheochromocytoma, while the verified neck-paraganglioma case remains an exception rather than evidence of site balance."}

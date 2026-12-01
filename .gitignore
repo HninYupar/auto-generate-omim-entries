@@ -6,8 +6,8 @@ data/*
 !data/omim/
 runs/*
 !runs/.gitkeep
-# finished runs shared with the team
-!runs/important_runs/
+# evaluation runs shared with the team
+!runs/evaluation/
 .cache/
 
 # secrets

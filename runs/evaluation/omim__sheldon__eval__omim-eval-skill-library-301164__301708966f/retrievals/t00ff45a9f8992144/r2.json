@@ -1,0 +1,92 @@
+{
+  "id": "r2",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"NEDXSB\" OR \"neurodevelopmental disorder, X-linked, with poor or absent speech and behavioral abnormalities\" OR \"poor or absent speech\" OR \"behavioral abnormalities\") AND IQSEC2",
+    "max_results": 10,
+    "sort": "relevance"
+  },
+  "summary": "7 PubMed hits for '(\"NEDXSB\" OR \"neurodevelopmental disorder, X-linked, with poor or absent speech and behavioral abnormalities\" OR \"poor or absent speech\" OR \"behavioral abnormalities\") AND IQSEC2'; showing 7 (PubMed read it as: (((\"neurodevelopmental disorders\"[MeSH Terms] OR (\"neurodevelopmental\"[All Fields] AND \"disorders\"[All Fields]) OR \"neurodevelopmental disorders\"[All Fields] OR (\"neurodevelopmental\"[All Fields] AND \"disorder\"[All Fields]) OR \"neurodevelopmental disorder\"[All Fields]) AND (\"genes, x linked\"[MeSH Terms] OR (\"genes\"[All Fields] AND \"x linked\"[All Fields]) OR \"x-linked genes\"[All Fields] OR \"x linked\"[All Fields]) AND (\"poverty\"[MeSH Terms] OR \"poverty\"[All Fields] OR \"poor\"[All Fields])) OR ((\"absent\"[All Fields] OR \"absents\"[All Fields]) AND (\"speech\"[MeSH Terms] OR \"speech\"[All Fields] OR \"speeches\"[All Fields]) AND (\"behavior s\"[All Fields] OR \"behaviorally\"[All Fields] OR \"behaviour\"[All Fields] OR \"behavior\"[MeSH Terms] OR \"behavior\"[All Fields] OR \"behavioural\"[All Fields] OR \"behavioral\"[All Fields] OR \"behaviourally\"[All Fields] OR \"behaviours\"[All Fields] OR \"behaviors\"[All Fields] OR \"pattern\"[All Fields] OR \"pattern s\"[All Fields] OR \"patternability\"[All Fields] OR \"patternable\"[All Fields] OR \"patterned\"[All Fields] OR \"patterning\"[All Fields] OR \"patternings\"[All Fields] OR \"patterns\"[All Fields]) AND (\"abnormal\"[All Fields] OR \"abnormalities\"[MeSH Subheading] OR \"abnormalities\"[All Fields] OR \"congenital abnormalities\"[MeSH Terms] OR (\"congenital\"[All Fields] AND \"abnormalities\"[All Fields]) OR \"congenital abnormalities\"[All Fields] OR \"abnormality\"[All Fields] OR \"abnormally\"[All Fields] OR \"abnormals\"[All Fields] OR \"abnormities\"[All Fields] OR \"abnormity\"[All Fields])) OR (\"poverty\"[MeSH Terms] OR \"poverty\"[All Fields] OR \"poor\"[All Fields] OR ((\"absent\"[All Fields] OR \"absents\"[All Fields]) AND (\"speech\"[MeSH Terms] OR \"speech\"[All Fields] OR \"speeches\"[All Fields]))) OR \"behavioral abnormalities\"[All Fields]) AND (\"iqsec2 protein human\"[Supplementary Concept] OR \"iqsec2 protein human\"[All Fields] OR \"iqsec2\"[All Fields]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40943242",
+      "title": "Rescue of Iqsec2 Knockout Mice with Human IQSEC2 Adeno-Associated Virus Mediated Gene Therapy.",
+      "first_author": "Soundararajan D",
+      "year": "2025",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms26178311",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32908579",
+      "title": "Discovery of Prognostic Signature Genes for Overall Survival Prediction in Gastric Cancer.",
+      "first_author": "Meng C",
+      "year": "2020",
+      "journal": "Comput Math Methods Med",
+      "doi": "10.1155/2020/5479279",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35347702",
+      "title": "IQSEC2-related encephalopathy in males due to missense variants in the pleckstrin homology domain.",
+      "first_author": "Shoubridge C",
+      "year": "2022",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.14136",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35506799",
+      "title": "[Children and adolescents with intellectual disabilities studied with genetic tests according to their clinical phenotype].",
+      "first_author": "Santander P",
+      "year": "2021",
+      "journal": "Andes Pediatr",
+      "doi": "10.32641/andespediatr.v92i6.2866",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "38200111",
+      "title": "C-terminal truncations in IQSEC2: implications for synaptic localization, guanine nucleotide exchange factor activity, and neurological manifestations.",
+      "first_author": "Nakashima M",
+      "year": "2024",
+      "journal": "J Hum Genet",
+      "doi": "10.1038/s10038-023-01210-9",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36835332",
+      "title": "Daily Brief Heat Therapy Reduces Seizures in A350V IQSEC2 Mice and Is Associated with Correction of AMPA Receptor-Mediated Synaptic Dysfunction.",
+      "first_author": "Jada R",
+      "year": "2023",
+      "journal": "Int J Mol Sci",
+      "doi": "10.3390/ijms24043924",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "42220997",
+      "title": "IQSEC2-related developmental and epileptic encephalopathy with a Rett-like phenotype: two cases with novel variants and a review of the literature.",
+      "first_author": "Cheng L",
+      "year": "2026",
+      "journal": "Front Pediatr",
+      "doi": "10.3389/fped.2026.1786453",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

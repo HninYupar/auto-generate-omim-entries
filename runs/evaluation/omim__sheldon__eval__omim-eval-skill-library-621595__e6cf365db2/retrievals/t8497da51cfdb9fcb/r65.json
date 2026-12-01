@@ -1,0 +1,37 @@
+{
+  "id": "r65",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(NRAP[tiab]) AND (\"hypertrophic cardiomyopathy\"[tiab] OR HCM[tiab])",
+    "max_results": 50,
+    "sort": "date"
+  },
+  "summary": "2 PubMed hits for '(NRAP[tiab]) AND (\"hypertrophic cardiomyopathy\"[tiab] OR HCM[tiab])'; showing 2 (PubMed read it as: \"NRAP\"[Title/Abstract] AND (\"hypertrophic cardiomyopathy\"[Title/Abstract] OR \"HCM\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "36672924",
+      "title": "Genetic Insights from Consanguineous Cardiomyopathy Families.",
+      "first_author": "Maurer C",
+      "year": "2023",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes14010182",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "15205937",
+      "title": "Decreased interactions of mutant muscle LIM protein (MLP) with N-RAP and alpha-actinin and their implication for hypertrophic cardiomyopathy.",
+      "first_author": "Gehmlich K",
+      "year": "2004",
+      "journal": "Cell Tissue Res",
+      "doi": "10.1007/s00441-004-0873-y",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

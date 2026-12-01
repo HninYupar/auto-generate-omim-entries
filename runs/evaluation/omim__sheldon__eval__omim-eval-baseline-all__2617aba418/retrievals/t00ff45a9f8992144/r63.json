@@ -1,0 +1,105 @@
+{
+  "id": "r63",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "33368194",
+      "36684544",
+      "40047847"
+    ]
+  },
+  "summary": "fetched 3 of 3 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33368194",
+      "title": "IQSEC2 disorder: A new disease entity or a Rett spectrum continuum?",
+      "authors": [
+        "Lopergolo D",
+        "Privitera F",
+        "Castello G",
+        "Lo Rizzo C",
+        "Mencarelli MA",
+        "Pinto AM",
+        "et al."
+      ],
+      "year": "2021",
+      "journal": "Clinical genetics",
+      "doi": "10.1111/cge.13908",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adolescent",
+        "Adult",
+        "Child",
+        "Child, Preschool",
+        "Diagnosis, Differential",
+        "Female",
+        "Genetic Association Studies",
+        "Guanine Nucleotide Exchange Factors",
+        "Humans",
+        "Intellectual Disability",
+        "Male",
+        "Middle Aged",
+        "Point Mutation",
+        "Rett Syndrome",
+        "Exome Sequencing",
+        "Young Adult"
+      ],
+      "abstract": "IQSEC2 mutations are associated with IQSEC2-related intellectual disability (ID). Phenotypic spectrum has been better defined in the last few years by the increasing number of reported cases although the genotype-phenotype relationship for IQSEC2 remains overall complex. As for IQSEC2-related ID a wide phenotypic diversity has been described in Rett syndrome (RTT). Several patients harboring IQSEC2 mutations present with clinical symptoms similar to RTT and some cases meet most of the criteria for classic RTT. With the aim of establishing a genotype-phenotype correlation, we collected data of 16 patients harboring IQSEC2 point mutations (15 of them previously unreported) and of five novel patients carrying CNVs encompassing IQSEC2. Most of our patients surprisingly shared a moderate-to-mild phenotype. The similarities in the clinical course between our mild cases and patients with milder forms of atypical RTT reinforce the hypothesis that also IQSEC2 mutated patients may lay under the wide clinical spectrum of RTT and thus IQSEC2 should be considered in the differential diagnosis. Our data confirm that position, type of variant and gender are crucial for IQSEC2-associated phenotype delineation."
+    },
+    {
+      "pmid": "36684544",
+      "title": "Response to Steroids in IQSEC2-Related Encephalopathy Presenting with Rett-Like Phenotype and Infantile Spasms.",
+      "authors": [
+        "Nagabushana D",
+        "Chatterjee A",
+        "Kenchaiah R",
+        "Asranna A",
+        "Arunachal G",
+        "Mundlamuri RC"
+      ],
+      "year": "2023",
+      "journal": "Journal of pediatric genetics",
+      "doi": "10.1055/s-0040-1721371",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "mesh": [],
+      "abstract": "Introduction \u2003IQSEC2-related encephalopathy is an X-linked childhood neurodevelopmental disorder with intellectual disability, epilepsy, and autism. This disorder is caused by a mutation in the IQSEC2 gene, the product of which plays an important role in the development of the central nervous system. Case Report \u2003We describe the symptomatology, clinical course, and management of a 17-month-old male child with a novel IQSEC2 mutation. He presented with an atypical Rett syndrome phenotype with developmental delay, autistic features, midline stereotypies, microcephaly, hypotonia and epilepsy with multiple seizure types including late-onset infantile spasms. Spasms were followed by worsening of behavior and cognition, and regression of acquired milestones. Treatment with steroids led to control of spasms and improved attention, behavior and recovery of lost motor milestone. In the past 10 months following steroid therapy, child lags in development, remains autistic with no further seizure recurrence. Conclusion \u2003IQSEC2-related encephalopathy may present with Rett atypical phenotypes and childhood spasms. In resource-limited settings, steroids may be considered for spasm remission in IQSEC2-related epileptic encephalopathy."
+    },
+    {
+      "pmid": "40047847",
+      "title": "[Perampanel treatment in IQSEC2-associated epileptic encephalopathy].",
+      "authors": [
+        "Gamirova RG",
+        "Gamirova RR",
+        "Gorobets EA"
+      ],
+      "year": "2025",
+      "journal": "Zhurnal nevrologii i psikhiatrii imeni S.S. Korsakova",
+      "doi": "10.17116/jnevro2025125021143",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "English Abstract"
+      ],
+      "mesh": [
+        "Humans",
+        "Anticonvulsants",
+        "Male",
+        "Guanine Nucleotide Exchange Factors",
+        "Mutation",
+        "Drug Resistant Epilepsy",
+        "Topiramate",
+        "Epilepsy",
+        "Nitriles",
+        "Pyridones"
+      ],
+      "abstract": "Mutations in the IQSEC2 gene cause developmental disorders (OMIM#309530) accompanied by epileptic encephalopathy, movement disorders, dysmorphic facial features, autism spectrum disorders and intellectual disability. The IQSEC2 protein controls excitatory synaptic transmission, regulating responses mediated by glutamate receptors at excitatory synapses, and it is also involved in transmembrane transport, lipid transformation and actin cytoskeleton reorganization, playing an important role in learning processes and memory mechanisms. Polymorphic epileptic seizures that occur at an early age contribute to developmental regression; they are pharma-resistant. The authors describe a clinical case of a patient with drug-resistant epileptic encephalopathy, dysmorphic facial features, autism spectrum disorders, intellectual disability, and absence of speech associated with a hemizygous X-linked de novo mutation in IQSEC2 (chrX:53241815C>T; c.2984G>A; p.Arg995Gln) identified using next-generation sequencing. The use of perampanel as an additional therapy to topiramate made it possible to achieve remission in a patient with focal seizures and bilateral tonic-clonic seizures in combination with other types of seizures (epileptic spasms and tonic seizures)."
+    }
+  ]
+}

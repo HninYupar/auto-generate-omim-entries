@@ -1,0 +1,24 @@
+{
+  "id": "r74",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(37431644[pmid] OR 40497796[pmid]) AND (\"fetal akinesia\"[tiab] OR \"fetal hypokinesia\"[tiab] OR \"lethal congenital contracture\"[tiab] OR \"congenital contracture\"[tiab])",
+    "max_results": 20,
+    "sort": "date"
+  },
+  "summary": "1 PubMed hits for '(37431644[pmid] OR 40497796[pmid]) AND (\"fetal akinesia\"[tiab] OR \"fetal hypokinesia\"[tiab] OR \"lethal congenital contracture\"[tiab] OR \"congenital contracture\"[tiab])'; showing 1 (PubMed read it as: (37431644[UID] OR 40497796[UID]) AND (\"fetal akinesia\"[Title/Abstract] OR \"fetal hypokinesia\"[Title/Abstract] OR \"lethal congenital contracture\"[Title/Abstract] OR \"congenital contracture\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "40497796",
+      "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.",
+      "first_author": "Jacob M",
+      "year": "2026",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awaf227",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

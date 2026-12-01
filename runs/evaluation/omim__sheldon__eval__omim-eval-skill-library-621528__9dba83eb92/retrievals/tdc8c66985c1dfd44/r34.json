@@ -1,0 +1,116 @@
+{
+  "id": "r34",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "42938328",
+      "28191891",
+      "31784481"
+    ]
+  },
+  "summary": "fetched 3 of 3 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "42938328",
+      "title": "DONSON-Associated MISSLA with Co-Occurring p.Arg442Ter and p.Lys489Thr Variants: Longitudinal Clinical and Genomic Characterization.",
+      "authors": [
+        "Gonz\u00e1lez-Andrade F"
+      ],
+      "year": "2026",
+      "journal": "Genes",
+      "doi": "10.3390/genes17101211",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ],
+      "mesh": [
+        "Humans",
+        "Infant",
+        "Dwarfism",
+        "Exome Sequencing",
+        "Fetal Growth Retardation",
+        "Limb Deformities, Congenital",
+        "Longitudinal Studies",
+        "Microcephaly",
+        "Nonsense Mediated mRNA Decay",
+        "Phenotype",
+        "Retrospective Studies"
+      ],
+      "abstract": "Background: Microcephaly, short stature, and limb abnormalities syndrome (MISSLA) is an ultra-rare developmental disorder associated with biallelic DONSON variation and characterized by prenatal-onset growth restriction, congenital microcephaly, variable skeletal abnormalities, and neurodevelopmental impairment. We describe the longitudinal clinical and genomic features of an Ecuadorian child with a phenotype highly compatible with DONSON-associated MISSLA. Methods: This retrospective longitudinal case report included clinical information from the prenatal period through February 2026. Serial anthropometric, neurodevelopmental, nutritional, skeletal, and neuroimaging findings were reviewed. Clinical whole-exome sequencing with mitochondrial DNA analysis was performed during infancy. DONSON variants were evaluated using current transcript nomenclature, population and clinical databases, and published variant-specific evidence. Because patient-derived RNA was unavailable, the predicted susceptibility of NM_017613.4:c.1324C>T (p.Arg442Ter) to nonsense-mediated mRNA decay (NMD) was assessed using NMDetective-B. Results: The proband had severe prenatal growth restriction and congenital microcephaly, followed by persistent profound short stature, marked postnatal weight impairment, feeding difficulties, developmental delay with continued acquisition of motor and language abilities, and relatively mild skeletal involvement. At 7 years and 4 months, weight was 10.3 kg (Z = -8.02) and height was 91.5 cm (Z = -5.00). Whole-exome sequencing identified heterozygous DONSON c.1324C>T (p.Arg442Ter) and c.1466A>C (p.Lys489Thr), together with c.82A>C (p.Ser28Arg). The recurrent intronic c.786-33A>G variant was not detected, although limited coverage precluded definitive exclusion. Parental segregation data were unavailable, and compound heterozygosity was therefore not established. NMDetective-B yielded a score of 0.65, predicting that p.Arg442Ter is susceptible to NMD. Conclusions: This case extends the longitudinal phenotypic characterization of DONSON-associated MISSLA and documents a distinct co-occurring variant configuration. The NMD result provides a testable transcript-level hypothesis for p.Arg442Ter, but the absence of parental phasing and patient-derived RNA or protein studies precludes definitive assignment of a patient-specific molecular mechanism."
+    },
+    {
+      "pmid": "28191891",
+      "title": "Mutations in DONSON disrupt replication fork stability and cause microcephalic dwarfism.",
+      "authors": [
+        "Reynolds JJ",
+        "Bicknell LS",
+        "Carroll P",
+        "Higgs MR",
+        "Shaheen R",
+        "Murray JE",
+        "et al."
+      ],
+      "year": "2017",
+      "journal": "Nature genetics",
+      "doi": "10.1038/ng.3790",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Cell Line",
+        "DNA Damage",
+        "DNA Replication",
+        "DNA-Binding Proteins",
+        "Dwarfism",
+        "Female",
+        "Genomic Instability",
+        "Humans",
+        "Male",
+        "Microcephaly",
+        "Mutation"
+      ],
+      "abstract": "To ensure efficient genome duplication, cells have evolved numerous factors that promote unperturbed DNA replication and protect, repair and restart damaged forks. Here we identify downstream neighbor of SON (DONSON) as a novel fork protection factor and report biallelic DONSON mutations in 29 individuals with microcephalic dwarfism. We demonstrate that DONSON is a replisome component that stabilizes forks during genome replication. Loss of DONSON leads to severe replication-associated DNA damage arising from nucleolytic cleavage of stalled replication forks. Furthermore, ATM- and Rad3-related (ATR)-dependent signaling in response to replication stress is impaired in DONSON-deficient cells, resulting in decreased checkpoint activity and the potentiation of chromosomal instability. Hypomorphic mutations in DONSON substantially reduce DONSON protein levels and impair fork stability in cells from patients, consistent with defective DNA replication underlying the disease phenotype. In summary, we have identified mutations in DONSON as a common cause of microcephalic dwarfism and established DONSON as a critical replication fork protein required for mammalian DNA replication and genome stability."
+    },
+    {
+      "pmid": "31784481",
+      "title": "Linked-read genome sequencing identifies biallelic pathogenic variants in DONSON as a novel cause of Meier-Gorlin syndrome.",
+      "authors": [
+        "Knapp KM",
+        "Sullivan R",
+        "Murray J",
+        "Gimenez G",
+        "Arn P",
+        "D'Souza P",
+        "et al."
+      ],
+      "year": "2020",
+      "journal": "Journal of medical genetics",
+      "doi": "10.1136/jmedgenet-2019-106396",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adult",
+        "Alleles",
+        "Base Sequence",
+        "Cell Cycle Proteins",
+        "Child",
+        "Congenital Microtia",
+        "DNA Replication",
+        "Female",
+        "Genetic Predisposition to Disease",
+        "Genome, Human",
+        "Growth Disorders",
+        "Humans",
+        "Male",
+        "Micrognathism",
+        "Nuclear Proteins",
+        "Patella",
+        "Pregnancy"
+      ],
+      "abstract": "MATERIAL: Linked-read whole genome sequencing (WGS) presents a new opportunity for cost-efficient singleton sequencing in place of traditional trio-based designs while generating informative-phased variants, effective for recessive disorders when parental DNA is unavailable.\nMETHODS: We have applied linked-read WGS to identify novel causes of Meier-Gorlin syndrome (MGORS), a condition recognised by short stature, microtia and patella hypo/aplasia. There are eight genes associated with MGORS to date, all encoding essential components involved in establishing and initiating DNA replication.\nRESULTS: Our successful phasing of linked-read data led to the identification of biallelic rare variants in four individuals (24% of our cohort) in DONSON, a recently established DNA replication fork surveillance factor. The variants include five novel missense and one deep intronic variant. All were demonstrated to be deleterious to function; the missense variants all disrupted the nuclear localisation of DONSON, while the intronic variant created a novel splice site that generated an out-of-frame transcript with no residual canonical transcript produced.\nCONCLUSION: Variants in DONSON have previously been associated with extreme microcephaly, short stature and limb anomalies and perinatal lethal microcephaly-micromelia syndrome. Our novel genetic findings extend the complicated spectrum of phenotypes associated with DONSON variants and promote novel hypotheses for the role of DONSON in DNA replication. While our findings reiterate that MGORS is a disorder of DNA replication, the pathophysiology is obviously complex. This successful identification of a novel disease gene for MGORS highlights the utility of linked-read WGS as a successful technology to be considered in the genetic studies of recessive conditions."
+    }
+  ]
+}

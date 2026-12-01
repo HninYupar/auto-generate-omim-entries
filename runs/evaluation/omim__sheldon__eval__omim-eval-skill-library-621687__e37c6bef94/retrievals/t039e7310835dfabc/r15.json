@@ -1,0 +1,626 @@
+{
+  "id": "r15",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TMEM127[tiab] AND (mTORC1[tiab] OR mTOR[tiab] OR RET[tiab] OR trafficking[tiab] OR \"tumor suppressor\"[tiab] OR endosome[tiab])",
+    "max_results": 50,
+    "sort": "relevance"
+  },
+  "summary": "108 PubMed hits for 'TMEM127[tiab] AND (mTORC1[tiab] OR mTOR[tiab] OR RET[tiab] OR trafficking[tiab] OR \"tumor suppressor\"[tiab] OR endosome[tiab])'; showing 50 (PubMed read it as: \"TMEM127\"[Title/Abstract] AND (\"mTORC1\"[Title/Abstract] OR \"mTOR\"[Title/Abstract] OR \"RET\"[Title/Abstract] OR \"trafficking\"[Title/Abstract] OR \"tumor suppressor\"[Title/Abstract] OR \"endosome\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33764930",
+      "title": "Genetics of pheochromocytoma and paraganglioma.",
+      "first_author": "Wachtel H",
+      "year": "2021",
+      "journal": "Curr Opin Endocrinol Diabetes Obes",
+      "doi": "10.1097/MED.0000000000000634",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "24899893",
+      "title": "Paragangliomas/Pheochromocytomas: clinically oriented genetic testing.",
+      "first_author": "Martins R",
+      "year": "2014",
+      "journal": "Int J Endocrinol",
+      "doi": "10.1155/2014/794187",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "26960314",
+      "title": "Novel SDHB and TMEM127 Mutations in Patients with Pheochromocytoma/Paraganglioma Syndrome.",
+      "first_author": "Pat\u00f3cs A",
+      "year": "2016",
+      "journal": "Pathol Oncol Res",
+      "doi": "10.1007/s12253-016-0050-0",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "33416299",
+      "title": "Identification of a TMEM127 variant in a patient with paraganglioma and acromegaly.",
+      "first_author": "St\u00fctz B",
+      "year": "2020",
+      "journal": "Endocrinol Diabetes Metab Case Rep",
+      "doi": "10.1530/EDM-20-0119",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "20154675",
+      "title": "Germline mutations in TMEM127 confer susceptibility to pheochromocytoma.",
+      "first_author": "Qin Y",
+      "year": "2010",
+      "journal": "Nat Genet",
+      "doi": "10.1038/ng.533",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "42464758",
+      "title": "Identifying TMEM127-deficient pheochromocytomas/paragangliomas via RET overexpression by immunohistochemistry.",
+      "first_author": "Estrada-Zuniga CM",
+      "year": "2026",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/clinem/dgag288",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "20923864",
+      "title": "A novel TMEM127 mutation in a patient with familial bilateral pheochromocytoma.",
+      "first_author": "Burnichon N",
+      "year": "2011",
+      "journal": "Eur J Endocrinol",
+      "doi": "10.1530/EJE-10-0758",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "29547888",
+      "title": "The TMEM127 human tumor suppressor is a component of the mTORC1 lysosomal nutrient-sensing complex.",
+      "first_author": "Deng Y",
+      "year": "2018",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/ddy095",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "22805139",
+      "title": "[Genetics of paragangliomas and pheochromocytomas].",
+      "first_author": "Favier J",
+      "year": "2012",
+      "journal": "Med Sci (Paris)",
+      "doi": "10.1051/medsci/2012286016",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "22429592",
+      "title": "Pheochromocytoma and paraganglioma: understanding the complexities of the genetic background.",
+      "first_author": "Fishbein L",
+      "year": "2012",
+      "journal": "Cancer Genet",
+      "doi": "10.1016/j.cancergen.2012.01.009",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "28635803",
+      "title": "[Hereditary pheochromocytoma-associated syndromes. Part 2].",
+      "first_author": "Yukina MY",
+      "year": "2015",
+      "journal": "Ter Arkh",
+      "doi": "10.17116/terarkh20158710115-119",
+      "pubtype": [
+        "English Abstract",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "22481546",
+      "title": "[Genetics of pheochromocytoma].",
+      "first_author": "Bausch B",
+      "year": "2012",
+      "journal": "Chirurg",
+      "doi": "10.1007/s00104-011-2191-8",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "38687678",
+      "title": "Loss of tumor suppressor TMEM127 drives RET-mediated transformation through disrupted membrane dynamics.",
+      "first_author": "Walker TJ",
+      "year": "2024",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.89100",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "37659079",
+      "title": "TMEM127 suppresses tumor development by promoting RET ubiquitination, positioning, and degradation.",
+      "first_author": "Guo Q",
+      "year": "2023",
+      "journal": "Cell Rep",
+      "doi": "10.1016/j.celrep.2023.113070",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "22419703",
+      "title": "TMEM127 screening in a large cohort of patients with pheochromocytoma and/or paraganglioma.",
+      "first_author": "Abermil N",
+      "year": "2012",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/jc.2011-3360",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37354038",
+      "title": "Genotype-phenotype associations in paragangliomas of the temporal bone in a multi-ethnic cohort.",
+      "first_author": "Angeli SI",
+      "year": "2023",
+      "journal": "Acta Otolaryngol",
+      "doi": "10.1080/00016489.2023.2222149",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "23913591",
+      "title": "Genetics of hereditary head and neck paragangliomas.",
+      "first_author": "Boedeker CC",
+      "year": "2014",
+      "journal": "Head Neck",
+      "doi": "10.1002/hed.23436",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "30356369",
+      "title": "Pheochromocytoma in Congenital Cyanotic Heart Disease.",
+      "first_author": "Aresta C",
+      "year": "2018",
+      "journal": "Case Rep Endocrinol",
+      "doi": "10.1155/2018/2091257",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26071763",
+      "title": "Coexistence of paraganglioma/pheochromocytoma and papillary thyroid carcinoma: a four-case series analysis.",
+      "first_author": "Bugalho MJ",
+      "year": "2015",
+      "journal": "Fam Cancer",
+      "doi": "10.1007/s10689-015-9818-8",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24334765",
+      "title": "The tumor susceptibility gene TMEM127 is mutated in renal cell carcinomas and modulates endolysosomal function.",
+      "first_author": "Qin Y",
+      "year": "2014",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/ddt638",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33037176",
+      "title": "N(6)-methyladenosine-dependent pri-miR-17-92 maturation suppresses PTEN/TMEM127 and promotes sensitivity to everolimus in gastric cancer.",
+      "first_author": "Sun Y",
+      "year": "2020",
+      "journal": "Cell Death Dis",
+      "doi": "10.1038/s41419-020-03049-w",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27212797",
+      "title": "Pheochromocytoma complicated by cyanotic congenital heart disease: a case report.",
+      "first_author": "Yamamoto K",
+      "year": "2016",
+      "journal": "Clin Pediatr Endocrinol",
+      "doi": "10.1297/cpe.25.59",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "23781326",
+      "title": "Next-generation sequencing in the clinical genetic screening of patients with pheochromocytoma and paraganglioma.",
+      "first_author": "Crona J",
+      "year": "2013",
+      "journal": "Endocr Connect",
+      "doi": "10.1530/EC-13-0009",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "38796761",
+      "title": "[Neurofibromatosis type 1 associated with pheochromocytoma: a case report with a brief review of the literature].",
+      "first_author": "Lugovskaya AY",
+      "year": "2023",
+      "journal": "Probl Endokrinol (Mosk)",
+      "doi": "10.14341/probl13345",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "Review",
+        "English Abstract"
+      ]
+    },
+    {
+      "pmid": "41446467",
+      "title": "Pathogenic MAX Variant in Bilateral Adrenal Paragangliomas: The Dilemma of Cortical-Sparing Surgery.",
+      "first_author": "Carmona Alexandrino H",
+      "year": "2025",
+      "journal": "Cureus",
+      "doi": "10.7759/cureus.97541",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "30536464",
+      "title": "Genetic testing and surveillance guidelines in hereditary pheochromocytoma and paraganglioma.",
+      "first_author": "Muth A",
+      "year": "2019",
+      "journal": "J Intern Med",
+      "doi": "10.1111/joim.12869",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "33051659",
+      "title": "Genotype-Phenotype Features of Germline Variants of the TMEM127 Pheochromocytoma Susceptibility Gene: A 10-Year Update.",
+      "first_author": "Armaiz-Pena G",
+      "year": "2021",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/clinem/dgaa741",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "30306232",
+      "title": "[Genetics of pheochromocytoma and the relevance in surgery].",
+      "first_author": "von Dobsch\u00fctz E",
+      "year": "2019",
+      "journal": "Chirurg",
+      "doi": "10.1007/s00104-018-0741-z",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "23481210",
+      "title": "Genetics of pheochromocytoma and paraganglioma syndromes: new advances and future treatment options.",
+      "first_author": "Vicha A",
+      "year": "2013",
+      "journal": "Curr Opin Endocrinol Diabetes Obes",
+      "doi": "10.1097/MED.0b013e32835fcc45",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, N.I.H., Intramural",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "29427052",
+      "title": "Rodent models of pheochromocytoma, parallels in rodent and human tumorigenesis.",
+      "first_author": "Lussey-Lepoutre C",
+      "year": "2018",
+      "journal": "Cell Tissue Res",
+      "doi": "10.1007/s00441-018-2797-y",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "23061808",
+      "title": "Genetics and molecular pathogenesis of pheochromocytoma and paraganglioma.",
+      "first_author": "Galan SR",
+      "year": "2013",
+      "journal": "Clin Endocrinol (Oxf)",
+      "doi": "10.1111/cen.12071",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "33777662",
+      "title": "Germline Pathogenic Variants Identified by Targeted Next-Generation Sequencing of Susceptibility Genes in Pheochromocytoma and Paraganglioma.",
+      "first_author": "Yalcintepe S",
+      "year": "2021",
+      "journal": "J Kidney Cancer VHL",
+      "doi": "10.15586/jkcvhl.v8i1.171",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "21896620",
+      "title": "The genetics of phaeochromocytoma: using clinical features to guide genetic testing.",
+      "first_author": "Jafri M",
+      "year": "2012",
+      "journal": "Eur J Endocrinol",
+      "doi": "10.1530/EJE-11-0497",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "37589705",
+      "title": "A cleaved METTL3 potentiates the METTL3-WTAP interaction and breast cancer progression.",
+      "first_author": "Yan C",
+      "year": "2023",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.87283",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23889685",
+      "title": "Phospho-mTOR is not upregulated in metastatic SDHB paragangliomas.",
+      "first_author": "Ghayee HK",
+      "year": "2013",
+      "journal": "Eur J Clin Invest",
+      "doi": "10.1111/eci.12127",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "27986441",
+      "title": "Silent genetic alterations identified by targeted next-generation sequencing in pheochromocytoma/paraganglioma: A clinicopathological correlations.",
+      "first_author": "Pillai S",
+      "year": "2017",
+      "journal": "Exp Mol Pathol",
+      "doi": "10.1016/j.yexmp.2016.12.007",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "28477304",
+      "title": "Routine genetic screening with a multi-gene panel in patients with pheochromocytomas.",
+      "first_author": "Sbardella E",
+      "year": "2018",
+      "journal": "Endocrine",
+      "doi": "10.1007/s12020-017-1310-9",
+      "pubtype": [
+        "Evaluation Study",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24694336",
+      "title": "Rare germline mutations identified by targeted next-generation sequencing of susceptibility genes in pheochromocytoma and paraganglioma.",
+      "first_author": "Welander J",
+      "year": "2014",
+      "journal": "J Clin Endocrinol Metab",
+      "doi": "10.1210/jc.2013-4375",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23457139",
+      "title": "Genetic aspects of pheochromocytoma.",
+      "first_author": "Kola\u010dkov K",
+      "year": "2012",
+      "journal": "Adv Clin Exp Med",
+      "doi": "",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "37529773",
+      "title": "Germline genetic variants in pheochromocytoma/paraganglioma: single-center experience.",
+      "first_author": "Lima JV Jr",
+      "year": "2023",
+      "journal": "Endocr Oncol",
+      "doi": "10.1530/EO-22-0091",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32295730",
+      "title": "An overview of 20\u00a0years of genetic studies in pheochromocytoma and paraganglioma.",
+      "first_author": "Buffet A",
+      "year": "2020",
+      "journal": "Best Pract Res Clin Endocrinol Metab",
+      "doi": "10.1016/j.beem.2020.101416",
+      "pubtype": [
+        "Historical Article",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "40235160",
+      "title": "Genetic Testing Referral Rates for Pheochromocytoma and Paraganglioma in an Academic Tertiary Centre.",
+      "first_author": "Ruhle B",
+      "year": "2025",
+      "journal": "Clin Endocrinol (Oxf)",
+      "doi": "10.1111/cen.15248",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "21156949",
+      "title": "Spectrum and prevalence of FP/TMEM127 gene mutations in pheochromocytomas and paragangliomas.",
+      "first_author": "Yao L",
+      "year": "2010",
+      "journal": "JAMA",
+      "doi": "10.1001/jama.2010.1830",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "21082267",
+      "title": "Recent advances in the genetics of SDH-related paraganglioma and pheochromocytoma.",
+      "first_author": "Hensen EF",
+      "year": "2011",
+      "journal": "Fam Cancer",
+      "doi": "10.1007/s10689-010-9402-1",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "25883647",
+      "title": "Profiling of somatic mutations in phaeochromocytoma and paraganglioma by targeted next generation sequencing analysis.",
+      "first_author": "Luchetti A",
+      "year": "2015",
+      "journal": "Int J Endocrinol",
+      "doi": "10.1155/2015/138573",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "33362715",
+      "title": "Genetic and Clinical Profiles of Pheochromocytoma and Paraganglioma: A Single Center Study.",
+      "first_author": "Ma X",
+      "year": "2020",
+      "journal": "Front Endocrinol (Lausanne)",
+      "doi": "10.3389/fendo.2020.574662",
+      "pubtype": [
+        "Clinical Trial",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31624249",
+      "title": "The tumor suppressor TMEM127 regulates insulin sensitivity in a tissue-specific manner.",
+      "first_author": "Srikantan S",
+      "year": "2019",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-019-12661-0",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "36013579",
+      "title": "Novel Germline PHD2 Variant in a Metastatic Pheochromocytoma and Chronic Myeloid Leukemia, but in the Absence of Polycythemia.",
+      "first_author": "Provenzano A",
+      "year": "2022",
+      "journal": "Medicina (Kaunas)",
+      "doi": "10.3390/medicina58081113",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "41646405",
+      "title": "Identifying TMEM127-deficient pheochromocytomas/paragangliomas via RET overexpression by immunohistochemistry.",
+      "first_author": "Estrada-Zuniga C",
+      "year": "2026",
+      "journal": "Res Sq",
+      "doi": "10.21203/rs.3.rs-8553860/v2",
+      "pubtype": [
+        "Journal Article",
+        "Preprint"
+      ]
+    },
+    {
+      "pmid": "22328163",
+      "title": "An update on the genetics of paraganglioma, pheochromocytoma, and associated hereditary syndromes.",
+      "first_author": "Gimenez-Roqueplo AP",
+      "year": "2012",
+      "journal": "Horm Metab Res",
+      "doi": "10.1055/s-0031-1301302",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    }
+  ]
+}

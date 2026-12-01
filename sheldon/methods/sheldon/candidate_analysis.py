@@ -323,7 +323,7 @@ async def batch(run: Run, hs: list[Hypothesis]) -> Usage:
                                 previous=previous[root]))
         step = Step(
             "candidate_analysis_batch",
-            dict(run.base_context(), iteration=i, max_iterations=cap, hypotheses=entries,
+            dict(run.base_context("candidate_analysis"), iteration=i, max_iterations=cap, hypotheses=entries,
                  o_regions=s.render_regions("o"), o_space=s.o_space, split=exploit_split(run)),
             schema, tool, f"candidate_analysis.batch.{i}", steps=per_claim * len(going),
         )
@@ -394,7 +394,7 @@ async def one(run: Run, h: Hypothesis) -> Usage:
         base, base_from = _base(run, current, previous)
         step = Step(
             "candidate_analysis",
-            dict(run.base_context(), scored=scored, evaluator=run.objective(), iteration=i,
+            dict(run.base_context("candidate_analysis"), scored=scored, evaluator=run.objective(), iteration=i,
                  max_iterations=cap, artifact_path=target, base_artifact=base, repair=repair,
                  hypothesis_id=current.id, hypothesis=s.render_hypothesis(current),
                  base_from=base_from, o_regions=s.render_regions("o"), o_space=s.o_space, previous=previous,

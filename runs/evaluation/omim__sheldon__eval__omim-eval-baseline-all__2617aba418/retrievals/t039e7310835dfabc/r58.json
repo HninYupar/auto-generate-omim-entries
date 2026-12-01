@@ -1,0 +1,27 @@
+{
+  "id": "r58",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "TMEM127[tiab] AND frameshift[tiab] AND pheochromocytoma[tiab]",
+    "max_results": 20,
+    "sort": "relevance"
+  },
+  "summary": "1 PubMed hits for 'TMEM127[tiab] AND frameshift[tiab] AND pheochromocytoma[tiab]'; showing 1 (PubMed read it as: \"TMEM127\"[Title/Abstract] AND \"frameshift\"[Title/Abstract] AND \"pheochromocytoma\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "38796761",
+      "title": "[Neurofibromatosis type 1 associated with pheochromocytoma: a case report with a brief review of the literature].",
+      "first_author": "Lugovskaya AY",
+      "year": "2023",
+      "journal": "Probl Endokrinol (Mosk)",
+      "doi": "10.14341/probl13345",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports",
+        "Review",
+        "English Abstract"
+      ]
+    }
+  ]
+}

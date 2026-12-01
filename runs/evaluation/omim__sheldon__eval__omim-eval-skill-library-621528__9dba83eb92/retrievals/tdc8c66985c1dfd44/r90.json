@@ -1,0 +1,78 @@
+{
+  "id": "r90",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "41612845",
+      "42938328"
+    ]
+  },
+  "summary": "fetched 2 of 2 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "41612845",
+      "title": "Meier-Gorlin syndrome due to a recurrent DONSON variant in a Turkish family: first report of thumb aplasia and long-term growth data.",
+      "authors": [
+        "Sezer A",
+        "Yal\u00e7\u0131n FZ",
+        "Kolk\u0131ran A",
+        "\u00c7etinkaya S"
+      ],
+      "year": "2026",
+      "journal": "Journal of pediatric endocrinology & metabolism : JPEM",
+      "doi": "10.1515/jpem-2025-0470",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "mesh": [
+        "Humans",
+        "Male",
+        "Congenital Microtia",
+        "Child",
+        "Female",
+        "Dwarfism",
+        "Micrognathism",
+        "Patella",
+        "Thumb",
+        "Turkey",
+        "Prognosis",
+        "Pedigree",
+        "Growth Disorders",
+        "Mutation",
+        "Follow-Up Studies",
+        "Phenotype"
+      ],
+      "abstract": "OBJECTIVES: Meier-Gorlin syndrome (MGORS) is a rare primordial dwarfism characterized by microtia, patellar hypoplasia/aplasia, and short stature. Additional features may include skeletal, respiratory, urogenital, and endocrine abnormalities. 13 genes have been implicated, with DONSON, essential for replication fork stability and intra-S phase checkpoint activation, being the most recently identified. Only six patients with DONSON-related MGORS have been reported. This study expands the phenotype by presenting long-term follow-up and prenatal data in two affected siblings.\nCASE PRESENTATION: The index patient, a 10-year-old male, had short stature, microcephaly, microtia, craniofacial features, hearing loss, patellar aplasia, and genitourinary anomalies. Despite an early growth delay, his height progressively improved without intervention. Whole-exome sequencing revealed a homozygous pathogenic c.631C>T p.(Arg211Cys) variant in DONSON (NM_017613.3). Following genetic counseling, the family declined prenatal testing in a subsequent pregnancy complicated by intrauterine growth restriction. The newborn female sibling carried the same variant and displayed DONSON-related MGORS features, including the first reported case of thumb aplasia. Additional findings in the family included renal hypoplasia, 2-4 toe syndactyly, and hypospadias.\nCONCLUSIONS: This is the third report of DONSON c.631C>T p.(Arg211Cys) in Turkish patients. While the recurrence in the same population suggests a founder effect, haplotype-based analysis is required. Thumb aplasia expands the known phenotype of DONSON-related MGORS, and the observed moderate course of growth retardation offers prognostic value. These findings highlight the importance of including DONSON in MGORS gene panels, considering population-specific variants, and systematically documenting rare phenotypic features to improve diagnosis, follow-up, and genetic counseling."
+    },
+    {
+      "pmid": "42938328",
+      "title": "DONSON-Associated MISSLA with Co-Occurring p.Arg442Ter and p.Lys489Thr Variants: Longitudinal Clinical and Genomic Characterization.",
+      "authors": [
+        "Gonz\u00e1lez-Andrade F"
+      ],
+      "year": "2026",
+      "journal": "Genes",
+      "doi": "10.3390/genes17101211",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ],
+      "mesh": [
+        "Humans",
+        "Infant",
+        "Dwarfism",
+        "Exome Sequencing",
+        "Fetal Growth Retardation",
+        "Limb Deformities, Congenital",
+        "Longitudinal Studies",
+        "Microcephaly",
+        "Nonsense Mediated mRNA Decay",
+        "Phenotype",
+        "Retrospective Studies"
+      ],
+      "abstract": "Background: Microcephaly, short stature, and limb abnormalities syndrome (MISSLA) is an ultra-rare developmental disorder associated with biallelic DONSON variation and characterized by prenatal-onset growth restriction, congenital microcephaly, variable skeletal abnormalities, and neurodevelopmental impairment. We describe the longitudinal clinical and genomic features of an Ecuadorian child with a phenotype highly compatible with DONSON-associated MISSLA. Methods: This retrospective longitudinal case report included clinical information from the prenatal period through February 2026. Serial anthropometric, neurodevelopmental, nutritional, skeletal, and neuroimaging findings were reviewed. Clinical whole-exome sequencing with mitochondrial DNA analysis was performed during infancy. DONSON variants were evaluated using current transcript nomenclature, population and clinical databases, and published variant-specific evidence. Because patient-derived RNA was unavailable, the predicted susceptibility of NM_017613.4:c.1324C>T (p.Arg442Ter) to nonsense-mediated mRNA decay (NMD) was assessed using NMDetective-B. Results: The proband had severe prenatal growth restriction and congenital microcephaly, followed by persistent profound short stature, marked postnatal weight impairment, feeding difficulties, developmental delay with continued acquisition of motor and language abilities, and relatively mild skeletal involvement. At 7 years and 4 months, weight was 10.3 kg (Z = -8.02) and height was 91.5 cm (Z = -5.00). Whole-exome sequencing identified heterozygous DONSON c.1324C>T (p.Arg442Ter) and c.1466A>C (p.Lys489Thr), together with c.82A>C (p.Ser28Arg). The recurrent intronic c.786-33A>G variant was not detected, although limited coverage precluded definitive exclusion. Parental segregation data were unavailable, and compound heterozygosity was therefore not established. NMDetective-B yielded a score of 0.65, predicting that p.Arg442Ter is susceptible to NMD. Conclusions: This case extends the longitudinal phenotypic characterization of DONSON-associated MISSLA and documents a distinct co-occurring variant configuration. The NMD result provides a testable transcript-level hypothesis for p.Arg442Ter, but the absence of parental phasing and patient-derived RNA or protein studies precludes definitive assignment of a patient-specific molecular mechanism."
+    }
+  ]
+}

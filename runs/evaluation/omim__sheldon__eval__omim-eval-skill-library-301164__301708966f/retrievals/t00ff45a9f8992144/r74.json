@@ -1,0 +1,72 @@
+{
+  "id": "r74",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "20673117",
+      "21841761",
+      "24781246"
+    ]
+  },
+  "summary": "fetched 2 of 3 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "20673117",
+      "title": "The South American dung beetle genus Ennearabdus Lansberge (Coleoptera: Scarabaeidae: Scarabaeinae: Eucraniini).",
+      "authors": [
+        "Ocampo FC"
+      ],
+      "year": "2010",
+      "journal": "Journal of insect science (Online)",
+      "doi": "10.1673/031.010.9301",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ],
+      "mesh": [
+        "Animals",
+        "Coleoptera",
+        "Conservation of Natural Resources",
+        "Demography",
+        "Female",
+        "Male",
+        "South America"
+      ],
+      "abstract": "The South American endemic dung beetle genus Ennearabdus Lansberge is revised. Description, diagnosis and illustrations are presented for the only known species of the genus, E. lobocephalus (Harold). A lectotype is designated for Onthophagus lobocephalus Harold, the type species of Ennearabdus. The biology, biogeography, conservation status, and distribution based on the predictive distribution model of E. lobocephalus are also discussed."
+    },
+    {
+      "pmid": "21841761",
+      "title": "Method for novel anti-cancer drug development using tumor explants of surgical specimens.",
+      "authors": [
+        "Joshi K",
+        "Demir H",
+        "Yamada R",
+        "Miyazaki T",
+        "Ray-Chaudhury A",
+        "Nakano I"
+      ],
+      "year": "2011",
+      "journal": "Journal of visualized experiments : JoVE",
+      "doi": "10.3791/2846",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Video-Audio Media"
+      ],
+      "mesh": [
+        "Antineoplastic Agents",
+        "Brain Neoplasms",
+        "Dacarbazine",
+        "Drug Screening Assays, Antitumor",
+        "Flow Cytometry",
+        "Glioblastoma",
+        "Humans",
+        "Injections, Intralesional",
+        "Temozolomide"
+      ],
+      "abstract": "The current therapies for malignant glioma have only palliative effect. For therapeutic development, one hurdle is the discrepancy of efficacy determined by current drug efficacy tests and the efficacy on patients. Thus, novel and reliable methods for evaluating drug efficacy are warranted in pre-clinical phase. In vitro culture of tumor tissues, including cell lines, has substantial phenotypic, genetic, and epigenetic alterations of cancer cells caused by artificial environment of cell culture, which may not reflect the biology of original tumors in situ. Xenograft models with the immunodeficient mice also have limitations, i.e., the lack of immune system and interspecies genetic and epigenetic discrepancies in microenvironment. Here, we demonstrate a novel method using the surgical specimens of malignant glioma as undissociated tumor blocks to evaluate treatment effects. To validate this method, data with the current first-line chemotherapeutic agent, temozolomide (TMZ), are described. We used the freshly-removed surgical specimen of malignant glioma for our experiments. We performed intratumoral injection of TMZ or other drug candidates, followed by incubation and analysis on surgical specimens. Here, we sought to establish a tumor tissue explant method as a platform to determine the efficacy of novel anti-cancer therapies so that we may be able to overcome, at least, some of the current limitations and fill the existing gap between the current experimental data and the efficacy on an actual patient's tumor. This method may have the potential to accelerate identifying novel chemotherapeutic agents for solid cancer treatment."
+    }
+  ]
+}

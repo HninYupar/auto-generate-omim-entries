@@ -1,0 +1,78 @@
+{
+  "id": "r55",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "33534821",
+      "33500567"
+    ]
+  },
+  "summary": "fetched 2 of 2 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "33534821",
+      "title": "Biallelic loss-of-function in NRAP is a cause of recessive dilated cardiomyopathy.",
+      "authors": [
+        "Koskenvuo JW",
+        "Saarinen I",
+        "Ahonen S",
+        "Tommiska J",
+        "Weckstr\u00f6m S",
+        "Sepp\u00e4l\u00e4 EH",
+        "et al."
+      ],
+      "year": "2021",
+      "journal": "PloS one",
+      "doi": "10.1371/journal.pone.0245681",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Adult",
+        "Cardiomyopathy, Dilated",
+        "Child, Preschool",
+        "Female",
+        "Genetic Testing",
+        "Humans",
+        "Loss of Function Mutation",
+        "Male",
+        "Middle Aged",
+        "Muscle Proteins",
+        "Retrospective Studies",
+        "Young Adult"
+      ],
+      "abstract": "BACKGROUND: Familial dilated cardiomyopathy (DCM) is typically a monogenic disorder with dominant inheritance. Although over 40 genes have been linked to DCM, more than half of the patients undergoing comprehensive genetic testing are left without molecular diagnosis. Recently, biallelic protein-truncating variants (PTVs) in the nebulin-related anchoring protein gene (NRAP) were identified in a few patients with sporadic DCM.\nMETHODS AND RESULTS: We determined the frequency of rare NRAP variants in a cohort of DCM patients and control patients to further evaluate role of this gene in cardiomyopathies. A retrospective analysis of our internal variant database consisting of 31,639 individuals who underwent genetic testing (either panel or direct exome sequencing) was performed. The DCM group included 577 patients with either a confirmed or suspected DCM diagnosis. A control cohort of 31,062 individuals, including 25,912 individuals with non-cardiac (control group) and 5,150 with non-DCM cardiac indications (Non-DCM cardiac group). Biallelic (n = 6) or two (n = 5) NRAP variants (two PTVs or PTV+missense) were identified in 11 unrelated probands with DCM (1.9%) but none of the controls. None of the 11 probands had an alternative molecular diagnosis. Family member testing supports co-segregation. Biallelic or potentially biallelic NRAP variants were enriched in DCM vs. controls (OR 1052, p<0.0001). Based on the frequency of NRAP PTVs in the gnomAD reference population, and predicting full penetrance, biallelic NRAP variants could explain 0.25%-2.46% of all DCM cases.\nCONCLUSION: Loss-of-function in NRAP is a cause for autosomal recessive dilated cardiomyopathy, supporting its inclusion in comprehensive genetic testing."
+    },
+    {
+      "pmid": "33500567",
+      "title": "Systematic large-scale assessment of the genetic architecture of left ventricular noncompaction reveals diverse etiologies.",
+      "authors": [
+        "Mazzarotto F",
+        "Hawley MH",
+        "Beltrami M",
+        "Beekman L",
+        "de Marvao A",
+        "McGurk KA",
+        "et al."
+      ],
+      "year": "2021",
+      "journal": "Genetics in medicine : official journal of the American College of Medical Genetics",
+      "doi": "10.1038/s41436-020-01049-x",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh": [
+        "Cardiomyopathies",
+        "Cardiomyopathy, Dilated",
+        "Cardiomyopathy, Hypertrophic",
+        "Genetic Testing",
+        "Heart Defects, Congenital",
+        "Humans"
+      ],
+      "abstract": "PURPOSE: To characterize the genetic architecture of left ventricular noncompaction (LVNC) and investigate the extent to which it may represent a distinct pathology or a secondary phenotype associated with other cardiac diseases.\nMETHODS: We performed rare variant association analysis with 840 LVNC cases and 125,748 gnomAD population controls, and compared results to similar analyses on dilated cardiomyopathy (DCM) and hypertrophic cardiomyopathy (HCM).\nRESULTS: We observed substantial genetic overlap indicating that LVNC often represents a phenotypic variation of DCM or HCM. In contrast, truncating variants in MYH7, ACTN2, and PRDM16 were uniquely associated with LVNC and may reflect a distinct LVNC etiology. In particular, MYH7 truncating variants (MYH7tv), generally considered nonpathogenic for cardiomyopathies, were 20-fold enriched in LVNC cases over controls. MYH7tv heterozygotes identified in the UK Biobank and healthy volunteer cohorts also displayed significantly greater noncompaction compared with matched controls. RYR2 exon deletions and HCN4 transmembrane variants were also enriched in LVNC, supporting prior reports of association with arrhythmogenic LVNC phenotypes.\nCONCLUSION: LVNC is characterized by substantial genetic overlap with DCM/HCM but is also associated with distinct noncompaction and arrhythmia etiologies. These results will enable enhanced application of LVNC genetic testing and help to distinguish pathological from physiological noncompaction."
+    }
+  ]
+}

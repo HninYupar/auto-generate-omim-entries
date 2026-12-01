@@ -1,0 +1,135 @@
+{
+  "id": "r15",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "((DST[gene] OR DST[tiab] OR dystonin[tiab]) AND (biallelic[tiab] OR homozygous[tiab] OR \"compound heterozygous\"[tiab]) AND (fetal[tiab] OR congenital[tiab] OR lethal[tiab] OR contracture*[tiab]))",
+    "max_results": 30,
+    "sort": "relevance"
+  },
+  "summary": "10 PubMed hits for '((DST[gene] OR DST[tiab] OR dystonin[tiab]) AND (biallelic[tiab] OR homozygous[tiab] OR \"compound heterozygous\"[tiab]) AND (fetal[tiab] OR congenital[tiab] OR lethal[tiab] OR contracture*[tiab]))'; showing 10 (PubMed read it as: (\"j diabetes sci technol\"[Journal] OR \"j bras doencas sex transm\"[Journal] OR \"DST\"[All Fields] OR \"DST\"[Title/Abstract] OR \"dystonin\"[Title/Abstract]) AND (\"biallelic\"[Title/Abstract] OR \"homozygous\"[Title/Abstract] OR \"compound heterozygous\"[Title/Abstract]) AND (\"fetal\"[Title/Abstract] OR \"congenital\"[Title/Abstract] OR \"lethal\"[Title/Abstract] OR \"contracture*\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "35263888",
+      "title": "Hereditary Sensory and Autonomic Neuropathy: A Case Series of Six Children.",
+      "first_author": "Suthar R",
+      "year": "2022",
+      "journal": "Neurol India",
+      "doi": "10.4103/0028-3886.338691",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26043942",
+      "title": "Disruption in the autophagic process underlies the sensory neuropathy in dystonia musculorum mice.",
+      "first_author": "Ferrier A",
+      "year": "2015",
+      "journal": "Autophagy",
+      "doi": "10.1080/15548627.2015.1052207",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "22665972",
+      "title": "A nonsense mutation in S-antigen (p.Glu306*) causes Oguchi disease.",
+      "first_author": "Waheed NK",
+      "year": "2012",
+      "journal": "Mol Vis",
+      "doi": "",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37431644",
+      "title": "DST variants are responsible for neurogenic arthrogryposis multiplex congenita enlarging the spectrum of type VI hereditary sensory autonomic neuropathy.",
+      "first_author": "Capri Y",
+      "year": "2023",
+      "journal": "Clin Genet",
+      "doi": "10.1111/cge.14397",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "40497796",
+      "title": "Deciphering DST-associated disorders: biallelic variants affecting DST-b cause a congenital myopathy.",
+      "first_author": "Jacob M",
+      "year": "2026",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awaf227",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24381311",
+      "title": "Transgenic expression of neuronal dystonin isoform 2 partially rescues the disease phenotype of the dystonia musculorum mouse model of hereditary sensory autonomic neuropathy VI.",
+      "first_author": "Ferrier A",
+      "year": "2014",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/ddt663",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31755234",
+      "title": "Biallelic variants p.Arg1133Cys and p.Arg1379Cys in COL2A1: Further delineation of phenotypic spectrum of recessive Type 2 collagenopathies.",
+      "first_author": "Girisha KM",
+      "year": "2020",
+      "journal": "Am J Med Genet A",
+      "doi": "10.1002/ajmg.a.61414",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "31965066",
+      "title": "A newly recognized multiple malformation syndrome with caudal regression associated with a biallelic c.402G>A variant in TBX4.",
+      "first_author": "Ranganath P",
+      "year": "2020",
+      "journal": "Eur J Hum Genet",
+      "doi": "10.1038/s41431-020-0572-5",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "11912005",
+      "title": "A novel homozygous point mutation in the COL17A1 gene in a Chinese family with generalized atrophic benign epidermolysis bullosa.",
+      "first_author": "Wu Y",
+      "year": "2002",
+      "journal": "J Dermatol Sci",
+      "doi": "10.1016/s0923-1811(01)00163-3",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "9640376",
+      "title": "Prognostic implications of determining 180 kDa bullous pemphigoid antigen (BPAG2) gene/protein pathology in neonatal junctional epidermolysis bullosa.",
+      "first_author": "Mellerio JE",
+      "year": "1998",
+      "journal": "Br J Dermatol",
+      "doi": "10.1046/j.1365-2133.1998.02182.x",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "r60",
+  "tool": "pubmed_fetch",
+  "arguments": {
+    "pmids": [
+      "20074521",
+      "21449832"
+    ]
+  },
+  "summary": "fetched 2 of 2 PMIDs",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "20074521",
+      "title": "Human TUBB3 mutations perturb microtubule dynamics, kinesin interactions, and axon guidance.",
+      "authors": [
+        "Tischfield MA",
+        "Baris HN",
+        "Wu C",
+        "Rudolph G",
+        "Van Maldergem L",
+        "He W",
+        "et al."
+      ],
+      "year": "2010",
+      "journal": "Cell",
+      "doi": "10.1016/j.cell.2009.12.011",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ],
+      "mesh": [
+        "Amino Acid Sequence",
+        "Animals",
+        "Axons",
+        "Brain",
+        "Cell Survival",
+        "Child",
+        "Developmental Disabilities",
+        "Female",
+        "Humans",
+        "Kinesins",
+        "Male",
+        "Mice",
+        "Mice, Inbred C57BL",
+        "Microtubules",
+        "Models, Molecular",
+        "Molecular Sequence Data",
+        "Mutation, Missense",
+        "Protein Transport",
+        "Tubulin"
+      ],
+      "abstract": "We report that eight heterozygous missense mutations in TUBB3, encoding the neuron-specific beta-tubulin isotype III, result in a spectrum of human nervous system disorders that we now call the TUBB3 syndromes. Each mutation causes the ocular motility disorder CFEOM3, whereas some also result in intellectual and behavioral impairments, facial paralysis, and/or later-onset axonal sensorimotor polyneuropathy. Neuroimaging reveals a spectrum of abnormalities including hypoplasia of oculomotor nerves and dysgenesis of the corpus callosum, anterior commissure, and corticospinal tracts. A knock-in disease mouse model reveals axon guidance defects without evidence of cortical cell migration abnormalities. We show that the disease-associated mutations can impair tubulin heterodimer formation in vitro, although folded mutant heterodimers can still polymerize into microtubules. Modeling each mutation in yeast tubulin demonstrates that all alter dynamic instability whereas a subset disrupts the interaction of microtubules with kinesin motors. These findings demonstrate that normal TUBB3 is required for axon guidance and maintenance in mammals."
+    },
+    {
+      "pmid": "21449832",
+      "title": "The optic nerve head in congenital fibrosis of the extraocular muscles.",
+      "authors": [
+        "Khan AO",
+        "Shinwari J",
+        "Omar A",
+        "Khalil D",
+        "Al-Anazi M",
+        "Al-Amri A",
+        "et al."
+      ],
+      "year": "2011",
+      "journal": "Ophthalmic genetics",
+      "doi": "10.3109/13816810.2011.567318",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "mesh": [
+        "Adolescent",
+        "Child",
+        "Child, Preschool",
+        "Consanguinity",
+        "Female",
+        "Fibrosis",
+        "Humans",
+        "Kinesins",
+        "Male",
+        "Mutation",
+        "Oculomotor Muscles",
+        "Optic Disk",
+        "Optic Nerve Diseases",
+        "Strabismus",
+        "Young Adult"
+      ],
+      "abstract": "OBJECTIVE: Optic nerve head abnormalities have been reported in some patients with congenital fibrosis of the extraocular muscles (CFEOM). This study prospectively assesses optic nerve head appearance in a consecutive CFEOM cohort.\nMETHODS: All patients with CFEOM referred between 2006 and 2010 and who were mature enough to cooperate with fundus photography were included. Fundus photographs were reviewed with attention to optic nerve head features (eg, cupping >0.6, asymmetric cupping >0.3, optic nerve hypoplasia). Interested participants had CFEOM candidate gene analysis (KIF21A, TUBB3, PHOX2A) for genetic counseling purposes.\nRESULTS: Ten CFEOM patients (five CFEOM1, five CFEOM3, age range 5-23 years) from eight families (all consanguineous but one) participated. All 10 patients had notable disc excavation (5) or optic nerve hypoplasia (5). CFEOM candidate gene analysis was performed in all patients and revealed a heterozygous p.R954W KIF21A mutation only in the patient who was not from a consanguineous family.\nCONCLUSIONS: Our observations suggest the optic nerve head can be affected by the orbital dysinnervation that occurs in CFEOM. Because careful clinical optic nerve head assessment is difficult in young patients with CFEOM and associated large angle incomitant strabismus, optic nerve head abnormalities may be under-diagnosed. The absence of mutations in known CFEOM genes in our cohort of consanguineous families suggests further genetic heterogeneity of this group of conditions."
+    }
+  ]
+}

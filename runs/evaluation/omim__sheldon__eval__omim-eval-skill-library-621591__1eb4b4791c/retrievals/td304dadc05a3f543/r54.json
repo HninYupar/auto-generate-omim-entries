@@ -1,0 +1,47 @@
+{
+  "id": "r54",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(DADAND[tiab] OR \"Damseh-Danson\"[tiab] OR \"SNX27-related neurodevelopmental\"[tiab])",
+    "max_results": 20,
+    "sort": "date"
+  },
+  "summary": "3 PubMed hits for '(DADAND[tiab] OR \"Damseh-Danson\"[tiab] OR \"SNX27-related neurodevelopmental\"[tiab])'; showing 3 (PubMed read it as: \"DADAND\"[Title/Abstract])",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "38084542",
+      "title": "Histopathological changes in lungs of patients with fatal COVID 19 infection: A series of 15 cases.",
+      "first_author": "Medhi P",
+      "year": "2023",
+      "journal": "Indian J Pathol Microbiol",
+      "doi": "10.4103/ijpm.ijpm_866_21",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "30989985",
+      "title": "[Analysis of lipophilic components of Salvia miltiorrhiza roots and S. yunnanensis roots by UPLC and LC-MS/MS].",
+      "first_author": "Zhang LG",
+      "year": "2019",
+      "journal": "Zhongguo Zhong Yao Za Zhi",
+      "doi": "10.19540/j.cnki.cjcmm.20181226.020",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32797853",
+      "title": "A green - high throughput -extraction method based on hydrophobic natural deep eutectic solvent for the determination of emerging contaminants in water by high performance liquid chromatography - diode array detection.",
+      "first_author": "Morelli DC",
+      "year": "2020",
+      "journal": "J Chromatogr A",
+      "doi": "10.1016/j.chroma.2020.461377",
+      "pubtype": [
+        "Journal Article"
+      ]
+    }
+  ]
+}

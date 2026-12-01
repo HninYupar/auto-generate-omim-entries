@@ -15,6 +15,24 @@ class PlanOut(BaseModel):
     requirements: list[str] = Field(default_factory=list, description="What the answer must contain, one line each")
 
 
+def _stage_field(stage: str) -> Any:
+    return Field(default_factory=list,
+                 description=f"Skills to use in the {stage} stage, names exactly as listed; [] for none")
+
+
+class SkillPlanOut(BaseModel):
+    """`skills_mode: select`: the skills each stage will use, chosen from the
+    library. One field per stage in `sheldon.core.skills.STAGES`."""
+
+    explore: list[str] = _stage_field("explore")
+    select: list[str] = _stage_field("select")
+    candidate_analysis: list[str] = _stage_field("candidate_analysis")
+    comparative_analysis: list[str] = _stage_field("comparative_analysis")
+    exploit: list[str] = _stage_field("exploit")
+    finalize: list[str] = _stage_field("finalize")
+    reason: str = Field(default="", description="Two or three sentences on why these skills for these stages")
+
+
 class RegionDraft(BaseModel):
     axis: str = Field(default="", description="The dimension this region splits along")
     name: str = Field(default="", description="Short unique name")

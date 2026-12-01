@@ -20,9 +20,12 @@ Python sandbox and no OMIM access -- the answer key is OMIM's own list, so a
 tool that can read omim.org would let the solver copy it. For the same reason,
 run with `-p probes=[]` so the generic `run_shell` probe is not offered either.
 
-`benchmark_opts.prompt`: `full` (default) states the task with search advice
-(other names, subtypes, functional studies, a re-scan before answering);
-`baseline` gives the disease and asks only for relevant papers.
+`benchmark_opts.prompt`: `minimal` (default) gives the disease and asks for the
+papers that report patients or establish its genetic cause, with no search
+advice -- the prompt every run in runs/important_runs used, and the one all
+runs from here on use; `full` adds search advice (other names, subtypes,
+functional studies, a re-scan before answering); `baseline` asks only for
+"relevant papers".
 
 Set NCBI_API_KEY (free) to raise PubMed's rate limit from 3 to 10 requests/s.
 """
@@ -397,9 +400,22 @@ class Omim(Benchmark):
         gene = _field(inp, "gene", "gene_hint")
         if self.opts.get("gene_hint") and gene:
             lines.append(f"Gene: {gene}")
-        style = str(self.opts.get("prompt", "full"))
-        if style not in ("full", "baseline"):
-            raise ValueError(f"benchmark_opts.prompt must be 'full' or 'baseline', not {style!r}")
+        style = str(self.opts.get("prompt", "minimal"))
+        if style not in ("minimal", "full", "baseline"):
+            raise ValueError(
+                f"benchmark_opts.prompt must be 'minimal', 'full' or 'baseline', not {style!r}"
+            )
+        if style == "minimal":
+            # The prompt for every run from here on, training and evaluation,
+            # and the one the five runs in runs/important_runs used: what counts
+            # (patients, or the genetic cause) and nothing about how to search.
+            # Search advice is what the skills add, so it stays out of here.
+            lines += [
+                "",
+                "Find the papers that report patients with this disease or establish its genetic "
+                "cause. Use PubMed; do not consult OMIM.",
+            ]
+            return "\n".join(lines)
         if style == "baseline":
             # The baseline: the disease and a request for relevant papers, with
             # no definition of what counts and no search advice. The only rule

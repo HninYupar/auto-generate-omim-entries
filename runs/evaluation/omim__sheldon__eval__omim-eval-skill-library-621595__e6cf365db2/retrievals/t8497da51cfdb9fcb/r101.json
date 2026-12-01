@@ -1,0 +1,60 @@
+{
+  "id": "r101",
+  "tool": "pubmed_search",
+  "arguments": {
+    "query": "(\"NRAP\"[tiab] OR \"nebulin-related anchoring protein\"[tiab]) AND (\"left ventricular noncompaction\"[tiab] OR LVNC[tiab] OR hypertrophic[tiab] OR restrictive[tiab])",
+    "max_results": 30,
+    "sort": "date"
+  },
+  "summary": "4 PubMed hits for '(\"NRAP\"[tiab] OR \"nebulin-related anchoring protein\"[tiab]) AND (\"left ventricular noncompaction\"[tiab] OR LVNC[tiab] OR hypertrophic[tiab] OR restrictive[tiab])'; showing 4 (PubMed read it as: (\"NRAP\"[Title/Abstract] OR \"nebulin-related anchoring protein\"[Title/Abstract]) AND (\"left ventricular noncompaction\"[Title/Abstract] OR \"LVNC\"[Title/Abstract] OR \"hypertrophic\"[Title/Abstract] OR \"restrictive\"[Title/Abstract]))",
+  "ok": true,
+  "evidence": [
+    {
+      "pmid": "36815016",
+      "title": "A novel loss-of-function mutation in NRAP is associated with left ventricular non-compaction cardiomyopathy.",
+      "first_author": "Zhang Z",
+      "year": "2023",
+      "journal": "Front Cardiovasc Med",
+      "doi": "10.3389/fcvm.2023.1097957",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "36672924",
+      "title": "Genetic Insights from Consanguineous Cardiomyopathy Families.",
+      "first_author": "Maurer C",
+      "year": "2023",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes14010182",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "41465143",
+      "title": "Common Ancestry from Southern Italy: Two Families with Dilated Cardiomyopathy Share the Same Homozygous Loss-of-Function Variant in NRAP.",
+      "first_author": "Onore ME",
+      "year": "2025",
+      "journal": "Genes (Basel)",
+      "doi": "10.3390/genes16121470",
+      "pubtype": [
+        "Journal Article",
+        "Case Reports"
+      ]
+    },
+    {
+      "pmid": "15205937",
+      "title": "Decreased interactions of mutant muscle LIM protein (MLP) with N-RAP and alpha-actinin and their implication for hypertrophic cardiomyopathy.",
+      "first_author": "Gehmlich K",
+      "year": "2004",
+      "journal": "Cell Tissue Res",
+      "doi": "10.1007/s00441-004-0873-y",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ]
+}
