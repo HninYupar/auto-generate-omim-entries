@@ -6,6 +6,7 @@
     sheldon run -b arc-agi-1 -m sheldon,direct -n 20
     sheldon report                   the table
     sheldon failures <run_id>        the worst tasks, with trace paths
+    sheldon judge <run>              LLM judge: keep the retrieved papers that are relevant (OMIM)
 """
 
 from __future__ import annotations
@@ -423,6 +424,57 @@ def cmd_failures(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_judge(args: argparse.Namespace) -> int:
+    from sheldon import judge as judge_mod  # noqa: PLC0415
+    from sheldon.core.cache import DiskCache  # noqa: PLC0415
+    from sheldon.core.llm import DEFAULT_MODEL, LLM  # noqa: PLC0415
+
+    try:
+        run = judge_mod.resolve_run(args.run)
+    except FileNotFoundError as e:
+        print(e, file=sys.stderr)
+        return 2
+    llm = LLM(
+        provider=args.provider or "auto",
+        model=args.model or DEFAULT_MODEL,
+        effort=args.effort or "default",
+        thinking=False,
+        cache=DiskCache(enabled=not args.no_cache),
+        concurrency=args.jobs,
+    )
+
+    async def go() -> dict[str, Any]:
+        try:
+            return await judge_mod.judge_run(
+                run,
+                llm,
+                tasks=_split_list(args.tasks) or None,
+                batch_size=args.batch_size,
+                fetcher=None if args.no_fetch else judge_mod.fetch_records,
+                records_cache=None if args.no_fetch else judge_mod.default_records_cache(),
+                limit_papers=args.limit_papers,
+                tag=args.tag,
+                dry_run=args.dry_run,
+            )
+        finally:
+            await llm.aclose()
+
+    try:
+        summary = asyncio.run(go())
+    except (FileNotFoundError, ValueError) as e:
+        print(e, file=sys.stderr)
+        return 2
+    if args.dry_run:
+        return 0
+    o = summary["overall"]
+    print(
+        f"kept {o['n_relevant']} of {o['n_retrieved']} retrieved papers over {o['n_tasks']} diseases; "
+        f"{o['relevant_not_in_omim']} kept papers are not in the OMIM lists; "
+        f"{o['n_unjudged']} unjudged  ${summary['usage']['cost_usd']:.2f}"
+    )
+    return 1 if o["n_unjudged"] else 0
+
+
 # -- parser ---------------------------------------------------------------
 
 
@@ -517,6 +569,23 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("run_id")
     s.add_argument("-n", "--limit", type=int, default=10)
     s.set_defaults(fn=cmd_failures)
+
+    s = sub.add_parser("judge", help="LLM judge: keep the retrieved papers relevant to each OMIM entry")
+    s.add_argument("run", help="a run directory, or a run id under runs/")
+    s.add_argument("--task", default=None, dest="tasks", metavar="MIM[,MIM...]",
+                   help="judge only these diseases (default: every task in the run)")
+    s.add_argument("--model", default=None, help="the judge model (default: the repo default)")
+    s.add_argument("--provider", default=None, choices=["auto", "anthropic", "openai"])
+    s.add_argument("--effort", default=None, choices=["default", "low", "medium", "high", "xhigh", "max"])
+    s.add_argument("--batch-size", type=int, default=10, help="papers per model call (default 10)")
+    s.add_argument("-j", "--jobs", type=int, default=8, help="concurrent model calls")
+    s.add_argument("--no-fetch", action="store_true",
+                   help="do not fetch abstracts from PubMed; judge on what the run already holds")
+    s.add_argument("--limit-papers", type=int, default=None, help="judge only the first N papers per task")
+    s.add_argument("--tag", default=None, help="output folder name under <run>/judge/ (default: the model)")
+    s.add_argument("--no-cache", action="store_true")
+    s.add_argument("--dry-run", action="store_true", help="count papers and estimate cost; call no model")
+    s.set_defaults(fn=cmd_judge)
 
     return p
 
