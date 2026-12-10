@@ -42,6 +42,7 @@ logs/
 # local notes and archived skill versions, kept out of the repo
 docs/
 
-# SLIDERS: its own git repo (HninYupar/sliders), its own .env with API keys and a 1 GB
-# environment. Kept here for convenience; never committed to this repo.
-/sliders/
+# SLIDERS is a git submodule (HninYupar/sliders); its .env and environment stay in that repo, ignored there.
+
+# tests stay local
+tests/
