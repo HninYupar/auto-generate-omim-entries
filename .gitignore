@@ -4,6 +4,7 @@ data/*
 !data/.gitkeep
 # our OMIM benchmark (task files + answer key) is source, keep it tracked
 !data/omim/
+data/omim/exclude/
 runs/*
 !runs/.gitkeep
 .cache/
