@@ -22,10 +22,10 @@ Unpaywall asks for an email address: set UNPAYWALL_EMAIL (default: the team's).
 Run on your Mac (it needs internet). Use SLIDERS' environment so PDFs can be
 checked for image-only pages:
 
-    cd ~/Documents/CS224V/final_project/sheldon-omim/sliders
+    cd ~/Documents/CS224V/final_project/auto-generate-omim-entries/sliders
     uv run python ../scripts/build_docs.py 621600
 
-(Plain `python3 scripts/build_docs.py 621600` from sheldon-omim/ also works,
+(Plain `python3 scripts/build_docs.py 621600` from auto-generate-omim-entries/ also works,
 but then image-only PDFs cannot be detected.) Options:
 
     ... build_docs.py 621600              # your PDFs, then PMC, then abstract
@@ -58,7 +58,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from select_papers import selection  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent          # sheldon-omim/
+ROOT = Path(__file__).resolve().parent.parent          # auto-generate-omim-entries/
 SHELDON = ROOT
 OUT_ROOT = ROOT / "data" / "sliders_docs"              # gitignored: full texts and PDFs are not ours to share
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"

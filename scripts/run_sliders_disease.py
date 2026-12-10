@@ -1,14 +1,14 @@
 """Run SLIDERS on one disease's papers with a fixed table design.
 
-SLIDERS lives in sheldon-omim/sliders/ (its own git repo, gitignored here; set
+SLIDERS lives in auto-generate-omim-entries/sliders/ (a git submodule of this repo; set
 SLIDERS_DIR to use a copy elsewhere). Run this from that folder, so SLIDERS' own
 environment and .env are used:
 
-    cd ~/Documents/CS224V/final_project/sheldon-omim/sliders
+    cd ~/Documents/CS224V/final_project/auto-generate-omim-entries/sliders
     uv run python ../scripts/run_sliders_disease.py 621600
     uv run python ../scripts/run_sliders_disease.py 621600 --omim    # the OMIM entry alone, for evaluation
 
-Reads  sheldon-omim/data/sliders_docs/<MIM>/*      (made by scripts/build_docs.py)
+Reads  auto-generate-omim-entries/data/sliders_docs/<MIM>/*      (made by scripts/build_docs.py)
 Writes <judge>/sliders/<MIM>/                      (answer, CSV tables, JSON), next to
        the judge's output for the screening evaluation run, so the extracted findings
        sit with the papers they came from.
@@ -30,7 +30,7 @@ from sliders.run import run_sliders
 
 import os  # noqa: E402
 
-REPO = Path(__file__).resolve().parent.parent                       # sheldon-omim/
+REPO = Path(__file__).resolve().parent.parent                       # auto-generate-omim-entries/
 SLIDERS_DIR = Path(os.environ.get("SLIDERS_DIR", REPO / "sliders"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from select_papers import JUDGE  # noqa: E402

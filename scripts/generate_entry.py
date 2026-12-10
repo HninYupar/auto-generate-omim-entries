@@ -26,7 +26,7 @@ the model, the cost). Nothing from OMIM's own entry or reference list is read.
 
 Run with SHELDON's environment (it uses SHELDON's model client and .env):
 
-    cd ~/Documents/CS224V/final_project/sheldon-omim
+    cd ~/Documents/CS224V/final_project/auto-generate-omim-entries
     .venv/bin/python scripts/generate_entry.py 621600
     .venv/bin/python scripts/generate_entry.py 621600 --dry-run     # show the prompt, call no model
     .venv/bin/python scripts/generate_entry.py 621600 --model gpt-5.4-mini

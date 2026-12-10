@@ -30,7 +30,7 @@ import json
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent          # sheldon-omim/
+REPO = Path(__file__).resolve().parent.parent          # auto-generate-omim-entries/
 EVALUATION = REPO / "data" / "omim" / "evaluation"     # the rare diseases: one <MIM>.json each
 JUDGE = (REPO / "runs/evaluation/screening/omim__sheldon__eval__omim-eval-skill-screening-all__4967b7fcc6"
          / "judge/gpt-5.4-min")
