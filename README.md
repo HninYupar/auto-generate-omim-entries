@@ -4,7 +4,7 @@
 
 ## Abstract
 
-OMIM is a leading reference database for clinicians and scientists who study and treat rare diseases. Its entries are written by hand from the literature, so a newly described disease can go without one for a long time. Our system helps with this by generating OMIM-style entries automatically. Given a disease's name, the system (1) retrieves relevant papers from PubMed with SHELDON, an agentic search method equipped with PubMed tools and general skills; (2) re-screens every paper the agent saw with an LLM judge; (3) extracts atomic claims with supporting quotes using SLIDERS; and (4) writes the entry section by section using only the extracted claims.
+OMIM is a leading reference database for clinicians and scientists who study and treat rare diseases. Its entries are written by hand from the literature, so a newly-described disease can go without one for a long time. Our system helps with this by generating OMIM-style entries automatically. Given a disease's name, the system (1) retrieves relevant papers from PubMed with SHELDON, an agentic search method equipped with PubMed tools and general skills; (2) re-screens every paper the agent saw with an LLM judge; (3) extracts atomic claims with supporting quotes using SLIDERS; and (4) writes the entry section by section using only the extracted claims.
 
 ## Setup
 
