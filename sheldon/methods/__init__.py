@@ -5,7 +5,7 @@ and add one import line below.
 """
 
 from sheldon.core.registry import methods
-from sheldon.methods import direct, sheldon, sheldon_triage  # noqa: F401
+from sheldon.methods import direct, sheldon  # noqa: F401
 from sheldon.methods.base import Method
 
 

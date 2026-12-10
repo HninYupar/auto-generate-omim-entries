@@ -1,5 +1,5 @@
 # Baseline settings. Experiment configs `extends: ../default.yaml` and override.
-benchmark: arc-agi-1
+benchmark: omim
 method: sheldon
 split: eval
 limit: null          # null = the whole split

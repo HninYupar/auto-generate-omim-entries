@@ -27,7 +27,7 @@ _NON_SEMANTIC = {"concurrency", "call_concurrency", "cache", "resume", "run_dir"
 
 @dataclass
 class Config:
-    benchmark: str = "arc-agi-1"
+    benchmark: str = "omim"
     method: str = "sheldon"
     split: str = "eval"
     limit: int | None = None

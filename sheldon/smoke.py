@@ -1,6 +1,6 @@
 """End-to-end offline smoke test.
 
-Builds three synthetic ARC tasks on disk, runs the full `sheldon` loop
+Builds three synthetic grid tasks on disk, runs the full `sheldon` loop
 against a scripted `FakeLLM`, and asserts the pipeline solved them. No API key,
 no network, a few seconds. Run it before every real run -- a wiring bug caught
 here is free, and the same bug caught in a live sweep is not.
@@ -24,8 +24,13 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from sheldon.benchmarks.base import Benchmark
 from sheldon.core.config import Config
 from sheldon.core.llm import FakeLLM
+from sheldon.core.probes import Probe
+from sheldon.core.registry import benchmarks
+from sheldon.core.sandbox import run_transform
+from sheldon.core.types import Falsification, Prediction, RunContext, Score, Task, Verifier
 from sheldon.methods.sheldon.schemas import (
     EXPLORE_NO_HYPOTHESIS_REGIONS,
     SUBMIT_SCHEMAS,
@@ -79,9 +84,124 @@ _PAIRS = [
 ]
 
 
-def write_synthetic_arc(root: Path) -> Path:
+#: The test-only benchmark the smoke runs on: a puzzle is a few input/output
+#: grid pairs and a test input, the answer is the test output grid, and a
+#: candidate is a Python `transform(grid)` run against the pairs. Small enough
+#: to solve offline with a scripted model, and real enough to drive every stage.
+BENCHMARK = "smoke-grid"
+
+Grid = list[list[int]]
+
+
+def _is_grid(obj: Any) -> bool:
+    return (isinstance(obj, list) and bool(obj)
+            and all(isinstance(r, list) and r and all(isinstance(c, int) for c in r) for r in obj))
+
+
+def render_grid(grid: Grid) -> str:
+    return "\n".join("".join(str(c) for c in row) for row in grid)
+
+
+def parse_grid(text: str) -> Grid | None:
+    """A JSON array of arrays in the text, or a run of equal-length digit lines."""
+    for match in re.finditer(r"\[\s*\[.*?\]\s*\]", text, re.DOTALL):
+        try:
+            grid = json.loads(match.group(0))
+        except json.JSONDecodeError:
+            continue
+        if _is_grid(grid):
+            return grid
+    rows = [[int(c) for c in ln.strip()] for ln in text.splitlines() if ln.strip().isdigit()]
+    return rows if rows and len({len(r) for r in rows}) == 1 else None
+
+
+class GridVerifier:
+    """Runs a candidate `transform` against the demonstration pairs."""
+
+    def __init__(self, task: Task, allow_code_exec: bool = True, timeout: float = 10.0) -> None:
+        self.pairs = task.payload["train"]
+        self.allow_code_exec = allow_code_exec
+        self.timeout = timeout
+
+    async def check(self, candidate: Any) -> Falsification:
+        program = candidate.get("program") if isinstance(candidate, dict) else None
+        if not program or not self.allow_code_exec:
+            return Falsification(refuted=False, detail="no executable candidate")
+        inputs = [p["input"] for p in self.pairs]
+        res = run_transform(program, inputs, entry="transform", timeout=self.timeout)
+        if not res.get("ok"):
+            return Falsification(refuted=True, checked=0,
+                                 counterexamples=[{"kind": "program_error", "error": res.get("error", "")}],
+                                 detail=f"program failed to run: {res.get('error', '')}")
+        bad = [{"kind": "mismatch", "pair": r["i"]} for r in res["results"]
+               if not r["ok"] or r["value"] != self.pairs[r["i"]]["output"]]
+        n = len(self.pairs)
+        return Falsification(refuted=bool(bad), counterexamples=bad, checked=n,
+                             detail=f"{n - len(bad)}/{n} demonstration pairs reproduced")
+
+
+@benchmarks.register(BENCHMARK)
+class SmokeGrid(Benchmark):
+    name = BENCHMARK
+    blurb = "synthetic grid puzzles for the offline smoke test"
+    splits = ("train", "eval")
+    answer_kind = "grid"
+    answer_format = (
+        "Give the output grid as rows of digits, one row per line. Or give a "
+        "```python``` block defining `transform(grid) -> grid` and it will be run "
+        "on the test input for you."
+    )
+    executable_candidates = True
+    candidate_contract = (
+        "Python source defining `transform(grid) -> grid`, executed against every "
+        "demonstration pair, so it must run as written with no placeholders"
+    )
+
+    def load(self, split: str = "eval", limit: int | None = None, seed: int = 0) -> list[Task]:
+        d = self.root / {"train": "training"}.get(split, "evaluation")
+        tasks = []
+        for path in sorted(d.glob("*.json")):
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            demos, test = raw["train"], raw["test"][0]
+            parts = ["You are given input/output grid pairs that all follow one hidden rule.", ""]
+            for i, pair in enumerate(demos, 1):
+                parts += [f"## Example {i}", "Input:", render_grid(pair["input"]),
+                          "Output:", render_grid(pair["output"]), ""]
+            parts += ["## Test", "Input:", render_grid(test["input"]), ""]
+            tasks.append(Task(id=path.stem, benchmark=self.name, question="\n".join(parts),
+                              payload={"train": demos, "test_input": test["input"]},
+                              answer=test.get("output"), meta={"file": path.name}))
+        return self.subsample(tasks, limit, seed)
+
+    def parse_answer(self, text: str) -> Any:
+        return parse_grid(text)
+
+    def verifier(self, task: Task) -> Verifier | None:
+        return GridVerifier(task, allow_code_exec=bool(self.opts.get("sandbox", True)))
+
+    def python_context(self, task: Task) -> dict[str, Any]:
+        return {"demos": task.payload["train"], "test_input": task.payload["test_input"]}
+
+    def probes(self, task: Task) -> list[Probe]:
+        return [*super().probes(task), *self.oracle_probes(task)]
+
+    def realize(self, task: Task, candidate: dict[str, Any]) -> Any:
+        program = candidate.get("program") if isinstance(candidate, dict) else None
+        if not program or not self.opts.get("sandbox", True):
+            return None
+        res = run_transform(program, [task.payload["test_input"]], entry="transform", timeout=10.0)
+        first = (res.get("results") or [{}])[0] if res.get("ok") else {}
+        return first["value"] if first.get("ok") and _is_grid(first.get("value")) else None
+
+    async def score(self, task: Task, pred: Prediction, ctx: RunContext) -> Score:
+        answer = (pred.attempts or [pred.answer])[0]
+        return Score(task_id=task.id, score=float(answer == task.answer),
+                     metrics={"parsed": float(_is_grid(answer))})
+
+
+def write_synthetic_tasks(root: Path) -> Path:
     """Three tasks whose rule is 'reverse the row order'."""
-    d = root / "arc-agi-1" / "evaluation"
+    d = root / BENCHMARK / "evaluation"
     d.mkdir(parents=True, exist_ok=True)
     for i in range(3):
         demos = [{"input": a, "output": b} for a, b in _PAIRS[: 3 + (i % 2)]]
@@ -92,7 +212,7 @@ def write_synthetic_arc(root: Path) -> Path:
             "test": [{"input": test_in, "output": test_in[::-1]}],
         }
         (d / f"synthetic_{i}.json").write_text(json.dumps(payload), encoding="utf-8")
-    return root / "arc-agi-1"
+    return root / BENCHMARK
 
 
 _HYP = re.compile(r"^- \[(h\d+)\] (.+?)  \((pending|tested|shelved)", re.M)
@@ -249,13 +369,13 @@ async def run(mode: str = "staged", verbose: bool = False, params: dict[str, Any
     """`params` adds to the method's (an ablation switch, say); `inspect`, if
     given, is called with the runs directory before it is deleted."""
     with tempfile.TemporaryDirectory() as tmp:
-        write_synthetic_arc(Path(tmp))
+        write_synthetic_tasks(Path(tmp))
         cfg = Config(
-            benchmark="arc-agi-1", method="sheldon", split="eval",
+            benchmark=BENCHMARK, method="sheldon", split="eval",
             max_rounds=5, max_calls=None, max_usd=None, concurrency=3,
             cache=False, resume=False, tag=f"smoke-{mode}",
             params={"mode": mode, "max_regions": 2, **(params or {}),
-                    "benchmark_opts": {"root": str(Path(tmp) / "arc-agi-1"), "allow_code_exec": True}},
+                    "benchmark_opts": {"root": str(Path(tmp) / BENCHMARK), "allow_code_exec": True}},
         )
         os.environ["SHELDON_RUNS"] = str(Path(tmp) / "runs")
         try:

@@ -3,7 +3,7 @@
     sheldon ls                       what benchmarks and methods exist
     sheldon check                    what data is missing and how to get it
     sheldon smoke                    full pipeline, offline, ~1s
-    sheldon run -b arc-agi-1 -m sheldon,direct -n 20
+    sheldon run -b omim -m sheldon,direct -n 20
     sheldon report                   the table
     sheldon failures <run_id>        the worst tasks, with trace paths
     sheldon judge <run>              LLM judge: keep the retrieved papers that are relevant (OMIM)

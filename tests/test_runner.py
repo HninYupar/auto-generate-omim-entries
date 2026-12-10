@@ -8,7 +8,6 @@ import json
 import pytest
 
 from sheldon import smoke
-from sheldon.benchmarks.arc_agi import _ArcBase
 from sheldon.core.config import Config
 from sheldon.core.io import opaque_name, read_jsonl
 from sheldon.core.llm import FakeLLM
@@ -17,12 +16,12 @@ from sheldon.runner import run_dir, run_experiment
 
 @pytest.fixture
 def cfg(tmp_path, monkeypatch):
-    smoke.write_synthetic_arc(tmp_path)
+    smoke.write_synthetic_tasks(tmp_path)
     monkeypatch.setenv("SHELDON_RUNS", str(tmp_path / "runs"))
 
     def make(tag: str, **kw) -> Config:
         base = dict(
-            benchmark="arc-agi-1",
+            benchmark=smoke.BENCHMARK,
             method="direct",
             split="eval",
             cache=False,
@@ -32,7 +31,7 @@ def cfg(tmp_path, monkeypatch):
             tag=tag,
             concurrency=1,
             params={
-                "benchmark_opts": {"root": str(tmp_path / "arc-agi-1"), "allow_code_exec": True}
+                "benchmark_opts": {"root": str(tmp_path / smoke.BENCHMARK), "allow_code_exec": True}
             },
         )
         return Config(**{**base, **kw})
@@ -54,7 +53,7 @@ def events(run) -> list[dict]:
 
 async def test_prepare_comes_before_the_tools_and_release_after_scoring(cfg, monkeypatch):
     log: list[tuple[str, str]] = []
-    probes, score = _ArcBase.probes, _ArcBase.score
+    probes, score = smoke.SmokeGrid.probes, smoke.SmokeGrid.score
 
     async def prepare(self, task):
         log.append(("prepare", task.id))
@@ -76,7 +75,7 @@ async def test_prepare_comes_before_the_tools_and_release_after_scoring(cfg, mon
         ("probes", spy_probes),
         ("score", spy_score),
     ):
-        monkeypatch.setattr(_ArcBase, name, fn)
+        monkeypatch.setattr(smoke.SmokeGrid, name, fn)
     c = cfg("order")
     await run_experiment(c, llm=llm())
     ids = [t for kind, t in log if kind == "prepare"]
@@ -88,7 +87,7 @@ async def test_prepare_comes_before_the_tools_and_release_after_scoring(cfg, mon
 
 async def test_a_failed_prepare_is_that_tasks_error_and_not_the_runs(cfg, monkeypatch):
     prepared, released, started, scored = [], [], [], []
-    probes, score = _ArcBase.probes, _ArcBase.score
+    probes, score = smoke.SmokeGrid.probes, smoke.SmokeGrid.score
 
     async def prepare(self, task):
         prepared.append(task.id)
@@ -112,7 +111,7 @@ async def test_a_failed_prepare_is_that_tasks_error_and_not_the_runs(cfg, monkey
         ("probes", spy_probes),
         ("score", spy_score),
     ):
-        monkeypatch.setattr(_ArcBase, name, fn)
+        monkeypatch.setattr(smoke.SmokeGrid, name, fn)
     c = cfg("prepfail")
     await run_experiment(c, llm=llm())
     run = run_dir(c)
@@ -141,8 +140,8 @@ async def test_release_runs_when_scoring_fails_and_its_own_failure_is_only_logge
     async def score(self, task, pred, ctx):
         raise RuntimeError("judge down")
 
-    monkeypatch.setattr(_ArcBase, "release", release)
-    monkeypatch.setattr(_ArcBase, "score", score)
+    monkeypatch.setattr(smoke.SmokeGrid, "release", release)
+    monkeypatch.setattr(smoke.SmokeGrid, "score", score)
     c = cfg("relfail")
     await run_experiment(c, llm=llm())
     run = run_dir(c)
@@ -163,8 +162,8 @@ async def test_what_prepare_brought_up_is_released_when_the_tasks_tools_cannot_b
     def broken_probes(self, task):
         raise RuntimeError("no tools for this task")
 
-    monkeypatch.setattr(_ArcBase, "release", release)
-    monkeypatch.setattr(_ArcBase, "probes", broken_probes)
+    monkeypatch.setattr(smoke.SmokeGrid, "release", release)
+    monkeypatch.setattr(smoke.SmokeGrid, "probes", broken_probes)
     with pytest.raises(RuntimeError, match="no tools for this task"):
         await run_experiment(cfg("buildfail"), llm=llm())
     assert len(released) >= 1

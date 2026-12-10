@@ -4,10 +4,7 @@ Add a benchmark: drop a module in here, decorate the class with
 `@benchmarks.register("name")`, and add one import line below.
 """
 
-from sheldon.benchmarks import (  # noqa: F401
-    arc_agi,
-    omim,
-)
+from sheldon.benchmarks import omim  # noqa: F401
 from sheldon.benchmarks.base import Benchmark
 from sheldon.core.registry import benchmarks
 

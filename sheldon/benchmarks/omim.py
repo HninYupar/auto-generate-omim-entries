@@ -5,7 +5,7 @@ symbol and phenotype MIM number (and, only if `benchmark_opts.gene_hint=true`, t
 and must find the published literature on it. The gold answer is the entry's
 own reference list; the headline score is recall of those references by PMID.
 
-Data layout, the same as ARC-AGI (one task per file):
+Data layout (one task per file):
 
     data/omim/evaluation/<MIM>.json
     data/omim/training/<MIM>.json

@@ -29,8 +29,8 @@ ls:  ## list benchmarks and methods
 check:  ## report which benchmark data is missing
 	$(CLI) check
 
-pilot:  ## 10 tasks, all methods, one benchmark: BENCH=arc-agi-1
-	$(CLI) run -b $(or $(BENCH),arc-agi-1) -m direct,best-of-n,sheldon -n 10 --tag pilot
+pilot:  ## 10 tasks, all methods, one benchmark: BENCH=omim
+	$(CLI) run -b $(or $(BENCH),omim) -m direct,best-of-n,sheldon -n 10 --tag pilot
 
 report:  ## the table
 	$(CLI) report
