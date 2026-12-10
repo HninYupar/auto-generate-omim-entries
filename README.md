@@ -133,3 +133,5 @@ auto-generate-omim-entries/
 │   └── ...                                  # the SHELDON framework
 └── sliders/                                 # SLIDERS (git submodule)
 ```
+
+📄 [Read the example report (PDF)](examples/621600.pdf), generated for OMIM 621600. Compare it with the [real OMIM entry](https://omim.org/entry/621600).
